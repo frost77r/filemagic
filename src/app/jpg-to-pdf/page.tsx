@@ -1,23 +1,20 @@
 import FileUpload from "@/components/FileUpload";
-import { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "JPG to PDF Converter | FileMagic",
-  description: "Convert JPG and JPEG images to PDF format for free.",
-};
-
-export default function JpgToPdfPage() {
+export default function JpgToPdf() {
   return (
-    <div className="py-12 px-4 max-w-4xl mx-auto">
-      <div className="text-center mb-10">
-        <h1 className="text-4xl font-bold mb-4">JPG to PDF Converter</h1>
-        <p className="text-lg text-gray-600 dark:text-gray-300">Combine multiple JPG images into a single PDF file easily.</p>
+    <div className="container mx-auto px-4 py-12">
+      <div className="text-center mb-12">
+        <h1 className="text-4xl font-bold mb-4">JPG to PDF</h1>
+        <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+          Convert your JPG, PNG, or WebP images into a professional PDF document. 
+          Upload multiple images to combine them into a single PDF.
+        </p>
       </div>
-      
       <FileUpload 
-        conversionType="jpg-to-pdf" 
-        acceptedTypes="image/jpeg,image/jpg,image/png"
-        label="Supported formats: .jpg, .jpeg, .png"
+        action="jpg-to-pdf" 
+        acceptedTypes="image/jpeg,image/png,image/webp" 
+        label="Supported: JPG, PNG, WebP (Max 20MB)"
+        multiple={true}
       />
     </div>
   );
