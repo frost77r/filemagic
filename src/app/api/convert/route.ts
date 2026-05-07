@@ -66,7 +66,7 @@ export async function POST(req: NextRequest) {
     // Cleanup temp directory
     await fs.rm(tmpDir, { recursive: true, force: true });
 
-    return new NextResponse(resultBuffer, {
+    return new NextResponse(new Uint8Array(resultBuffer), {
       status: 200,
       headers: {
         "Content-Type": "application/pdf",
