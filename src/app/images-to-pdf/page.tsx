@@ -72,7 +72,7 @@ export default function ImagesToPdf() {
           Why choose PDF for your images? While formats like JPG and PNG are excellent for individual viewing, they can be difficult to manage when you have dozens of files. A single PDF document provides a cohesive, professional package that is easy to email, print, and view on any device without worrying about image viewers or file order.
         </p>
         <p>
-          FileMagic&apos;s converter is built with a focus on quality and security. We use advanced libraries to ensure that your images are embedded into the PDF with their original resolution and color profiles intact. Best of all, the entire process happens right in your browser, keeping your personal data completely private.
+          FileMagic&apos;s converter is built with a focus on quality and security. We use standard libraries to embed your images into the PDF with their original resolution and color profiles. For this tool, images are processed in your browser and are not intentionally uploaded to our server.
         </p>
 
         <h3 className="text-2xl font-bold mt-10 mb-4">How to Convert Multiple Images to PDF</h3>

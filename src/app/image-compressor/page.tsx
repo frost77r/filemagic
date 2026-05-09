@@ -56,8 +56,8 @@ export default function ImageCompressor() {
           Online Image Compressor
         </h1>
         <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg">
-          Reduce the file size of your JPG, PNG, and WebP images without losing quality. 
-          Fast, secure, and works entirely in your browser.
+          Reduce the file size of your JPG, PNG, and WebP images while trying to preserve visual quality.
+          Simple browser-based processing for supported tasks.
         </p>
       </div>
 
@@ -79,7 +79,7 @@ export default function ImageCompressor() {
           In the modern digital landscape, image file size plays a critical role in user experience, website performance, and storage efficiency. Large, high-resolution images can significantly slow down page load times, consume excessive mobile data, and eat up valuable cloud storage space. Our online image compressor is designed to solve these problems by utilizing advanced compression algorithms that reduce file size while maintaining excellent visual fidelity.
         </p>
         <p>
-          Whether you are a web developer looking to optimize your site&apos;s Core Web Vitals, a social media enthusiast wanting to upload photos faster, or a professional needing to send large batches of images via email, compression is an essential step in your workflow. FileMagic provides a seamless, "magic" experience that handles the technical complexity behind the scenes, giving you the best possible balance between size and quality.
+          Whether you are a web developer looking to optimize your site&apos;s Core Web Vitals, a social media enthusiast wanting to upload photos faster, or a professional needing to send large batches of images via email, compression is an essential step in your workflow. FileMagic provides a seamless experience that handles the technical complexity behind the scenes, helping you reduce file size while trying to preserve visual quality.
         </p>
 
         <h3 className="text-2xl font-bold mt-10 mb-4 text-orange-600">How to Compress Images Locally</h3>

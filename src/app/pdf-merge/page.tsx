@@ -89,7 +89,7 @@ export default function PdfMerge() {
             <div className="flex items-center gap-2 mb-2 font-bold text-orange-600">
               <ShieldCheck className="w-5 h-5" /> <span>Secure File Handling</span>
             </div>
-            <p className="text-sm text-gray-600 dark:text-gray-400">We use SSL encryption for all transfers and automatically purge your files from our servers after processing.</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">This tool is designed to process PDF files locally in your browser for supported tasks. Files are not intentionally uploaded to our server for this tool.</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
             <div className="flex items-center gap-2 mb-2 font-bold text-orange-600">

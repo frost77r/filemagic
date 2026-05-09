@@ -142,7 +142,7 @@ export default function JpgToPdf() {
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
             <h4 className="font-bold text-lg mb-2">Will the image quality decrease?</h4>
-            <p className="text-gray-600 dark:text-gray-400">No, we prioritize maintaining the highest possible quality. Your images will look just as good in the PDF as they did in their original format.</p>
+            <p className="text-gray-600 dark:text-gray-400">The tool tries to preserve the original image resolution during PDF generation, but output size and appearance may vary depending on the source files and browser.</p>
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
             <h4 className="font-bold text-lg mb-2">Do I need an account to use this?</h4>
