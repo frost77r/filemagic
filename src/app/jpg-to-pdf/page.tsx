@@ -1,14 +1,41 @@
-import FileUpload from "@/components/FileUpload";
-import { Metadata } from "next";
-import { Image as ImageIcon, CheckCircle2, ShieldCheck, Zap, HelpCircle, FileText, FileStack, Scissors } from "lucide-react";
-import Link from "next/link";
+"use client";
 
-export const metadata: Metadata = {
-  title: "JPG to PDF Converter - Convert Images to PDF Online Free | FileMagic",
-  description: "Convert JPG, PNG, and WebP images to high-quality PDF documents for free. No registration required. Fast, secure, and easy to use.",
-};
+import FileUpload from "@/components/FileUpload";
+import { Image as ImageIcon, CheckCircle2, ShieldCheck, Zap, HelpCircle, FileStack, Scissors } from "lucide-react";
+import Link from "next/link";
+import { PDFDocument } from "pdf-lib";
 
 export default function JpgToPdf() {
+  const handleProcess = async (files: File[]) => {
+    const pdfDoc = await PDFDocument.create();
+    
+    for (const file of files) {
+      const arrayBuffer = await file.arrayBuffer();
+      let image;
+      if (file.type === "image/jpeg" || file.type === "image/jpg") {
+        image = await pdfDoc.embedJpg(arrayBuffer);
+      } else if (file.type === "image/png") {
+        image = await pdfDoc.embedPng(arrayBuffer);
+      } else {
+        // For other formats like WebP, a better approach would use Canvas to convert to JPG/PNG first.
+        // For this MVP, we'll limit to JPG/PNG or try to embed if compatible.
+        throw new Error(`Unsupported image format: ${file.type}. Please use JPG or PNG.`);
+      }
+      
+      const page = pdfDoc.addPage([image.width, image.height]);
+      page.drawImage(image, {
+        x: 0,
+        y: 0,
+        width: image.width,
+        height: image.height,
+      });
+    }
+    
+    const pdfBytes = await pdfDoc.save();
+    const blob = new Blob([pdfBytes], { type: "application/pdf" });
+    return { blob, fileName: "images_to_pdf.pdf" };
+  };
+
   return (
     <div className="container mx-auto px-4 py-12">
       <div className="text-center mb-12">
@@ -17,16 +44,17 @@ export default function JpgToPdf() {
         </h1>
         <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg">
           Transform your images into professional PDF documents in seconds. 
-          Support for JPG, PNG, and WebP formats.
+          Support for JPG and PNG formats.
         </p>
       </div>
 
       <div className="mb-16">
         <FileUpload 
-          action="jpg-to-pdf" 
-          acceptedTypes="image/jpeg,image/png,image/webp" 
-          label="Supported: JPG, PNG, WebP (Max TODO_MAX_FILE_SIZE)"
+          onProcess={handleProcess}
+          acceptedTypes="image/jpeg,image/png" 
+          label="Supported: JPG, PNG (Max 10MB)"
           multiple={true}
+          maxSizeMB={10}
         />
       </div>
 
@@ -45,7 +73,7 @@ export default function JpgToPdf() {
           <ol className="space-y-4">
             <li className="flex gap-4">
               <div className="w-8 h-8 bg-purple-100 dark:bg-purple-900/30 text-purple-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
-              <p className="text-gray-700 dark:text-gray-300"><strong>Upload your images:</strong> Click the upload box above or drag and drop your JPG, PNG, or WebP files. You can select multiple images at once.</p>
+              <p className="text-gray-700 dark:text-gray-300"><strong>Upload your images:</strong> Click the upload box above or drag and drop your JPG or PNG files. You can select multiple images at once.</p>
             </li>
             <li className="flex gap-4">
               <div className="w-8 h-8 bg-purple-100 dark:bg-purple-900/30 text-purple-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
@@ -82,13 +110,13 @@ export default function JpgToPdf() {
             <div className="flex items-center gap-2 mb-2 font-bold text-purple-600">
               <ImageIcon className="w-5 h-5" /> <span>Multi-Format Support</span>
             </div>
-            <p className="text-sm text-gray-600 dark:text-gray-400">Whether it&apos;s a photograph in JPG format, a screenshot in PNG, or a web graphic in WebP, we handle them all with ease.</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">Whether it&apos;s a photograph in JPG format, a screenshot in PNG, we handle them all with ease.</p>
           </div>
         </div>
 
         <h3 className="text-2xl font-bold mt-12 mb-4">Privacy and Security Note</h3>
         <p>
-          We take the security of your documents seriously. When you use our JPG to PDF converter, your files are processed securely. For this tool, the conversion is handled in a temporary environment. Files are deleted automatically after the process is complete. We do not peek at your content, and we do not store any of your files long-term. For more details, please visit our <Link href="/file-security" className="text-purple-600 hover:underline">File Security</Link> page.
+          Files are processed locally in your browser whenever possible and are not uploaded to our server for this tool. We do not peek at your content, and we do not store any of your files. For more details, please visit our <Link href="/file-security" className="text-purple-600 hover:underline">File Security</Link> page.
         </p>
 
         <h3 className="text-2xl font-bold mt-12 mb-4">Common Use Cases</h3>
@@ -106,11 +134,11 @@ export default function JpgToPdf() {
         <div className="space-y-6 not-prose">
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
             <h4 className="font-bold text-lg mb-2">Can I convert PNG files as well?</h4>
-            <p className="text-gray-600 dark:text-gray-400">Yes! Our converter supports JPG, PNG, and WebP formats. You can even mix and match different formats in a single upload.</p>
+            <p className="text-gray-600 dark:text-gray-400">Yes! Our converter supports JPG and PNG formats. You can even mix and match different formats in a single upload.</p>
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
             <h4 className="font-bold text-lg mb-2">Is there a limit to how many images I can upload?</h4>
-            <p className="text-gray-600 dark:text-gray-400">You can upload multiple images at once, as long as the total combined size is under TODO_MAX_FILE_SIZE. This ensures fast processing for all our users.</p>
+            <p className="text-gray-600 dark:text-gray-400">You can upload multiple images at once, as long as the total combined size is under 10MB. This ensures fast processing for all our users.</p>
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
             <h4 className="font-bold text-lg mb-2">Will the image quality decrease?</h4>
@@ -127,11 +155,7 @@ export default function JpgToPdf() {
         </div>
 
         <h3 className="text-2xl font-bold mt-16 mb-6">Explore More Tools</h3>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 not-prose">
-          <Link href="/word-to-pdf" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-purple-400 transition-colors">
-            <FileText className="w-6 h-6 text-blue-500" />
-            <span className="font-medium">Word to PDF</span>
-          </Link>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 not-prose max-w-2xl">
           <Link href="/pdf-merge" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-purple-400 transition-colors">
             <FileStack className="w-6 h-6 text-orange-500" />
             <span className="font-medium">Merge PDF</span>

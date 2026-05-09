@@ -25,7 +25,7 @@ export default function DisclaimerPage() {
 
         <h2 className="text-2xl font-bold mt-10 mb-4">Limitation of Liability</h2>
         <p>
-          In no event will FileMagic, its owners, developers, or affiliates be liable for any loss or damage, including without limitation, indirect or consequential loss or damage, or any loss or damage whatsoever arising from loss of data or profits arising out of, or in connection with, the use of this website.
+          In no event will frost, its owners, developers, or affiliates be liable for any loss or damage, including without limitation, indirect or consequential loss or damage, or any loss or damage whatsoever arising from loss of data or profits arising out of, or in connection with, the use of this website.
         </p>
         <p>
           You are solely responsible for the files you upload and the use of the converted files. It is your responsibility to check the output of any conversion for errors, omissions, or formatting issues before using the file for any critical, professional, legal, or financial purpose.

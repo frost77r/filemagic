@@ -1,18 +1,23 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState } from "react";
 import { UploadCloud, File as FileIcon, Loader2, CheckCircle2, Download, AlertCircle } from "lucide-react";
 
-type ConversionState = "idle" | "uploading" | "converting" | "done" | "error";
+type ConversionState = "idle" | "processing" | "done" | "error";
 
 interface FileUploadProps {
-  action: string;
   acceptedTypes: string;
   label: string;
   multiple?: boolean;
+  maxSizeMB?: number;
+  successMessage?: string;
+  onProcess: (files: File[]) => Promise<{ blob: Blob; fileName: string }>;
+  onSuccess?: (result: { blob: Blob; fileName: string }) => void;
+  onFileSelect?: (files: File[]) => void;
+  children?: React.ReactNode;
 }
 
-export default function FileUpload({ action, acceptedTypes, label, multiple = false }: FileUploadProps) {
+export default function FileUpload({ acceptedTypes, label, multiple = false, maxSizeMB = 20, successMessage, onProcess, onSuccess, onFileSelect, children }: FileUploadProps) {
   const [files, setFiles] = useState<File[]>([]);
   const [state, setState] = useState<ConversionState>("idle");
   const [downloadBlob, setDownloadBlob] = useState<Blob | null>(null);
@@ -23,56 +28,55 @@ export default function FileUpload({ action, acceptedTypes, label, multiple = fa
     e.preventDefault();
   };
 
+  const validateFiles = (incomingFiles: File[]) => {
+    for (const file of incomingFiles) {
+      if (file.size > maxSizeMB * 1024 * 1024) {
+        setErrorMsg(`File ${file.name} exceeds ${maxSizeMB}MB limit`);
+        return false;
+      }
+    }
+    setErrorMsg("");
+    return true;
+  };
+
   const handleDrop = (e: React.DragEvent) => {
     e.preventDefault();
     if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
       const droppedFiles = Array.from(e.dataTransfer.files);
-      setFiles(multiple ? [...files, ...droppedFiles] : [droppedFiles[0]]);
-      setState("idle");
+      if (validateFiles(droppedFiles)) {
+        const newFiles = multiple ? [...files, ...droppedFiles] : [droppedFiles[0]];
+        setFiles(newFiles);
+        setState("idle");
+        if (onFileSelect) onFileSelect(newFiles);
+      }
     }
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files.length > 0) {
       const selectedFiles = Array.from(e.target.files);
-      setFiles(multiple ? [...files, ...selectedFiles] : [selectedFiles[0]]);
-      setState("idle");
+      if (validateFiles(selectedFiles)) {
+        const newFiles = multiple ? [...files, ...selectedFiles] : [selectedFiles[0]];
+        setFiles(newFiles);
+        setState("idle");
+        if (onFileSelect) onFileSelect(newFiles);
+      }
     }
   };
 
   const handleConvert = async () => {
     if (files.length === 0) return;
 
-    setState("converting");
+    setState("processing");
     try {
-      const formData = new FormData();
-      files.forEach(file => formData.append("files", file));
-      formData.append("action", action);
-
-      const res = await fetch("/api/convert", {
-        method: "POST",
-        body: formData,
-      });
-
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({ error: "Conversion failed" }));
-        throw new Error(data.error || "Conversion failed");
-      }
-
-      const contentDisposition = res.headers.get("Content-Disposition");
-      let fileName = "converted.pdf";
-      if (contentDisposition) {
-        const match = contentDisposition.match(/filename="(.+)"/);
-        if (match) fileName = decodeURIComponent(match[1]);
-      }
-
-      const blob = await res.blob();
-      setDownloadBlob(blob);
-      setDownloadFileName(fileName);
+      const result = await onProcess(files);
+      setDownloadBlob(result.blob);
+      setDownloadFileName(result.fileName);
       setState("done");
+      if (onSuccess) onSuccess(result);
     } catch (err: any) {
       setState("error");
-      setErrorMsg(err.message || "An unexpected error occurred.");
+      setErrorMsg(err.message || "An unexpected error occurred during processing.");
     }
   };
 
@@ -106,27 +110,32 @@ export default function FileUpload({ action, acceptedTypes, label, multiple = fa
       )}
 
       {state === "done" ? (
-        <div className="bg-white dark:bg-gray-900 border-2 border-primary-500 rounded-3xl p-8 sm:p-12 text-center shadow-xl shadow-primary-500/10">
-          <div className="w-20 h-20 bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 rounded-full flex items-center justify-center mx-auto mb-6">
-            <CheckCircle2 className="w-10 h-10" />
+        <div className="flex flex-col gap-6">
+          <div className="bg-white dark:bg-gray-900 border-2 border-primary-500 rounded-3xl p-8 sm:p-12 text-center shadow-xl shadow-primary-500/10">
+            <div className="w-20 h-20 bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 rounded-full flex items-center justify-center mx-auto mb-6">
+              <CheckCircle2 className="w-10 h-10" />
+            </div>
+            <h3 className="text-2xl font-bold mb-2">Success!</h3>
+            <p className="text-gray-500 dark:text-gray-400 mb-8">
+              {successMessage || "Your file has been processed locally and is ready."}
+            </p>
+            <div className="flex flex-col sm:flex-row justify-center gap-4">
+              <button
+                onClick={handleDownload}
+                className="flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 px-8 rounded-full transition-colors"
+              >
+                <Download className="w-5 h-5" />
+                Download Result
+              </button>
+              <button
+                onClick={reset}
+                className="flex items-center justify-center gap-2 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 font-semibold py-3 px-8 rounded-full transition-colors"
+              >
+                Start New
+              </button>
+            </div>
           </div>
-          <h3 className="text-2xl font-bold mb-2">Success!</h3>
-          <p className="text-gray-500 dark:text-gray-400 mb-8">Your file is ready for download.</p>
-          <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <button
-              onClick={handleDownload}
-              className="flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 px-8 rounded-full transition-colors"
-            >
-              <Download className="w-5 h-5" />
-              Download Result
-            </button>
-            <button
-              onClick={reset}
-              className="flex items-center justify-center gap-2 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 font-semibold py-3 px-8 rounded-full transition-colors"
-            >
-              Start New
-            </button>
-          </div>
+          {children}
         </div>
       ) : (
         <div
@@ -141,7 +150,7 @@ export default function FileUpload({ action, acceptedTypes, label, multiple = fa
             accept={acceptedTypes}
             onChange={handleFileChange}
             className="absolute inset-0 w-full h-full opacity-0 cursor-pointer disabled:cursor-not-allowed"
-            disabled={state === "converting"}
+            disabled={state === "processing"}
             multiple={multiple}
           />
           
@@ -165,6 +174,7 @@ export default function FileUpload({ action, acceptedTypes, label, multiple = fa
                   {multiple ? "Upload one or more files" : "Choose a file or drag & drop"}
                 </h3>
                 <p className="text-gray-500 dark:text-gray-400 mb-6">{label}</p>
+                <p className="text-xs text-gray-400 mt-2 italic">Maximum file size: {maxSizeMB}MB</p>
               </div>
             )}
             
@@ -177,11 +187,11 @@ export default function FileUpload({ action, acceptedTypes, label, multiple = fa
               </button>
             )}
 
-            {state === "converting" && (
+            {state === "processing" && (
               <div className="flex flex-col items-center mt-4">
                 <Loader2 className="w-10 h-10 text-primary-600 animate-spin mb-4" />
-                <p className="text-primary-600 font-medium text-lg">Converting your files...</p>
-                <p className="text-gray-400 text-sm">This may take a few moments</p>
+                <p className="text-primary-600 font-medium text-lg">Processing locally...</p>
+                <p className="text-gray-400 text-sm">Your files never leave your device</p>
               </div>
             )}
           </div>

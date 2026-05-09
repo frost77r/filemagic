@@ -1,14 +1,26 @@
-import FileUpload from "@/components/FileUpload";
-import { Metadata } from "next";
-import { Scissors, CheckCircle2, ShieldCheck, Zap, HelpCircle, ImageIcon, FileText, FileStack } from "lucide-react";
-import Link from "next/link";
+"use client";
 
-export const metadata: Metadata = {
-  title: "Extract First Page from PDF - Online PDF Page Extractor | FileMagic",
-  description: "Quickly extract the first page from any PDF document online for free. No registration required. Fast, secure, and easy to use.",
-};
+import FileUpload from "@/components/FileUpload";
+import { Scissors, CheckCircle2, ShieldCheck, Zap, HelpCircle, ImageIcon, FileStack } from "lucide-react";
+import Link from "next/link";
+import { PDFDocument } from "pdf-lib";
 
 export default function PdfSplit() {
+  const handleProcess = async (files: File[]) => {
+    const file = files[0];
+    const arrayBuffer = await file.arrayBuffer();
+    const pdfDoc = await PDFDocument.load(arrayBuffer);
+    
+    // Extract first page as MVP for this tool
+    const newPdf = await PDFDocument.create();
+    const [firstPage] = await newPdf.copyPages(pdfDoc, [0]);
+    newPdf.addPage(firstPage);
+    
+    const pdfBytes = await newPdf.save();
+    const blob = new Blob([pdfBytes], { type: "application/pdf" });
+    return { blob, fileName: `first_page_${file.name}` };
+  };
+
   return (
     <div className="container mx-auto px-4 py-12">
       <div className="text-center mb-12">
@@ -23,9 +35,10 @@ export default function PdfSplit() {
 
       <div className="mb-16">
         <FileUpload 
-          action="pdf-split" 
+          onProcess={handleProcess}
           acceptedTypes="application/pdf" 
-          label="Select a PDF file (Max TODO_MAX_FILE_SIZE)"
+          label="Select a PDF file (Max 20MB)"
+          maxSizeMB={20}
         />
       </div>
 
@@ -44,7 +57,7 @@ export default function PdfSplit() {
           <ol className="space-y-4">
             <li className="flex gap-4">
               <div className="w-8 h-8 bg-red-100 dark:bg-red-900/30 text-red-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
-              <p className="text-gray-700 dark:text-gray-300"><strong>Upload your PDF:</strong> Drag and drop your PDF file into the upload box above. We support files up to 10MB.</p>
+              <p className="text-gray-700 dark:text-gray-300"><strong>Upload your PDF:</strong> Drag and drop your PDF file into the upload box above. We support files up to 20MB.</p>
             </li>
             <li className="flex gap-4">
               <div className="w-8 h-8 bg-red-100 dark:bg-red-900/30 text-red-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
@@ -75,7 +88,7 @@ export default function PdfSplit() {
             <div className="flex items-center gap-2 mb-2 font-bold text-red-600">
               <ShieldCheck className="w-5 h-5" /> <span>Secured Processing</span>
             </div>
-            <p className="text-sm text-gray-600 dark:text-gray-400">Your files are transferred over SSL and are automatically deleted from our servers shortly after processing.</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">Your files are transferred over SSL and are processed locally in your browser to ensure maximum privacy.</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
             <div className="flex items-center gap-2 mb-2 font-bold text-red-600">
@@ -87,7 +100,7 @@ export default function PdfSplit() {
 
         <h3 className="text-2xl font-bold mt-12 mb-4">Privacy and Security Note</h3>
         <p>
-          We value your privacy. Your PDF files are processed securely in a temporary environment. We do not store, copy, or share your documents with anyone. All temporary files are purged from our servers within 1-2 hours. You can read more about our commitment to your data on our <Link href="/file-security" className="text-red-600 hover:underline">File Security</Link> page.
+          Files are processed locally in your browser whenever possible and are not uploaded to our server for this tool. We do not store, copy, or share your documents with anyone. You can read more about our commitment to your data on our <Link href="/file-security" className="text-red-600 hover:underline">File Security</Link> page.
         </p>
 
         <h3 className="text-2xl font-bold mt-12 mb-4">Common Use Cases</h3>
@@ -113,7 +126,7 @@ export default function PdfSplit() {
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
             <h4 className="font-bold text-lg mb-2">Is there a file size limit?</h4>
-            <p className="text-gray-600 dark:text-gray-400">We support PDF files up to TODO_MAX_FILE_SIZE. This ensures that we can provide a fast and reliable service for all our users.</p>
+            <p className="text-gray-600 dark:text-gray-400">We support PDF files up to 20MB. This ensures that we can provide a fast and reliable service for all our users.</p>
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
             <h4 className="font-bold text-lg mb-2">Is this tool free to use?</h4>
@@ -121,19 +134,15 @@ export default function PdfSplit() {
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
             <h4 className="font-bold text-lg mb-2">Do I need to install any software?</h4>
-            <p className="text-gray-600 dark:text-gray-400">No, everything happens in your web browser or on our secure servers. No installation is required on your device.</p>
+            <p className="text-gray-600 dark:text-gray-400">No, everything happens in your web browser. No installation is required on your device.</p>
           </div>
         </div>
 
         <h3 className="text-2xl font-bold mt-16 mb-6">Explore More Tools</h3>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 not-prose">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 not-prose max-w-2xl">
           <Link href="/jpg-to-pdf" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-red-400 transition-colors">
             <ImageIcon className="w-6 h-6 text-purple-500" />
             <span className="font-medium">JPG to PDF</span>
-          </Link>
-          <Link href="/word-to-pdf" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-red-400 transition-colors">
-            <FileText className="w-6 h-6 text-blue-500" />
-            <span className="font-medium">Word to PDF</span>
           </Link>
           <Link href="/pdf-merge" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-red-400 transition-colors">
             <FileStack className="w-6 h-6 text-orange-500" />

@@ -3,7 +3,7 @@ import { Mail, HelpCircle, MessageSquare, ShieldCheck } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Contact Us | FileMagic - We're Here to Help",
-  description: "Get in touch with the FileMagic team for support, bug reports, or feature suggestions.",
+  description: "Get in touch with frost for support, bug reports, or feature suggestions.",
 };
 
 export default function ContactPage() {

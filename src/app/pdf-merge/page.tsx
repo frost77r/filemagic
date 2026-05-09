@@ -1,14 +1,26 @@
-import FileUpload from "@/components/FileUpload";
-import { Metadata } from "next";
-import { FileStack, CheckCircle2, ShieldCheck, Zap, HelpCircle, ImageIcon, FileText, Scissors } from "lucide-react";
-import Link from "next/link";
+"use client";
 
-export const metadata: Metadata = {
-  title: "Merge PDF Online - Combine Multiple PDF Files Free | FileMagic",
-  description: "Merge multiple PDF files into a single document online for free. No registration required. Fast, secure, and easy to use.",
-};
+import FileUpload from "@/components/FileUpload";
+import { FileStack, CheckCircle2, ShieldCheck, Zap, HelpCircle, ImageIcon, Scissors } from "lucide-react";
+import Link from "next/link";
+import { PDFDocument } from "pdf-lib";
 
 export default function PdfMerge() {
+  const handleProcess = async (files: File[]) => {
+    const mergedPdf = await PDFDocument.create();
+    
+    for (const file of files) {
+      const arrayBuffer = await file.arrayBuffer();
+      const pdf = await PDFDocument.load(arrayBuffer);
+      const copiedPages = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
+      copiedPages.forEach((page) => mergedPdf.addPage(page));
+    }
+    
+    const pdfBytes = await mergedPdf.save();
+    const blob = new Blob([pdfBytes], { type: "application/pdf" });
+    return { blob, fileName: "merged.pdf" };
+  };
+
   return (
     <div className="container mx-auto px-4 py-12">
       <div className="text-center mb-12">
@@ -23,10 +35,11 @@ export default function PdfMerge() {
 
       <div className="mb-16">
         <FileUpload 
-          action="pdf-merge" 
+          onProcess={handleProcess}
           acceptedTypes="application/pdf" 
-          label="Select multiple PDF files (Max TODO_MAX_FILE_SIZE total)"
+          label="Select multiple PDF files (Max 20MB total)"
           multiple={true}
+          maxSizeMB={20}
         />
       </div>
 
@@ -82,13 +95,13 @@ export default function PdfMerge() {
             <div className="flex items-center gap-2 mb-2 font-bold text-orange-600">
               <FileStack className="w-5 h-5" /> <span>No Limitations</span>
             </div>
-            <p className="text-sm text-gray-600 dark:text-gray-400">Merge as many files as you need, provided the total combined size is within our 10MB free limit.</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">Merge as many files as you need, provided the total combined size is within our 20MB free limit.</p>
           </div>
         </div>
 
         <h3 className="text-2xl font-bold mt-12 mb-4">Privacy and Security Note</h3>
         <p>
-          Security is our top priority. When you merge PDFs on FileMagic, your files are handled in a secure, temporary server environment. We do not keep copies of your documents. All files are automatically and permanently deleted within 1-2 hours of upload. We do not share your data with any third parties. For more information, please visit our <Link href="/file-security" className="text-orange-600 hover:underline">File Security</Link> page.
+          Files are processed locally in your browser whenever possible and are not uploaded to our server for this tool. We do not keep copies of your documents. We do not share your data with any third parties. For more information, please visit our <Link href="/file-security" className="text-orange-600 hover:underline">File Security</Link> page.
         </p>
 
         <h3 className="text-2xl font-bold mt-12 mb-4">Common Use Cases</h3>
@@ -110,7 +123,7 @@ export default function PdfMerge() {
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
             <h4 className="font-bold text-lg mb-2">How many files can I merge at once?</h4>
-            <p className="text-gray-600 dark:text-gray-400">You can merge multiple files in a single session. The only limit is the total combined file size of TODO_MAX_FILE_SIZE.</p>
+            <p className="text-gray-600 dark:text-gray-400">You can merge multiple files in a single session. The only limit is the total combined file size of 20MB.</p>
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
             <h4 className="font-bold text-lg mb-2">Will the page orientation be preserved?</h4>
@@ -127,14 +140,10 @@ export default function PdfMerge() {
         </div>
 
         <h3 className="text-2xl font-bold mt-16 mb-6">Explore More Tools</h3>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 not-prose">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 not-prose max-w-2xl">
           <Link href="/jpg-to-pdf" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-orange-400 transition-colors">
             <ImageIcon className="w-6 h-6 text-purple-500" />
             <span className="font-medium">JPG to PDF</span>
-          </Link>
-          <Link href="/word-to-pdf" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-orange-400 transition-colors">
-            <FileText className="w-6 h-6 text-blue-500" />
-            <span className="font-medium">Word to PDF</span>
           </Link>
           <Link href="/pdf-split" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-orange-400 transition-colors">
             <Scissors className="w-6 h-6 text-red-500" />
