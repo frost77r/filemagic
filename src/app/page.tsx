@@ -8,7 +8,8 @@ import {
   Type, Maximize, Code, RotateCw, Trash2, Images, Search
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
-import { NativeAd, Banner320x50, Banner728x90 } from "@/components/ads";
+import { NativeAd } from "@/components/ads";
+import ResponsiveBanner from "@/components/ads/ResponsiveBanner";
 
 export default function Home() {
   const { t, dict, locale } = useI18n();
@@ -123,15 +124,7 @@ export default function Home() {
           )}
 
           <div className="space-y-12">
-            {/* Adsterra Banners */}
-            <div className="hidden md:block">
-              <div className="text-center text-[10px] text-gray-400 mb-1">Advertisement</div>
-              <Banner728x90 />
-            </div>
-            <div className="block md:hidden">
-              <div className="text-center text-[10px] text-gray-400 mb-1">Advertisement</div>
-              <Banner320x50 />
-            </div>
+            <ResponsiveBanner />
 
             {filteredCategories.map((category) => (
               <div key={category.id} id={category.id} className="text-left scroll-mt-20">
