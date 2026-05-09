@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@vitalets/google-translate-api": "^9.2.1",
     "browser-image-compression": "^2.0.2",
     "lucide-react": "^0.378.0",
     "mammoth": "^1.12.0",
