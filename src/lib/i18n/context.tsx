@@ -41,12 +41,33 @@ function getNestedValue(obj: Record<string, unknown>, path: string): unknown {
   return current;
 }
 
+function flatten(obj: Record<string, unknown>, prefix = ""): Record<string, string> {
+  const result: Record<string, string> = {};
+  for (const [key, value] of Object.entries(obj)) {
+    const path = prefix ? `${prefix}.${key}` : key;
+    if (typeof value === "string") {
+      result[path] = value;
+    } else if (value && typeof value === "object") {
+      Object.assign(result, flatten(value as Record<string, unknown>, path));
+    }
+  }
+  return result;
+}
+
 const dictionaries: Record<Locale, Record<string, unknown>> = {
   en: en as unknown as Record<string, unknown>,
   zh: zh as unknown as Record<string, unknown>,
   ja: ja as unknown as Record<string, unknown>,
   ko: ko as unknown as Record<string, unknown>,
   es: es as unknown as Record<string, unknown>,
+};
+
+const flatDictionaries: Record<Locale, Record<string, string>> = {
+  en: flatten(en as unknown as Record<string, unknown>),
+  zh: flatten(zh as unknown as Record<string, unknown>),
+  ja: flatten(ja as unknown as Record<string, unknown>),
+  ko: flatten(ko as unknown as Record<string, unknown>),
+  es: flatten(es as unknown as Record<string, unknown>),
 };
 
 function isValidLocale(s: string): s is Locale {
@@ -73,12 +94,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   const t = useCallback(
     (key: string): string => {
-      const dict = dictionaries[locale] || dictionaries.en;
-      const value = getNestedValue(dict, key);
-      if (typeof value === "string") return value;
-      const fallback = getNestedValue(dictionaries.en, key);
-      if (typeof fallback === "string") return fallback;
-      return key;
+      return flatDictionaries[locale]?.[key] ?? flatDictionaries.en[key] ?? key;
     },
     [locale]
   );

@@ -52,3 +52,14 @@ export function getMetadata(
     descKey;
   return { title, description };
 }
+
+/** Sync version that reads directly from English — no cookies/async needed. Use in layout.tsx for static metadata. */
+export function getStaticMetadata(
+  titleKey: string,
+  descKey: string
+): { title: string; description: string } {
+  const dict = en as Record<string, unknown>;
+  const title = (getNestedValue(dict, titleKey) as string) || titleKey;
+  const description = (getNestedValue(dict, descKey) as string) || descKey;
+  return { title, description };
+}
