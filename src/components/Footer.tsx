@@ -41,6 +41,7 @@ export default function Footer() {
             <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-300">
               <li><Link href="/about" className="hover:text-primary-600">About Us</Link></li>
               <li><Link href="/file-security" className="hover:text-primary-600">File Security</Link></li>
+              <li><Link href="/disclaimer" className="hover:text-primary-600">Disclaimer</Link></li>
               <li><Link href="/privacy-policy" className="hover:text-primary-600">Privacy Policy</Link></li>
               <li><Link href="/terms" className="hover:text-primary-600">Terms of Service</Link></li>
               <li><Link href="/contact" className="hover:text-primary-600">Contact</Link></li>
@@ -49,7 +50,8 @@ export default function Footer() {
         </div>
         
         <div className="pt-8 border-t border-gray-100 dark:border-gray-800 text-center text-xs text-gray-400">
-          <p>&copy; {new Date().getFullYear()} frost. All rights reserved. Professional online file conversion tools.</p>
+          <p className="mb-2">Most tools run locally in your browser, helping reduce the need to upload files for supported tasks.</p>
+          <p>&copy; {new Date().getFullYear()} FileMagic. All rights reserved. Professional online file conversion tools.</p>
         </div>
       </div>
     </footer>
