@@ -68,7 +68,7 @@ export default function DisclaimerPage() {
 
         <h2 className="text-2xl font-bold mt-10 mb-4">Contact Information</h2>
         <p>
-          If you have any questions about this disclaimer, please contact us at <strong>support@filemagic.eu.cc</strong>.
+          If you have any questions about this disclaimer, please contact us at <strong>newfrost77r1@gmail.com</strong>.
         </p>
 
         <p className="mt-12 text-sm text-gray-500 italic">

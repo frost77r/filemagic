@@ -25,7 +25,7 @@ export default function JpgToPdf() {
         <FileUpload 
           action="jpg-to-pdf" 
           acceptedTypes="image/jpeg,image/png,image/webp" 
-          label="Supported: JPG, PNG, WebP (Max 10MB)"
+          label="Supported: JPG, PNG, WebP (Max TODO_MAX_FILE_SIZE)"
           multiple={true}
         />
       </div>
@@ -110,7 +110,7 @@ export default function JpgToPdf() {
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
             <h4 className="font-bold text-lg mb-2">Is there a limit to how many images I can upload?</h4>
-            <p className="text-gray-600 dark:text-gray-400">You can upload multiple images at once, as long as the total combined size is under 10MB. This ensures fast processing for all our users.</p>
+            <p className="text-gray-600 dark:text-gray-400">You can upload multiple images at once, as long as the total combined size is under TODO_MAX_FILE_SIZE. This ensures fast processing for all our users.</p>
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
             <h4 className="font-bold text-lg mb-2">Will the image quality decrease?</h4>

@@ -11,78 +11,43 @@ export default function FileSecurityPage() {
       <div className="prose dark:prose-invert max-w-none">
         <h1 className="text-4xl font-bold mb-8">File Security & Privacy</h1>
         
+        <div className="p-6 bg-red-50 dark:bg-red-900/20 text-red-800 dark:text-red-200 rounded-2xl border border-red-100 dark:border-red-800 mb-8">
+          <strong>Notice:</strong> While our tools process files locally, users should avoid uploading highly sensitive, confidential, or legally restricted documents to any online platform.
+        </div>
+
         <p className="text-lg mb-6">
-          At FileMagic, we understand that the files you upload often contain sensitive, private, or proprietary information. Whether it&apos;s a personal photo, a business contract, or an academic paper, your data belongs to you. This page explains in detail how we handle your files, the security measures we have in place, and our commitment to your privacy.
+          At FileMagic, our security model is based on <strong>Client-Side Privacy</strong>. This means we leverage your browser&apos;s capabilities to handle files without them ever reaching our infrastructure.
         </p>
 
-        <h2 className="text-2xl font-bold mt-10 mb-4">How File Processing Works</h2>
-        <p>
-          Depending on the tool you use, FileMagic employs two primary methods of file processing: <strong>Client-Side Processing</strong> and <strong>Server-Side Processing</strong>.
-        </p>
+        <h2 className="text-2xl font-bold mt-10 mb-4">How Your Files Are Handled</h2>
         
-        <h3 className="text-xl font-bold mt-6 mb-2">1. Client-Side Processing (In-Browser)</h3>
+        <h3 className="text-xl font-bold mt-6 mb-2">1. 100% Local Processing (In-Browser)</h3>
         <p>
-          Whenever possible, we design our tools to work directly within your web browser. In these cases, your files never actually leave your computer. The &quot;magic&quot; happens locally on your device using JavaScript. This is the gold standard for privacy, as no data is ever uploaded to our servers. Tools like our PDF splitter (for certain operations) and local image previews operate this way.
-        </p>
-
-        <h3 className="text-xl font-bold mt-6 mb-2">2. Server-Side Processing</h3>
-        <p>
-          Some complex conversions, such as converting a Word document to a PDF or merging multiple large PDF files, require specialized software and high-performance computing power that isn&apos;t always available in a standard browser environment. For these tools, your files are uploaded to our secure servers for processing.
-        </p>
-
-        <h2 className="text-2xl font-bold mt-10 mb-4">Our Security Protocol for Uploads</h2>
-        <p>
-          For tools that require server-side processing, we follow a strict protocol to ensure your data remains as secure as possible during its brief stay with us:
+          Our core tools (such as JPG to PDF, Merge PDF, and Page Extraction) are designed to work entirely within your web browser using modern JavaScript libraries. 
         </p>
         <ul className="list-disc pl-6 space-y-2">
-          <li><strong>Encrypted Transfer:</strong> All files uploaded to and downloaded from FileMagic are transmitted using 256-bit SSL (Secure Sockets Layer) encryption. This creates a secure tunnel between your browser and our servers, preventing &quot;man-in-the-middle&quot; attacks.</li>
-          <li><strong>Temporary Storage:</strong> Uploaded files are stored in a temporary, isolated directory on our server. They are not indexed by search engines and are not accessible via public URLs.</li>
-          <li><strong>No Manual Access:</strong> Our system is fully automated. No FileMagic staff member or third-party technician has the authorization or the means to view the content of the files you upload. We do not peek, read, or copy your data.</li>
-          <li><strong>Automatic Deletion:</strong> This is our most critical security feature. We do not keep your files. Once the conversion process is finished and you have had a chance to download the result, our system is programmed to delete both the original and the converted files. Typically, all temporary files are purged within 1 to 2 hours of upload.</li>
+          <li><strong>No Uploads:</strong> Your document data is processed on your device. It is not sent to a remote server for conversion.</li>
+          <li><strong>Data Isolation:</strong> Because there is no server-side component for these tools, we cannot see, access, or store your documents.</li>
         </ul>
 
-        <h2 className="text-2xl font-bold mt-10 mb-4">Data We DO NOT Collect</h2>
+        <h3 className="text-xl font-bold mt-6 mb-2">2. Experimental Tools</h3>
         <p>
-          Transparency is key to trust. We want you to know exactly what we don&apos;t do:
+          For complex tasks that may require specialized software (such as high-fidelity Office conversion), we are working on local implementations. If a tool requires server interaction in the future, it will be explicitly labeled. Currently, we prioritize local-only solutions.
         </p>
-        <ul className="list-disc pl-6 space-y-2">
-          <li><strong>No Data Harvesting:</strong> We do not extract data from your documents to build profiles, sell to advertisers, or train AI models. Your content remains yours.</li>
-          <li><strong>No Persistent Backups:</strong> Because we delete files so quickly, we do not have backups. If you lose your converted file after it has been deleted from our server, you will need to re-convert it. This is a deliberate choice to prioritize security over convenience.</li>
-          <li><strong>No File Sharing:</strong> We never share, trade, or sell your files or the information within them to any third party, government agency, or marketing firm.</li>
-        </ul>
-
-        <h2 className="text-2xl font-bold mt-10 mb-4">Third-Party Services</h2>
-        <p>
-          To keep our service free, we partner with third-party providers for specific functions:
-        </p>
-        <ul className="list-disc pl-6 space-y-2">
-          <li><strong>Google AdSense:</strong> We use Google AdSense to serve advertisements. While Google may use cookies to serve ads based on your interests, they do not have access to the files you upload for conversion.</li>
-          <li><strong>Hosting Providers:</strong> Our servers are hosted by reputable, industry-standard cloud providers who maintain high physical and digital security standards at their data centers.</li>
-        </ul>
-
-        <h2 className="text-2xl font-bold mt-10 mb-4">User Responsibility</h2>
-        <p>
-          While we take significant measures to protect your data, security is a shared responsibility. We recommend the following:
-        </p>
-        <ul className="list-disc pl-6 space-y-2">
-          <li><strong>Avoid Sensitive Information:</strong> For extremely sensitive documents (e.g., state secrets, highly confidential medical records, or unencrypted passwords), we recommend using offline, air-gapped tools rather than any online service, including ours.</li>
-          <li><strong>Use Private Connections:</strong> Avoid using our service on public, unsecured Wi-Fi networks (like those in coffee shops or airports) without a VPN, as these networks are more vulnerable to interception.</li>
-          <li><strong>Protect Your Downloads:</strong> Once you download your converted file, ensure it is stored securely on your own device.</li>
-        </ul>
 
         <h2 className="text-2xl font-bold mt-10 mb-4">No Absolute Guarantees</h2>
         <p>
-          In the interest of honesty, we must state that no method of transmission over the internet or method of electronic storage is 100% secure. While we strive to use commercially acceptable means to protect your files, we cannot guarantee their absolute security. By using FileMagic, you acknowledge and accept the inherent risks of uploading data to an online platform.
+          While browser-based processing significantly reduces privacy risks, please remember that no electronic interaction is 100% immune to all threats. Your local device security (e.g., malware on your computer) still plays a role in your overall data safety.
         </p>
 
-        <h2 className="text-2xl font-bold mt-10 mb-4">Changes to Our Security Policy</h2>
-        <p>
-          As technology evolves, so do our security practices. We may update this page from time to time to reflect new measures or changes in our workflow. We encourage you to review this page periodically to stay informed about how we are protecting your information.
-        </p>
+        <h2 className="text-2xl font-bold mt-10 mb-4">Third-Party Services</h2>
+        <ul className="list-disc pl-6 space-y-2">
+          <li><strong>Google AdSense:</strong> We display ads via Google AdSense. While Google may use cookies for ad personalization, they never have access to the documents you are processing locally in your browser.</li>
+        </ul>
 
         <h2 className="text-2xl font-bold mt-10 mb-4">Contact Us</h2>
         <p>
-          If you have any specific questions about our security infrastructure or how your files are handled, please do not hesitate to contact our security team at <strong>support@filemagic.eu.cc</strong>. We are committed to providing you with the peace of mind you need to use our tools with confidence.
+          If you have questions about our security model, please contact us at <strong>newfrost77r1@gmail.com</strong>.
         </p>
         
         <p className="mt-12 text-sm text-gray-500 italic">

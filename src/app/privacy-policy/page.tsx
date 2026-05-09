@@ -15,90 +15,79 @@ export default function PrivacyPolicyPage() {
         <section>
           <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">1. Introduction</h2>
           <p>
-            At FileMagic, we take your privacy seriously. This Privacy Policy explains how we collect, use, and protect your information when you use our website and services. By using FileMagic, you agree to the practices described in this policy.
+            At FileMagic, maintained by frost, we respect your privacy. This Privacy Policy explains our practices regarding the collection and use of information when you use our website.
           </p>
         </section>
 
         <section>
           <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">2. Information We Collect</h2>
           <p>
-            We collect minimal information necessary to provide and improve our services:
+            We aim to collect minimal information:
           </p>
           <ul className="list-disc pl-6 space-y-2">
-            <li><strong>Usage Data:</strong> We may collect non-personal information about how you interact with our site, such as browser type, device type, and pages visited.</li>
-            <li><strong>Contact Information:</strong> If you contact us directly via email, we receive your email address and any other information you choose to provide.</li>
+            <li><strong>Usage Data:</strong> We may use statistics tools (such as Google Analytics) to collect non-personal information about site interactions, such as browser type and pages visited, to help us improve the service.</li>
+            <li><strong>Contact Information:</strong> If you contact us via email, we receive your email address and the content of your message.</li>
           </ul>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">3. Uploaded Files and File Processing</h2>
+          <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">3. Local File Processing</h2>
           <p>
-            Your files are processed solely for the purpose of performing the requested conversion.
+            The security of your files is our highest priority.
           </p>
           <ul className="list-disc pl-6 space-y-2">
-            <li><strong>Processing:</strong> Some tools process files directly in your browser (client-side), while others require uploading to our secure servers (server-side).</li>
-            <li><strong>No Inspection:</strong> We do not open, read, or inspect the content of your files. The processing is entirely automated.</li>
-            <li><strong>No Ownership:</strong> You retain full ownership and copyright of all files you upload. We do not claim any rights to your content.</li>
+            <li><strong>In-Browser Processing:</strong> Core tools on FileMagic are designed to process files <strong>locally in your browser</strong> using JavaScript. In these cases, your files are never uploaded to our servers.</li>
+            <li><strong>No File Access:</strong> Because files are processed locally, we do not have access to, cannot read, and do not store the content of your documents.</li>
+            <li><strong>Ownership:</strong> You retain full ownership and copyright of all files you process.</li>
           </ul>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">4. Temporary File Storage and Deletion</h2>
+          <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">4. Data Retention</h2>
           <p>
-            For tools that require server-side processing, files are stored temporarily on our secure servers.
+            Since we do not operate a file-processing server for our core tools, we do not retain your document data. Any temporary data generated during the browser session is cleared when you close the tab or refresh the page.
           </p>
-          <ul className="list-disc pl-6 space-y-2">
-            <li><strong>Purge Policy:</strong> All original and converted files are automatically and permanently deleted from our servers within 1-2 hours of the conversion.</li>
-            <li><strong>No Backups:</strong> We do not maintain any backups of your files. Once deleted, they cannot be recovered.</li>
-          </ul>
         </section>
 
         <section>
           <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">5. Cookies and Local Storage</h2>
           <p>
-            We use cookies and local storage to enhance your experience:
+            We use technologies like cookies and local storage:
           </p>
           <ul className="list-disc pl-6 space-y-2">
-            <li><strong>Local Storage:</strong> We use browser local storage to track daily usage limits and remember your preferences. This data remains on your device.</li>
-            <li><strong>Cookies:</strong> Small data files stored on your device that help us understand site traffic and provide essential functionality.</li>
+            <li><strong>Local Storage:</strong> Used to track basic usage preferences on your device.</li>
+            <li><strong>Cookies:</strong> Small files that help us understand site traffic and provide essential functionality.</li>
           </ul>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">6. Google AdSense and Third-Party Advertising</h2>
+          <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">6. Google AdSense and Advertising</h2>
           <p>
-            We use third-party advertising companies to serve ads when you visit our website. These companies may use information (not including your name, address, email address, or telephone number) about your visits to this and other websites in order to provide advertisements about goods and services of interest to you.
+            We use third-party advertising companies (Google AdSense) to serve ads. These companies may use cookies to serve ads based on your prior visits to this or other websites.
           </p>
           <p className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-xl border border-blue-100 dark:border-blue-800">
-            <strong>Important:</strong> Google, as a third-party vendor, uses cookies to serve ads on your site. Google&apos;s use of advertising cookies enables it and its partners to serve ads to your users based on their visit to your sites and/or other sites on the Internet.
+            <strong>Google AdSense:</strong> Google, as a third-party vendor, uses cookies to serve ads on this site. Google&apos;s use of advertising cookies enables it and its partners to serve ads to users based on their visits to this and other sites on the Internet.
           </p>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">7. Personalized Ads and User Choices</h2>
+          <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">7. Personalized Ads and Choices</h2>
           <p>
-            Users may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" className="text-primary-600 hover:underline">Google Ads Settings</a>. Alternatively, you can opt out of a third-party vendor&apos;s use of cookies for personalized advertising by visiting <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer" className="text-primary-600 hover:underline">www.aboutads.info</a>.
+            Users may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" className="text-primary-600 hover:underline">Google Ads Settings</a>.
           </p>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">8. Analytics</h2>
+          <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">8. Security</h2>
           <p>
-            We do not currently use third-party analytics services like Google Analytics. If we choose to implement such services in the future, this policy will be updated to reflect those changes.
+            While we leverage local browser processing to maximize privacy, please be aware that no method of electronic interaction is 100% secure. We encourage users to maintain secure local environments.
           </p>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">9. Security</h2>
+          <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">9. Contact</h2>
           <p>
-            We use commercially acceptable security measures to protect your information and files. However, please be aware that no method of transmission over the internet is 100% secure, and we cannot guarantee absolute security.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">10. Contact Us</h2>
-          <p>
-            If you have any questions about this Privacy Policy, please contact us at <strong>support@filemagic.eu.cc</strong>.
+            For questions about this policy, contact us at <strong>newfrost77r1@gmail.com</strong>.
           </p>
         </section>
       </div>

@@ -25,7 +25,7 @@ export default function PdfMerge() {
         <FileUpload 
           action="pdf-merge" 
           acceptedTypes="application/pdf" 
-          label="Select multiple PDF files (Max 10MB total)"
+          label="Select multiple PDF files (Max TODO_MAX_FILE_SIZE total)"
           multiple={true}
         />
       </div>
@@ -110,7 +110,7 @@ export default function PdfMerge() {
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
             <h4 className="font-bold text-lg mb-2">How many files can I merge at once?</h4>
-            <p className="text-gray-600 dark:text-gray-400">You can merge multiple files in a single session. The only limit is the total combined file size of 10MB.</p>
+            <p className="text-gray-600 dark:text-gray-400">You can merge multiple files in a single session. The only limit is the total combined file size of TODO_MAX_FILE_SIZE.</p>
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
             <h4 className="font-bold text-lg mb-2">Will the page orientation be preserved?</h4>

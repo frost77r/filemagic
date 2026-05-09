@@ -22,10 +22,13 @@ export default function WordToPdf() {
       </div>
 
       <div className="mb-16">
+        <div className="p-4 bg-blue-50 dark:bg-blue-900/20 text-blue-800 dark:text-blue-200 rounded-xl border border-blue-100 dark:border-blue-800 mb-6 text-sm">
+          <strong>Note:</strong> This feature may depend on server-side conversion support and may not be available in all environments.
+        </div>
         <FileUpload 
           action="office-to-pdf" 
           acceptedTypes=".doc,.docx,.xls,.xlsx,.ppt,.pptx" 
-          label="Supported: DOCX, XLSX, PPTX (Max 10MB)"
+          label="Supported: DOCX, XLSX, PPTX (Max TODO_MAX_FILE_SIZE)"
         />
       </div>
 
@@ -113,7 +116,7 @@ export default function WordToPdf() {
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
             <h4 className="font-bold text-lg mb-2">Is there a file size limit?</h4>
-            <p className="text-gray-600 dark:text-gray-400">Currently, we support file uploads up to 10MB. This ensures that the conversion happens quickly and our servers remain responsive for everyone.</p>
+            <p className="text-gray-600 dark:text-gray-400">Currently, we support file uploads up to TODO_MAX_FILE_SIZE. This ensures that the conversion happens quickly and our servers remain responsive for everyone.</p>
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
             <h4 className="font-bold text-lg mb-2">Do I need to pay for this service?</h4>

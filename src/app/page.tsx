@@ -167,7 +167,7 @@ export default function Home() {
             </div>
             <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm">
               <h3 className="font-bold text-lg mb-2">How can I contact support?</h3>
-              <p className="text-gray-600 dark:text-gray-400">If you encounter any issues or have questions, you can reach out to us at <strong>support@filemagic.eu.cc</strong>. We usually respond within 24-48 hours.</p>
+              <p className="text-gray-600 dark:text-gray-400">If you encounter any issues or have questions, you can reach out to us at <strong>newfrost77r1@gmail.com</strong>. We usually respond within 24-48 hours.</p>
             </div>
           </div>
         </div>

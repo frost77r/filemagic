@@ -25,7 +25,7 @@ export default function PdfSplit() {
         <FileUpload 
           action="pdf-split" 
           acceptedTypes="application/pdf" 
-          label="Select a PDF file (Max 10MB)"
+          label="Select a PDF file (Max TODO_MAX_FILE_SIZE)"
         />
       </div>
 
@@ -113,7 +113,7 @@ export default function PdfSplit() {
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
             <h4 className="font-bold text-lg mb-2">Is there a file size limit?</h4>
-            <p className="text-gray-600 dark:text-gray-400">We support PDF files up to 10MB. This ensures that we can provide a fast and reliable service for all our users.</p>
+            <p className="text-gray-600 dark:text-gray-400">We support PDF files up to TODO_MAX_FILE_SIZE. This ensures that we can provide a fast and reliable service for all our users.</p>
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
             <h4 className="font-bold text-lg mb-2">Is this tool free to use?</h4>

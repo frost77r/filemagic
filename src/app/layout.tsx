@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: "FileMagic | Fast & Secure File Converter",
   description: "Convert PDF, Word, Excel and Images online for free. Professional tools for merging, splitting, and converting documents with high privacy.",
   keywords: ["PDF converter", "Word to PDF", "Merge PDF", "Split PDF", "JPG to PDF", "Online PDF tools", "Free file converter"],
-  authors: [{ name: "FileMagic Team" }],
+  authors: [{ name: "frost" }],
   robots: {
     index: true,
     follow: true,
