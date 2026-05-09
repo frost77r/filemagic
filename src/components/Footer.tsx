@@ -8,8 +8,8 @@ export default function Footer() {
           <div className="lg:col-span-2">
             <h3 className="font-bold text-lg mb-4 text-primary-600">FileMagic</h3>
             <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed max-w-sm">
-              Professional-grade document utility tools, built for simplicity and privacy. 
-              All processing happens locally in your browser — your files never leave your device.
+              Professional-grade document utility tools, built for simplicity and privacy.
+              Most tools run locally in your browser, helping reduce the need to upload files for supported tasks.
             </p>
           </div>
           

@@ -183,7 +183,7 @@ export default function Home() {
             </div>
             <h3 className="text-lg font-bold mb-2">Local Processing</h3>
             <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-              Local processing reduces the need to upload private files to external servers, making operations fast and secure.
+              Local processing helps reduce the need to upload private files to external servers.
             </p>
           </div>
           <div className="flex flex-col items-center text-center p-6">
@@ -234,7 +234,7 @@ export default function Home() {
             {[
               {
                 q: "Are my files uploaded to a server?",
-                a: "Most FileMagic tools process files directly in your browser using JavaScript and WebAssembly. In these cases, your files never leave your device. For certain complex conversions that may require server assistance, we use secure, transient processing where files are deleted immediately after the task is complete."
+                a: "Most FileMagic tools process files directly in your browser using JavaScript and WebAssembly, keeping your data on your device for these local-processing tools. For certain complex conversions that may require server assistance, we use secure, transient processing where files are deleted immediately after the task is complete."
               },
               {
                 q: "Is FileMagic free to use?",
