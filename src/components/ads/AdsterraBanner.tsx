@@ -19,7 +19,7 @@ export default function AdsterraBanner({ adKey, width, height }: AdsterraBannerP
 
     const invokeScript = document.createElement('script');
     invokeScript.type = 'text/javascript';
-    invokeScript.src = `//www.highperformanceformat.com/${adKey}/invoke.js`;
+    invokeScript.src = `https://www.highperformanceformat.com/${adKey}/invoke.js`;
     invokeScript.async = true;
     
     // We inject atOptions into window before loading invoke.js

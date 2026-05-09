@@ -123,8 +123,15 @@ export default function Home() {
           )}
 
           <div className="space-y-12">
-            {/* Future ad slot: place responsive ad here, away from upload/download buttons */}
-            {/* <div className="w-full h-24 bg-gray-100 dark:bg-gray-800/50 rounded-xl flex items-center justify-center text-gray-400 text-sm">Ad Placeholder</div> */}
+            {/* Adsterra Banners */}
+            <div className="hidden md:block">
+              <div className="text-center text-[10px] text-gray-400 mb-1">Advertisement</div>
+              <Banner728x90 />
+            </div>
+            <div className="block md:hidden">
+              <div className="text-center text-[10px] text-gray-400 mb-1">Advertisement</div>
+              <Banner320x50 />
+            </div>
 
             {filteredCategories.map((category) => (
               <div key={category.id} id={category.id} className="text-left scroll-mt-20">
