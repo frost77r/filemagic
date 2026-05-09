@@ -1,10 +1,14 @@
 import { Metadata } from "next";
+import { getLocale, getMetadata } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Excel to CSV Converter - Fast, Secure & Free | FileMagic",
-  description: "Convert Excel (XLSX, XLS) files to CSV format online. Simple browser-based processing for supported tasks. No account required.",
-  keywords: ["excel to csv", "xlsx to csv", "xls to csv", "convert excel to csv online", "free excel converter"],
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const meta = getMetadata(locale, "tools.excelToCsv.title", "tools.excelToCsv.subtitle");
+  return {
+    title: `${meta.title} | FileMagic`,
+    description: meta.description,
+  };
+}
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;

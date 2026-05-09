@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { useI18n } from "@/lib/i18n/context";
 import FileUpload from "@/components/FileUpload";
 import { FileText, ShieldCheck, Zap, HelpCircle, FileStack, Scissors, Download, Code, Globe, Info, AlertTriangle } from "lucide-react";
 import Link from "next/link";
 import mammoth from "mammoth";
 
 export default function DocxToHtml() {
+  const { t } = useI18n();
   const [htmlContent, setHtmlContent] = useState<string>("");
 
   const handleProcess = async (files: File[]) => {
@@ -32,11 +34,10 @@ export default function DocxToHtml() {
     <div className="container mx-auto px-4 py-12">
       <div className="text-center mb-12">
         <h1 className="text-4xl md:text-5xl font-extrabold mb-4 bg-gradient-to-r from-red-600 to-red-400 bg-clip-text text-transparent">
-          DOCX to HTML Converter
+          {t("tools.docxToHtml.title")}
         </h1>
         <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg">
-          Transform your Word documents into clean, semantic HTML code. 
-          The easiest way to move your content from Word to the Web.
+          {t("tools.docxToHtml.subtitle")}
         </p>
       </div>
 
@@ -44,7 +45,7 @@ export default function DocxToHtml() {
         <FileUpload 
           onProcess={handleProcess}
           acceptedTypes=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" 
-          label="Supported: DOCX (Max 10MB)"
+          label={t("tools.docxToHtml.uploadLabel")}
           multiple={false}
           maxSizeMB={10}
         >
@@ -53,11 +54,11 @@ export default function DocxToHtml() {
               <div className="bg-gray-50 dark:bg-gray-800 px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
                 <div className="flex items-center gap-2 font-semibold">
                   <Code className="w-5 h-5 text-red-500" />
-                  <span>HTML Preview</span>
+                  <span>{t("tools.docxToHtml.htmlPreview")}</span>
                 </div>
                 <div className="flex items-center gap-2 text-xs text-yellow-600 bg-yellow-50 dark:bg-yellow-900/20 px-3 py-1 rounded-full border border-yellow-100 dark:border-yellow-800">
                   <AlertTriangle className="w-3 h-3" />
-                  <span>Formatting may vary from Word</span>
+                  <span>{t("tools.docxToHtml.formattingNote")}</span>
                 </div>
               </div>
               <div className="p-8 max-h-[500px] overflow-y-auto prose dark:prose-invert max-w-none">
@@ -70,114 +71,111 @@ export default function DocxToHtml() {
 
       {/* Long Content Section */}
       <div className="max-w-4xl mx-auto prose dark:prose-invert">
-        <h2 className="text-3xl font-bold mb-6">Bridging the Gap: Word to Web</h2>
+        <h2 className="text-3xl font-bold mb-6">{t("tools.docxToHtml.whyTitle")}</h2>
         <p>
-          Moving content from Microsoft Word to a website or blog has historically been a challenging task. Copying and pasting directly from Word often results in "dirty" code—full of unnecessary XML tags, inline styles, and non-standard formatting that can break your website's design and hurt your SEO. Our DOCX to HTML converter uses the powerful <code>mammoth.js</code> library to produce clean, semantic HTML that is ready for the modern web.
+          {t("tools.docxToHtml.intro.p1")}
         </p>
         <p>
-          Mammoth is designed to focus on the semantic structure of your document rather than its visual styling. It converts Word headings into HTML <code>&lt;h1&gt;</code>, <code>&lt;h2&gt;</code> tags, lists into <code>&lt;ul&gt;</code> and <code>&lt;ol&gt;</code>, and tables into standard HTML table structures. This ensures that your content is accessible, responsive, and easy to style with your own CSS.
+          {t("tools.docxToHtml.intro.p2")}
         </p>
 
         <div className="p-4 bg-red-50 dark:bg-red-900/20 border-l-4 border-red-500 my-8 rounded-r-xl">
           <p className="text-sm text-red-800 dark:text-red-200 m-0">
-            <strong>Important Note:</strong> This tool prioritizes clean code over visual perfection. It does not guarantee that every font, color, or precise layout from your Word document will be perfectly replicated. Complex Word features like text boxes, WordArt, or intricate page layouts may be simplified to ensure the resulting HTML remains clean and functional.
+            <strong>Important Note:</strong> {t("tools.docxToHtml.importantNote")}
           </p>
         </div>
 
-        <h3 className="text-2xl font-bold mt-10 mb-4 text-red-600">How to Convert DOCX to HTML</h3>
+        <h3 className="text-2xl font-bold mt-10 mb-4 text-red-600">{t("tools.docxToHtml.howTo.title")}</h3>
         <div className="bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm not-prose">
           <ol className="space-y-4">
             <li className="flex gap-4">
               <div className="w-8 h-8 bg-red-100 dark:bg-red-900/30 text-red-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
-              <p className="text-gray-700 dark:text-gray-300"><strong>Upload your document:</strong> Select your .docx file. Ensure it is a modern Word format (older .doc files are not supported).</p>
+              <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.docxToHtml.howTo.step1") }} />
             </li>
             <li className="flex gap-4">
               <div className="w-8 h-8 bg-red-100 dark:bg-red-900/30 text-red-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
-              <p className="text-gray-700 dark:text-gray-300"><strong>Automatic Conversion:</strong> Our engine reads the internal XML structure of your file and maps it to equivalent HTML elements instantly.</p>
+              <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.docxToHtml.howTo.step2") }} />
             </li>
             <li className="flex gap-4">
               <div className="w-8 h-8 bg-red-100 dark:bg-red-900/30 text-red-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
-              <p className="text-gray-700 dark:text-gray-300"><strong>Preview and Export:</strong> View the live preview below the success message. Click the download button to get the final .html file.</p>
+              <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.docxToHtml.howTo.step3") }} />
             </li>
           </ol>
         </div>
 
-        <h3 className="text-2xl font-bold mt-12 mb-4">Features of our Word Converter</h3>
+        <h3 className="text-2xl font-bold mt-12 mb-4">{t("tools.docxToHtml.features.title")}</h3>
         <div className="grid md:grid-cols-2 gap-6 not-prose">
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
             <div className="flex items-center gap-2 mb-2 font-bold text-red-600">
-              <Code className="w-5 h-5" /> <span>Clean Semantic Markup</span>
+              <Code className="w-5 h-5" /> <span>{t("tools.docxToHtml.features.item1Title")}</span>
             </div>
-            <p className="text-sm text-gray-600 dark:text-gray-400">Generates clean tags without the "mso-" prefixes or bulky inline styles common in other converters.</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.docxToHtml.features.item1Desc")}</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
             <div className="flex items-center gap-2 mb-2 font-bold text-red-600">
-              <Globe className="w-5 h-5" /> <span>Web-Ready Tables</span>
+              <Globe className="w-5 h-5" /> <span>{t("tools.docxToHtml.features.item2Title")}</span>
             </div>
-            <p className="text-sm text-gray-600 dark:text-gray-400">Successfully converts Word tables into standard HTML table structures that work with responsive CSS frameworks.</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.docxToHtml.features.item2Desc")}</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
             <div className="flex items-center gap-2 mb-2 font-bold text-red-600">
-              <ShieldCheck className="w-5 h-5" /> <span>Local Processing</span>
+              <ShieldCheck className="w-5 h-5" /> <span>{t("tools.docxToHtml.features.item3Title")}</span>
             </div>
-            <p className="text-sm text-gray-600 dark:text-gray-400">This tool is designed to process files locally in your browser when supported, avoiding unnecessary server uploads.</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.docxToHtml.features.item3Desc")}</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
             <div className="flex items-center gap-2 mb-2 font-bold text-red-600">
-              <Info className="w-5 h-5" /> <span>Image Support</span>
+              <Info className="w-5 h-5" /> <span>{t("tools.docxToHtml.features.item4Title")}</span>
             </div>
-            <p className="text-sm text-gray-600 dark:text-gray-400">Embedded images in your Word document are converted into Base64 encoded data URIs within the HTML file.</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.docxToHtml.features.item4Desc")}</p>
           </div>
         </div>
 
-        <h3 className="text-2xl font-bold mt-12 mb-4">Why Professional Content Creators Love Clean HTML</h3>
-        <p>
-          If you've ever tried to manage a large website or a complex CMS like WordPress, you know that consistent HTML is the key to maintainability. Semantic HTML:
-        </p>
+        <h3 className="text-2xl font-bold mt-12 mb-4">{t("tools.docxToHtml.whyCleanHtmlTitle")}</h3>
         <ul className="list-disc pl-6 space-y-2">
-          <li><strong>Improves Accessibility:</strong> Screen readers rely on tags like <code>&lt;h1&gt;</code> and <code>&lt;strong&gt;</code> to help visually impaired users navigate content.</li>
-          <li><strong>Ensures Responsive Design:</strong> Clean code is easier to style with media queries, making sure your content looks great on phones, tablets, and desktops.</li>
-          <li><strong>Speeds Up Page Loads:</strong> Removing thousands of lines of unnecessary Word formatting code can significantly reduce your web page's weight.</li>
-          <li><strong>Better SEO:</strong> Search engines can more easily "crawl" and understand well-structured HTML, potentially improving your search rankings.</li>
+          <li dangerouslySetInnerHTML={{ __html: t("tools.docxToHtml.whyCleanHtmlItems.0") }} />
+          <li dangerouslySetInnerHTML={{ __html: t("tools.docxToHtml.whyCleanHtmlItems.1") }} />
+          <li dangerouslySetInnerHTML={{ __html: t("tools.docxToHtml.whyCleanHtmlItems.2") }} />
+          <li dangerouslySetInnerHTML={{ __html: t("tools.docxToHtml.whyCleanHtmlItems.3") }} />
         </ul>
 
-        <h3 className="text-2xl font-bold mt-12 mb-4">Privacy Note</h3>
+        <h3 className="text-2xl font-bold mt-12 mb-4">{t("tools.docxToHtml.privacy.title")}</h3>
         <p>
-          This tool is designed to process files locally in your browser when supported. For this tool, files are not intentionally uploaded to our server. However, users should avoid uploading highly sensitive, confidential, or legally restricted files.
+          {t("tools.docxToHtml.privacy.desc")}
         </p>
 
         <h3 className="text-2xl font-bold mt-12 mb-6 flex items-center gap-2">
           <HelpCircle className="w-7 h-7 text-red-600" />
-          Frequently Asked Questions
+          {t("tools.docxToHtml.faq.title")}
         </h3>
         <div className="space-y-6 not-prose">
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
-            <h4 className="font-bold text-lg mb-2">Can I convert old .doc files?</h4>
-            <p className="text-gray-600 dark:text-gray-400">Currently, we only support the modern .docx format. If you have an old .doc file, please open it in Word and "Save As" a .docx file before using our converter.</p>
+            <h4 className="font-bold text-lg mb-2">{t("tools.docxToHtml.faq.q1")}</h4>
+            <p className="text-gray-600 dark:text-gray-400">{t("tools.docxToHtml.faq.a1")}</p>
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
-            <h4 className="font-bold text-lg mb-2">What happens to the images in my document?</h4>
-            <p className="text-gray-600 dark:text-gray-400">Images are extracted and embedded directly into the HTML code as Base64 strings. This means your images will show up in the preview and the final file without needing separate image files.</p>
+            <h4 className="font-bold text-lg mb-2">{t("tools.docxToHtml.faq.q2")}</h4>
+            <p className="text-gray-600 dark:text-gray-400">{t("tools.docxToHtml.faq.a2")}</p>
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
-            <h4 className="font-bold text-lg mb-2">Will my fonts be preserved?</h4>
-            <p className="text-gray-600 dark:text-gray-400">No. Mammoth focuses on semantics (is this a heading? is this a list?) rather than styles. The resulting HTML will use your browser's or your website's default fonts.</p>
+            <h4 className="font-bold text-lg mb-2">{t("tools.docxToHtml.faq.q3")}</h4>
+            <p className="text-gray-600 dark:text-gray-400">{t("tools.docxToHtml.faq.a3")}</p>
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
-            <h4 className="font-bold text-lg mb-2">Is there a maximum file size?</h4>
-            <p className="text-gray-600 dark:text-gray-400">We currently support documents up to 10MB, which is usually enough for even very large, image-heavy Word files.</p>
+            <h4 className="font-bold text-lg mb-2">{t("tools.docxToHtml.faq.q4")}</h4>
+            <p className="text-gray-600 dark:text-gray-400">{t("tools.docxToHtml.faq.a4")}</p>
           </div>
         </div>
 
-        <h3 className="text-2xl font-bold mt-16 mb-6">Explore More Tools</h3>
+        <h3 className="text-2xl font-bold mt-16 mb-6">{t("tools.docxToHtml.exploreMore")}</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 not-prose max-w-2xl">
           <Link href="/pdf-merge" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-red-400 transition-colors">
             <FileStack className="w-6 h-6 text-orange-500" />
-            <span className="font-medium">Merge PDF</span>
+            <span className="font-medium">{t("footer.mergePdf")}</span>
           </Link>
           <Link href="/pdf-split" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-red-400 transition-colors">
             <Scissors className="w-6 h-6 text-red-500" />
-            <span className="font-medium">Split PDF</span>
+            <span className="font-medium">{t("footer.splitPdf")}</span>
           </Link>
         </div>
         

@@ -1,10 +1,14 @@
 import { Metadata } from "next";
+import { getLocale, getMetadata } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "JPG to PDF Converter - Convert Images to PDF Online | FileMagic",
-  description: "Convert your JPG, PNG, and other images to PDF documents for free. High-quality conversion that works in your browser for supported tasks.",
-  keywords: ["jpg to pdf", "png to pdf", "image to pdf", "convert images to pdf", "free pdf converter", "online pdf tool"],
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const meta = getMetadata(locale, "tools.jpgToPdf.title", "tools.jpgToPdf.subtitle");
+  return {
+    title: `${meta.title} | FileMagic`,
+    description: meta.description,
+  };
+}
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;

@@ -1,11 +1,13 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import { useI18n } from "@/lib/i18n/context";
 import FileUpload from "@/components/FileUpload";
 import { FileText, Type, ShieldCheck, Zap, HelpCircle, FileStack, Download, Globe, Info, Hash, Clock, AlignLeft, BarChart3, Trash2, FileJson } from "lucide-react";
 import Link from "next/link";
 
 export default function WordCounter() {
+  const { t } = useI18n();
   const [textInput, setTextInput] = useState<string>("");
 
   const handleProcess = async (files: File[]) => {
@@ -47,11 +49,10 @@ export default function WordCounter() {
     <div className="container mx-auto px-4 py-12">
       <div className="text-center mb-12">
         <h1 className="text-4xl md:text-5xl font-extrabold mb-4 bg-gradient-to-r from-blue-600 to-blue-400 bg-clip-text text-transparent">
-          Word Counter & Text Analyzer
+          {t("tools.wordCounter.title")}
         </h1>
         <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg">
-          Get detailed statistics on your writing instantly. 
-          Analyze words, characters, sentences, and paragraphs in real-time.
+          {t("tools.wordCounter.subtitle")}
         </p>
       </div>
 
@@ -72,7 +73,7 @@ export default function WordCounter() {
           <textarea
             value={textInput}
             onChange={(e) => setTextInput(e.target.value)}
-            placeholder="Start typing or paste your content here..."
+            placeholder={t("tools.wordCounter.textPlaceholder")}
             className="w-full h-[500px] p-8 rounded-3xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 text-lg focus:ring-2 focus:ring-blue-500 outline-none transition-all shadow-inner leading-relaxed"
           />
         </div>
@@ -86,28 +87,28 @@ export default function WordCounter() {
           <div className="grid grid-cols-2 gap-4">
             <div className="bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm text-center">
               <p className="text-3xl font-bold text-blue-600 mb-1">{stats.words}</p>
-              <p className="text-sm text-gray-500 uppercase tracking-wider font-semibold">Words</p>
+              <p className="text-sm text-gray-500 uppercase tracking-wider font-semibold">{t("tools.wordCounter.wordCount")}</p>
             </div>
             <div className="bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm text-center">
               <p className="text-3xl font-bold text-blue-600 mb-1">{stats.charsWithSpaces}</p>
-              <p className="text-sm text-gray-500 uppercase tracking-wider font-semibold">Characters</p>
+              <p className="text-sm text-gray-500 uppercase tracking-wider font-semibold">{t("tools.wordCounter.charCount")}</p>
             </div>
             <div className="bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm text-center">
               <p className="text-3xl font-bold text-blue-600 mb-1">{stats.sentences}</p>
-              <p className="text-sm text-gray-500 uppercase tracking-wider font-semibold">Sentences</p>
+              <p className="text-sm text-gray-500 uppercase tracking-wider font-semibold">{t("tools.wordCounter.sentenceCount")}</p>
             </div>
             <div className="bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm text-center">
               <p className="text-3xl font-bold text-blue-600 mb-1">{stats.paragraphs}</p>
-              <p className="text-sm text-gray-500 uppercase tracking-wider font-semibold">Paragraphs</p>
+              <p className="text-sm text-gray-500 uppercase tracking-wider font-semibold">{t("tools.wordCounter.paragraphCount")}</p>
             </div>
           </div>
 
           <div className="bg-blue-600 text-white p-6 rounded-3xl shadow-lg shadow-blue-500/20">
             <div className="flex items-center gap-3 mb-4">
               <Clock className="w-6 h-6" />
-              <h3 className="font-bold text-lg">Reading Time</h3>
+              <h3 className="font-bold text-lg">{t("tools.wordCounter.readingTime")}</h3>
             </div>
-            <p className="text-4xl font-black mb-1">~{stats.readingTime} min</p>
+            <p className="text-4xl font-black mb-1">~{stats.readingTime} {t("tools.wordCounter.readingTimeShort")}</p>
             <p className="text-blue-100 text-sm">Estimated at 225 words per minute</p>
           </div>
 
@@ -142,12 +143,12 @@ export default function WordCounter() {
 
       {/* Long Content Section */}
       <div className="max-w-4xl mx-auto prose dark:prose-invert">
-        <h2 className="text-3xl font-bold mb-6">Master Your Writing with Precise Analysis</h2>
+        <h2 className="text-3xl font-bold mb-6">{t("tools.wordCounter.whyTitle")}</h2>
         <p>
-          Whether you're an author crafting a novel, a student writing an essay, or a marketer creating SEO content, knowing your word count and text structure is essential. Our Word Counter is more than just a simple tallying tool; it's a comprehensive text analysis suite designed to provide deep insights into your writing patterns. By monitoring your word and character counts in real-time, you can stay within strict submission limits and ensure your content is appropriately paced for your audience.
+          {t("tools.wordCounter.intro.p1")}
         </p>
         <p>
-          In the digital age, readability is king. Studies show that the average online reader has a limited attention span, making concise writing more effective than ever. Our tool helps you optimize your content by providing paragraph and sentence counts, allowing you to break up long walls of text that might discourage readers. With the integrated reading time estimator, you can perfectly tailor your blog posts or newsletters to fit your readers' busy schedules.
+          {t("tools.wordCounter.intro.p2")}
         </p>
 
         <div className="p-4 bg-blue-50 dark:bg-blue-900/20 border-l-4 border-blue-500 my-8 rounded-r-xl">
@@ -156,100 +157,98 @@ export default function WordCounter() {
           </p>
         </div>
 
-        <h3 className="text-2xl font-bold mt-10 mb-4 text-blue-600">How to Use the Word Counter</h3>
+        <h3 className="text-2xl font-bold mt-10 mb-4 text-blue-600">{t("tools.wordCounter.howTo.title")}</h3>
         <div className="bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm not-prose">
           <ol className="space-y-4">
             <li className="flex gap-4">
               <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 text-blue-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
-              <p className="text-gray-700 dark:text-gray-300"><strong>Type or Paste:</strong> Simply start typing in the editor or paste your text from any document. The statistics update instantly as you write.</p>
+              <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.wordCounter.howTo.step1") }} />
             </li>
             <li className="flex gap-4">
               <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 text-blue-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
-              <p className="text-gray-700 dark:text-gray-300"><strong>Analyze the Stats:</strong> Check the sidebar for word, character, sentence, and paragraph counts. Monitor the reading time to gauge content length.</p>
+              <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.wordCounter.howTo.step2") }} />
             </li>
             <li className="flex gap-4">
               <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 text-blue-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
-              <p className="text-gray-700 dark:text-gray-300"><strong>Upload Files:</strong> Have a text file ready? Use our secure upload feature to import .txt files directly into the analyzer for a quick report.</p>
+              <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.wordCounter.howTo.step3") }} />
             </li>
           </ol>
         </div>
 
-        <h3 className="text-2xl font-bold mt-12 mb-4">Key Analytical Features</h3>
+        <h3 className="text-2xl font-bold mt-12 mb-4">{t("tools.wordCounter.features.title")}</h3>
         <div className="grid md:grid-cols-2 gap-6 not-prose">
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
             <div className="flex items-center gap-2 mb-2 font-bold text-blue-600">
-              <Type className="w-5 h-5" /> <span>Real-time Counting</span>
+              <Type className="w-5 h-5" /> <span>{t("tools.wordCounter.features.item1Title")}</span>
             </div>
-            <p className="text-sm text-gray-600 dark:text-gray-400">Zero lag. Your stats update with every keystroke, providing immediate feedback on your progress.</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.wordCounter.features.item1Desc")}</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
             <div className="flex items-center gap-2 mb-2 font-bold text-blue-600">
-              <Clock className="w-5 h-5" /> <span>Reading Time Estimator</span>
+              <Clock className="w-5 h-5" /> <span>{t("tools.wordCounter.features.item2Title")}</span>
             </div>
-            <p className="text-sm text-gray-600 dark:text-gray-400">Calculates how long it will take the average person to read your text, perfect for planning scripts and blog posts.</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.wordCounter.features.item2Desc")}</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
             <div className="flex items-center gap-2 mb-2 font-bold text-blue-600">
-              <AlignLeft className="w-5 h-5" /> <span>Structure Breakdown</span>
+              <AlignLeft className="w-5 h-5" /> <span>{t("tools.wordCounter.features.item3Title")}</span>
             </div>
-            <p className="text-sm text-gray-600 dark:text-gray-400">Goes beyond words to count sentences and paragraphs, helping you maintain a healthy text rhythm.</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.wordCounter.features.item3Desc")}</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
             <div className="flex items-center gap-2 mb-2 font-bold text-blue-600">
-              <ShieldCheck className="w-5 h-5" /> <span>Privacy First</span>
+              <ShieldCheck className="w-5 h-5" /> <span>{t("tools.wordCounter.features.item4Title")}</span>
             </div>
-            <p className="text-sm text-gray-600 dark:text-gray-400">This tool is designed to process files locally in your browser when supported. For this tool, files are not intentionally uploaded to our server. However, users should avoid uploading highly sensitive, confidential, or legally restricted files.</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.wordCounter.features.item4Desc")}</p>
           </div>
         </div>
 
-        <h3 className="text-2xl font-bold mt-12 mb-4">Why Accuracy Matters in Writing</h3>
-        <p>
-          In professional environments, adhering to character and word limits isn't just a suggestion—it's often a hard requirement. Our tool ensures you never miss a mark by:
-        </p>
+        <h3 className="text-2xl font-bold mt-12 mb-4">{t("tools.wordCounter.whyUseTitle")}</h3>
         <ul className="list-disc pl-6 space-y-2">
-          <li><strong>Social Media Optimization:</strong> Ensure your tweets stay under 280 characters or your LinkedIn posts hit the ideal length for engagement.</li>
-          <li><strong>Academic Integrity:</strong> Stay within the required word count for essays and research papers to avoid grade penalties.</li>
-          <li><strong>Meta Descriptions:</strong> Write perfect SEO titles and descriptions that won't get cut off in Google search results (staying under 160 characters).</li>
-          <li><strong>Technical Documentation:</strong> Maintain concise language in manuals and help guides to improve user comprehension.</li>
+          <li dangerouslySetInnerHTML={{ __html: t("tools.wordCounter.whyUseItems.0") }} />
+          <li dangerouslySetInnerHTML={{ __html: t("tools.wordCounter.whyUseItems.1") }} />
+          <li dangerouslySetInnerHTML={{ __html: t("tools.wordCounter.whyUseItems.2") }} />
+          <li dangerouslySetInnerHTML={{ __html: t("tools.wordCounter.whyUseItems.3") }} />
+          <li dangerouslySetInnerHTML={{ __html: t("tools.wordCounter.whyUseItems.4") }} />
         </ul>
 
-        <h3 className="text-2xl font-bold mt-12 mb-4">Privacy Note</h3>
+        <h3 className="text-2xl font-bold mt-12 mb-4">{t("tools.wordCounter.privacy.title")}</h3>
         <p>
-          This tool is designed to process files locally in your browser when supported. For this tool, files are not intentionally uploaded to our server. However, users should avoid uploading highly sensitive, confidential, or legally restricted files.
+          {t("tools.wordCounter.privacy.desc")}
         </p>
 
         <h3 className="text-2xl font-bold mt-12 mb-6 flex items-center gap-2">
           <HelpCircle className="w-7 h-7 text-blue-600" />
-          Frequently Asked Questions
+          {t("tools.wordCounter.faq.title")}
         </h3>
         <div className="space-y-6 not-prose">
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
-            <h4 className="font-bold text-lg mb-2">How is reading time calculated?</h4>
-            <p className="text-gray-600 dark:text-gray-400">We use an average adult reading speed of 225 words per minute. While actual speeds vary, this is the industry standard for estimating content length.</p>
+            <h4 className="font-bold text-lg mb-2">{t("tools.wordCounter.faq.q1")}</h4>
+            <p className="text-gray-600 dark:text-gray-400">{t("tools.wordCounter.faq.a1")}</p>
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
-            <h4 className="font-bold text-lg mb-2">Are spaces included in the character count?</h4>
-            <p className="text-gray-600 dark:text-gray-400">We provide two metrics: Characters with spaces and characters without spaces. This helps you meet different requirements for different platforms.</p>
+            <h4 className="font-bold text-lg mb-2">{t("tools.wordCounter.faq.q2")}</h4>
+            <p className="text-gray-600 dark:text-gray-400">{t("tools.wordCounter.faq.a2")}</p>
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
-            <h4 className="font-bold text-lg mb-2">Is there a limit to how much text I can paste?</h4>
-            <p className="text-gray-600 dark:text-gray-400">Most modern browsers can handle hundreds of thousands of words without issue. For extremely large documents, we recommend using the file upload feature.</p>
+            <h4 className="font-bold text-lg mb-2">{t("tools.wordCounter.faq.q3")}</h4>
+            <p className="text-gray-600 dark:text-gray-400">{t("tools.wordCounter.faq.a3")}</p>
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
-            <h4 className="font-bold text-lg mb-2">Do you save my text for later?</h4>
-            <p className="text-gray-600 dark:text-gray-400">No. Once you refresh or close the page, your text is permanently removed from the browser's memory. Always remember to save your work elsewhere!</p>
+            <h4 className="font-bold text-lg mb-2">{t("tools.wordCounter.faq.q4")}</h4>
+            <p className="text-gray-600 dark:text-gray-400">{t("tools.wordCounter.faq.a4")}</p>
           </div>
         </div>
 
-        <h3 className="text-2xl font-bold mt-16 mb-6">Explore More Tools</h3>
+        <h3 className="text-2xl font-bold mt-16 mb-6">{t("tools.wordCounter.exploreMore")}</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 not-prose max-w-2xl">
           <Link href="/json-formatter" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-blue-400 transition-colors">
             <FileJson className="w-6 h-6 text-yellow-500" />
-            <span className="font-medium">JSON Formatter</span>
+            <span className="font-medium">{t("footer.jsonFormatter")}</span>
           </Link>
           <Link href="/docx-to-html" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-blue-400 transition-colors">
             <FileText className="w-6 h-6 text-red-500" />
-            <span className="font-medium">DOCX to HTML</span>
+            <span className="font-medium">{t("footer.docxToHtml")}</span>
           </Link>
         </div>
         

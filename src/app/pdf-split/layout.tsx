@@ -1,10 +1,14 @@
 import { Metadata } from "next";
+import { getLocale, getMetadata } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Split PDF - Extract Pages from PDF Online | FileMagic",
-  description: "Extract the first page or split your PDF documents for free. Fast and works in your browser for supported tasks.",
-  keywords: ["split pdf", "extract pdf pages", "pdf splitter", "free pdf tools", "online pdf splitter"],
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const meta = getMetadata(locale, "tools.pdfSplit.title", "tools.pdfSplit.subtitle");
+  return {
+    title: `${meta.title} | FileMagic`,
+    description: meta.description,
+  };
+}
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;

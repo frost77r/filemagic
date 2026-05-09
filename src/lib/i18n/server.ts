@@ -1,0 +1,54 @@
+import { cookies } from "next/headers";
+import en from "./en";
+import zh from "./zh";
+import ja from "./ja";
+import ko from "./ko";
+import es from "./es";
+import type { Locale } from "./context";
+
+const dictionaries: Record<string, Record<string, unknown>> = {
+  en: en as unknown as Record<string, unknown>,
+  zh: zh as unknown as Record<string, unknown>,
+  ja: ja as unknown as Record<string, unknown>,
+  ko: ko as unknown as Record<string, unknown>,
+  es: es as unknown as Record<string, unknown>,
+};
+
+const LOCALES = ["en", "zh", "ja", "ko", "es"];
+
+function getNestedValue(obj: Record<string, unknown>, path: string): unknown {
+  const keys = path.split(".");
+  let current: unknown = obj;
+  for (const key of keys) {
+    if (current && typeof current === "object" && key in current) {
+      current = (current as Record<string, unknown>)[key];
+    } else {
+      return undefined;
+    }
+  }
+  return current;
+}
+
+export async function getLocale(): Promise<Locale> {
+  const cookieStore = await cookies();
+  const saved = cookieStore.get("filemagic-locale")?.value;
+  if (saved && LOCALES.includes(saved)) return saved as Locale;
+  return "en";
+}
+
+export function getMetadata(
+  locale: Locale,
+  titleKey: string,
+  descKey: string
+): { title: string; description: string } {
+  const dict = dictionaries[locale] || dictionaries.en;
+  const title =
+    (getNestedValue(dict, titleKey) as string) ||
+    (getNestedValue(dictionaries.en, titleKey) as string) ||
+    titleKey;
+  const description =
+    (getNestedValue(dict, descKey) as string) ||
+    (getNestedValue(dictionaries.en, descKey) as string) ||
+    descKey;
+  return { title, description };
+}

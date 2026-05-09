@@ -1,11 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import { useI18n } from "@/lib/i18n/context";
 import FileUpload from "@/components/FileUpload";
 import { FileJson, Code, ShieldCheck, Zap, HelpCircle, FileStack, Download, Globe, Info, Braces, Check, Copy, AlertCircle, Maximize2, Minimize2 } from "lucide-react";
 import Link from "next/link";
 
 export default function JsonFormatter() {
+  const { t } = useI18n();
   const [jsonInput, setJsonInput] = useState<string>("");
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
@@ -86,11 +88,10 @@ export default function JsonFormatter() {
     <div className="container mx-auto px-4 py-12">
       <div className="text-center mb-12">
         <h1 className="text-4xl md:text-5xl font-extrabold mb-4 bg-gradient-to-r from-yellow-600 to-yellow-400 bg-clip-text text-transparent">
-          JSON Formatter & Validator
+          {t("tools.jsonFormatter.title")}
         </h1>
         <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg">
-          Clean, format, and validate your JSON data instantly. 
-          Use the editor below or upload a file.
+          {t("tools.jsonFormatter.subtitle")}
         </p>
       </div>
 
@@ -99,27 +100,27 @@ export default function JsonFormatter() {
           <div className="flex items-center justify-between mb-2">
             <h2 className="text-xl font-bold flex items-center gap-2">
               <Code className="w-5 h-5 text-yellow-500" />
-              JSON Input
+              {t("tools.jsonFormatter.jsonInput")}
             </h2>
             <div className="flex gap-2">
               <button 
                 onClick={handleFormat}
                 className="px-3 py-1 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 rounded-lg text-sm font-medium hover:bg-yellow-200 transition-colors flex items-center gap-1"
               >
-                <Maximize2 className="w-3 h-3" /> Format
+                <Maximize2 className="w-3 h-3" /> {t("tools.jsonFormatter.format")}
               </button>
               <button 
                 onClick={handleMinify}
                 className="px-3 py-1 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-400 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors flex items-center gap-1"
               >
-                <Minimize2 className="w-3 h-3" /> Minify
+                <Minimize2 className="w-3 h-3" /> {t("tools.jsonFormatter.minify")}
               </button>
             </div>
           </div>
           <textarea
             value={jsonInput}
             onChange={(e) => setJsonInput(e.target.value)}
-            placeholder='{"paste": "your JSON here"}'
+            placeholder={t("tools.jsonFormatter.pastePlaceholder")}
             className="w-full h-[400px] p-6 rounded-3xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 font-mono text-sm focus:ring-2 focus:ring-yellow-500 outline-none transition-all shadow-inner"
           />
           <div className="flex flex-wrap gap-4">
@@ -127,21 +128,21 @@ export default function JsonFormatter() {
               onClick={handleValidate}
               className="flex-1 bg-yellow-600 hover:bg-yellow-700 text-white font-semibold py-3 px-6 rounded-full transition-colors flex items-center justify-center gap-2"
             >
-              <Braces className="w-5 h-5" /> Validate
+              <Braces className="w-5 h-5" /> {t("tools.jsonFormatter.validate")}
             </button>
             <button 
               onClick={handleCopy}
               disabled={!jsonInput}
               className="px-6 py-3 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full font-semibold transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
             >
-              <Copy className="w-5 h-5" /> Copy
+              <Copy className="w-5 h-5" /> {t("tools.jsonFormatter.copy")}
             </button>
             <button 
               onClick={handleDownload}
               disabled={!jsonInput}
               className="px-6 py-3 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full font-semibold transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
             >
-              <Download className="w-5 h-5" /> Download
+              <Download className="w-5 h-5" /> {t("tools.jsonFormatter.download")}
             </button>
           </div>
           {error && (
@@ -165,16 +166,16 @@ export default function JsonFormatter() {
           <FileUpload 
             onProcess={handleProcess}
             acceptedTypes=".json,application/json" 
-            label="Upload .json file to format"
+            label={t("tools.jsonFormatter.uploadLabel")}
             multiple={false}
             maxSizeMB={5}
           />
           <div className="mt-8 p-6 bg-yellow-50 dark:bg-yellow-900/10 border border-yellow-100 dark:border-yellow-900/30 rounded-3xl">
             <h3 className="font-bold text-yellow-800 dark:text-yellow-400 mb-2 flex items-center gap-2">
-              <Info className="w-4 h-4" /> Why Format JSON?
+              <Info className="w-4 h-4" /> {t("tools.jsonFormatter.whyFormatTitle")}
             </h3>
             <p className="text-sm text-yellow-700 dark:text-yellow-500 leading-relaxed">
-              JSON (JavaScript Object Notation) is often generated in a "minified" or "compressed" format to save space. While great for computers, it's nearly impossible for humans to read. Formatting (or "prettifying") adds indentation and line breaks, making it easy to debug and understand the data structure.
+              {t("tools.jsonFormatter.whyFormatDesc")}
             </p>
           </div>
         </div>
@@ -182,114 +183,111 @@ export default function JsonFormatter() {
 
       {/* Long Content Section */}
       <div className="max-w-4xl mx-auto prose dark:prose-invert">
-        <h2 className="text-3xl font-bold mb-6">The Essential Guide to JSON Formatting</h2>
+        <h2 className="text-3xl font-bold mb-6">{t("tools.jsonFormatter.whyTitle")}</h2>
         <p>
-          In modern web development, JSON has become the de facto standard for data exchange. Its simplicity and compatibility with almost every programming language make it indispensable for APIs, configuration files, and data storage. However, the very thing that makes JSON efficient—its lack of mandatory whitespace—can also make it a nightmare for developers to read and debug. Our JSON Formatter is designed to solve this problem, providing a suite of tools to beautify, compress, and validate your data in real-time.
+          {t("tools.jsonFormatter.intro.p1")}
         </p>
         <p>
-          Beyond simple formatting, our tool offers a robust validation engine. One missing comma or a misplaced curly brace can crash an entire application. By using our validator, you can catch these syntax errors before they make it into your code. We've built this tool to be fast, responsive, and, most importantly, secure. Since all processing happens in your browser, you can safely format JSON containing sensitive configuration data or API keys without fear of them being logged on a server.
+          {t("tools.jsonFormatter.intro.p2")}
         </p>
 
         <div className="p-4 bg-yellow-50 dark:bg-yellow-900/20 border-l-4 border-yellow-500 my-8 rounded-r-xl">
           <p className="text-sm text-yellow-800 dark:text-yellow-200 m-0">
-            <strong>Deep Dive:</strong> JSON was originally based on JavaScript object syntax but is now a language-independent data format. It is officially defined in RFC 8259, which we adhere to for all validation.
+            <strong>Deep Dive:</strong> {t("tools.jsonFormatter.deepDive")}
           </p>
         </div>
 
-        <h3 className="text-2xl font-bold mt-10 mb-4 text-yellow-600">How to Use the JSON Formatter</h3>
+        <h3 className="text-2xl font-bold mt-10 mb-4 text-yellow-600">{t("tools.jsonFormatter.howTo.title")}</h3>
         <div className="bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm not-prose">
           <ol className="space-y-4">
             <li className="flex gap-4">
               <div className="w-8 h-8 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
-              <p className="text-gray-700 dark:text-gray-300"><strong>Input your data:</strong> Either paste your raw JSON string into the editor or upload a .json file. You'll see the results instantly.</p>
+              <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.jsonFormatter.howTo.step1") }} />
             </li>
             <li className="flex gap-4">
               <div className="w-8 h-8 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
-              <p className="text-gray-700 dark:text-gray-300"><strong>Choose your action:</strong> Use "Format" to make it readable, "Minify" to remove whitespace for production, or "Validate" to check for syntax errors.</p>
+              <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.jsonFormatter.howTo.step2") }} />
             </li>
             <li className="flex gap-4">
               <div className="w-8 h-8 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
-              <p className="text-gray-700 dark:text-gray-300"><strong>Output and Share:</strong> Copy the result to your clipboard or download it as a new .json file for your project.</p>
+              <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.jsonFormatter.howTo.step3") }} />
             </li>
           </ol>
         </div>
 
-        <h3 className="text-2xl font-bold mt-12 mb-4">Powerful Features for Developers</h3>
+        <h3 className="text-2xl font-bold mt-12 mb-4">{t("tools.jsonFormatter.features.title")}</h3>
         <div className="grid md:grid-cols-2 gap-6 not-prose">
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
             <div className="flex items-center gap-2 mb-2 font-bold text-yellow-600">
-              <Braces className="w-5 h-5" /> <span>Syntax Validation</span>
+              <Braces className="w-5 h-5" /> <span>{t("tools.jsonFormatter.features.item1Title")}</span>
             </div>
-            <p className="text-sm text-gray-600 dark:text-gray-400">Instantly identifies errors in your JSON structure, including missing quotes, brackets, or trailing commas.</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.jsonFormatter.features.item1Desc")}</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
             <div className="flex items-center gap-2 mb-2 font-bold text-yellow-600">
-              <Maximize2 className="w-5 h-5" /> <span>Pretty Print</span>
+              <Maximize2 className="w-5 h-5" /> <span>{t("tools.jsonFormatter.features.item2Title")}</span>
             </div>
-            <p className="text-sm text-gray-600 dark:text-gray-400">Adds 2-space indentation and proper line wrapping to even the most complex, nested JSON objects.</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.jsonFormatter.features.item2Desc")}</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
             <div className="flex items-center gap-2 mb-2 font-bold text-yellow-600">
-              <Minimize2 className="w-5 h-5" /> <span>JSON Minification</span>
+              <Minimize2 className="w-5 h-5" /> <span>{t("tools.jsonFormatter.features.item3Title")}</span>
             </div>
-            <p className="text-sm text-gray-600 dark:text-gray-400">Reduces file size by stripping all unnecessary whitespace, perfect for optimizing network requests.</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.jsonFormatter.features.item3Desc")}</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
             <div className="flex items-center gap-2 mb-2 font-bold text-yellow-600">
-              <ShieldCheck className="w-5 h-5" /> <span>Privacy Protected</span>
+              <ShieldCheck className="w-5 h-5" /> <span>{t("tools.jsonFormatter.features.item4Title")}</span>
             </div>
-            <p className="text-sm text-gray-600 dark:text-gray-400">No data is sent to a server. All operations are performed locally in your browser session.</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.jsonFormatter.features.item4Desc")}</p>
           </div>
         </div>
 
-        <h3 className="text-2xl font-bold mt-12 mb-4">Why JSON Integrity Matters</h3>
-        <p>
-          Working with malformed JSON can lead to frustrating "silent failures" in your applications. Our formatter helps you maintain high data quality standards by:
-        </p>
+        <h3 className="text-2xl font-bold mt-12 mb-4">{t("tools.jsonFormatter.integrityTitle")}</h3>
         <ul className="list-disc pl-6 space-y-2">
-          <li><strong>Catching Trailing Commas:</strong> While allowed in JavaScript objects, trailing commas are illegal in strict JSON and can cause errors in many parsers.</li>
-          <li><strong>Verifying Quote Types:</strong> JSON requires double quotes for keys and string values. Our validator ensures you're not using single quotes.</li>
-          <li><strong>Checking Nesting Levels:</strong> Easily visualize deep data structures to ensure your logic is accessing the correct property levels.</li>
-          <li><strong>Standardizing Output:</strong> Consistent formatting makes it much easier to compare changes in version control systems like Git.</li>
+          <li dangerouslySetInnerHTML={{ __html: t("tools.jsonFormatter.integrityItems.0") }} />
+          <li dangerouslySetInnerHTML={{ __html: t("tools.jsonFormatter.integrityItems.1") }} />
+          <li dangerouslySetInnerHTML={{ __html: t("tools.jsonFormatter.integrityItems.2") }} />
+          <li dangerouslySetInnerHTML={{ __html: t("tools.jsonFormatter.integrityItems.3") }} />
         </ul>
 
-        <h3 className="text-2xl font-bold mt-12 mb-4">Privacy Note</h3>
+        <h3 className="text-2xl font-bold mt-12 mb-4">{t("tools.jsonFormatter.privacy.title")}</h3>
         <p>
-          Files are processed locally in your browser whenever possible and are not uploaded to our server for this tool. This is critical for developers who work with proprietary data or sensitive environment variables. We do not store any of the content you paste or upload.
+          {t("tools.jsonFormatter.privacy.desc")}
         </p>
 
         <h3 className="text-2xl font-bold mt-12 mb-6 flex items-center gap-2">
           <HelpCircle className="w-7 h-7 text-yellow-600" />
-          Frequently Asked Questions
+          {t("tools.jsonFormatter.faq.title")}
         </h3>
         <div className="space-y-6 not-prose">
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
-            <h4 className="font-bold text-lg mb-2">Can I format huge JSON files?</h4>
-            <p className="text-gray-600 dark:text-gray-400">Yes! Since the processing happens on your machine, it depends on your browser's performance. Files up to several megabytes are usually processed instantly.</p>
+            <h4 className="font-bold text-lg mb-2">{t("tools.jsonFormatter.faq.q1")}</h4>
+            <p className="text-gray-600 dark:text-gray-400">{t("tools.jsonFormatter.faq.a1")}</p>
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
-            <h4 className="font-bold text-lg mb-2">Does this tool support JSON5 or CSON?</h4>
-            <p className="text-gray-600 dark:text-gray-400">Currently, we support the standard JSON format (RFC 8259). Comments and unquoted keys are not supported as they are not valid standard JSON.</p>
+            <h4 className="font-bold text-lg mb-2">{t("tools.jsonFormatter.faq.q2")}</h4>
+            <p className="text-gray-600 dark:text-gray-400">{t("tools.jsonFormatter.faq.a2")}</p>
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
-            <h4 className="font-bold text-lg mb-2">What is the difference between Format and Minify?</h4>
-            <p className="text-gray-600 dark:text-gray-400">Format adds whitespace to make the code readable for humans. Minify removes all whitespace to make the data as small as possible for machine processing.</p>
+            <h4 className="font-bold text-lg mb-2">{t("tools.jsonFormatter.faq.q3")}</h4>
+            <p className="text-gray-600 dark:text-gray-400">{t("tools.jsonFormatter.faq.a3")}</p>
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
-            <h4 className="font-bold text-lg mb-2">Is my data secure if I paste it here?</h4>
-            <p className="text-gray-600 dark:text-gray-400">Absolutely. Unlike many other online tools, we don't use server-side scripts for formatting. Your data stays in your browser's memory and is gone when you close the tab.</p>
+            <h4 className="font-bold text-lg mb-2">{t("tools.jsonFormatter.faq.q4")}</h4>
+            <p className="text-gray-600 dark:text-gray-400">{t("tools.jsonFormatter.faq.a4")}</p>
           </div>
         </div>
 
-        <h3 className="text-2xl font-bold mt-16 mb-6">Explore More Tools</h3>
+        <h3 className="text-2xl font-bold mt-16 mb-6">{t("tools.jsonFormatter.exploreMore")}</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 not-prose max-w-2xl">
           <Link href="/word-counter" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-yellow-400 transition-colors">
             <FileStack className="w-6 h-6 text-blue-500" />
-            <span className="font-medium">Word Counter</span>
+            <span className="font-medium">{t("footer.wordCounter")}</span>
           </Link>
           <Link href="/excel-to-csv" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-yellow-400 transition-colors">
             <Globe className="w-6 h-6 text-green-500" />
-            <span className="font-medium">Excel to CSV</span>
+            <span className="font-medium">{t("footer.excelToCsv")}</span>
           </Link>
         </div>
         

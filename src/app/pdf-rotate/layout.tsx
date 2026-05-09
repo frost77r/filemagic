@@ -1,10 +1,14 @@
 import { Metadata } from "next";
+import { getLocale, getMetadata } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Rotate PDF Online - Change PDF Orientation for Free | FileMagic",
-  description: "Rotate your PDF pages 90, 180, or 270 degrees online. Fix upside-down or sideways scans instantly in your browser. Fast, free, and secure.",
-  keywords: ["rotate pdf", "change pdf orientation", "fix pdf orientation", "rotate pdf pages", "online pdf rotator"],
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const meta = getMetadata(locale, "tools.pdfRotate.title", "tools.pdfRotate.subtitle");
+  return {
+    title: `${meta.title} | FileMagic`,
+    description: meta.description,
+  };
+}
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;

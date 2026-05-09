@@ -4,8 +4,10 @@ import { useState, useEffect } from "react";
 import FileUpload from "@/components/FileUpload";
 import { Maximize, ShieldCheck, Zap, HelpCircle, FileStack, Scissors, Download, Scan, Layout as LayoutIcon, Info, Image as ImageIcon } from "lucide-react";
 import Link from "next/link";
+import { useI18n } from "@/lib/i18n/context";
 
 export default function ImageResizer() {
+  const { t } = useI18n();
   const [width, setWidth] = useState<number>(1080);
   const [height, setHeight] = useState<number>(1080);
   const [lockAspectRatio, setLockAspectRatio] = useState<boolean>(true);
@@ -84,58 +86,57 @@ export default function ImageResizer() {
     <div className="container mx-auto px-4 py-12">
       <div className="text-center mb-12">
         <h1 className="text-4xl md:text-5xl font-extrabold mb-4 bg-gradient-to-r from-purple-600 to-purple-400 bg-clip-text text-transparent">
-          Professional Image Resizer
+          {t("tools.resizeImage.title")}
         </h1>
         <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg">
-          Change the dimensions of your images with precision. 
-          Perfect for social media, web design, and print.
+          {t("tools.resizeImage.subtitle")}
         </p>
       </div>
 
       <div className="max-w-2xl mx-auto mb-8 bg-white dark:bg-gray-900 p-6 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-sm">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-end">
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Width (px)</label>
-            <input 
-              type="number" 
-              value={width} 
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">{t("tools.resizeImage.widthLabel")}</label>
+            <input
+              type="number"
+              value={width}
               onChange={(e) => handleWidthChange(parseInt(e.target.value) || 0)}
               className="w-full px-4 py-2 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 focus:ring-2 focus:ring-purple-500 outline-none transition-all"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Height (px)</label>
-            <input 
-              type="number" 
-              value={height} 
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">{t("tools.resizeImage.heightLabel")}</label>
+            <input
+              type="number"
+              value={height}
               onChange={(e) => handleHeightChange(parseInt(e.target.value) || 0)}
               className="w-full px-4 py-2 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 focus:ring-2 focus:ring-purple-500 outline-none transition-all"
             />
           </div>
         </div>
         <div className="mt-4 flex items-center gap-2">
-          <input 
-            type="checkbox" 
-            id="aspectRatio" 
-            checked={lockAspectRatio} 
+          <input
+            type="checkbox"
+            id="aspectRatio"
+            checked={lockAspectRatio}
             onChange={(e) => setLockAspectRatio(e.target.checked)}
             className="w-4 h-4 rounded text-purple-600 focus:ring-purple-500"
           />
           <label htmlFor="aspectRatio" className="text-sm text-gray-600 dark:text-gray-400 flex items-center gap-1 cursor-pointer">
-            <Scan className="w-4 h-4" /> Keep aspect ratio
+            <Scan className="w-4 h-4" /> {t("tools.resizeImage.keepAspectRatio")}
           </label>
         </div>
         <p className="text-xs text-gray-400 mt-4 italic">
-          Tip: Upload an image first to auto-detect its size, or manually enter dimensions.
+          {t("tools.resizeImage.dimensionTip")}
         </p>
       </div>
 
       <div className="mb-16">
-        <FileUpload 
+        <FileUpload
           onProcess={handleProcess}
           onFileSelect={handleFileSelect}
-          acceptedTypes="image/jpeg,image/png,image/webp" 
-          label="Supported: JPG, PNG, WEBP (Max 20MB)"
+          acceptedTypes="image/jpeg,image/png,image/webp"
+          label={t("tools.resizeImage.uploadLabel")}
           multiple={false}
           maxSizeMB={20}
           successMessage={resizingInfo}
@@ -144,115 +145,113 @@ export default function ImageResizer() {
 
       {/* Long Content Section */}
       <div className="max-w-4xl mx-auto prose dark:prose-invert">
-        <h2 className="text-3xl font-bold mb-6">Mastering Image Dimensions</h2>
-        <p>
-          In the world of digital content, one size definitely does not fit all. Different platforms have specific requirements for image dimensions: an Instagram post needs a different aspect ratio than a LinkedIn banner, and a website hero image requires a much larger resolution than a thumbnail. Our Professional Image Resizer is built to give you total control over your visual assets, allowing you to scale your images up or down with pixel-perfect accuracy.
-        </p>
-        <p>
-          Resizing images isn't just about changing numbers; it's about maintaining clarity and ensuring your content looks professional wherever it is displayed. FileMagic uses the browser's native Canvas API to perform high-quality interpolation, ensuring that your resized images remain crisp and clear.
-        </p>
+        <h2 className="text-3xl font-bold mb-6">{t("tools.resizeImage.whyTitle")}</h2>
+        <p>{t("tools.resizeImage.intro.p1")}</p>
+        <p>{t("tools.resizeImage.intro.p2")}</p>
 
-        <h3 className="text-2xl font-bold mt-10 mb-4 text-purple-600">Step-by-Step Guide to Resizing</h3>
+        <h3 className="text-2xl font-bold mt-10 mb-4 text-purple-600">{t("tools.resizeImage.howTo.title")}</h3>
         <div className="bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm not-prose">
           <ol className="space-y-4">
             <li className="flex gap-4">
               <div className="w-8 h-8 bg-purple-100 dark:bg-purple-900/30 text-purple-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
-              <p className="text-gray-700 dark:text-gray-300"><strong>Set your target dimensions:</strong> Enter the desired width and height in the control panel above. Use the "Keep aspect ratio" toggle to prevent stretching.</p>
+              <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.resizeImage.howTo.step1") }} />
             </li>
             <li className="flex gap-4">
               <div className="w-8 h-8 bg-purple-100 dark:bg-purple-900/30 text-purple-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
-              <p className="text-gray-700 dark:text-gray-300"><strong>Upload your photo:</strong> Drag and drop your file into the magic box. We support JPG, PNG, and WebP formats.</p>
+              <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.resizeImage.howTo.step2") }} />
             </li>
             <li className="flex gap-4">
               <div className="w-8 h-8 bg-purple-100 dark:bg-purple-900/30 text-purple-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
-              <p className="text-gray-700 dark:text-gray-300"><strong>Instant Processing:</strong> Click "Process Now". Your browser will redraw the image at the new size instantly.</p>
+              <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.resizeImage.howTo.step3") }} />
             </li>
           </ol>
         </div>
 
-        <h3 className="text-2xl font-bold mt-12 mb-4">Why FileMagic Resizer is Different</h3>
+        <h3 className="text-2xl font-bold mt-12 mb-4">{t("tools.resizeImage.features.title")}</h3>
         <div className="grid md:grid-cols-2 gap-6 not-prose">
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
             <div className="flex items-center gap-2 mb-2 font-bold text-purple-600">
-              <Maximize className="w-5 h-5" /> <span>Pixel Precision</span>
+              <Maximize className="w-5 h-5" /> <span>{t("tools.resizeImage.features.item1Title")}</span>
             </div>
-            <p className="text-sm text-gray-600 dark:text-gray-400">Input exact pixel values for width and height to meet any requirement, from tiny icons to massive wallpapers.</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.resizeImage.features.item1Desc")}</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
             <div className="flex items-center gap-2 mb-2 font-bold text-purple-600">
-              <Scan className="w-5 h-5" /> <span>Aspect Ratio Lock</span>
+              <Scan className="w-5 h-5" /> <span>{t("tools.resizeImage.features.item2Title")}</span>
             </div>
-            <p className="text-sm text-gray-600 dark:text-gray-400">Avoid "squashed" or "stretched" images by locking the proportions. Change one dimension and the other follows automatically.</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.resizeImage.features.item2Desc")}</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
             <div className="flex items-center gap-2 mb-2 font-bold text-purple-600">
-              <ShieldCheck className="w-5 h-5" /> <span>Privacy Protected</span>
+              <ShieldCheck className="w-5 h-5" /> <span>{t("tools.resizeImage.features.item3Title")}</span>
             </div>
-            <p className="text-sm text-gray-600 dark:text-gray-400">Resizing is performed locally in your browser for supported tasks.</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.resizeImage.features.item3Desc")}</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
             <div className="flex items-center gap-2 mb-2 font-bold text-purple-600">
-              <LayoutIcon className="w-5 h-5" /> <span>Canvas Technology</span>
+              <LayoutIcon className="w-5 h-5" /> <span>{t("tools.resizeImage.features.item4Title")}</span>
             </div>
-            <p className="text-sm text-gray-600 dark:text-gray-400">We use the modern HTML5 Canvas API for high-speed, high-quality image manipulation without extra plugins.</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.resizeImage.features.item4Desc")}</p>
           </div>
         </div>
 
-        <h3 className="text-2xl font-bold mt-12 mb-4">The Importance of Correct Sizing</h3>
+        <h3 className="text-2xl font-bold mt-12 mb-4">{t("tools.resizeImage.importanceTitle")}</h3>
         <p>
           Using the wrong image size can have several negative impacts:
         </p>
         <ul className="list-disc pl-6 space-y-2">
-          <li><strong>Layout Breaking:</strong> Images that are too large can break the CSS layout of your website or email template.</li>
-          <li><strong>Slow Loading:</strong> A 4000px image being displayed as a 400px thumbnail wastes 99% of its file size and slows down the user's browser.</li>
-          <li><strong>Platform Rejection:</strong> Many social media platforms and job application portals will reject files that don't meet their minimum or maximum resolution requirements.</li>
-          <li><strong>Visual Artifacts:</strong> Letting a browser resize an image on-the-fly often results in jagged edges; pre-resizing ensures a smoother look.</li>
+          <li dangerouslySetInnerHTML={{ __html: t("tools.resizeImage.importanceItems.0") }} />
+          <li dangerouslySetInnerHTML={{ __html: t("tools.resizeImage.importanceItems.1") }} />
+          <li dangerouslySetInnerHTML={{ __html: t("tools.resizeImage.importanceItems.2") }} />
+          <li dangerouslySetInnerHTML={{ __html: t("tools.resizeImage.importanceItems.3") }} />
         </ul>
 
         <h3 className="text-2xl font-bold mt-12 mb-4 flex items-center gap-2">
           <Info className="w-7 h-7 text-purple-600" />
-          Privacy and Security
+          {t("tools.resizeImage.privacy.title")}
         </h3>
-        <h3 className="text-2xl font-bold mt-12 mb-4">Privacy Note</h3>
-        <p>
-          This tool is designed to process files locally in your browser when supported. For this tool, files are not intentionally uploaded to our server. However, users should avoid uploading highly sensitive, confidential, or legally restricted files.
-        </p>
+
+        <p>{t("tools.resizeImage.privacy.desc")}</p>
 
         <h3 className="text-2xl font-bold mt-12 mb-6 flex items-center gap-2">
           <HelpCircle className="w-7 h-7 text-purple-600" />
-          Frequently Asked Questions
+          {t("tools.resizeImage.faq.title")}
         </h3>
         <div className="space-y-6 not-prose">
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
-            <h4 className="font-bold text-lg mb-2">Can I enlarge a small image?</h4>
-            <p className="text-gray-600 dark:text-gray-400">Yes, you can increase the dimensions, but please be aware that enlarging an image beyond its original size may result in pixelation or blurriness, as the browser has to "guess" the extra pixels.</p>
+            <h4 className="font-bold text-lg mb-2">{t("tools.resizeImage.faq.q1")}</h4>
+            <p className="text-gray-600 dark:text-gray-400">{t("tools.resizeImage.faq.a1")}</p>
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
-            <h4 className="font-bold text-lg mb-2">What is the "Aspect Ratio"?</h4>
-            <p className="text-gray-600 dark:text-gray-400">Aspect ratio is the relationship between the width and height of an image. For example, a square image has a 1:1 ratio. Keeping this locked ensures your image doesn't look distorted.</p>
+            <h4 className="font-bold text-lg mb-2">{t("tools.resizeImage.faq.q2")}</h4>
+            <p className="text-gray-600 dark:text-gray-400">{t("tools.resizeImage.faq.a2")}</p>
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
-            <h4 className="font-bold text-lg mb-2">Does resizing also compress the file?</h4>
-            <p className="text-gray-600 dark:text-gray-400">Usually, yes. By reducing the number of pixels in an image, you are also reducing the amount of data it needs to store, leading to a smaller file size. For even more reduction, use our <Link href="/image-compressor" className="text-purple-600 hover:underline">Image Compressor</Link>.</p>
+            <h4 className="font-bold text-lg mb-2">{t("tools.resizeImage.faq.q3")}</h4>
+            <p className="text-gray-600 dark:text-gray-400">
+              {t("tools.resizeImage.faq.a3")}
+              {" "}For even more reduction, use our{" "}
+              <Link href="/image-compressor" className="text-purple-600 hover:underline">{t("nav.compressImage")}</Link>.
+            </p>
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
-            <h4 className="font-bold text-lg mb-2">Are there any file type restrictions?</h4>
-            <p className="text-gray-600 dark:text-gray-400">We support all standard web formats: JPEG, PNG, and WebP. Transparent PNGs will maintain their transparency after resizing.</p>
+            <h4 className="font-bold text-lg mb-2">{t("tools.resizeImage.faq.q4")}</h4>
+            <p className="text-gray-600 dark:text-gray-400">{t("tools.resizeImage.faq.a4")}</p>
           </div>
         </div>
 
-        <h3 className="text-2xl font-bold mt-16 mb-6">Explore More Tools</h3>
+        <h3 className="text-2xl font-bold mt-16 mb-6">{t("tools.resizeImage.exploreMore")}</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 not-prose max-w-2xl">
           <Link href="/image-compressor" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-purple-400 transition-colors">
             <Zap className="w-6 h-6 text-orange-500" />
-            <span className="font-medium">Image Compressor</span>
+            <span className="font-medium">{t("nav.compressImage")}</span>
           </Link>
           <Link href="/jpg-to-pdf" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-purple-400 transition-colors">
             <ImageIcon className="w-6 h-6 text-purple-500" />
-            <span className="font-medium">JPG to PDF</span>
+            <span className="font-medium">{t("nav.jpgToPdf")}</span>
           </Link>
         </div>
-        
+
         <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800 text-sm text-gray-500 text-center">
           &copy; {new Date().getFullYear()} FileMagic. All rights reserved.
         </div>
@@ -260,4 +259,3 @@ export default function ImageResizer() {
     </div>
   );
 }
-

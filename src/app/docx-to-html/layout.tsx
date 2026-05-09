@@ -1,10 +1,14 @@
 import { Metadata } from "next";
+import { getLocale, getMetadata } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "DOCX to HTML Converter - Word to Web Content for Free | FileMagic",
-  description: "Convert your Microsoft Word DOCX files to clean HTML code online. Perfect for web developers and content creators. Browser-based processing for supported tasks.",
-  keywords: ["docx to html", "word to html", "convert word to web page", "clean html from docx", "online word converter"],
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const meta = getMetadata(locale, "tools.docxToHtml.title", "tools.docxToHtml.subtitle");
+  return {
+    title: `${meta.title} | FileMagic`,
+    description: meta.description,
+  };
+}
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;

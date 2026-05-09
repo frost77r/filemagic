@@ -1,10 +1,14 @@
 import { Metadata } from "next";
+import { getLocale, getMetadata } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Word Counter - Real-time Statistics & Reading Time | FileMagic",
-  description: "Count words, characters, sentences, and paragraphs in real-time. Calculate estimated reading time for your text. Browser-based online word counter.",
-  keywords: ["word counter", "character counter", "text statistics", "reading time calculator", "online word count", "free writing tool"],
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const meta = getMetadata(locale, "tools.wordCounter.title", "tools.wordCounter.subtitle");
+  return {
+    title: `${meta.title} | FileMagic`,
+    description: meta.description,
+  };
+}
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;

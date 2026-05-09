@@ -1,10 +1,14 @@
 import { Metadata } from "next";
+import { getLocale, getMetadata } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Image Resizer Online - Change Image Dimensions for Free | FileMagic",
-  description: "Resize JPG, PNG, and WEBP images online. Change width and height with aspect ratio lock. Browser-based processing for supported tasks.",
-  keywords: ["image resizer", "resize image online", "change image dimensions", "aspect ratio lock", "resize jpg", "resize png"],
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const meta = getMetadata(locale, "tools.resizeImage.title", "tools.resizeImage.subtitle");
+  return {
+    title: `${meta.title} | FileMagic`,
+    description: meta.description,
+  };
+}
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;

@@ -4,11 +4,13 @@ import FileUpload from "@/components/FileUpload";
 import { ImageIcon, CheckCircle2, ShieldCheck, Zap, HelpCircle, FileStack, Scissors, FileText } from "lucide-react";
 import Link from "next/link";
 import { PDFDocument } from "pdf-lib";
+import { useI18n } from "@/lib/i18n/context";
 
 export default function ImagesToPdf() {
+  const { t } = useI18n();
   const handleProcess = async (files: File[]) => {
     const pdfDoc = await PDFDocument.create();
-    
+
     for (const file of files) {
       const arrayBuffer = await file.arrayBuffer();
       let image;
@@ -21,7 +23,7 @@ export default function ImagesToPdf() {
           // Attempt to embed as JPG if type is unknown but it might be compatible
           image = await pdfDoc.embedJpg(arrayBuffer);
         }
-        
+
         const page = pdfDoc.addPage([image.width, image.height]);
         page.drawImage(image, {
           x: 0,
@@ -34,7 +36,7 @@ export default function ImagesToPdf() {
         // Continue to next image instead of failing everything
       }
     }
-    
+
     const pdfBytes = await pdfDoc.save();
     const blob = new Blob([new Uint8Array(pdfBytes)], { type: "application/pdf" });
     return { blob, fileName: "merged_images.pdf" };
@@ -44,19 +46,18 @@ export default function ImagesToPdf() {
     <div className="container mx-auto px-4 py-12">
       <div className="text-center mb-12">
         <h1 className="text-4xl md:text-5xl font-extrabold mb-4 bg-gradient-to-r from-blue-600 to-blue-400 bg-clip-text text-transparent">
-          Images to PDF Converter
+          {t("tools.imagesToPdf.title")}
         </h1>
         <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg">
-          Combine multiple JPG and PNG images into a single, high-quality PDF. 
-          Perfect for portfolios, document scans, and photo albums.
+          {t("tools.imagesToPdf.subtitle")}
         </p>
       </div>
 
       <div className="mb-16">
-        <FileUpload 
+        <FileUpload
           onProcess={handleProcess}
-          acceptedTypes="image/jpeg,image/png" 
-          label="Select multiple images (Max 20MB total)"
+          acceptedTypes="image/jpeg,image/png"
+          label={t("tools.imagesToPdf.uploadLabel")}
           multiple={true}
           maxSizeMB={20}
         />
@@ -64,117 +65,109 @@ export default function ImagesToPdf() {
 
       {/* Long Content Section */}
       <div className="max-w-4xl mx-auto prose dark:prose-invert">
-        <h2 className="text-3xl font-bold mb-6">Master Your Visual Content with Images to PDF</h2>
-        <p>
-          In today&apos;s digital-first world, the ability to organize and share visual information efficiently is more important than ever. Whether you&apos;re a student compiling research photos, a photographer sharing a proof sheet, or a professional organizing scanned receipts, our <strong>Images to PDF Converter</strong> is designed to simplify your workflow.
-        </p>
-        <p>
-          Why choose PDF for your images? While formats like JPG and PNG are excellent for individual viewing, they can be difficult to manage when you have dozens of files. A single PDF document provides a cohesive, professional package that is easy to email, print, and view on any device without worrying about image viewers or file order.
-        </p>
-        <p>
-          FileMagic&apos;s converter is built with a focus on quality and security. We use standard libraries to embed your images into the PDF with their original resolution and color profiles. For this tool, images are processed in your browser and are not intentionally uploaded to our server.
-        </p>
+        <h2 className="text-3xl font-bold mb-6">{t("tools.imagesToPdf.whyTitle")}</h2>
+        <p>{t("tools.imagesToPdf.intro.p1")}</p>
+        <p>{t("tools.imagesToPdf.intro.p2")}</p>
+        <p>{t("tools.imagesToPdf.intro.p3")}</p>
 
-        <h3 className="text-2xl font-bold mt-10 mb-4">How to Convert Multiple Images to PDF</h3>
+        <h3 className="text-2xl font-bold mt-10 mb-4">{t("tools.imagesToPdf.howTo.title")}</h3>
         <div className="bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm not-prose">
           <ol className="space-y-4">
             <li className="flex gap-4">
               <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 text-blue-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
-              <p className="text-gray-700 dark:text-gray-300"><strong>Upload Files:</strong> Click the upload box or drag and drop your JPG and PNG files. You can select many images at once to merge them into a single document.</p>
+              <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.imagesToPdf.howTo.step1") }} />
             </li>
             <li className="flex gap-4">
               <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 text-blue-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
-              <p className="text-gray-700 dark:text-gray-300"><strong>Automatic Merging:</strong> Our tool will process each image, creating a new page for each one in the resulting PDF file.</p>
+              <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.imagesToPdf.howTo.step2") }} />
             </li>
             <li className="flex gap-4">
               <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 text-blue-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
-              <p className="text-gray-700 dark:text-gray-300"><strong>Instant Download:</strong> Once the &quot;magic&quot; is done, click the download button to receive your professionally formatted PDF.</p>
+              <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.imagesToPdf.howTo.step3") }} />
             </li>
           </ol>
         </div>
 
-        <h3 className="text-2xl font-bold mt-12 mb-4">Features of Our Image Converter</h3>
+        <h3 className="text-2xl font-bold mt-12 mb-4">{t("tools.imagesToPdf.features.title")}</h3>
         <div className="grid md:grid-cols-2 gap-6 not-prose">
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
             <div className="flex items-center gap-2 mb-2 font-bold text-blue-600">
-              <CheckCircle2 className="w-5 h-5" /> <span>Lossless Quality</span>
+              <CheckCircle2 className="w-5 h-5" /> <span>{t("tools.imagesToPdf.features.item1Title")}</span>
             </div>
-            <p className="text-sm text-gray-600 dark:text-gray-400">We embed your images directly into the PDF structure, ensuring that every pixel of your original photo is preserved.</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.imagesToPdf.features.item1Desc")}</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
             <div className="flex items-center gap-2 mb-2 font-bold text-blue-600">
-              <Zap className="w-5 h-5" /> <span>High-Speed Merge</span>
+              <Zap className="w-5 h-5" /> <span>{t("tools.imagesToPdf.features.item2Title")}</span>
             </div>
-            <p className="text-sm text-gray-600 dark:text-gray-400">No server wait times. Our client-side engine handles large image sets in seconds, using your browser&apos;s native power.</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.imagesToPdf.features.item2Desc")}</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
             <div className="flex items-center gap-2 mb-2 font-bold text-blue-600">
-              <ShieldCheck className="w-5 h-5" /> <span>Privacy First</span>
+              <ShieldCheck className="w-5 h-5" /> <span>{t("tools.imagesToPdf.features.item3Title")}</span>
             </div>
-            <p className="text-sm text-gray-600 dark:text-gray-400">For this tool, images are processed in your browser and are not intentionally uploaded to our server.</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.imagesToPdf.features.item3Desc")}</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
             <div className="flex items-center gap-2 mb-2 font-bold text-blue-600">
-              <ImageIcon className="w-5 h-5" /> <span>Multi-Format Support</span>
+              <ImageIcon className="w-5 h-5" /> <span>{t("tools.imagesToPdf.features.item4Title")}</span>
             </div>
-            <p className="text-sm text-gray-600 dark:text-gray-400">Mix and match JPG, JPEG, and PNG files in a single session. Our tool handles different formats and sizes seamlessly.</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.imagesToPdf.features.item4Desc")}</p>
           </div>
         </div>
 
-        <h3 className="text-2xl font-bold mt-12 mb-4">Privacy and Security Note</h3>
-        <p>
-          Files are processed locally in your browser whenever possible and are not uploaded to our server for this tool. This is a critical distinction from other &quot;online&quot; converters. When you use FileMagic, your images remain on your device. We use the <code>pdf-lib</code> library to generate the PDF locally. Avoid using highly sensitive, confidential, or legally restricted files.
-        </p>
+        <h3 className="text-2xl font-bold mt-12 mb-4">{t("tools.imagesToPdf.privacy.title")}</h3>
+        <p>{t("tools.imagesToPdf.privacy.desc")}</p>
 
-        <h3 className="text-2xl font-bold mt-12 mb-4">When to Use Images to PDF</h3>
+        <h3 className="text-2xl font-bold mt-12 mb-4">{t("tools.imagesToPdf.useCases.title")}</h3>
         <ul className="list-disc pl-6 space-y-2">
-          <li><strong>Digital Document Submission:</strong> Many government and academic portals only accept PDF. Convert your photo scans easily.</li>
-          <li><strong>Creating Photo E-books:</strong> Combine your travel photography or family photos into a beautiful, shareable document.</li>
-          <li><strong>Business Portfolios:</strong> Send a single PDF containing all your design work or project screenshots to potential clients.</li>
-          <li><strong>Expense Reporting:</strong> Take photos of your receipts and merge them into one PDF for your accounting department.</li>
-          <li><strong>Educational Material:</strong> Students can combine photos of textbook pages or handwritten notes into a single study guide.</li>
+          <li dangerouslySetInnerHTML={{ __html: t("tools.imagesToPdf.useCases.item1") }} />
+          <li dangerouslySetInnerHTML={{ __html: t("tools.imagesToPdf.useCases.item2") }} />
+          <li dangerouslySetInnerHTML={{ __html: t("tools.imagesToPdf.useCases.item3") }} />
+          <li dangerouslySetInnerHTML={{ __html: t("tools.imagesToPdf.useCases.item4") }} />
+          <li dangerouslySetInnerHTML={{ __html: t("tools.imagesToPdf.useCases.item5") }} />
         </ul>
 
         <h3 className="text-2xl font-bold mt-12 mb-6 flex items-center gap-2">
           <HelpCircle className="w-7 h-7 text-blue-600" />
-          Frequently Asked Questions
+          {t("tools.imagesToPdf.faq.title")}
         </h3>
         <div className="space-y-6 not-prose">
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
-            <h4 className="font-bold text-lg mb-2">How many images can I merge?</h4>
-            <p className="text-gray-600 dark:text-gray-400">You can upload as many images as you need, as long as the total size is under 20MB. This typically allows for dozens of high-quality photos in one PDF.</p>
+            <h4 className="font-bold text-lg mb-2">{t("tools.imagesToPdf.faq.q1")}</h4>
+            <p className="text-gray-600 dark:text-gray-400">{t("tools.imagesToPdf.faq.a1")}</p>
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
-            <h4 className="font-bold text-lg mb-2">Can I reorder the images?</h4>
-            <p className="text-gray-600 dark:text-gray-400">Images are added to the PDF in the order they are selected and uploaded. For a specific sequence, we recommend naming your files alphabetically or numerically before uploading.</p>
+            <h4 className="font-bold text-lg mb-2">{t("tools.imagesToPdf.faq.q2")}</h4>
+            <p className="text-gray-600 dark:text-gray-400">{t("tools.imagesToPdf.faq.a2")}</p>
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
-            <h4 className="font-bold text-lg mb-2">Will my PDF have large file sizes?</h4>
-            <p className="text-gray-600 dark:text-gray-400">Since we maintain high quality, the PDF size will be roughly the sum of your image sizes. If you need a smaller PDF, consider using our Image Compressor first.</p>
+            <h4 className="font-bold text-lg mb-2">{t("tools.imagesToPdf.faq.q3")}</h4>
+            <p className="text-gray-600 dark:text-gray-400">{t("tools.imagesToPdf.faq.a3")}</p>
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
-            <h4 className="font-bold text-lg mb-2">Does this tool work offline?</h4>
-            <p className="text-gray-600 dark:text-gray-400">Once the page is loaded, the conversion logic runs entirely on your device. You could even disconnect from the internet and it would still work!</p>
+            <h4 className="font-bold text-lg mb-2">{t("tools.imagesToPdf.faq.q4")}</h4>
+            <p className="text-gray-600 dark:text-gray-400">{t("tools.imagesToPdf.faq.a4")}</p>
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
-            <h4 className="font-bold text-lg mb-2">Are there any watermarks?</h4>
-            <p className="text-gray-600 dark:text-gray-400">No. FileMagic is currently free to use and we never add watermarks or branding to your documents. Your files are yours to keep.</p>
+            <h4 className="font-bold text-lg mb-2">{t("tools.imagesToPdf.faq.q5")}</h4>
+            <p className="text-gray-600 dark:text-gray-400">{t("tools.imagesToPdf.faq.a5")}</p>
           </div>
         </div>
 
-        <h3 className="text-2xl font-bold mt-16 mb-6">Explore More Tools</h3>
+        <h3 className="text-2xl font-bold mt-16 mb-6">{t("tools.imagesToPdf.exploreMore")}</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 not-prose max-w-2xl">
           <Link href="/pdf-merge" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-blue-400 transition-colors">
             <FileStack className="w-6 h-6 text-orange-500" />
-            <span className="font-medium">Merge PDF</span>
+            <span className="font-medium">{t("nav.mergePdf")}</span>
           </Link>
           <Link href="/pdf-split" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-blue-400 transition-colors">
             <Scissors className="w-6 h-6 text-red-500" />
-            <span className="font-medium">Split PDF</span>
+            <span className="font-medium">{t("nav.splitPdf")}</span>
           </Link>
           <Link href="/image-compressor" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-blue-400 transition-colors">
             <Zap className="w-6 h-6 text-yellow-500" />
-            <span className="font-medium">Image Compressor</span>
+            <span className="font-medium">{t("nav.compressImage")}</span>
           </Link>
         </div>
       </div>

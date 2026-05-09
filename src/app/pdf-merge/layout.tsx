@@ -1,10 +1,14 @@
 import { Metadata } from "next";
+import { getLocale, getMetadata } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Merge PDF Documents - Combine PDF Files Online | FileMagic",
-  description: "Combine multiple PDF files into a single document for free. Browser-based merging for supported tasks. Fast, easy, and professional.",
-  keywords: ["merge pdf", "combine pdf", "join pdf", "pdf joiner", "free pdf tools", "online pdf merger"],
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const meta = getMetadata(locale, "tools.pdfMerge.title", "tools.pdfMerge.subtitle");
+  return {
+    title: `${meta.title} | FileMagic`,
+    description: meta.description,
+  };
+}
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
