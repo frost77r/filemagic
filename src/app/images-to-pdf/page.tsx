@@ -123,7 +123,7 @@ export default function ImagesToPdf() {
 
         <h3 className="text-2xl font-bold mt-12 mb-4">Privacy and Security Note</h3>
         <p>
-          Files are processed locally in your browser whenever possible and are not uploaded to our server for this tool. This is a critical distinction from other &quot;online&quot; converters. When you use FileMagic, your images remain on your device. We use the <code>pdf-lib</code> library to generate the PDF locally. This means your private photos, sensitive document scans, and personal records never touch the internet, providing the highest level of security possible.
+          Files are processed locally in your browser whenever possible and are not uploaded to our server for this tool. This is a critical distinction from other &quot;online&quot; converters. When you use FileMagic, your images remain on your device. We use the <code>pdf-lib</code> library to generate the PDF locally. Avoid using highly sensitive, confidential, or legally restricted files.
         </p>
 
         <h3 className="text-2xl font-bold mt-12 mb-4">When to Use Images to PDF</h3>

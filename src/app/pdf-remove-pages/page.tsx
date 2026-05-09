@@ -191,7 +191,7 @@ export default function PdfRemovePages() {
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
             <h4 className="font-bold text-lg mb-2">Will the remaining pages lose quality?</h4>
-            <p className="text-gray-600 dark:text-gray-400">Absolutely not. Our tool uses professional-grade libraries to restructure the PDF without re-compressing the content. Your images and text will stay crystal clear.</p>
+            <p className="text-gray-600 dark:text-gray-400">The tool restructures the PDF without re-compressing the content, which helps preserve image and text quality.</p>
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
             <h4 className="font-bold text-lg mb-2">How do I specify a range of pages?</h4>

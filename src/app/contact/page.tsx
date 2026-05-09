@@ -3,7 +3,7 @@ import { Mail, HelpCircle, MessageSquare, ShieldCheck } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Contact Us | FileMagic - We're Here to Help",
-  description: "Get in touch with frost for support, bug reports, or feature suggestions.",
+  description: "Get in touch with us for support, bug reports, or feature suggestions.",
 };
 
 export default function ContactPage() {
@@ -28,7 +28,7 @@ export default function ContactPage() {
                 <h3 className="font-semibold text-gray-900 dark:text-white text-lg">Email Support</h3>
                 <p className="text-primary-600 font-medium mb-1">newfrost77r1@gmail.com</p>
                 <p className="text-gray-600 dark:text-gray-400 text-sm">
-                  FileMagic is an independent project by <strong>frost</strong>. For all technical support, bug reports, or general inquiries, please reach out to us via email.
+                  FileMagic is an independent browser-based utility project. For all technical support, bug reports, or general inquiries, please reach out to us via email.
                 </p>
               </div>
             </div>

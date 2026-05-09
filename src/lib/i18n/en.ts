@@ -10,7 +10,7 @@ const en = {
   },
   footer: {
     brandTitle: "FileMagic",
-    brandDesc: "Professional-grade document utility tools, built for simplicity and privacy. Most tools run locally in your browser, helping reduce the need to upload files for supported tasks.",
+    brandDesc: "Document utility tools, built for simplicity and privacy. Most tools run locally in your browser, helping reduce the need to upload files for supported tasks.",
     pdfImage: "PDF & Image",
     dataText: "Data & Text",
     information: "Information",
@@ -47,14 +47,14 @@ const en = {
       localTitle: "Local Processing",
       localDesc: "Local processing helps reduce the need to upload private files to external servers.",
       secureTitle: "Secure by Design",
-      secureDesc: "By utilizing modern browser APIs, we minimize data exposure and provide a safer alternative to traditional online converters.",
+      secureDesc: "By utilizing modern browser APIs, we minimize data exposure and provide a more privacy-conscious option for supported tasks.",
     },
     whyLocalTitle: "Why local-first tools matter",
     whyLocalP1: "Traditional online converters often require you to upload private files to their servers, wait for processing, and then download them. This process introduces unnecessary privacy risks and latency. At FileMagic, we leverage WebAssembly and modern browser APIs to move the processing logic directly to your device.",
-    whyLocalP2: "When you use a local-first tool, you maintain better control over your data. Whether you're merging legal documents or compressing photos, the primary processing happens in your browser. This approach offers enhanced security, as it avoids server-side storage of your sensitive files, and improves speed by eliminating upload and download wait times. It's a more efficient, modern way to handle common file tasks.",
+    whyLocalP2: "When you use a local-first tool, you maintain better control over your data. Whether you're merging legal documents or compressing photos, the primary processing happens in your browser. This approach avoids server-side storage of your sensitive files and improves speed by eliminating upload and download wait times. It's a more efficient, modern way to handle common file tasks.",
     learnMore: "Learn more about file security",
     builtForTitle: "Built for everyday private file tasks",
-    builtForDesc: "FileMagic is an independent browser-based utility project focused on simple, useful tools for common PDF, image, document, and data tasks. We aim to provide professional-grade utilities that respect user privacy. We don't require accounts, and we strive to keep these tools free and accessible for everyone.",
+    builtForDesc: "FileMagic is an independent browser-based utility project focused on simple, useful tools for common PDF, image, document, and data tasks. We aim to provide useful utilities that respect user privacy. We don't require accounts, and we strive to keep these tools free and accessible for everyone.",
     faq: [
       {
         q: "Are my files uploaded to a server?",

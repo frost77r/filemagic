@@ -152,7 +152,7 @@ export default function PdfRotate() {
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
             <h4 className="font-bold text-lg mb-2">Does rotating a PDF reduce its quality?</h4>
-            <p className="text-gray-600 dark:text-gray-400">No. Rotating is a metadata change. The actual images and text within the PDF are not re-encoded, so there is absolutely zero quality loss.</p>
+            <p className="text-gray-600 dark:text-gray-400">Rotating is primarily a metadata change. The actual images and text within the PDF are not re-encoded.</p>
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
             <h4 className="font-bold text-lg mb-2">Is there a file size limit?</h4>
@@ -160,7 +160,7 @@ export default function PdfRotate() {
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
             <h4 className="font-bold text-lg mb-2">How long are my files kept?</h4>
-            <p className="text-gray-600 dark:text-gray-400">They aren&apos;t! Since processing happens on your device, we never even receive your file. Once you close the tab, the data is gone from your browser&apos;s memory.</p>
+            <p className="text-gray-600 dark:text-gray-400">Since processing happens on your device for supported tools, files are not intentionally uploaded to our server. Once you close the tab, the data is cleared from your browser&apos;s memory.</p>
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
             <h4 className="font-bold text-lg mb-2">Will this work with encrypted PDFs?</h4>

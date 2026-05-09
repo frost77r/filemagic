@@ -15,7 +15,7 @@ export default function PrivacyPolicyPage() {
         <section>
           <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">1. Introduction</h2>
           <p>
-            At FileMagic, maintained by frost, we respect your privacy. This Privacy Policy explains our practices regarding the collection and use of information when you use our website.
+            At FileMagic, we respect your privacy. This Privacy Policy explains our practices regarding the collection and use of information when you use our website.
           </p>
         </section>
 
@@ -63,7 +63,7 @@ export default function PrivacyPolicyPage() {
         <section>
           <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">6. Google AdSense and Advertising</h2>
           <p>
-            We use third-party advertising companies (Google AdSense) to serve ads. These companies may use cookies to serve ads based on your prior visits to this or other websites.
+            We use third-party advertising companies, including Google AdSense, to serve ads. These companies may use cookies to serve ads based on your prior visits to this or other websites.
           </p>
           <p className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-xl border border-blue-100 dark:border-blue-800">
             <strong>Google AdSense:</strong> Google, as a third-party vendor, uses cookies to serve ads on this site. Google&apos;s use of advertising cookies enables it and its partners to serve ads to users based on their visits to this and other sites on the Internet.

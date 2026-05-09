@@ -1,35 +1,41 @@
 # FileMagic 🪄
 
-FileMagic is a professional, secure, and user-friendly online file conversion platform. Built with Next.js 14 (App Router), Tailwind CSS, and TypeScript, it provides a high-quality suite of tools for document management.
+FileMagic is a browser-based file utility project built with Next.js (App Router), Tailwind CSS, and TypeScript. It provides simple tools for common PDF, image, document, and data tasks.
 
-## Core Tools
+## Available Tools
 
-- **JPG to PDF**: Convert JPG, PNG, and WebP images into high-quality PDF documents. Support for batch conversion into a single PDF.
-- **Office to PDF**: Transform Word (.docx), Excel (.xlsx), and PowerPoint (.pptx) files into professional PDFs using high-fidelity server-side conversion.
-- **Merge PDF**: Seamlessly combine multiple PDF files into one organized document.
-- **Extract First Page from PDF**: Quickly isolate and download the cover or first page of any PDF document.
+- **Merge PDF** — Combine multiple PDF files into one document.
+- **Extract PDF Pages** — Extract the first page from a PDF.
+- **Remove PDF Pages** — Delete specific pages from a PDF.
+- **Rotate PDF** — Rotate PDF pages 90/180/270°.
+- **JPG to PDF** — Convert JPG/PNG images to PDF.
+- **Images to PDF** — Merge multiple images into a single PDF.
+- **Compress Image** — Reduce image file size locally.
+- **Resize Image** — Change image dimensions.
+- **Excel to CSV** — Convert XLSX/XLS to CSV.
+- **CSV to Excel** — Turn CSV into Excel files.
+- **DOCX to HTML** — Convert Word documents to HTML.
+- **JSON Formatter** — Format, validate, and minify JSON.
+- **Word Counter** — Count words, characters, and reading time.
 
-## Key Features
+## Features
 
-- **Privacy & Security**: All file transfers are protected by 256-bit SSL encryption. For tools requiring server-side processing, files are handled in temporary environments and automatically purged shortly after conversion.
-- **No Registration Required**: Start using our tools immediately without the need to create an account or provide personal information.
-- **Modern & Responsive UI**: A clean, intuitive interface designed for both desktop and mobile devices, featuring a beautiful glass-morphism aesthetic and full dark mode support.
-- **High Performance**: Optimized conversion engines ensure fast results without compromising on document quality or formatting.
+- **Browser-Based Processing**: Most tools run locally in your browser for supported tasks.
+- **No Account Required**: Start using tools immediately without registration.
+- **Responsive UI**: Works on desktop and mobile devices with dark mode support.
 
 ## Tech Stack
 
-- **Framework**: Next.js 14 (App Router)
+- **Framework**: Next.js (App Router)
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS
 - **Icons**: Lucide React
-- **Backend Processing**: Node.js API Routes (integrates with LibreOffice for Office conversions)
 
 ## Getting Started
 
 ### Prerequisites
 
 - Node.js 18.x or later
-- npm or yarn
 
 ### Installation
 
@@ -48,16 +54,8 @@ FileMagic is a professional, secure, and user-friendly online file conversion pl
    npm run dev
    ```
 
-4. Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-## SEO & Accessibility
-
-FileMagic is built with SEO in mind, featuring:
-- Comprehensive Metadata for all pages.
-- Dynamic `sitemap.ts` and `robots.ts` generation.
-- Semantic HTML and accessibility-friendly design.
-- High-quality, original long-form content on all tool and information pages.
+4. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+This project is licensed under the MIT License.

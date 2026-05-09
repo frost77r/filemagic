@@ -188,7 +188,7 @@ export default function ImageResizer() {
             <div className="flex items-center gap-2 mb-2 font-bold text-purple-600">
               <ShieldCheck className="w-5 h-5" /> <span>Privacy Protected</span>
             </div>
-            <p className="text-sm text-gray-600 dark:text-gray-400">Your images never touch our servers. Resizing is performed entirely in your browser's memory.</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">Resizing is performed locally in your browser for supported tasks.</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
             <div className="flex items-center gap-2 mb-2 font-bold text-purple-600">

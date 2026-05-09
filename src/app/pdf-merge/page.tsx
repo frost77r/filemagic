@@ -77,7 +77,7 @@ export default function PdfMerge() {
             <div className="flex items-center gap-2 mb-2 font-bold text-orange-600">
               <CheckCircle2 className="w-5 h-5" /> <span>Perfect Integrity</span>
             </div>
-            <p className="text-sm text-gray-600 dark:text-gray-400">Every page, image, and font from your original files is preserved exactly as it was. No formatting loss, guaranteed.</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">Every page, image, and font from your original files is preserved in the merged output.</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
             <div className="flex items-center gap-2 mb-2 font-bold text-orange-600">
