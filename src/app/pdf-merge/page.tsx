@@ -101,7 +101,7 @@ export default function PdfMerge() {
 
         <h3 className="text-2xl font-bold mt-12 mb-4">Privacy and Security Note</h3>
         <p>
-          Files are processed locally in your browser whenever possible and are not uploaded to our server for this tool. We do not keep copies of your documents. We do not share your data with any third parties. For more information, please visit our <Link href="/file-security" className="text-orange-600 hover:underline">File Security</Link> page. This tool is operated by <strong>frost</strong>.
+          Files are processed locally in your browser whenever possible and are not uploaded to our server for this tool. We do not keep copies of your documents. We do not share your data with any third parties. For more information, please visit our <Link href="/file-security" className="text-orange-600 hover:underline">File Security</Link> page.
         </p>
 
         <h3 className="text-2xl font-bold mt-12 mb-4">Common Use Cases</h3>
@@ -131,7 +131,7 @@ export default function PdfMerge() {
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
             <h4 className="font-bold text-lg mb-2">Is there any quality loss?</h4>
-            <p className="text-gray-600 dark:text-gray-400">None at all. Merging is a structural process that does not involve re-compressing your images or text, ensuring 100% original quality.</p>
+            <p className="text-gray-600 dark:text-gray-400">None at all. Merging is a structural process that combines pages without intentionally recompressing your PDF content.</p>
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
             <h4 className="font-bold text-lg mb-2">Can I use this tool on my mobile phone?</h4>

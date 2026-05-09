@@ -90,7 +90,7 @@ export default function JsonFormatter() {
         </h1>
         <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg">
           Clean, format, and validate your JSON data instantly. 
-          Use the editor below or upload a file. 100% private and secure.
+          Use the editor below or upload a file.
         </p>
       </div>
 
@@ -255,7 +255,7 @@ export default function JsonFormatter() {
 
         <h3 className="text-2xl font-bold mt-12 mb-4">Privacy Note</h3>
         <p>
-          Files are processed locally in your browser whenever possible and are not uploaded to our server for this tool. This is critical for developers who work with proprietary data or sensitive environment variables. Your data never leaves your computer, and we never store any of the content you paste or upload. This tool is operated by <strong>frost</strong>.
+          Files are processed locally in your browser whenever possible and are not uploaded to our server for this tool. This is critical for developers who work with proprietary data or sensitive environment variables. We do not store any of the content you paste or upload.
         </p>
 
         <h3 className="text-2xl font-bold mt-12 mb-6 flex items-center gap-2">

@@ -62,7 +62,7 @@ const en = {
       },
       {
         q: "Is FileMagic free to use?",
-        a: 'Yes, all tools on FileMagic are completely free. We may display non-intrusive advertisements to support hosting and ongoing development costs.',
+        a: 'Yes, all tools on FileMagic are currently free to use. We may display non-intrusive advertisements to support hosting and ongoing development costs.',
       },
       {
         q: "What are the file size limits?",

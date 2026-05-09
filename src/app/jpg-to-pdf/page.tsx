@@ -116,7 +116,7 @@ export default function JpgToPdf() {
 
         <h3 className="text-2xl font-bold mt-12 mb-4">Privacy and Security Note</h3>
         <p>
-          Files are processed locally in your browser whenever possible and are not uploaded to our server for this tool. We do not peek at your content, and we do not store any of your files. For more details, please visit our <Link href="/file-security" className="text-purple-600 hover:underline">File Security</Link> page. This tool is operated by <strong>frost</strong>.
+          Files are processed locally in your browser whenever possible and are not uploaded to our server for this tool. We do not peek at your content, and we do not store any of your files. For more details, please visit our <Link href="/file-security" className="text-purple-600 hover:underline">File Security</Link> page.
         </p>
 
         <h3 className="text-2xl font-bold mt-12 mb-4">Common Use Cases</h3>

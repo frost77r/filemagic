@@ -100,7 +100,7 @@ export default function PdfSplit() {
 
         <h3 className="text-2xl font-bold mt-12 mb-4">Privacy and Security Note</h3>
         <p>
-          Files are processed locally in your browser whenever possible and are not uploaded to our server for this tool. We do not store, copy, or share your documents with anyone. You can read more about our commitment to your data on our <Link href="/file-security" className="text-red-600 hover:underline">File Security</Link> page. This tool is operated by <strong>frost</strong>.
+          Files are processed locally in your browser whenever possible and are not uploaded to our server for this tool. We do not store, copy, or share your documents with anyone. You can read more about our commitment to your data on our <Link href="/file-security" className="text-red-600 hover:underline">File Security</Link> page.
         </p>
 
         <h3 className="text-2xl font-bold mt-12 mb-4">Common Use Cases</h3>
@@ -130,7 +130,7 @@ export default function PdfSplit() {
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
             <h4 className="font-bold text-lg mb-2">Is this tool free to use?</h4>
-            <p className="text-gray-600 dark:text-gray-400">Yes, our extraction tool is 100% free. We are supported by non-intrusive advertisements on the site.</p>
+            <p className="text-gray-600 dark:text-gray-400">Yes, our extraction tool is currently free to use. We are supported by non-intrusive advertisements on the site.</p>
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
             <h4 className="font-bold text-lg mb-2">Do I need to install any software?</h4>

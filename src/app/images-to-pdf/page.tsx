@@ -111,7 +111,7 @@ export default function ImagesToPdf() {
             <div className="flex items-center gap-2 mb-2 font-bold text-blue-600">
               <ShieldCheck className="w-5 h-5" /> <span>Privacy First</span>
             </div>
-            <p className="text-sm text-gray-600 dark:text-gray-400">Files are processed locally in your browser. Your images are never uploaded to any server, guaranteeing 100% privacy.</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">For this tool, images are processed in your browser and are not intentionally uploaded to our server.</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
             <div className="flex items-center gap-2 mb-2 font-bold text-blue-600">
@@ -158,7 +158,7 @@ export default function ImagesToPdf() {
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
             <h4 className="font-bold text-lg mb-2">Are there any watermarks?</h4>
-            <p className="text-gray-600 dark:text-gray-400">No. FileMagic is 100% free and we never add watermarks or branding to your documents. Your files are yours to keep.</p>
+            <p className="text-gray-600 dark:text-gray-400">No. FileMagic is currently free to use and we never add watermarks or branding to your documents. Your files are yours to keep.</p>
           </div>
         </div>
 
