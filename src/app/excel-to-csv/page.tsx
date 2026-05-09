@@ -37,7 +37,7 @@ export default function ExcelToCsv() {
           Excel to CSV Converter
         </h1>
         <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg">
-          Fast and secure way to convert your Excel spreadsheets (XLSX, XLS) to universal CSV format. 
+          Simple browser-based way to convert your Excel spreadsheets (XLSX, XLS) to universal CSV format. 
           Everything stays in your browser for supported tasks.
         </p>
       </div>

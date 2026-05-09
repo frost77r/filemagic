@@ -61,7 +61,7 @@ export default function TermsPage() {
         <section>
           <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">6. Limitation of Liability</h2>
           <p>
-            In no event shall frost be liable for any damages arising out of the use or inability to use our services, including but not limited to loss of data or profit.
+            In no event shall FileMagic or its maintainers be liable for any damages arising out of the use or inability to use our services, including but not limited to loss of data or profit.
           </p>
         </section>
 

@@ -33,10 +33,10 @@ export default function PrivacyPolicyPage() {
         <section>
           <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">3. Local File Processing</h2>
           <p>
-            The security of your files is our highest priority.
+            We aim to handle files in a privacy-conscious way for supported browser-based tools.
           </p>
           <ul className="list-disc pl-6 space-y-2">
-            <li><strong>In-Browser Processing:</strong> Core tools on FileMagic are designed to process files <strong>locally in your browser</strong> using JavaScript. In these cases, your files are never uploaded to our servers.</li>
+            <li><strong>In-Browser Processing:</strong> Core tools on FileMagic are designed to process files <strong>locally in your browser</strong> using JavaScript. For supported local tools, files are not intentionally uploaded to our server for processing.</li>
             <li><strong>No File Access:</strong> Because files are processed locally, we do not have access to, cannot read, and do not store the content of your documents.</li>
             <li><strong>Ownership:</strong> You retain full ownership and copyright of all files you process.</li>
           </ul>
@@ -63,7 +63,7 @@ export default function PrivacyPolicyPage() {
         <section>
           <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">6. Google AdSense and Advertising</h2>
           <p>
-            We use third-party advertising companies, including Google AdSense, to serve ads. These companies may use cookies to serve ads based on your prior visits to this or other websites.
+            We may use third-party advertising companies, including Google AdSense, to serve ads. These companies may use cookies to serve ads based on your prior visits to this or other websites.
           </p>
           <p className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-xl border border-blue-100 dark:border-blue-800">
             <strong>Google AdSense:</strong> Google, as a third-party vendor, uses cookies to serve ads on this site. Google&apos;s use of advertising cookies enables it and its partners to serve ads to users based on their visits to this and other sites on the Internet.
