@@ -8,6 +8,7 @@ import {
   Type, Maximize, Code, RotateCw, Trash2, Images, Search
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
+import { NativeAd, Banner320x50, Banner728x90 } from "@/components/ads";
 
 export default function Home() {
   const { t, dict, locale } = useI18n();
@@ -230,6 +231,7 @@ export default function Home() {
       {/* FAQ Section */}
       <section className="w-full py-16 px-4">
         <div className="max-w-3xl mx-auto">
+          <NativeAd />
           <h2 className="text-2xl md:text-3xl font-bold mb-10 text-center flex items-center justify-center gap-3">
             <HelpCircle className="w-6 h-6 text-primary-600" />
             Frequently Asked Questions
