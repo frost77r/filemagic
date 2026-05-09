@@ -8,8 +8,28 @@ import Script from "next/script";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://filemagic.eu.cc"),
   title: "FileMagic | Fast & Secure File Converter",
-  description: "Convert PDF, Word, Excel and Images online for free. Files are encrypted and automatically deleted.",
+  description: "Convert PDF, Word, Excel and Images online for free. Professional tools for merging, splitting, and converting documents with high privacy.",
+  keywords: ["PDF converter", "Word to PDF", "Merge PDF", "Split PDF", "JPG to PDF", "Online PDF tools", "Free file converter"],
+  authors: [{ name: "FileMagic Team" }],
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    title: "FileMagic | Fast & Secure File Converter",
+    description: "Professional PDF and document tools. Fast, secure, and free online file conversion.",
+    url: "https://filemagic.eu.cc",
+    siteName: "FileMagic",
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "FileMagic | Fast & Secure File Converter",
+    description: "Professional PDF and document tools. Fast, secure, and free online file conversion.",
+  },
 };
 
 export default function RootLayout({

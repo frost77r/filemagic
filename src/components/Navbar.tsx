@@ -10,10 +10,11 @@ export default function Navbar() {
           <span>FileMagic</span>
         </Link>
         <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-gray-600 dark:text-gray-300">
+          <Link href="/about" className="hover:text-primary-600 transition-colors">About</Link>
           <Link href="/jpg-to-pdf" className="hover:text-primary-600 transition-colors">JPG to PDF</Link>
           <Link href="/word-to-pdf" className="hover:text-primary-600 transition-colors">Office to PDF</Link>
           <Link href="/pdf-merge" className="hover:text-primary-600 transition-colors">Merge PDF</Link>
-          <Link href="/pdf-split" className="hover:text-primary-600 transition-colors">Split PDF</Link>
+          <Link href="/pdf-split" className="hover:text-primary-600 transition-colors">Extract Page</Link>
         </nav>
       </div>
     </header>

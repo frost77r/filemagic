@@ -10,8 +10,8 @@ import os from "os";
 
 const execPromise = promisify(exec);
 
-// Maximum file size: 20MB
-const MAX_FILE_SIZE = 20 * 1024 * 1024;
+// Maximum file size: 10MB
+const MAX_FILE_SIZE = 10 * 1024 * 1024;
 
 export async function POST(req: NextRequest) {
   const tmpDir = path.join(os.tmpdir(), `filemagic-${uuidv4()}`);
