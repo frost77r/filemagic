@@ -46,7 +46,7 @@ export default function ImageCompressor() {
   };
 
   const successMessage = compressionInfo 
-    ? `Successfully compressed! Original: ${compressionInfo.original} → Compressed: ${compressionInfo.compressed} (Reduced by ${compressionInfo.ratio})`
+    ? `Successfully compressed! Original: ${compressionInfo.original} �?Compressed: ${compressionInfo.compressed} (Reduced by ${compressionInfo.ratio})`
     : "Your image has been compressed locally and is ready.";
 
   return (
@@ -110,9 +110,9 @@ export default function ImageCompressor() {
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
             <div className="flex items-center gap-2 mb-2 font-bold text-orange-600">
-              <ShieldCheck className="w-5 h-5" /> <span>100% Client-Side</span>
+              <ShieldCheck className="w-5 h-5" /> <span>Privacy First</span>
             </div>
-            <p className="text-sm text-gray-600 dark:text-gray-400">Unlike other tools, your images are never uploaded to a server. All processing happens right in your browser using JavaScript.</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">This tool is designed to process files locally in your browser when supported. For this tool, files are not intentionally uploaded to our server. However, users should avoid uploading highly sensitive, confidential, or legally restricted files.</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
             <div className="flex items-center gap-2 mb-2 font-bold text-orange-600">
@@ -130,7 +130,7 @@ export default function ImageCompressor() {
 
         <h3 className="text-2xl font-bold mt-12 mb-4">Privacy and Data Security</h3>
         <p>
-          <strong>Privacy note:</strong> Files are processed locally in your browser whenever possible and are not uploaded to our server for this tool. This means your sensitive photos, private screenshots, and confidential documents never leave your device. We believe that privacy is a right, not a luxury, and our "Privacy-First" architecture ensures that FileMagic is the safest place to process your media. This tool is operated by <strong>frost</strong>, committed to open and secure web utilities.
+          This tool is designed to process files locally in your browser when supported. For this tool, files are not intentionally uploaded to our server. However, users should avoid uploading highly sensitive, confidential, or legally restricted files.
         </p>
 
         <h3 className="text-2xl font-bold mt-12 mb-4">Optimizing for the Web</h3>
@@ -180,9 +180,10 @@ export default function ImageCompressor() {
         </div>
         
         <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800 text-sm text-gray-500 text-center">
-          &copy; {new Date().getFullYear()} FileMagic. Created by frost. All rights reserved.
+          &copy; {new Date().getFullYear()} FileMagic. All rights reserved.
         </div>
       </div>
     </div>
   );
 }
+

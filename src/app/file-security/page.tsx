@@ -21,28 +21,28 @@ export default function FileSecurityPage() {
 
         <h2 className="text-2xl font-bold mt-10 mb-4">How Your Files Are Handled</h2>
         
-        <h3 className="text-xl font-bold mt-6 mb-2">1. 100% Local Processing (In-Browser)</h3>
+        <h3 className="text-xl font-bold mt-6 mb-2">1. Local Processing (In-Browser)</h3>
         <p>
-          Our core tools (such as JPG to PDF, Merge PDF, and Page Extraction) are designed to work entirely within your web browser using modern JavaScript libraries. 
+          Our core tools (such as JPG to PDF, Merge PDF, and Page Extraction) are designed to work within your web browser using modern browser technologies. 
         </p>
         <ul className="list-disc pl-6 space-y-2">
-          <li><strong>No Uploads:</strong> Your document data is processed on your device. It is not sent to a remote server for conversion.</li>
-          <li><strong>Data Isolation:</strong> Because there is no server-side component for these tools, we cannot see, access, or store your documents.</li>
+          <li><strong>Minimizing Uploads:</strong> Your document data is processed on your device. For these tools, files are not intentionally sent to a remote server for conversion.</li>
+          <li><strong>Data Privacy:</strong> By utilizing local processing, we minimize the need to access or store your documents on our infrastructure.</li>
         </ul>
 
-        <h3 className="text-xl font-bold mt-6 mb-2">2. Experimental Tools</h3>
+        <h3 className="text-xl font-bold mt-6 mb-2">2. Future Tools</h3>
         <p>
-          For complex tasks that may require specialized software (such as high-fidelity Office conversion), we are working on local implementations. If a tool requires server interaction in the future, it will be explicitly labeled. Currently, we prioritize local-only solutions.
+          For complex tasks that may require specialized software, we are working on local implementations. If a tool requires server interaction in the future, it will be clearly explained on the tool page. Currently, we prioritize local-only solutions.
         </p>
 
         <h2 className="text-2xl font-bold mt-10 mb-4">No Absolute Guarantees</h2>
         <p>
-          While browser-based processing significantly reduces privacy risks, please remember that no electronic interaction is 100% immune to all threats. Your local device security (e.g., malware on your computer) still plays a role in your overall data safety.
+          While browser-based processing significantly reduces privacy risks, please remember that no electronic interaction is entirely immune to all threats. Your local device security (e.g., malware on your computer) still plays a role in your overall data safety.
         </p>
 
         <h2 className="text-2xl font-bold mt-10 mb-4">Third-Party Services</h2>
         <ul className="list-disc pl-6 space-y-2">
-          <li><strong>Google AdSense:</strong> We display ads via Google AdSense. While Google may use cookies for ad personalization, they never have access to the documents you are processing locally in your browser.</li>
+          <li><strong>Advertisements:</strong> FileMagic may display non-intrusive advertisements or sponsorships to support hosting and ongoing development. Third-party providers may use cookies, but they do not have access to the documents you are processing locally in your browser.</li>
         </ul>
 
         <h2 className="text-2xl font-bold mt-10 mb-4">Contact Us</h2>

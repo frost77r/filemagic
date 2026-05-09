@@ -191,7 +191,7 @@ export default function FileUpload({ acceptedTypes, label, multiple = false, max
               <div className="flex flex-col items-center mt-4">
                 <Loader2 className="w-10 h-10 text-primary-600 animate-spin mb-4" />
                 <p className="text-primary-600 font-medium text-lg">Processing locally...</p>
-                <p className="text-gray-400 text-sm">Your files never leave your device</p>
+                <p className="text-gray-400 text-sm">Designed for local browser processing</p>
               </div>
             )}
           </div>

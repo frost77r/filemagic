@@ -34,7 +34,7 @@ export default function CsvToExcel() {
         </h1>
         <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg">
           Turn your raw CSV data into professional Excel spreadsheets (XLSX) in seconds. 
-          100% private processing right in your browser.
+          This tool is designed to process files locally in your browser when supported.
         </p>
       </div>
 
@@ -100,7 +100,7 @@ export default function CsvToExcel() {
             <div className="flex items-center gap-2 mb-2 font-bold text-green-600">
               <ShieldCheck className="w-5 h-5" /> <span>Privacy First Design</span>
             </div>
-            <p className="text-sm text-gray-600 dark:text-gray-400">Processing occurs entirely in your browser. No data is ever sent to our servers, keeping your sensitive info safe.</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">This tool is designed to process files locally in your browser when supported. For this tool, files are not intentionally uploaded to our server. However, users should avoid uploading highly sensitive, confidential, or legally restricted files.</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
             <div className="flex items-center gap-2 mb-2 font-bold text-green-600">
@@ -123,7 +123,7 @@ export default function CsvToExcel() {
 
         <h3 className="text-2xl font-bold mt-12 mb-4">Privacy Note</h3>
         <p>
-          Files are processed locally in your browser whenever possible and are not uploaded to our server for this tool. Your data privacy is our top priority. By performing the conversion on your own device, we eliminate the risk of data interception or server-side breaches. This tool is operated by <strong>frost</strong>.
+          This tool is designed to process files locally in your browser when supported. For this tool, files are not intentionally uploaded to our server. However, users should avoid uploading highly sensitive, confidential, or legally restricted files.
         </p>
 
         <h3 className="text-2xl font-bold mt-12 mb-6 flex items-center gap-2">
@@ -162,7 +162,7 @@ export default function CsvToExcel() {
         </div>
         
         <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800 text-sm text-gray-500 text-center">
-          &copy; {new Date().getFullYear()} FileMagic. Created by frost. All rights reserved.
+          &copy; {new Date().getFullYear()} FileMagic. All rights reserved.
         </div>
       </div>
     </div>

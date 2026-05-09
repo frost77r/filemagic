@@ -115,9 +115,9 @@ export default function PdfRotate() {
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
             <div className="flex items-center gap-2 mb-2 font-bold text-green-600">
-              <ShieldCheck className="w-5 h-5" /> <span>Total Privacy</span>
+              <ShieldCheck className="w-5 h-5" /> <span>Local Processing</span>
             </div>
-            <p className="text-sm text-gray-600 dark:text-gray-400">Your documents never leave your computer. We believe in the power of client-side processing for ultimate data security.</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">This tool is designed to process files locally in your browser when supported, avoiding unnecessary server uploads.</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
             <div className="flex items-center gap-2 mb-2 font-bold text-green-600">
@@ -129,7 +129,7 @@ export default function PdfRotate() {
 
         <h3 className="text-2xl font-bold mt-12 mb-4">Privacy and Security Note</h3>
         <p>
-          Files are processed locally in your browser whenever possible and are not uploaded to our server for this tool. This is a core feature of FileMagic. Most online converters upload your file to their cloud, process it, and then let you download it. We do it differently. By performing the rotation logic directly in your browser using JavaScript, we ensure your data stays where it belongs—with you. No one at FileMagic or any third party can see your documents.
+          This tool is designed to process files locally in your browser when supported. For this tool, files are not intentionally uploaded to our server. However, users should avoid uploading highly sensitive, confidential, or legally restricted files.
         </p>
 
         <h3 className="text-2xl font-bold mt-12 mb-4">Common Scenarios for Rotating PDFs</h3>

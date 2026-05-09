@@ -4,7 +4,11 @@
       "Bash(npm run *)",
       "PowerShell(Remove-Item -Path \".next\" -Recurse -Force -ErrorAction SilentlyContinue; if \\(-not \\(Test-Path \".next\"\\)\\) { Write-Output \"Removed successfully\" } else { Get-ChildItem \".next\" -Recurse | Where-Object { -not $_.PSIsContainer } | ForEach-Object { try { Remove-Item $_.FullName -Force -ErrorAction Stop } catch { Write-Output \"Locked: $\\($_.FullName\\)\" } } })",
       "Bash(taskkill /f /im node.exe)",
-      "PowerShell(Stop-Process -Name \"node\" -Force -ErrorAction SilentlyContinue; Start-Sleep -Seconds 2; Remove-Item \".next\" -Recurse -Force -ErrorAction SilentlyContinue; if \\(Test-Path \".next\"\\) { Write-Output \"Still exists - trying direct file remove...\"; Get-ChildItem \".next\" -Recurse -File | ForEach-Object { try { Remove-Item $_.FullName -Force -ErrorAction Stop } catch { Write-Output \"Can't remove: $\\($_.Name\\)\" } } } else { Write-Output \"Removed\" })"
+      "PowerShell(Stop-Process -Name \"node\" -Force -ErrorAction SilentlyContinue; Start-Sleep -Seconds 2; Remove-Item \".next\" -Recurse -Force -ErrorAction SilentlyContinue; if \\(Test-Path \".next\"\\) { Write-Output \"Still exists - trying direct file remove...\"; Get-ChildItem \".next\" -Recurse -File | ForEach-Object { try { Remove-Item $_.FullName -Force -ErrorAction Stop } catch { Write-Output \"Can't remove: $\\($_.Name\\)\" } } } else { Write-Output \"Removed\" })",
+      "Bash(mkdir -p src/lib/i18n)"
+    ],
+    "additionalDirectories": [
+      "F:\\webapp\\filemagic\\src\\lib"
     ]
   }
 }

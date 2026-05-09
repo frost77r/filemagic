@@ -213,8 +213,9 @@ export default function ImageResizer() {
           <Info className="w-7 h-7 text-purple-600" />
           Privacy and Security
         </h3>
+        <h3 className="text-2xl font-bold mt-12 mb-4">Privacy Note</h3>
         <p>
-          <strong>Privacy note:</strong> Files are processed locally in your browser whenever possible and are not uploaded to our server for this tool. By performing all operations on your own machine, we eliminate the risk of data breaches or unauthorized access to your images. This "Zero-Server" approach is the gold standard for modern web privacy. This tool is operated by <strong>frost</strong>.
+          This tool is designed to process files locally in your browser when supported. For this tool, files are not intentionally uploaded to our server. However, users should avoid uploading highly sensitive, confidential, or legally restricted files.
         </p>
 
         <h3 className="text-2xl font-bold mt-12 mb-6 flex items-center gap-2">
@@ -253,9 +254,10 @@ export default function ImageResizer() {
         </div>
         
         <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800 text-sm text-gray-500 text-center">
-          &copy; {new Date().getFullYear()} FileMagic. Created by frost. All rights reserved.
+          &copy; {new Date().getFullYear()} FileMagic. All rights reserved.
         </div>
       </div>
     </div>
   );
 }
+
