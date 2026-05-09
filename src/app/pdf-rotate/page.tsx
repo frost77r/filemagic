@@ -21,7 +21,7 @@ export default function PdfRotate() {
     });
     
     const pdfBytes = await pdfDoc.save();
-    const blob = new Blob([pdfBytes], { type: "application/pdf" });
+    const blob = new Blob([new Uint8Array(pdfBytes)], { type: "application/pdf" });
     return { blob, fileName: `rotated_${file.name}` };
   };
 

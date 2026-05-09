@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from "react";
 import FileUpload from "@/components/FileUpload";
-import { FileText, Type, ShieldCheck, Zap, HelpCircle, FileStack, Download, Globe, Info, Hash, Clock, AlignLeft, BarChart3, Trash2 } from "lucide-react";
+import { FileText, Type, ShieldCheck, Zap, HelpCircle, FileStack, Download, Globe, Info, Hash, Clock, AlignLeft, BarChart3, Trash2, FileJson } from "lucide-react";
 import Link from "next/link";
 
 export default function WordCounter() {

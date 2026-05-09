@@ -17,7 +17,7 @@ export default function PdfMerge() {
     }
     
     const pdfBytes = await mergedPdf.save();
-    const blob = new Blob([pdfBytes], { type: "application/pdf" });
+    const blob = new Blob([new Uint8Array(pdfBytes)], { type: "application/pdf" });
     return { blob, fileName: "merged.pdf" };
   };
 
@@ -101,7 +101,7 @@ export default function PdfMerge() {
 
         <h3 className="text-2xl font-bold mt-12 mb-4">Privacy and Security Note</h3>
         <p>
-          Files are processed locally in your browser whenever possible and are not uploaded to our server for this tool. We do not keep copies of your documents. We do not share your data with any third parties. For more information, please visit our <Link href="/file-security" className="text-orange-600 hover:underline">File Security</Link> page.
+          Files are processed locally in your browser whenever possible and are not uploaded to our server for this tool. We do not keep copies of your documents. We do not share your data with any third parties. For more information, please visit our <Link href="/file-security" className="text-orange-600 hover:underline">File Security</Link> page. This tool is operated by <strong>frost</strong>.
         </p>
 
         <h3 className="text-2xl font-bold mt-12 mb-4">Common Use Cases</h3>
@@ -149,6 +149,10 @@ export default function PdfMerge() {
             <Scissors className="w-6 h-6 text-red-500" />
             <span className="font-medium">Split PDF</span>
           </Link>
+        </div>
+
+        <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800 text-sm text-gray-500 text-center">
+          &copy; {new Date().getFullYear()} FileMagic. Created by frost. All rights reserved.
         </div>
       </div>
     </div>

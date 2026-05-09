@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://filemagic.eu.cc"),
   title: "FileMagic | Fast & Secure File Converter",
   description: "Convert PDF, Word, Excel and Images online for free. Professional tools for merging, splitting, and converting documents with high privacy.",
-  keywords: ["PDF converter", "Word to PDF", "Merge PDF", "Split PDF", "JPG to PDF", "Online PDF tools", "Free file converter"],
+  keywords: ["PDF converter", "DOCX to HTML", "Merge PDF", "Split PDF", "JPG to PDF", "Image Compressor", "Excel to CSV", "Online PDF tools", "Free file converter"],
   authors: [{ name: "frost" }],
   robots: {
     index: true,

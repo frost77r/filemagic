@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import FileUpload from "@/components/FileUpload";
-import { Maximize, ShieldCheck, Zap, HelpCircle, FileStack, Scissors, Download, Scan, Layout as LayoutIcon, Info } from "lucide-react";
+import { Maximize, ShieldCheck, Zap, HelpCircle, FileStack, Scissors, Download, Scan, Layout as LayoutIcon, Info, Image as ImageIcon } from "lucide-react";
 import Link from "next/link";
 
 export default function ImageResizer() {

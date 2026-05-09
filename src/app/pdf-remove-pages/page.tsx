@@ -64,7 +64,7 @@ export default function PdfRemovePages() {
     copiedPages.forEach((page) => newPdf.addPage(page));
     
     const pdfBytes = await newPdf.save();
-    const blob = new Blob([pdfBytes], { type: "application/pdf" });
+    const blob = new Blob([new Uint8Array(pdfBytes)], { type: "application/pdf" });
     return { blob, fileName: `edited_${file.name}` };
   };
 
@@ -165,7 +165,7 @@ export default function PdfRemovePages() {
 
         <h3 className="text-2xl font-bold mt-12 mb-4">Privacy and Security Note</h3>
         <p>
-          At FileMagic, we prioritize your document security above all else. Files are processed locally in your browser whenever possible and are not uploaded to our server for this tool. This means that even the most confidential documents can be edited with total peace of mind. We do not store, copy, or analyze your files. For more information on our commitment to your data, please review our <Link href="/file-security" className="text-red-600 hover:underline">File Security</Link> section.
+          At FileMagic, we prioritize your document security above all else. Files are processed locally in your browser whenever possible and are not uploaded to our server for this tool. This means that even the most confidential documents can be edited with total peace of mind. We do not store, copy, or analyze your files. For more information on our commitment to your data, please review our <Link href="/file-security" className="text-red-600 hover:underline">File Security</Link> section. This tool is operated by <strong>frost</strong>.
         </p>
 
         <h3 className="text-2xl font-bold mt-12 mb-4">When Should You Remove PDF Pages?</h3>
@@ -221,6 +221,10 @@ export default function PdfRemovePages() {
             <RotateCw className="w-6 h-6 text-green-500" />
             <span className="font-medium">Rotate PDF</span>
           </Link>
+        </div>
+
+        <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800 text-sm text-gray-500 text-center">
+          &copy; {new Date().getFullYear()} FileMagic. Created by frost. All rights reserved.
         </div>
       </div>
     </div>
