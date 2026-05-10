@@ -124,6 +124,8 @@ export default function Home() {
           )}
 
           <div className="space-y-12">
+            <ResponsiveBanner />
+
             {filteredCategories.map((category) => (
               <div key={category.id} id={category.id} className="text-left scroll-mt-20">
                 <h2 className="text-xl font-bold mb-6 flex items-center gap-3 text-gray-900 dark:text-white">
