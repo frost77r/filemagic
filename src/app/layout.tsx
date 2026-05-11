@@ -3,6 +3,7 @@ import "@/app/globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { I18nProvider } from "@/lib/i18n/context";
+import { GoogleAnalytics } from "@next/third-parties/google";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://filemagic.eu.cc"),
@@ -23,6 +24,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
+  
 }: Readonly<{
   children: React.ReactNode;
 }>) {
@@ -34,6 +36,7 @@ export default function RootLayout({
           <main className="flex-grow">{children}</main>
           <Footer />
         </I18nProvider>
+        <GoogleAnalytics gaId="G-VQCKLC6S19" />
       </body>
     </html>
   );
