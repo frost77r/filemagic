@@ -26,6 +26,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/csv-to-excel',
     '/json-formatter',
     '/word-counter',
+    '/color-converter',
+    '/base64-converter',
+    '/url-encoder-decoder',
+    '/timestamp-converter',
+    '/uuid-generator',
+    '/text-case-converter',
   ];
 
   return routes.map((route) => ({

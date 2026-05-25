@@ -38,6 +38,12 @@ export default function Footer() {
               <li><Link href="/docx-to-html" className="hover:text-primary-600">{t("footer.docxToHtml")}</Link></li>
               <li><Link href="/json-formatter" className="hover:text-primary-600">{t("footer.jsonFormatter")}</Link></li>
               <li><Link href="/word-counter" className="hover:text-primary-600">{t("footer.wordCounter")}</Link></li>
+              <li><Link href="/color-converter" className="hover:text-primary-600">{t("footer.colorConverter")}</Link></li>
+              <li><Link href="/base64-converter" className="hover:text-primary-600">{t("footer.base64Converter")}</Link></li>
+              <li><Link href="/url-encoder-decoder" className="hover:text-primary-600">{t("footer.urlEncoderDecoder")}</Link></li>
+              <li><Link href="/timestamp-converter" className="hover:text-primary-600">{t("footer.timestampConverter")}</Link></li>
+              <li><Link href="/uuid-generator" className="hover:text-primary-600">{t("footer.uuidGenerator")}</Link></li>
+              <li><Link href="/text-case-converter" className="hover:text-primary-600">{t("footer.textCaseConverter")}</Link></li>
             </ul>
           </div>
 

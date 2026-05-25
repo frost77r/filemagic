@@ -5,7 +5,8 @@ import Link from "next/link";
 import {
   FileStack, Scissors, FileText, Image as ImageIcon, Lock, ShieldCheck, Zap,
   ArrowRight, CheckCircle2, HelpCircle, Table, FileSpreadsheet, FileJson,
-  Type, Maximize, Code, RotateCw, Trash2, Images, Search
+  Type, Maximize, Code, RotateCw, Trash2, Images, Search,
+  Palette, Binary, Globe, Clock, Fingerprint, CaseSensitive
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
 import { NativeAd } from "@/components/ads";
@@ -52,6 +53,12 @@ export default function Home() {
       tools: [
         { name: t("home.tools.jsonFormatter"), desc: t("home.tools.jsonFormatterDesc"), href: "/json-formatter", icon: <FileJson className="w-6 h-6 text-yellow-500" />, color: "bg-yellow-50", popular: true },
         { name: t("home.tools.wordCounter"), desc: t("home.tools.wordCounterDesc"), href: "/word-counter", icon: <Type className="w-6 h-6 text-blue-500" />, color: "bg-blue-50", popular: true },
+        { name: t("home.tools.colorConverter"), desc: t("home.tools.colorConverterDesc"), href: "/color-converter", icon: <Palette className="w-6 h-6 text-pink-500" />, color: "bg-pink-50", popular: true },
+        { name: t("home.tools.base64Converter"), desc: t("home.tools.base64ConverterDesc"), href: "/base64-converter", icon: <Binary className="w-6 h-6 text-emerald-500" />, color: "bg-emerald-50" },
+        { name: t("home.tools.urlEncoderDecoder"), desc: t("home.tools.urlEncoderDecoderDesc"), href: "/url-encoder-decoder", icon: <Globe className="w-6 h-6 text-indigo-500" />, color: "bg-indigo-50" },
+        { name: t("home.tools.timestampConverter"), desc: t("home.tools.timestampConverterDesc"), href: "/timestamp-converter", icon: <Clock className="w-6 h-6 text-amber-500" />, color: "bg-amber-50" },
+        { name: t("home.tools.uuidGenerator"), desc: t("home.tools.uuidGeneratorDesc"), href: "/uuid-generator", icon: <Fingerprint className="w-6 h-6 text-violet-500" />, color: "bg-violet-50", popular: true },
+        { name: t("home.tools.textCaseConverter"), desc: t("home.tools.textCaseConverterDesc"), href: "/text-case-converter", icon: <CaseSensitive className="w-6 h-6 text-cyan-500" />, color: "bg-cyan-50" },
       ]
     }
   ], [locale]); // eslint-disable-line react-hooks/exhaustive-deps
