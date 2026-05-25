@@ -132,7 +132,7 @@ export default function Home() {
           )}
 
           <div className="space-y-12">
-            <ResponsiveBanner />
+            {/* <ResponsiveBanner /> */}
 
             {filteredCategories.map((category) => (
               <div key={category.id} id={category.id} className="text-left scroll-mt-20">
