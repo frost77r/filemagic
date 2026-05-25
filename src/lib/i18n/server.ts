@@ -63,7 +63,7 @@ export function getStaticMetadata(
   const dict = en as Record<string, unknown>;
   const rawTitle = (getNestedValue(dict, titleKey) as string) || titleKey;
   const description = (getNestedValue(dict, descKey) as string) || descKey;
-  const title = `${rawTitle} | FileMagic`;
+  const title = `${rawTitle} - FileMagic`;
   const url = `https://filemagic.eu.cc${path}`;
   
   return {

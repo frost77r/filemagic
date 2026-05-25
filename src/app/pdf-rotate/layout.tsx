@@ -11,7 +11,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      <SchemaOrg 
+      <SchemaOrg
+        breadcrumbs={[
+          { name: "Home", url: "https://filemagic.eu.cc" },
+          { name: meta.title as string, url: meta.alternates?.canonical as string }
+        ]} 
         isApp={true} 
         toolName={meta.title as string} 
         toolDescription={meta.description as string} 

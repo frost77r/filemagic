@@ -7,8 +7,8 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://filemagic.eu.cc"),
-  title: "FileMagic | Free Browser-Based File Tools",
-  description: "Free browser-based tools for PDF, image, document, data, JSON, and text tasks. Process common files directly in your browser with no account required.",
+  title: "FileMagic - Free Online PDF, Image & File Tools",
+  description: "Free browser-based tools to merge PDFs, compress images, convert files, format JSON, count words, and more. No account required.",
   alternates: {
     canonical: "/",
   },
@@ -17,8 +17,8 @@ export const metadata: Metadata = {
     follow: true,
   },
   openGraph: {
-    title: "FileMagic | Free Browser-Based File Tools",
-    description: "Free browser-based tools for PDF, image, document, data, JSON, and text tasks. Process common files directly in your browser with no account required.",
+    title: "FileMagic - Free Online PDF, Image & File Tools",
+    description: "Free browser-based tools to merge PDFs, compress images, convert files, format JSON, count words, and more. No account required.",
     url: "https://filemagic.eu.cc",
     siteName: "FileMagic",
     type: "website",

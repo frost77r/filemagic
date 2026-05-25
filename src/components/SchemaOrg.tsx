@@ -11,6 +11,7 @@ interface SchemaOrgProps {
   url?: string;
   faqs?: FAQ[];
   isApp?: boolean;
+  breadcrumbs?: { name: string; url: string }[];
 }
 
 export default function SchemaOrg({
@@ -19,8 +20,22 @@ export default function SchemaOrg({
   url,
   faqs,
   isApp = false,
+  breadcrumbs,
 }: SchemaOrgProps) {
   const schemas = [];
+
+  if (breadcrumbs && breadcrumbs.length > 0) {
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: breadcrumbs.map((crumb, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: crumb.name,
+        item: crumb.url,
+      })),
+    });
+  }
 
   if (isApp && toolName) {
     schemas.push({

@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
-import {
+import { User, 
   FileStack, Scissors, FileText, Image as ImageIcon, Lock, ShieldCheck, Zap,
   ArrowRight, CheckCircle2, HelpCircle, Table, FileSpreadsheet, FileJson,
   Type, Maximize, Code, RotateCw, Trash2, Images, Search,
@@ -21,6 +21,7 @@ export default function Home() {
     {
       id: "pdf-tools",
       title: t("home.categories.pdfTools"),
+        desc: t("home.categories.pdfToolsDesc"),
       tools: [
         { name: t("home.tools.mergePdf"), desc: t("home.tools.mergePdfDesc"), href: "/pdf-merge", icon: <FileStack className="w-6 h-6 text-orange-500" />, color: "bg-orange-50", popular: true },
         { name: t("home.tools.splitPdf"), desc: t("home.tools.splitPdfDesc"), href: "/pdf-split", icon: <Scissors className="w-6 h-6 text-red-500" />, color: "bg-red-50" },
@@ -33,6 +34,7 @@ export default function Home() {
     {
       id: "image-tools",
       title: t("home.categories.imageTools"),
+        desc: t("home.categories.imageToolsDesc"),
       tools: [
         { name: t("home.tools.compressImage"), desc: t("home.tools.compressImageDesc"), href: "/image-compressor", icon: <Zap className="w-6 h-6 text-orange-500" />, color: "bg-orange-50", popular: true },
         { name: t("home.tools.resizeImage"), desc: t("home.tools.resizeImageDesc"), href: "/image-resizer", icon: <Maximize className="w-6 h-6 text-purple-500" />, color: "bg-purple-50" },
@@ -42,6 +44,7 @@ export default function Home() {
     {
       id: "data-tools",
       title: t("home.categories.dataTools"),
+        desc: t("home.categories.dataToolsDesc"),
       tools: [
         { name: t("home.tools.docxToHtml"), desc: t("home.tools.docxToHtmlDesc"), href: "/docx-to-html", icon: <Code className="w-6 h-6 text-red-500" />, color: "bg-red-50" },
         { name: t("home.tools.excelToCsv"), desc: t("home.tools.excelToCsvDesc"), href: "/excel-to-csv", icon: <Table className="w-6 h-6 text-green-600" />, color: "bg-green-50" },
@@ -51,6 +54,7 @@ export default function Home() {
     {
       id: "utility-tools",
       title: t("home.categories.utilityTools"),
+        desc: t("home.categories.utilityToolsDesc"),
       tools: [
         { name: t("home.tools.jsonFormatter"), desc: t("home.tools.jsonFormatterDesc"), href: "/json-formatter", icon: <FileJson className="w-6 h-6 text-yellow-500" />, color: "bg-yellow-50", popular: true },
         { name: t("home.tools.wordCounter"), desc: t("home.tools.wordCounterDesc"), href: "/word-counter", icon: <Type className="w-6 h-6 text-blue-500" />, color: "bg-blue-50", popular: true },
@@ -142,6 +146,7 @@ export default function Home() {
                   <span className="w-1.5 h-6 bg-primary-600 rounded-full"></span>
                   {category.title}
                 </h2>
+                <p className="text-gray-600 dark:text-gray-400 mb-6">{category.desc}</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                   {category.tools.map((tool) => (
                     <Link
@@ -203,7 +208,7 @@ export default function Home() {
           </div>
           <div className="flex flex-col items-center text-center p-6">
             <div className="w-12 h-12 bg-purple-50 dark:bg-purple-900/20 rounded-full flex items-center justify-center mb-4 text-purple-600">
-              <Lock className="w-6 h-6" />
+              <User className="w-6 h-6" />
             </div>
             <h3 className="text-lg font-bold mb-2">{t("home.trust.secureTitle")}</h3>
             <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
@@ -219,10 +224,10 @@ export default function Home() {
           <div className="prose dark:prose-invert max-w-none">
             <h2 className="text-2xl md:text-3xl font-bold mb-6 text-center">{t("home.whyLocalTitle")}</h2>
             <p className="text-gray-600 dark:text-gray-300">
-              {t("home.whyLocalP1")}
+              <span dangerouslySetInnerHTML={{ __html: t("home.whyLocalP1") }} />
             </p>
             <p className="text-gray-600 dark:text-gray-300">
-              {t("home.whyLocalP2")}
+              <span dangerouslySetInnerHTML={{ __html: t("home.whyLocalP2") }} />
             </p>
             <div className="mt-6 text-center">
               <Link href="/file-security" className="text-primary-600 font-medium hover:underline flex items-center justify-center gap-1">
