@@ -5,6 +5,7 @@ import { ImageIcon, CheckCircle2, ShieldCheck, Zap, HelpCircle, FileStack, Sciss
 import Link from "next/link";
 import { PDFDocument } from "pdf-lib";
 import { useI18n } from "@/lib/i18n/context";
+import RelatedTools from "@/components/RelatedTools";
 
 export default function ImagesToPdf() {
   const { t } = useI18n();
@@ -182,28 +183,7 @@ export default function ImagesToPdf() {
         </div>
 
         <h3 className="text-2xl font-bold mt-16 mb-6">{t("tools.imagesToPdf.exploreMore")}</h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 not-prose">
-          <Link href="/pdf-merge" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-blue-400 transition-colors">
-            <FileStack className="w-6 h-6 text-orange-500" />
-            <span className="font-medium">{t("footer.mergePdf")}</span>
-          </Link>
-          <Link href="/pdf-split" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-blue-400 transition-colors">
-            <Scissors className="w-6 h-6 text-red-500" />
-            <span className="font-medium">{t("footer.splitPdf")}</span>
-          </Link>
-          <Link href="/jpg-to-pdf" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-blue-400 transition-colors">
-            <ImageIcon className="w-6 h-6 text-purple-500" />
-            <span className="font-medium">{t("footer.jpgToPdf")}</span>
-          </Link>
-          <Link href="/image-compressor" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-blue-400 transition-colors">
-            <Zap className="w-6 h-6 text-orange-500" />
-            <span className="font-medium">{t("footer.compressImage")}</span>
-          </Link>
-          <Link href="/image-resizer" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-blue-400 transition-colors">
-            <Maximize className="w-6 h-6 text-purple-500" />
-            <span className="font-medium">{t("footer.resizeImage")}</span>
-          </Link>
-        </div>
+        <RelatedTools currentPath="/images-to-pdf" />
       </div>
     </div>
   );

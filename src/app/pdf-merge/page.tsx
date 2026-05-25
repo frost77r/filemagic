@@ -1,6 +1,7 @@
 "use client";
 
 import { useI18n } from "@/lib/i18n/context";
+import RelatedTools from "@/components/RelatedTools";
 import FileUpload from "@/components/FileUpload";
 import { FileStack, CheckCircle2, ShieldCheck, Zap, HelpCircle, ImageIcon, Scissors, Trash2, RotateCw, Images } from "lucide-react";
 import Link from "next/link";
@@ -141,29 +142,7 @@ export default function PdfMerge() {
           </div>
         </div>
 
-        <h3 className="text-2xl font-bold mt-16 mb-6">{t("tools.pdfMerge.exploreMore")}</h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 not-prose">
-          <Link href="/jpg-to-pdf" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-orange-400 transition-colors">
-            <ImageIcon className="w-6 h-6 text-purple-500" />
-            <span className="font-medium">{t("footer.jpgToPdf")}</span>
-          </Link>
-          <Link href="/pdf-split" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-orange-400 transition-colors">
-            <Scissors className="w-6 h-6 text-red-500" />
-            <span className="font-medium">{t("footer.splitPdf")}</span>
-          </Link>
-          <Link href="/pdf-remove-pages" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-orange-400 transition-colors">
-            <Trash2 className="w-6 h-6 text-red-600" />
-            <span className="font-medium">{t("footer.removePages")}</span>
-          </Link>
-          <Link href="/pdf-rotate" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-orange-400 transition-colors">
-            <RotateCw className="w-6 h-6 text-green-600" />
-            <span className="font-medium">{t("footer.rotatePdf")}</span>
-          </Link>
-          <Link href="/images-to-pdf" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-orange-400 transition-colors">
-            <Images className="w-6 h-6 text-indigo-500" />
-            <span className="font-medium">{t("footer.imagesToPdf")}</span>
-          </Link>
-        </div>
+        <RelatedTools currentPath="/pdf-merge" />
 
         <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800 text-sm text-gray-500 text-center">
           &copy; {new Date().getFullYear()} FileMagic. All rights reserved.

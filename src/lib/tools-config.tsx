@@ -1,0 +1,62 @@
+import { useMemo } from "react";
+import {
+  FileStack, Scissors, Image as ImageIcon, Zap, Maximize, Code, Table,
+  FileSpreadsheet, FileJson, Type, Palette, Binary, Globe, Clock,
+  Fingerprint, CaseSensitive, RotateCw, Trash2, Images
+} from "lucide-react";
+import { useI18n } from "@/lib/i18n/context";
+
+export function useToolsConfig() {
+  const { t, locale } = useI18n();
+
+  return useMemo(() => [
+    {
+      id: "pdf-tools",
+      title: t("home.categories.pdfTools"),
+      desc: t("home.categories.pdfToolsDesc"),
+      tools: [
+        { name: t("home.tools.mergePdf"), desc: t("home.tools.mergePdfDesc"), href: "/pdf-merge", icon: <FileStack className="w-6 h-6 text-orange-500" />, color: "bg-orange-50", popular: true },
+        { name: t("home.tools.splitPdf"), desc: t("home.tools.splitPdfDesc"), href: "/pdf-split", icon: <Scissors className="w-6 h-6 text-red-500" />, color: "bg-red-50" },
+        { name: t("home.tools.removePages"), desc: t("home.tools.removePagesDesc"), href: "/pdf-remove-pages", icon: <Trash2 className="w-6 h-6 text-red-600" />, color: "bg-red-50", popular: true },
+        { name: t("home.tools.rotatePdf"), desc: t("home.tools.rotatePdfDesc"), href: "/pdf-rotate", icon: <RotateCw className="w-6 h-6 text-green-600" />, color: "bg-green-50" },
+        { name: t("home.tools.jpgToPdf"), desc: t("home.tools.jpgToPdfDesc"), href: "/jpg-to-pdf", icon: <ImageIcon className="w-6 h-6 text-purple-500" />, color: "bg-purple-50" },
+        { name: t("home.tools.imagesToPdf"), desc: t("home.tools.imagesToPdfDesc"), href: "/images-to-pdf", icon: <Images className="w-6 h-6 text-indigo-500" />, color: "bg-indigo-50", popular: true },
+      ]
+    },
+    {
+      id: "image-tools",
+      title: t("home.categories.imageTools"),
+      desc: t("home.categories.imageToolsDesc"),
+      tools: [
+        { name: t("home.tools.compressImage"), desc: t("home.tools.compressImageDesc"), href: "/image-compressor", icon: <Zap className="w-6 h-6 text-orange-500" />, color: "bg-orange-50", popular: true },
+        { name: t("home.tools.resizeImage"), desc: t("home.tools.resizeImageDesc"), href: "/image-resizer", icon: <Maximize className="w-6 h-6 text-purple-500" />, color: "bg-purple-50" },
+        { name: t("home.tools.imageBackgroundColor"), desc: t("home.tools.imageBackgroundColorDesc"), href: "/image-background-color", icon: <ImageIcon className="w-6 h-6 text-blue-500" />, color: "bg-blue-50" },
+      ]
+    },
+    {
+      id: "data-tools",
+      title: t("home.categories.dataTools"),
+      desc: t("home.categories.dataToolsDesc"),
+      tools: [
+        { name: t("home.tools.docxToHtml"), desc: t("home.tools.docxToHtmlDesc"), href: "/docx-to-html", icon: <Code className="w-6 h-6 text-red-500" />, color: "bg-red-50" },
+        { name: t("home.tools.excelToCsv"), desc: t("home.tools.excelToCsvDesc"), href: "/excel-to-csv", icon: <Table className="w-6 h-6 text-green-600" />, color: "bg-green-50" },
+        { name: t("home.tools.csvToExcel"), desc: t("home.tools.csvToExcelDesc"), href: "/csv-to-excel", icon: <FileSpreadsheet className="w-6 h-6 text-green-500" />, color: "bg-green-50" },
+      ]
+    },
+    {
+      id: "utility-tools",
+      title: t("home.categories.utilityTools"),
+      desc: t("home.categories.utilityToolsDesc"),
+      tools: [
+        { name: t("home.tools.jsonFormatter"), desc: t("home.tools.jsonFormatterDesc"), href: "/json-formatter", icon: <FileJson className="w-6 h-6 text-yellow-500" />, color: "bg-yellow-50", popular: true },
+        { name: t("home.tools.wordCounter"), desc: t("home.tools.wordCounterDesc"), href: "/word-counter", icon: <Type className="w-6 h-6 text-blue-500" />, color: "bg-blue-50", popular: true },
+        { name: t("home.tools.colorConverter"), desc: t("home.tools.colorConverterDesc"), href: "/color-converter", icon: <Palette className="w-6 h-6 text-pink-500" />, color: "bg-pink-50", popular: true },
+        { name: t("home.tools.base64Converter"), desc: t("home.tools.base64ConverterDesc"), href: "/base64-converter", icon: <Binary className="w-6 h-6 text-emerald-500" />, color: "bg-emerald-50" },
+        { name: t("home.tools.urlEncoderDecoder"), desc: t("home.tools.urlEncoderDecoderDesc"), href: "/url-encoder-decoder", icon: <Globe className="w-6 h-6 text-indigo-500" />, color: "bg-indigo-50" },
+        { name: t("home.tools.timestampConverter"), desc: t("home.tools.timestampConverterDesc"), href: "/timestamp-converter", icon: <Clock className="w-6 h-6 text-amber-500" />, color: "bg-amber-50" },
+        { name: t("home.tools.uuidGenerator"), desc: t("home.tools.uuidGeneratorDesc"), href: "/uuid-generator", icon: <Fingerprint className="w-6 h-6 text-violet-500" />, color: "bg-violet-50", popular: true },
+        { name: t("home.tools.textCaseConverter"), desc: t("home.tools.textCaseConverterDesc"), href: "/text-case-converter", icon: <CaseSensitive className="w-6 h-6 text-cyan-500" />, color: "bg-cyan-50" },
+      ]
+    }
+  ], [locale, t]);
+}

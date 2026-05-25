@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { useI18n } from "@/lib/i18n/context";
+import RelatedTools from "@/components/RelatedTools";
 import FileUpload from "@/components/FileUpload";
 import { FileText, Type, ShieldCheck, Zap, HelpCircle, FileStack, Download, Globe, Info, Hash, Clock, AlignLeft, BarChart3, Trash2, FileJson, CaseSensitive, Palette, Binary } from "lucide-react";
 import Link from "next/link";
@@ -240,30 +241,8 @@ export default function WordCounter() {
           </div>
         </div>
 
-        <h3 className="text-2xl font-bold mt-16 mb-6">{t("tools.wordCounter.exploreMore")}</h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 not-prose">
-          <Link href="/json-formatter" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-blue-400 transition-colors">
-            <FileJson className="w-6 h-6 text-yellow-500" />
-            <span className="font-medium">{t("footer.jsonFormatter")}</span>
-          </Link>
-          <Link href="/docx-to-html" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-blue-400 transition-colors">
-            <FileText className="w-6 h-6 text-red-500" />
-            <span className="font-medium">{t("footer.docxToHtml")}</span>
-          </Link>
-          <Link href="/text-case-converter" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-blue-400 transition-colors">
-            <CaseSensitive className="w-6 h-6 text-cyan-500" />
-            <span className="font-medium">{t("footer.textCaseConverter")}</span>
-          </Link>
-          <Link href="/color-converter" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-blue-400 transition-colors">
-            <Palette className="w-6 h-6 text-pink-500" />
-            <span className="font-medium">{t("footer.colorConverter")}</span>
-          </Link>
-          <Link href="/base64-converter" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-blue-400 transition-colors">
-            <Binary className="w-6 h-6 text-emerald-500" />
-            <span className="font-medium">{t("footer.base64Converter")}</span>
-          </Link>
-        </div>
-        
+        <RelatedTools currentPath="/word-counter" />
+
         <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800 text-sm text-gray-500 text-center">
           &copy; {new Date().getFullYear()} FileMagic. All rights reserved.
         </div>
