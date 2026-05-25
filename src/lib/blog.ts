@@ -27,7 +27,7 @@ export const blogPosts: BlogPost[] = [
       <p><strong>Lossy compression</strong> removes data that the human eye can barely perceive. This allows for massive file size reductions. Formats like JPEG and WebP use lossy compression algorithms.</p>
       
       <h3>Browser-Based Compression</h3>
-      <p>Traditionally, compressing images meant uploading them to a server or downloading bulky software. Today, modern web APIs like the Canvas API and Web Workers allow browsers to compress images directly on your device. This is faster and far more secure, as your files never leave your computer.</p>
+      <p>Traditionally, compressing images meant uploading them to a server or downloading bulky software. Today, modern web APIs like the Canvas API and Web Workers allow browsers to compress images directly on your device. This is faster and far more secure, as your files are designed to stay on your computer for supported tasks.</p>
       
       <h3>Best Practices</h3>
       <ul>
@@ -57,7 +57,7 @@ export const blogPosts: BlogPost[] = [
       
       <h3>Benefits of Local Processing</h3>
       <ul>
-        <li><strong>Absolute Privacy:</strong> If a file is never uploaded, it cannot be leaked from a server.</li>
+        <li><strong>Absolute Privacy:</strong> If a file is do not store your files, it cannot be leaked from a server.</li>
         <li><strong>Speed:</strong> You skip the upload and download times. Processing speed is determined by your device's CPU.</li>
         <li><strong>Offline Capability:</strong> Once loaded, many of these tools can function even if you lose your internet connection.</li>
       </ul>

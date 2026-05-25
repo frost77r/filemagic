@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useI18n } from "@/lib/i18n/context";
+import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
 import FileUpload from "@/components/FileUpload";
 import { FileSpreadsheet, Table, ShieldCheck, Zap, HelpCircle, FileStack, FileJson, Download, Globe, Info, FileText, Binary } from "lucide-react";
@@ -38,6 +39,7 @@ export default function CsvToExcel() {
         <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg">
           {t("tools.csvToExcel.subtitle")}
         </p>
+        <PrivacyBadge localProcessing={true} />
       </div>
 
       <div className="mb-16">

@@ -21,7 +21,21 @@ export const metadata: Metadata = {
     description: "Free browser-based tools to merge PDFs, compress images, convert files, format JSON, count words, and more. No account required.",
     url: "https://filemagic.eu.cc",
     siteName: "FileMagic",
+    images: [
+      {
+        url: "https://filemagic.eu.cc/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "FileMagic - Free Online PDF, Image & File Tools",
+      },
+    ],
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "FileMagic - Free Online PDF, Image & File Tools",
+    description: "Free browser-based tools to merge PDFs, compress images, convert files, format JSON, count words, and more. No account required.",
+    images: ["https://filemagic.eu.cc/opengraph-image"],
   },
 };
 

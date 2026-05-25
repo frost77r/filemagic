@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useI18n } from "@/lib/i18n/context";
+import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
 import FileUpload from "@/components/FileUpload";
 import { FileJson, Code, ShieldCheck, Zap, HelpCircle, FileStack, Download, Globe, Info, Braces, Check, Copy, AlertCircle, Maximize2, Minimize2, Binary, Palette, FileSpreadsheet } from "lucide-react";
@@ -94,6 +95,7 @@ export default function JsonFormatter() {
         <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg">
           {t("tools.jsonFormatter.subtitle")}
         </p>
+        <PrivacyBadge localProcessing={true} />
       </div>
 
       <div className="grid lg:grid-cols-2 gap-8 mb-16">

@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { useI18n } from "@/lib/i18n/context";
+import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
 import FileUpload from "@/components/FileUpload";
 import { FileText, Type, ShieldCheck, Zap, HelpCircle, FileStack, Download, Globe, Info, Hash, Clock, AlignLeft, BarChart3, Trash2, FileJson, CaseSensitive, Palette, Binary } from "lucide-react";
@@ -55,6 +56,7 @@ export default function WordCounter() {
         <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg">
           {t("tools.wordCounter.subtitle")}
         </p>
+        <PrivacyBadge localProcessing={true} />
       </div>
 
       <div className="grid lg:grid-cols-3 gap-8 mb-16">

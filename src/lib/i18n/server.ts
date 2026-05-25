@@ -77,6 +77,14 @@ export function getStaticMetadata(
       description,
       url,
       siteName: "FileMagic",
+      images: [
+        {
+          url: "https://filemagic.eu.cc/opengraph-image",
+          width: 1200,
+          height: 630,
+          alt: "FileMagic - Free Browser-Based File Tools",
+        },
+      ],
       type: "website",
     },
     twitter: {

@@ -74,7 +74,7 @@ const en = {
     faq: [
       {
         q: "Are my files uploaded to a server?",
-        a: "Most FileMagic tools are designed to run locally in your browser. This means your files never leave your device. If a specific tool requires server-side processing, we will clearly state it on that tool's page.",
+        a: "Most FileMagic tools are designed to run locally in your browser. This means your files are designed to stay on your device for supported tasks. If a specific tool requires server-side processing, we will clearly state it on that tool's page.",
       },
       {
         q: "Is FileMagic free to use?",
@@ -156,7 +156,7 @@ const en = {
       whyTitle: "Why Use Our Free PDF Merger?",
       intro: {
         p1: "Combining multiple PDF documents shouldn't require expensive software or risky online uploads. Our free online PDF merger lets you join PDFs instantly.",
-        p2: "Designed with privacy in mind, our tool processes your files directly in your web browser. This means your sensitive documents never leave your device, ensuring complete confidentiality.",
+        p2: "Designed with privacy in mind, our tool processes your files directly in your web browser. This means your sensitive documents are designed to stay on your device for supported tasks, ensuring complete confidentiality.",
       },
       howTo: {
         title: "How to merge PDFs online",
@@ -166,7 +166,7 @@ const en = {
       },
       features: {
         title: "Key Features",
-        item1Title: "100% Free & No Sign-up",
+        item1Title: "Free & No Sign-up",
         item1Desc: "Merge as many PDFs as you need without creating an account, entering an email, or paying any fees.",
         item2Title: "Local Browser Processing",
         item2Desc: "Your files are merged securely on your own device. We don't upload or store your documents on our servers.",
@@ -182,7 +182,7 @@ const en = {
       faq: {
         title: "Frequently Asked Questions",
         q1: "Are my PDF files uploaded to your servers?",
-        a1: "No. Our Merge PDF tool utilizes modern WebAssembly to process and combine your files entirely within your local web browser. Your data remains completely private.",
+        a1: "No. Our Merge PDF tool utilizes modern WebAssembly to process and combine your files entirely within your local web browser. Your data remains privacy-focused.",
         q2: "Is this PDF merger really free to use?",
         a2: "Yes! FileMagic provides this tool completely free of charge. You don't need to sign up, provide a credit card, or deal with hidden paywalls.",
         q3: "Is there a limit to how many files I can merge?",
@@ -260,7 +260,7 @@ const en = {
       },
       features: {
         title: "Key Features",
-        item1Title: "100% Free to Use",
+        item1Title: "Free to Use",
         item1Desc: "Remove pages from your PDF documents without paying any subscription fees.",
         item2Title: "Privacy by Design",
         item2Desc: "We process everything locally so your sensitive PDFs remain on your device.",
@@ -280,7 +280,7 @@ const en = {
         q2: "Do I need to install any software?",
         a2: "No installation is required. Everything runs directly inside your modern web browser.",
         q3: "Can anyone else see the pages I removed?",
-        a3: "Absolutely not. Your files are processed locally on your device, meaning we have zero access to your documents or the removed pages.",
+        a3: "No.. Your files are processed locally on your device, meaning we have zero access to your documents or the removed pages.",
       },
       exploreMore: "Explore Related Tools"
     },    pdfRotate: {
@@ -400,7 +400,7 @@ const en = {
       whyTitle: "Why Convert Images to PDF?",
       intro: {
         p1: "Sharing multiple photos or scans can be messy. Converting your images into a single, organized PDF file ensures they are viewed in the correct order and format.",
-        p2: "Whether you are compiling receipts, sharing a portfolio, or sending scanned documents, our local browser-based tool makes it fast and completely private.",
+        p2: "Whether you are compiling receipts, sharing a portfolio, or sending scanned documents, our local browser-based tool makes it fast and privacy-focused.",
       },
       howTo: {
         title: "How to convert images to PDF online",
@@ -415,7 +415,7 @@ const en = {
         item2Title: "No Sign-Up Required",
         item2Desc: "Get started immediately. We don't ask for your email or require an account.",
         item3Title: "Total Privacy",
-        item3Desc: "Your photos and scanned images are processed locally. We never upload them to our servers.",
+        item3Desc: "Your photos and scanned images are processed locally. We do not store your files them to our servers.",
         item4Title: "Supports Multiple Formats",
         item4Desc: "Easily combine JPG, PNG, and WebP images into a single, cohesive PDF.",
       },
@@ -453,7 +453,7 @@ const en = {
         item1Title: "Smart Compression",
         item1Desc: "Achieve up to 80% reduction in file size with virtually no noticeable loss in visual quality.",
         item2Title: "Local Processing",
-        item2Desc: "Your photos never leave your device. Compression happens securely in your browser.",
+        item2Desc: "Your photos are designed to stay on your device for supported tasks. Compression happens securely in your browser.",
         item3Title: "No Registration",
         item3Desc: "Compress your images for free, without creating an account or dealing with paywalls.",
         item4Title: "Fast & Unlimited",
@@ -634,7 +634,7 @@ const en = {
       exploreMore: "Explore Related Tools"
     },    csvToExcel: {
       title: "Convert CSV to Excel Online for Free",
-      subtitle: "Convert CSV data to Excel spreadsheets instantly in your web browser. Free local conversion, completely private with no account required.",
+      subtitle: "Convert CSV data to Excel spreadsheets instantly in your web browser. Free local conversion, privacy-focused with no account required.",
       uploadLabel: "Select CSV file to convert",
       whyTitle: "Why Convert CSV to Excel?",
       intro: {
@@ -650,7 +650,7 @@ const en = {
       features: {
         title: "Key Features",
         item1Title: "100% Privacy",
-        item1Desc: "Your financial or personal CSV data is never uploaded. Conversion happens entirely on your device.",
+        item1Desc: "Your financial or personal CSV data is do not store your files. Conversion happens entirely on your device.",
         item2Title: "Fast & Free",
         item2Desc: "Convert files instantly without any paywalls, subscriptions, or wait times.",
         item3Title: "Accurate Formatting",
@@ -731,7 +731,7 @@ const en = {
       whyTitle: "Why Use Our JSON Formatter?",
       intro: {
         p1: "Dealing with unformatted, minified JSON data is a nightmare for developers. Our free online JSON Formatter makes your data human-readable instantly.",
-        p2: "Unlike other tools that log your data on their servers, our formatter is strictly local. Your API responses and configuration files remain completely private.",
+        p2: "Unlike other tools that log your data on their servers, our formatter is strictly local. Your API responses and configuration files remain privacy-focused.",
       },
       howTo: {
         title: "How to format JSON online",
@@ -745,8 +745,8 @@ const en = {
         item1Desc: "Turn messy JSON strings into clean, readable, and properly indented code.",
         item2Title: "Syntax Validation",
         item2Desc: "Quickly spot syntax errors. The tool will alert you if your JSON is invalid.",
-        item3Title: "100% Private",
-        item3Desc: "Your JSON data is never transmitted over the internet. Formatting happens locally.",
+        item3Title: "Privacy Focused",
+        item3Desc: "Your JSON data is are not sent to our servers for local-only tools. Formatting happens locally.",
         item4Title: "No Account Required",
         item4Desc: "A completely free developer tool with no sign-up or usage limits.",
       },
@@ -757,7 +757,7 @@ const en = {
       faq: {
         title: "Frequently Asked Questions",
         q1: "Does this tool log my JSON data?",
-        a1: "Absolutely not. The JSON formatting and validation logic runs entirely via JavaScript in your web browser. No data is sent to our servers.",
+        a1: "No.. The JSON formatting and validation logic runs entirely via JavaScript in your web browser. No data is sent to our servers.",
         q2: "Can it handle large JSON files?",
         a2: "Yes, modern browsers can handle surprisingly large JSON objects. However, extremely massive files (e.g., hundreds of megabytes) might slow down the browser.",
         q3: "What indentation does it use?",
@@ -796,7 +796,7 @@ const en = {
         item2Title: "Comprehensive Stats",
         item2Desc: "Track words, characters (with and without spaces), sentences, and paragraphs all at once.",
         item3Title: "Total Privacy",
-        item3Desc: "Your text is never sent to our servers. All analysis happens safely in your web browser.",
+        item3Desc: "Your text is not sent to our servers for local-only tools. All analysis happens safely in your web browser.",
         item4Title: "Estimated Reading Time",
         item4Desc: "Get a quick estimate of how long it will take an average person to read your content.",
       },
@@ -807,7 +807,7 @@ const en = {
       faq: {
         title: "Frequently Asked Questions",
         q1: "Is my text saved or uploaded anywhere?",
-        a1: "Absolutely not. Our word counter relies entirely on client-side JavaScript. Your text is analyzed within your browser and never leaves your device.",
+        a1: "No.. Our word counter relies entirely on client-side JavaScript. Your text is analyzed within your browser and never leaves your device.",
         q2: "How is reading time calculated?",
         a2: "We estimate reading time based on an average reading speed of roughly 225 words per minute.",
         q3: "Does it count spaces as characters?",
@@ -900,7 +900,7 @@ const en = {
         q1: "Is Base64 a form of encryption?",
         a1: "No, Base64 is an encoding scheme, not an encryption method. It is used to safely transport data, but it does not hide or secure the data from being read. Do not use Base64 to secure sensitive passwords.",
         q2: "Is my data sent to your servers during conversion?",
-        a2: "No. The entire conversion process occurs locally on your device via JavaScript. Your text is never transmitted over the internet.",
+        a2: "No. The entire conversion process occurs locally on your device via JavaScript. Your text is are not sent to our servers for local-only tools.",
         q3: "Why am I getting an 'Invalid Input' error?",
         a3: "This error occurs when you try to decode a string that is not properly formatted Base64 data.",
       },
@@ -1038,8 +1038,8 @@ const en = {
         item2Desc: "Generate up to 100 unique identifiers at once to populate your databases or test environments.",
         item3Title: "Formatting Options",
         item3Desc: "Easily toggle uppercase letters or strip hyphens to match your exact data requirements.",
-        item4Title: "100% Private",
-        item4Desc: "Your UUIDs are generated locally in your browser using the Crypto API and are never stored on our servers.",
+        item4Title: "Privacy Focused",
+        item4Desc: "Your UUIDs are generated locally in your browser using the Crypto API and are not stored by FileMagic for local-only tools.",
       },
       privacy: {
         title: "Privacy First",
@@ -1184,7 +1184,7 @@ const en = {
       s7Title: "7. Personalized Ads and Choices",
       s7Desc: 'Users may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>.',
       s8Title: "8. Security",
-      s8Desc: "While we leverage local browser processing to maximize privacy, please be aware that no method of electronic interaction is 100% secure.",
+      s8Desc: "While we leverage local browser processing to maximize privacy, please be aware that no method of electronic interaction is secure by design.",
       s9Title: "9. Contact",
       s9Desc: "For questions about this policy, contact us at <strong>newfrost77r1@gmail.com</strong>.",
     },

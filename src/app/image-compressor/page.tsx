@@ -6,6 +6,7 @@ import { ImageIcon, ShieldCheck, Zap, HelpCircle, FileStack, Scissors, Download,
 import Link from "next/link";
 import imageCompression from "browser-image-compression";
 import { useI18n } from "@/lib/i18n/context";
+import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
 
 export default function ImageCompressor() {
@@ -61,6 +62,7 @@ export default function ImageCompressor() {
         <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg">
           {t("tools.compressImage.subtitle")}
         </p>
+        <PrivacyBadge localProcessing={true} />
       </div>
 
       <div className="mb-16">
