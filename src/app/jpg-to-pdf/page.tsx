@@ -1,7 +1,7 @@
 "use client";
 
 import FileUpload from "@/components/FileUpload";
-import { Image as ImageIcon, CheckCircle2, ShieldCheck, Zap, HelpCircle, FileStack, Scissors } from "lucide-react";
+import { Image as ImageIcon, CheckCircle2, ShieldCheck, Zap, HelpCircle, FileStack, Scissors, Trash2, RotateCw, Images } from "lucide-react";
 import Link from "next/link";
 import { PDFDocument } from "pdf-lib";
 import { useI18n } from "@/lib/i18n/context";
@@ -153,14 +153,26 @@ export default function JpgToPdf() {
         </div>
 
         <h3 className="text-2xl font-bold mt-16 mb-6">{t("tools.jpgToPdf.exploreMore")}</h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 not-prose max-w-2xl">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 not-prose">
           <Link href="/pdf-merge" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-purple-400 transition-colors">
             <FileStack className="w-6 h-6 text-orange-500" />
-            <span className="font-medium">{t("nav.mergePdf")}</span>
+            <span className="font-medium">{t("footer.mergePdf")}</span>
           </Link>
           <Link href="/pdf-split" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-purple-400 transition-colors">
             <Scissors className="w-6 h-6 text-red-500" />
-            <span className="font-medium">{t("nav.splitPdf")}</span>
+            <span className="font-medium">{t("footer.splitPdf")}</span>
+          </Link>
+          <Link href="/pdf-remove-pages" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-purple-400 transition-colors">
+            <Trash2 className="w-6 h-6 text-red-600" />
+            <span className="font-medium">{t("footer.removePages")}</span>
+          </Link>
+          <Link href="/pdf-rotate" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-purple-400 transition-colors">
+            <RotateCw className="w-6 h-6 text-green-600" />
+            <span className="font-medium">{t("footer.rotatePdf")}</span>
+          </Link>
+          <Link href="/images-to-pdf" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-purple-400 transition-colors">
+            <Images className="w-6 h-6 text-indigo-500" />
+            <span className="font-medium">{t("footer.imagesToPdf")}</span>
           </Link>
         </div>
 

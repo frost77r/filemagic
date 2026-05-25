@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useI18n } from "@/lib/i18n/context";
 import FileUpload from "@/components/FileUpload";
-import { FileText, ShieldCheck, Zap, HelpCircle, FileStack, Scissors, Download, Code, Globe, Info, AlertTriangle } from "lucide-react";
+import { FileText, ShieldCheck, Zap, HelpCircle, FileStack, Scissors, Download, Code, Globe, Info, AlertTriangle, FileSpreadsheet, Table, FileJson } from "lucide-react";
 import Link from "next/link";
 import mammoth from "mammoth";
 
@@ -168,7 +168,7 @@ export default function DocxToHtml() {
         </div>
 
         <h3 className="text-2xl font-bold mt-16 mb-6">{t("tools.docxToHtml.exploreMore")}</h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 not-prose max-w-2xl">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 not-prose">
           <Link href="/pdf-merge" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-red-400 transition-colors">
             <FileStack className="w-6 h-6 text-orange-500" />
             <span className="font-medium">{t("footer.mergePdf")}</span>
@@ -176,6 +176,18 @@ export default function DocxToHtml() {
           <Link href="/pdf-split" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-red-400 transition-colors">
             <Scissors className="w-6 h-6 text-red-500" />
             <span className="font-medium">{t("footer.splitPdf")}</span>
+          </Link>
+          <Link href="/csv-to-excel" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-red-400 transition-colors">
+            <FileSpreadsheet className="w-6 h-6 text-green-500" />
+            <span className="font-medium">{t("footer.csvToExcel")}</span>
+          </Link>
+          <Link href="/excel-to-csv" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-red-400 transition-colors">
+            <Table className="w-6 h-6 text-green-600" />
+            <span className="font-medium">{t("footer.excelToCsv")}</span>
+          </Link>
+          <Link href="/json-formatter" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-red-400 transition-colors">
+            <FileJson className="w-6 h-6 text-yellow-500" />
+            <span className="font-medium">{t("footer.jsonFormatter")}</span>
           </Link>
         </div>
         

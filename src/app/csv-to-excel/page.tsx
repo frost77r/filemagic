@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useI18n } from "@/lib/i18n/context";
 import FileUpload from "@/components/FileUpload";
-import { FileSpreadsheet, Table, ShieldCheck, Zap, HelpCircle, FileStack, FileJson, Download, Globe, Info, FileText } from "lucide-react";
+import { FileSpreadsheet, Table, ShieldCheck, Zap, HelpCircle, FileStack, FileJson, Download, Globe, Info, FileText, Binary } from "lucide-react";
 import Link from "next/link";
 import * as XLSX from "xlsx";
 
@@ -148,14 +148,26 @@ export default function CsvToExcel() {
         </div>
 
         <h3 className="text-2xl font-bold mt-16 mb-6">{t("tools.csvToExcel.exploreMore")}</h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 not-prose max-w-2xl">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 not-prose">
           <Link href="/excel-to-csv" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-green-400 transition-colors">
             <Table className="w-6 h-6 text-green-600" />
             <span className="font-medium">{t("footer.excelToCsv")}</span>
           </Link>
+          <Link href="/json-formatter" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-green-400 transition-colors">
+            <FileJson className="w-6 h-6 text-yellow-500" />
+            <span className="font-medium">{t("footer.jsonFormatter")}</span>
+          </Link>
+          <Link href="/docx-to-html" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-green-400 transition-colors">
+            <FileText className="w-6 h-6 text-red-500" />
+            <span className="font-medium">{t("footer.docxToHtml")}</span>
+          </Link>
           <Link href="/word-counter" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-green-400 transition-colors">
             <FileText className="w-6 h-6 text-blue-500" />
             <span className="font-medium">{t("footer.wordCounter")}</span>
+          </Link>
+          <Link href="/base64-converter" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-green-400 transition-colors">
+            <Binary className="w-6 h-6 text-emerald-500" />
+            <span className="font-medium">{t("footer.base64Converter")}</span>
           </Link>
         </div>
         

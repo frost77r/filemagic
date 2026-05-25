@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { useI18n } from "@/lib/i18n/context";
-import { Clock, Copy, Check, ShieldCheck, Zap, HelpCircle, ArrowRightLeft, RefreshCw } from "lucide-react";
+import { Clock, Copy, Check, ShieldCheck, Zap, HelpCircle, ArrowRightLeft, RefreshCw, Globe, Binary, Palette } from "lucide-react";
 import Link from "next/link";
 
 export default function TimestampConverter() {
@@ -186,7 +186,7 @@ export default function TimestampConverter() {
         </div>
 
         <h3>{t("tools.timestampConverter.exploreMore")}</h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 not-prose max-w-2xl">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 not-prose">
           <Link href="/uuid-generator" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-amber-400 transition-colors">
             <Zap className="w-6 h-6 text-violet-500" />
             <span className="font-medium">{t("footer.uuidGenerator")}</span>
@@ -194,6 +194,18 @@ export default function TimestampConverter() {
           <Link href="/json-formatter" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-amber-400 transition-colors">
             <Clock className="w-6 h-6 text-yellow-500" />
             <span className="font-medium">{t("footer.jsonFormatter")}</span>
+          </Link>
+          <Link href="/url-encoder-decoder" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-amber-400 transition-colors">
+            <Globe className="w-6 h-6 text-indigo-500" />
+            <span className="font-medium">{t("footer.urlEncoderDecoder")}</span>
+          </Link>
+          <Link href="/base64-converter" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-amber-400 transition-colors">
+            <Binary className="w-6 h-6 text-emerald-500" />
+            <span className="font-medium">{t("footer.base64Converter")}</span>
+          </Link>
+          <Link href="/color-converter" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-amber-400 transition-colors">
+            <Palette className="w-6 h-6 text-pink-500" />
+            <span className="font-medium">{t("footer.colorConverter")}</span>
           </Link>
         </div>
 

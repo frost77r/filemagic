@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { useI18n } from "@/lib/i18n/context";
-import { CaseSensitive, Copy, Check, ShieldCheck, Zap, HelpCircle, Type, FileText } from "lucide-react";
+import { CaseSensitive, Copy, Check, ShieldCheck, Zap, HelpCircle, Type, FileText, Globe, Palette, FileJson } from "lucide-react";
 import Link from "next/link";
 
 function toTitleCase(str: string): string {
@@ -168,7 +168,7 @@ export default function TextCaseConverter() {
         </div>
 
         <h3>{t("tools.textCaseConverter.exploreMore")}</h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 not-prose max-w-2xl">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 not-prose">
           <Link href="/word-counter" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-cyan-400 transition-colors">
             <Type className="w-6 h-6 text-blue-500" />
             <span className="font-medium">{t("footer.wordCounter")}</span>
@@ -176,6 +176,18 @@ export default function TextCaseConverter() {
           <Link href="/base64-converter" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-cyan-400 transition-colors">
             <FileText className="w-6 h-6 text-emerald-500" />
             <span className="font-medium">{t("footer.base64Converter")}</span>
+          </Link>
+          <Link href="/url-encoder-decoder" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-cyan-400 transition-colors">
+            <Globe className="w-6 h-6 text-indigo-500" />
+            <span className="font-medium">{t("footer.urlEncoderDecoder")}</span>
+          </Link>
+          <Link href="/color-converter" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-cyan-400 transition-colors">
+            <Palette className="w-6 h-6 text-pink-500" />
+            <span className="font-medium">{t("footer.colorConverter")}</span>
+          </Link>
+          <Link href="/json-formatter" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-cyan-400 transition-colors">
+            <FileJson className="w-6 h-6 text-yellow-500" />
+            <span className="font-medium">{t("footer.jsonFormatter")}</span>
           </Link>
         </div>
 

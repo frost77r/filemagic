@@ -2,7 +2,7 @@
 
 import { useState, useCallback, useEffect } from "react";
 import { useI18n } from "@/lib/i18n/context";
-import { Palette, Copy, Check, ShieldCheck, Zap, HelpCircle, ArrowRightLeft, Pipette } from "lucide-react";
+import { Palette, Copy, Check, ShieldCheck, Zap, HelpCircle, ArrowRightLeft, Pipette, Binary, Globe, Type } from "lucide-react";
 import Link from "next/link";
 
 function hexToRgb(hex: string): { r: number; g: number; b: number } | null {
@@ -259,7 +259,7 @@ export default function ColorConverter() {
         </div>
 
         <h3>{t("tools.colorConverter.exploreMore")}</h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 not-prose max-w-2xl">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 not-prose">
           <Link href="/image-background-color" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-pink-400 transition-colors">
             <Palette className="w-6 h-6 text-blue-500" />
             <span className="font-medium">{t("footer.imageBackgroundColor")}</span>
@@ -267,6 +267,18 @@ export default function ColorConverter() {
           <Link href="/json-formatter" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-pink-400 transition-colors">
             <ArrowRightLeft className="w-6 h-6 text-yellow-500" />
             <span className="font-medium">{t("footer.jsonFormatter")}</span>
+          </Link>
+          <Link href="/base64-converter" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-pink-400 transition-colors">
+            <Binary className="w-6 h-6 text-emerald-500" />
+            <span className="font-medium">{t("footer.base64Converter")}</span>
+          </Link>
+          <Link href="/url-encoder-decoder" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-pink-400 transition-colors">
+            <Globe className="w-6 h-6 text-indigo-500" />
+            <span className="font-medium">{t("footer.urlEncoderDecoder")}</span>
+          </Link>
+          <Link href="/word-counter" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-pink-400 transition-colors">
+            <Type className="w-6 h-6 text-blue-500" />
+            <span className="font-medium">{t("footer.wordCounter")}</span>
           </Link>
         </div>
 

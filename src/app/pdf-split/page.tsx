@@ -2,7 +2,7 @@
 
 import { useI18n } from "@/lib/i18n/context";
 import FileUpload from "@/components/FileUpload";
-import { Scissors, CheckCircle2, ShieldCheck, Zap, HelpCircle, ImageIcon, FileStack } from "lucide-react";
+import { Scissors, CheckCircle2, ShieldCheck, Zap, HelpCircle, ImageIcon, FileStack, Trash2, RotateCw, Images } from "lucide-react";
 import Link from "next/link";
 import { PDFDocument } from "pdf-lib";
 import { useState } from "react";
@@ -277,14 +277,26 @@ export default function PdfSplit() {
         </div>
 
         <h3 className="text-2xl font-bold mt-16 mb-6">{t("tools.pdfSplit.exploreMore")}</h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 not-prose max-w-2xl">
-          <Link href="/jpg-to-pdf" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-red-400 transition-colors">
-            <ImageIcon className="w-6 h-6 text-purple-500" />
-            <span className="font-medium">{t("tools.pdfSplit.exploreJpgToPdf")}</span>
-          </Link>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 not-prose">
           <Link href="/pdf-merge" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-red-400 transition-colors">
             <FileStack className="w-6 h-6 text-orange-500" />
-            <span className="font-medium">{t("tools.pdfSplit.explorePdfMerge")}</span>
+            <span className="font-medium">{t("footer.mergePdf")}</span>
+          </Link>
+          <Link href="/jpg-to-pdf" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-red-400 transition-colors">
+            <ImageIcon className="w-6 h-6 text-purple-500" />
+            <span className="font-medium">{t("footer.jpgToPdf")}</span>
+          </Link>
+          <Link href="/pdf-remove-pages" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-red-400 transition-colors">
+            <Trash2 className="w-6 h-6 text-red-600" />
+            <span className="font-medium">{t("footer.removePages")}</span>
+          </Link>
+          <Link href="/pdf-rotate" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-red-400 transition-colors">
+            <RotateCw className="w-6 h-6 text-green-600" />
+            <span className="font-medium">{t("footer.rotatePdf")}</span>
+          </Link>
+          <Link href="/images-to-pdf" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-red-400 transition-colors">
+            <Images className="w-6 h-6 text-indigo-500" />
+            <span className="font-medium">{t("footer.imagesToPdf")}</span>
           </Link>
         </div>
 

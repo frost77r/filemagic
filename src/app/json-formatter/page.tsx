@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useI18n } from "@/lib/i18n/context";
 import FileUpload from "@/components/FileUpload";
-import { FileJson, Code, ShieldCheck, Zap, HelpCircle, FileStack, Download, Globe, Info, Braces, Check, Copy, AlertCircle, Maximize2, Minimize2 } from "lucide-react";
+import { FileJson, Code, ShieldCheck, Zap, HelpCircle, FileStack, Download, Globe, Info, Braces, Check, Copy, AlertCircle, Maximize2, Minimize2, Binary, Palette, FileSpreadsheet } from "lucide-react";
 import Link from "next/link";
 
 export default function JsonFormatter() {
@@ -280,7 +280,7 @@ export default function JsonFormatter() {
         </div>
 
         <h3 className="text-2xl font-bold mt-16 mb-6">{t("tools.jsonFormatter.exploreMore")}</h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 not-prose max-w-2xl">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 not-prose">
           <Link href="/word-counter" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-yellow-400 transition-colors">
             <FileStack className="w-6 h-6 text-blue-500" />
             <span className="font-medium">{t("footer.wordCounter")}</span>
@@ -288,6 +288,18 @@ export default function JsonFormatter() {
           <Link href="/excel-to-csv" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-yellow-400 transition-colors">
             <Globe className="w-6 h-6 text-green-500" />
             <span className="font-medium">{t("footer.excelToCsv")}</span>
+          </Link>
+          <Link href="/base64-converter" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-yellow-400 transition-colors">
+            <Binary className="w-6 h-6 text-emerald-500" />
+            <span className="font-medium">{t("footer.base64Converter")}</span>
+          </Link>
+          <Link href="/color-converter" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-yellow-400 transition-colors">
+            <Palette className="w-6 h-6 text-pink-500" />
+            <span className="font-medium">{t("footer.colorConverter")}</span>
+          </Link>
+          <Link href="/csv-to-excel" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-yellow-400 transition-colors">
+            <FileSpreadsheet className="w-6 h-6 text-green-500" />
+            <span className="font-medium">{t("footer.csvToExcel")}</span>
           </Link>
         </div>
         

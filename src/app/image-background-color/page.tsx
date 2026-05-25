@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import { useI18n } from "@/lib/i18n/context";
 import FileUpload from "@/components/FileUpload";
-import { CheckCircle2, ShieldCheck, Zap, HelpCircle, ImageIcon, Maximize, FileStack } from "lucide-react";
+import { CheckCircle2, ShieldCheck, Zap, HelpCircle, ImageIcon, Maximize, FileStack, Images } from "lucide-react";
 import Link from "next/link";
 
 type ProcessingMode = "transparent" | "replace";
@@ -397,15 +397,23 @@ export default function ImageBackgroundColor() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 not-prose">
           <Link href="/image-compressor" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-blue-400 transition-colors">
             <Zap className="w-6 h-6 text-orange-500" />
-            <span className="font-medium">{t("tools.imageBackgroundColor.exploreCompress")}</span>
+            <span className="font-medium">{t("footer.compressImage")}</span>
           </Link>
           <Link href="/image-resizer" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-blue-400 transition-colors">
             <Maximize className="w-6 h-6 text-purple-500" />
-            <span className="font-medium">{t("tools.imageBackgroundColor.exploreResize")}</span>
+            <span className="font-medium">{t("footer.resizeImage")}</span>
           </Link>
           <Link href="/images-to-pdf" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-blue-400 transition-colors">
-            <FileStack className="w-6 h-6 text-indigo-500" />
-            <span className="font-medium">{t("tools.imageBackgroundColor.exploreImagesToPdf")}</span>
+            <Images className="w-6 h-6 text-indigo-500" />
+            <span className="font-medium">{t("footer.imagesToPdf")}</span>
+          </Link>
+          <Link href="/jpg-to-pdf" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-blue-400 transition-colors">
+            <ImageIcon className="w-6 h-6 text-purple-500" />
+            <span className="font-medium">{t("footer.jpgToPdf")}</span>
+          </Link>
+          <Link href="/pdf-merge" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-blue-400 transition-colors">
+            <FileStack className="w-6 h-6 text-orange-500" />
+            <span className="font-medium">{t("footer.mergePdf")}</span>
           </Link>
         </div>
 

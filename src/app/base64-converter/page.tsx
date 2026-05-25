@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useI18n } from "@/lib/i18n/context";
-import { Code, Copy, Check, ShieldCheck, Zap, HelpCircle, ArrowRightLeft, Binary } from "lucide-react";
+import { Code, Copy, Check, ShieldCheck, Zap, HelpCircle, ArrowRightLeft, Binary, Palette, Fingerprint, CaseSensitive } from "lucide-react";
 import Link from "next/link";
 
 export default function Base64Converter() {
@@ -176,7 +176,7 @@ export default function Base64Converter() {
         </div>
 
         <h3>{t("tools.base64Converter.exploreMore")}</h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 not-prose max-w-2xl">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 not-prose">
           <Link href="/url-encoder-decoder" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-emerald-400 transition-colors">
             <Code className="w-6 h-6 text-indigo-500" />
             <span className="font-medium">{t("footer.urlEncoderDecoder")}</span>
@@ -184,6 +184,18 @@ export default function Base64Converter() {
           <Link href="/json-formatter" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-emerald-400 transition-colors">
             <Binary className="w-6 h-6 text-yellow-500" />
             <span className="font-medium">{t("footer.jsonFormatter")}</span>
+          </Link>
+          <Link href="/color-converter" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-emerald-400 transition-colors">
+            <Palette className="w-6 h-6 text-pink-500" />
+            <span className="font-medium">{t("footer.colorConverter")}</span>
+          </Link>
+          <Link href="/uuid-generator" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-emerald-400 transition-colors">
+            <Fingerprint className="w-6 h-6 text-violet-500" />
+            <span className="font-medium">{t("footer.uuidGenerator")}</span>
+          </Link>
+          <Link href="/text-case-converter" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-emerald-400 transition-colors">
+            <CaseSensitive className="w-6 h-6 text-cyan-500" />
+            <span className="font-medium">{t("footer.textCaseConverter")}</span>
           </Link>
         </div>
 
