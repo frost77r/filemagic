@@ -26,6 +26,7 @@ export default function Footer() {
               <li><Link href="/pdf-rotate" className="hover:text-primary-600">{t("footer.rotatePdf")}</Link></li>
               <li><Link href="/image-compressor" className="hover:text-primary-600">{t("footer.compressImage")}</Link></li>
               <li><Link href="/image-resizer" className="hover:text-primary-600">{t("footer.resizeImage")}</Link></li>
+              <li><Link href="/image-background-color" className="hover:text-primary-600">{t("footer.imageBackgroundColor")}</Link></li>
             </ul>
           </div>
 

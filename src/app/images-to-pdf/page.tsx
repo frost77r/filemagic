@@ -8,19 +8,45 @@ import { useI18n } from "@/lib/i18n/context";
 
 export default function ImagesToPdf() {
   const { t } = useI18n();
+
   const handleProcess = async (files: File[]) => {
     const pdfDoc = await PDFDocument.create();
 
     for (const file of files) {
-      const arrayBuffer = await file.arrayBuffer();
-      let image;
       try {
+        let image;
+        
         if (file.type === "image/jpeg" || file.type === "image/jpg") {
+          const arrayBuffer = await file.arrayBuffer();
           image = await pdfDoc.embedJpg(arrayBuffer);
         } else if (file.type === "image/png") {
+          const arrayBuffer = await file.arrayBuffer();
+          image = await pdfDoc.embedPng(arrayBuffer);
+        } else if (file.type === "image/webp") {
+          const url = URL.createObjectURL(file);
+          const img = new Image();
+          await new Promise((resolve, reject) => {
+            img.onload = resolve;
+            img.onerror = () => reject(new Error("Image load failed"));
+            img.src = url;
+          });
+          
+          const canvas = document.createElement("canvas");
+          canvas.width = img.width;
+          canvas.height = img.height;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) throw new Error("Canvas context null");
+          ctx.drawImage(img, 0, 0);
+          
+          const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
+          URL.revokeObjectURL(url);
+          
+          if (!blob) throw new Error("Canvas toBlob failed");
+          const arrayBuffer = await blob.arrayBuffer();
           image = await pdfDoc.embedPng(arrayBuffer);
         } else {
-          // Attempt to embed as JPG if type is unknown but it might be compatible
+          // Fallback to attempting JPG if type is unknown
+          const arrayBuffer = await file.arrayBuffer();
           image = await pdfDoc.embedJpg(arrayBuffer);
         }
 
@@ -33,13 +59,13 @@ export default function ImagesToPdf() {
         });
       } catch (err) {
         console.error(`Error processing ${file.name}:`, err);
-        // Continue to next image instead of failing everything
+        throw new Error(`Failed to process ${file.name}`);
       }
     }
 
     const pdfBytes = await pdfDoc.save();
     const blob = new Blob([new Uint8Array(pdfBytes)], { type: "application/pdf" });
-    return { blob, fileName: "merged_images.pdf" };
+    return { blob, fileName: "images_to_pdf.pdf" };
   };
 
   return (
@@ -56,7 +82,7 @@ export default function ImagesToPdf() {
       <div className="mb-16">
         <FileUpload
           onProcess={handleProcess}
-          acceptedTypes="image/jpeg,image/png"
+          acceptedTypes="image/jpeg,image/png,image/webp"
           label={t("tools.imagesToPdf.uploadLabel")}
           multiple={true}
           maxSizeMB={20}

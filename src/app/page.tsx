@@ -34,6 +34,7 @@ export default function Home() {
       tools: [
         { name: t("home.tools.compressImage"), desc: t("home.tools.compressImageDesc"), href: "/image-compressor", icon: <Zap className="w-6 h-6 text-orange-500" />, color: "bg-orange-50", popular: true },
         { name: t("home.tools.resizeImage"), desc: t("home.tools.resizeImageDesc"), href: "/image-resizer", icon: <Maximize className="w-6 h-6 text-purple-500" />, color: "bg-purple-50" },
+        { name: t("home.tools.imageBackgroundColor"), desc: t("home.tools.imageBackgroundColorDesc"), href: "/image-background-color", icon: <ImageIcon className="w-6 h-6 text-blue-500" />, color: "bg-blue-50" },
       ]
     },
     {

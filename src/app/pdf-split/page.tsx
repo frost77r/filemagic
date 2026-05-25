@@ -5,23 +5,97 @@ import FileUpload from "@/components/FileUpload";
 import { Scissors, CheckCircle2, ShieldCheck, Zap, HelpCircle, ImageIcon, FileStack } from "lucide-react";
 import Link from "next/link";
 import { PDFDocument } from "pdf-lib";
+import { useState } from "react";
+import JSZip from "jszip";
+
+type SplitMode = "extract" | "split_all";
 
 export default function PdfSplit() {
   const { t } = useI18n();
+  const [mode, setMode] = useState<SplitMode>("extract");
+  const [pageRange, setPageRange] = useState("");
+  const [totalPages, setTotalPages] = useState<number | null>(null);
+
+  const handleFileSelect = async (files: File[]) => {
+    if (files.length === 0) return;
+    try {
+      const file = files[0];
+      const arrayBuffer = await file.arrayBuffer();
+      const pdfDoc = await PDFDocument.load(arrayBuffer);
+      setTotalPages(pdfDoc.getPageCount());
+    } catch (e) {
+      console.error("Error reading PDF pages", e);
+      setTotalPages(null);
+    }
+  };
+
+  const parsePageRange = (rangeStr: string, maxPages: number): number[] => {
+    const pages = new Set<number>();
+    const parts = rangeStr.split(",");
+    
+    for (const part of parts) {
+      const trimmed = part.trim();
+      if (!trimmed) continue;
+      
+      if (trimmed.includes("-")) {
+        const [startStr, endStr] = trimmed.split("-");
+        const start = parseInt(startStr, 10);
+        const end = parseInt(endStr, 10);
+        
+        if (!isNaN(start) && !isNaN(end) && start <= end) {
+          for (let i = start; i <= end; i++) {
+            if (i >= 1 && i <= maxPages) {
+              pages.add(i - 1);
+            }
+          }
+        }
+      } else {
+        const pageNum = parseInt(trimmed, 10);
+        if (!isNaN(pageNum) && pageNum >= 1 && pageNum <= maxPages) {
+          pages.add(pageNum - 1);
+        }
+      }
+    }
+    
+    return Array.from(pages).sort((a, b) => a - b);
+  };
 
   const handleProcess = async (files: File[]) => {
     const file = files[0];
     const arrayBuffer = await file.arrayBuffer();
     const pdfDoc = await PDFDocument.load(arrayBuffer);
+    const maxPages = pdfDoc.getPageCount();
 
-    // Extract first page as MVP for this tool
-    const newPdf = await PDFDocument.create();
-    const [firstPage] = await newPdf.copyPages(pdfDoc, [0]);
-    newPdf.addPage(firstPage);
+    if (mode === "extract") {
+      const pagesToExtract = parsePageRange(pageRange, maxPages);
+      if (pagesToExtract.length === 0) {
+        throw new Error(`Please enter valid page numbers between 1 and ${maxPages}.`);
+      }
 
-    const pdfBytes = await newPdf.save();
-    const blob = new Blob([new Uint8Array(pdfBytes)], { type: "application/pdf" });
-    return { blob, fileName: `first_page_${file.name}` };
+      const newPdf = await PDFDocument.create();
+      const copiedPages = await newPdf.copyPages(pdfDoc, pagesToExtract);
+      copiedPages.forEach((page) => newPdf.addPage(page));
+
+      const pdfBytes = await newPdf.save();
+      const blob = new Blob([new Uint8Array(pdfBytes)], { type: "application/pdf" });
+      return { blob, fileName: `extracted_pages_${file.name}` };
+    } else {
+      // Split every page
+      const zip = new JSZip();
+      
+      for (let i = 0; i < maxPages; i++) {
+        const newPdf = await PDFDocument.create();
+        const [copiedPage] = await newPdf.copyPages(pdfDoc, [i]);
+        newPdf.addPage(copiedPage);
+        const pdfBytes = await newPdf.save();
+        
+        const nameWithoutExt = file.name.replace(/\.pdf$/i, "");
+        zip.file(`${nameWithoutExt}_page_${i + 1}.pdf`, pdfBytes);
+      }
+      
+      const zipBlob = await zip.generateAsync({ type: "blob" });
+      return { blob: zipBlob, fileName: `split_pages_${file.name.replace(/\.pdf$/i, "")}.zip` };
+    }
   };
 
   return (
@@ -36,8 +110,70 @@ export default function PdfSplit() {
       </div>
 
       <div className="mb-16">
+        <div className="max-w-2xl mx-auto mb-8 bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm">
+          <h3 className="text-xl font-bold mb-4">Split Options</h3>
+          
+          {totalPages !== null && (
+            <div className="mb-6 p-4 bg-green-50 dark:bg-green-900/20 border border-green-100 dark:border-green-900/30 text-green-800 dark:text-green-400 rounded-xl font-medium flex items-center gap-2">
+              <CheckCircle2 className="w-5 h-5" />
+              Total pages: {totalPages}
+            </div>
+          )}
+
+          <div className="space-y-6">
+            <div>
+              <label className="flex items-center space-x-3 cursor-pointer mb-3">
+                <input 
+                  type="radio" 
+                  name="splitMode" 
+                  value="extract"
+                  checked={mode === "extract"}
+                  onChange={() => setMode("extract")}
+                  className="w-5 h-5 text-red-600 focus:ring-red-500"
+                />
+                <span className="font-semibold text-gray-900 dark:text-white">Extract selected pages</span>
+              </label>
+              
+              {mode === "extract" && (
+                <div className="ml-8 mt-2">
+                  <input
+                    type="text"
+                    placeholder="e.g., 1,3,5-7"
+                    value={pageRange}
+                    onChange={(e) => setPageRange(e.target.value)}
+                    className="w-full p-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-900 focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none transition-all text-gray-900 dark:text-white"
+                  />
+                  <p className="text-sm text-gray-500 mt-2">
+                    Enter page numbers and/or ranges separated by commas. Max: {totalPages || "?"}
+                  </p>
+                </div>
+              )}
+            </div>
+
+            <div>
+              <label className="flex items-center space-x-3 cursor-pointer">
+                <input 
+                  type="radio" 
+                  name="splitMode" 
+                  value="split_all"
+                  checked={mode === "split_all"}
+                  onChange={() => setMode("split_all")}
+                  className="w-5 h-5 text-red-600 focus:ring-red-500"
+                />
+                <span className="font-semibold text-gray-900 dark:text-white">Split every page into separate PDFs</span>
+              </label>
+              {mode === "split_all" && (
+                <p className="ml-8 mt-2 text-sm text-gray-500">
+                  This will generate a ZIP file containing each page as an individual PDF.
+                </p>
+              )}
+            </div>
+          </div>
+        </div>
+
         <FileUpload
           onProcess={handleProcess}
+          onFileSelect={handleFileSelect}
           acceptedTypes="application/pdf"
           label={t("tools.pdfSplit.uploadLabel")}
           maxSizeMB={20}

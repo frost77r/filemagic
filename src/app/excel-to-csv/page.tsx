@@ -9,7 +9,33 @@ import * as XLSX from "xlsx";
 
 export default function ExcelToCsv() {
   const { t } = useI18n();
-  const [isProcessing, setIsProcessing] = useState(false);
+  const [sheetNames, setSheetNames] = useState<string[]>([]);
+  const [selectedSheet, setSelectedSheet] = useState<string>("");
+
+  const handleFileSelect = async (files: File[]) => {
+    if (files.length === 0) {
+      setSheetNames([]);
+      setSelectedSheet("");
+      return;
+    }
+    
+    try {
+      const file = files[0];
+      const arrayBuffer = await file.arrayBuffer();
+      const workbook = XLSX.read(arrayBuffer, { type: "array" });
+      
+      if (workbook.SheetNames.length === 0) {
+        throw new Error("No sheets found in this Excel file.");
+      }
+      
+      setSheetNames(workbook.SheetNames);
+      setSelectedSheet(workbook.SheetNames[0]);
+    } catch (error) {
+      console.error("Error reading Excel sheets", error);
+      setSheetNames([]);
+      setSelectedSheet("");
+    }
+  };
 
   const handleProcess = async (files: File[]) => {
     const file = files[0];
@@ -17,18 +43,30 @@ export default function ExcelToCsv() {
     
     try {
       const workbook = XLSX.read(arrayBuffer, { type: "array" });
-      const firstSheetName = workbook.SheetNames[0];
-      const worksheet = workbook.Sheets[firstSheetName];
+      
+      if (workbook.SheetNames.length === 0) {
+        throw new Error("No sheets found in this Excel file.");
+      }
+
+      const sheetToProcess = selectedSheet || workbook.SheetNames[0];
+      const worksheet = workbook.Sheets[sheetToProcess];
+      
+      if (!worksheet) {
+        throw new Error(`Sheet ${sheetToProcess} not found.`);
+      }
+
       const csvContent = XLSX.utils.sheet_to_csv(worksheet);
       
       const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const originalName = file.name.split('.').slice(0, -1).join('.');
+      
       return {
         blob,
-        fileName: `${file.name.split('.').slice(0, -1).join('.')}.csv`,
+        fileName: `${originalName}_${sheetToProcess}.csv`,
       };
-    } catch (error) {
+    } catch (error: any) {
       console.error("Conversion error:", error);
-      throw new Error("Failed to convert Excel to CSV. Please ensure it is a valid XLSX or XLS file.");
+      throw new Error(error.message || "Failed to convert Excel to CSV. Please ensure it is a valid XLSX or XLS file.");
     }
   };
 
@@ -44,8 +82,31 @@ export default function ExcelToCsv() {
       </div>
 
       <div className="mb-16">
+        {sheetNames.length > 0 && (
+          <div className="max-w-2xl mx-auto mb-8 bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm transition-all">
+            <h3 className="text-xl font-bold mb-4">Select Sheet</h3>
+            <div className="text-left">
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                Choose a sheet to convert to CSV:
+              </label>
+              <select
+                value={selectedSheet}
+                onChange={(e) => setSelectedSheet(e.target.value)}
+                className="w-full p-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-900 focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none transition-all text-gray-900 dark:text-white cursor-pointer"
+              >
+                {sheetNames.map((name) => (
+                  <option key={name} value={name}>
+                    {name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+        )}
+
         <FileUpload 
           onProcess={handleProcess}
+          onFileSelect={handleFileSelect}
           acceptedTypes=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" 
           label={t("tools.excelToCsv.uploadLabel")}
           multiple={false}

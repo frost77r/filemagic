@@ -10,16 +10,83 @@ import { PDFDocument, degrees } from "pdf-lib";
 export default function PdfRotate() {
   const { t } = useI18n();
   const [rotation, setRotation] = useState<number>(90);
+  const [pageRange, setPageRange] = useState<string>("");
+  const [totalPages, setTotalPages] = useState<number | null>(null);
+
+  const handleFileSelect = async (files: File[]) => {
+    if (files.length === 0) return;
+    try {
+      const file = files[0];
+      const arrayBuffer = await file.arrayBuffer();
+      const pdfDoc = await PDFDocument.load(arrayBuffer);
+      setTotalPages(pdfDoc.getPageCount());
+    } catch (e) {
+      console.error("Error reading PDF pages", e);
+      setTotalPages(null);
+    }
+  };
+
+  const parsePageRange = (rangeStr: string, maxPages: number): number[] => {
+    const trimmedRange = rangeStr.trim().toLowerCase();
+    if (!trimmedRange || trimmedRange === "all") {
+      return Array.from({ length: maxPages }, (_, i) => i);
+    }
+
+    const pages = new Set<number>();
+    const parts = rangeStr.split(",");
+    
+    for (const part of parts) {
+      const trimmed = part.trim();
+      if (!trimmed) continue;
+      
+      if (trimmed.includes("-")) {
+        const [startStr, endStr] = trimmed.split("-");
+        const start = parseInt(startStr, 10);
+        const end = parseInt(endStr, 10);
+        
+        if (!isNaN(start) && !isNaN(end) && start <= end) {
+          for (let i = start; i <= end; i++) {
+            if (i >= 1 && i <= maxPages) {
+              pages.add(i - 1);
+            } else {
+              throw new Error(`Page number ${i} is out of bounds (1-${maxPages}).`);
+            }
+          }
+        }
+      } else {
+        const pageNum = parseInt(trimmed, 10);
+        if (!isNaN(pageNum)) {
+          if (pageNum >= 1 && pageNum <= maxPages) {
+            pages.add(pageNum - 1);
+          } else {
+            throw new Error(`Page number ${pageNum} is out of bounds (1-${maxPages}).`);
+          }
+        }
+      }
+    }
+    
+    const parsedPages = Array.from(pages);
+    if (parsedPages.length === 0) {
+      throw new Error(`Please enter valid page numbers between 1 and ${maxPages}.`);
+    }
+    return parsedPages.sort((a, b) => a - b);
+  };
 
   const handleProcess = async (files: File[]) => {
     const file = files[0];
     const arrayBuffer = await file.arrayBuffer();
     const pdfDoc = await PDFDocument.load(arrayBuffer);
-    const pages = pdfDoc.getPages();
+    const maxPages = pdfDoc.getPageCount();
 
-    pages.forEach((page) => {
-      const currentRotation = page.getRotation().angle;
-      page.setRotation(degrees(currentRotation + rotation));
+    const pagesToRotate = parsePageRange(pageRange, maxPages);
+    const allPages = pdfDoc.getPages();
+
+    pagesToRotate.forEach((pageIndex) => {
+      const page = allPages[pageIndex];
+      if (page) {
+        const currentRotation = page.getRotation().angle;
+        page.setRotation(degrees(currentRotation + rotation));
+      }
     });
 
     const pdfBytes = await pdfDoc.save();
@@ -38,30 +105,56 @@ export default function PdfRotate() {
         </p>
       </div>
 
-      <div className="max-w-2xl mx-auto mb-8 text-center">
-        <p className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-4">
-          {t("tools.pdfRotate.angleLabel")}
-        </p>
-        <div className="flex justify-center gap-4">
-          {[90, 180, 270].map((deg) => (
-            <button
-              key={deg}
-              onClick={() => setRotation(deg)}
-              className={`px-6 py-3 rounded-xl font-bold transition-all ${
-                rotation === deg
-                ? "bg-green-600 text-white shadow-lg shadow-green-500/30 scale-105"
-                : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200"
-              }`}
-            >
-              {deg}°
-            </button>
-          ))}
+      <div className="max-w-2xl mx-auto mb-8 bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm">
+        {totalPages !== null && (
+          <div className="mb-6 p-4 bg-green-50 dark:bg-green-900/20 border border-green-100 dark:border-green-900/30 text-green-800 dark:text-green-400 rounded-xl font-medium flex items-center gap-2 justify-center">
+            <CheckCircle2 className="w-5 h-5" />
+            Total pages: {totalPages}
+          </div>
+        )}
+
+        <div className="text-center mb-8">
+          <p className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-4">
+            {t("tools.pdfRotate.angleLabel")}
+          </p>
+          <div className="flex justify-center gap-4">
+            {[90, 180, 270].map((deg) => (
+              <button
+                key={deg}
+                onClick={() => setRotation(deg)}
+                className={`px-6 py-3 rounded-xl font-bold transition-all ${
+                  rotation === deg
+                  ? "bg-green-600 text-white shadow-lg shadow-green-500/30 scale-105"
+                  : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200"
+                }`}
+              >
+                {deg}°
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="text-left max-w-md mx-auto">
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            Pages to rotate
+          </label>
+          <input
+            type="text"
+            placeholder="All pages or 1,3,5-7"
+            value={pageRange}
+            onChange={(e) => setPageRange(e.target.value)}
+            className="w-full p-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-900 focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none transition-all text-gray-900 dark:text-white"
+          />
+          <p className="text-sm text-gray-500 mt-2">
+            Leave blank or type "all" to rotate every page.
+          </p>
         </div>
       </div>
 
       <div className="mb-16">
         <FileUpload
           onProcess={handleProcess}
+          onFileSelect={handleFileSelect}
           acceptedTypes="application/pdf"
           label={t("tools.pdfRotate.uploadLabel")}
           multiple={false}

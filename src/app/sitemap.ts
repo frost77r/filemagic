@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/images-to-pdf',
     '/image-compressor',
     '/image-resizer',
+    '/image-background-color',
     '/docx-to-html',
     '/excel-to-csv',
     '/csv-to-excel',
