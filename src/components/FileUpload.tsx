@@ -139,22 +139,30 @@ export default function FileUpload({ acceptedTypes, label, multiple = false, max
         </div>
       ) : (
         <div
-          className={`relative border-2 border-dashed rounded-3xl p-8 sm:p-16 text-center transition-all bg-white dark:bg-gray-900 ${
+          className={`relative overflow-hidden border-2 border-dashed rounded-3xl p-8 sm:p-16 text-center transition-all bg-white dark:bg-gray-900 ${
             files.length > 0 ? "border-primary-500 bg-primary-50 dark:bg-primary-900/10" : "border-gray-300 dark:border-gray-700 hover:border-primary-400"
           }`}
           onDragOver={handleDragOver}
           onDrop={handleDrop}
         >
+          {state === "processing" && (
+            <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm rounded-[1.35rem]">
+              <Loader2 className="w-12 h-12 text-primary-600 animate-spin mb-4" />
+              <p className="text-primary-600 font-bold text-xl mb-1">Processing locally...</p>
+              <p className="text-gray-500 dark:text-gray-400 text-sm font-medium">Please keep this tab open</p>
+            </div>
+          )}
+
           <input
             type="file"
             accept={acceptedTypes}
             onChange={handleFileChange}
-            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer disabled:cursor-not-allowed"
+            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer disabled:cursor-not-allowed z-0"
             disabled={state === "processing"}
             multiple={multiple}
           />
           
-          <div className="pointer-events-none">
+          <div className="pointer-events-none relative z-0">
             {files.length > 0 ? (
               <div className="flex flex-col items-center">
                 <FileIcon className="w-16 h-16 text-primary-500 mb-4" />
@@ -185,14 +193,6 @@ export default function FileUpload({ acceptedTypes, label, multiple = false, max
               >
                 Process Now
               </button>
-            )}
-
-            {state === "processing" && (
-              <div className="flex flex-col items-center mt-4">
-                <Loader2 className="w-10 h-10 text-primary-600 animate-spin mb-4" />
-                <p className="text-primary-600 font-medium text-lg">Processing locally...</p>
-                <p className="text-gray-400 text-sm">Designed for local browser processing</p>
-              </div>
             )}
           </div>
         </div>

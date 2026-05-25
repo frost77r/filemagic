@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next';
+import { getAllBlogPosts } from '@/lib/blog';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://filemagic.eu.cc';
@@ -6,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const routes = [
     '',
+    '/blog',
     '/about',
     '/contact',
     '/privacy-policy',
@@ -34,10 +36,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/text-case-converter',
   ];
 
-  return routes.map((route) => ({
+  const baseRoutes = routes.map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified,
-    changeFrequency: route === '' ? 'daily' : 'weekly',
+    changeFrequency: route === '' ? 'daily' : 'weekly' as any,
     priority: route === '' ? 1 : 0.8,
   }));
+
+  const blogRoutes = getAllBlogPosts().map((post) => ({
+    url: `${baseUrl}/blog/${post.slug}`,
+    lastModified: new Date(post.date),
+    changeFrequency: 'monthly' as any,
+    priority: 0.6,
+  }));
+
+  return [...baseRoutes, ...blogRoutes];
 }

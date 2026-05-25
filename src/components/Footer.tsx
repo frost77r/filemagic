@@ -52,9 +52,9 @@ export default function Footer() {
           <div>
             <h4 className="font-bold text-sm uppercase tracking-wider text-gray-400 mb-4">{t("footer.information")}</h4>
             <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-300">
-              <li><Link href="/about" className="hover:text-primary-600">{t("footer.aboutUs")}</Link></li>
-              <li><Link href="/file-security" className="hover:text-primary-600">{t("footer.fileSecurity")}</Link></li>
-              <li><Link href="/disclaimer" className="hover:text-primary-600">{t("footer.disclaimer")}</Link></li>
+              <li><Link href="/about" className="hover:text-primary-600">{t("footer.aboutUs")}</Link></li>      
+              <li><Link href="/blog" className="hover:text-primary-600">{t("footer.blog")}</Link></li>      
+              <li><Link href="/file-security" className="hover:text-primary-600">{t("footer.fileSecurity")}</Link></li>              <li><Link href="/disclaimer" className="hover:text-primary-600">{t("footer.disclaimer")}</Link></li>
               <li><Link href="/privacy-policy" className="hover:text-primary-600">{t("footer.privacyPolicy")}</Link></li>
               <li><Link href="/terms" className="hover:text-primary-600">{t("footer.termsOfService")}</Link></li>
               <li><Link href="/contact" className="hover:text-primary-600">{t("footer.contact")}</Link></li>

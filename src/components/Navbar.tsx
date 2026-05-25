@@ -17,6 +17,7 @@ export default function Navbar() {
     { name: t("nav.imageTools"), href: "/#image-tools" },
     { name: t("nav.dataTools"), href: "/#data-tools" },
     { name: t("nav.textTools"), href: "/#utility-tools" },
+    { name: t("nav.blog"), href: "/blog" },
     { name: t("nav.about"), href: "/about" },
     { name: t("nav.contact"), href: "/contact" },
     { name: t("nav.privacyPolicy"), href: "/privacy-policy" },
@@ -33,8 +34,8 @@ export default function Navbar() {
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-gray-600 dark:text-gray-300">
           <Link href="/about" className="hover:text-primary-600 transition-colors">{t("nav.about")}</Link>
-          <div className="h-4 w-px bg-gray-200 dark:bg-gray-800"></div>
-          <Link href="/#pdf-tools" className="hover:text-primary-600 transition-colors">{t("nav.pdfTools")}</Link>
+          <Link href="/blog" className="hover:text-primary-600 transition-colors">{t("nav.blog")}</Link>
+          <div className="h-4 w-px bg-gray-200 dark:bg-gray-800"></div>          <Link href="/#pdf-tools" className="hover:text-primary-600 transition-colors">{t("nav.pdfTools")}</Link>
           <Link href="/#image-tools" className="hover:text-primary-600 transition-colors">{t("nav.imageTools")}</Link>
           <Link href="/#data-tools" className="hover:text-primary-600 transition-colors">{t("nav.dataTools")}</Link>
           <Link href="/#utility-tools" className="hover:text-primary-600 transition-colors">{t("nav.textTools")}</Link>
