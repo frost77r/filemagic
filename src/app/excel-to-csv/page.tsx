@@ -7,7 +7,6 @@ import RelatedTools from "@/components/RelatedTools";
 import FileUpload from "@/components/FileUpload";
 import { Table, FileSpreadsheet, ShieldCheck, Zap, HelpCircle, FileStack, FileJson, Download, Globe, Info, AlertTriangle, FileText, Binary } from "lucide-react";
 import Link from "next/link";
-import * as XLSX from "xlsx";
 
 export default function ExcelToCsv() {
   const { t } = useI18n();
@@ -24,6 +23,7 @@ export default function ExcelToCsv() {
     try {
       const file = files[0];
       const arrayBuffer = await file.arrayBuffer();
+      const XLSX = await import("xlsx");
       const workbook = XLSX.read(arrayBuffer, { type: "array" });
       
       if (workbook.SheetNames.length === 0) {
@@ -44,6 +44,7 @@ export default function ExcelToCsv() {
     const arrayBuffer = await file.arrayBuffer();
     
     try {
+      const XLSX = await import("xlsx");
       const workbook = XLSX.read(arrayBuffer, { type: "array" });
       
       if (workbook.SheetNames.length === 0) {

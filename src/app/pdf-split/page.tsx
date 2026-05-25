@@ -4,9 +4,7 @@ import { useI18n } from "@/lib/i18n/context";
 import FileUpload from "@/components/FileUpload";
 import { Scissors, CheckCircle2, ShieldCheck, Zap, HelpCircle, ImageIcon, FileStack, Trash2, RotateCw, Images } from "lucide-react";
 import Link from "next/link";
-import { PDFDocument } from "pdf-lib";
 import { useState } from "react";
-import JSZip from "jszip";
 
 type SplitMode = "extract" | "split_all";
 
@@ -21,7 +19,8 @@ export default function PdfSplit() {
     try {
       const file = files[0];
       const arrayBuffer = await file.arrayBuffer();
-      const pdfDoc = await PDFDocument.load(arrayBuffer);
+      const { PDFDocument } = await import("pdf-lib");
+    const pdfDoc = await PDFDocument.load(arrayBuffer);
       setTotalPages(pdfDoc.getPageCount());
     } catch (e) {
       console.error("Error reading PDF pages", e);
@@ -63,6 +62,7 @@ export default function PdfSplit() {
   const handleProcess = async (files: File[]) => {
     const file = files[0];
     const arrayBuffer = await file.arrayBuffer();
+    const { PDFDocument } = await import("pdf-lib");
     const pdfDoc = await PDFDocument.load(arrayBuffer);
     const maxPages = pdfDoc.getPageCount();
 
@@ -81,6 +81,7 @@ export default function PdfSplit() {
       return { blob, fileName: `extracted_pages_${file.name}` };
     } else {
       // Split every page
+      const JSZip = (await import("jszip")).default;
       const zip = new JSZip();
       
       for (let i = 0; i < maxPages; i++) {

@@ -5,7 +5,6 @@ import { useI18n } from "@/lib/i18n/context";
 import FileUpload from "@/components/FileUpload";
 import { FileText, ShieldCheck, Zap, HelpCircle, FileStack, Scissors, Download, Code, Globe, Info, AlertTriangle, FileSpreadsheet, Table, FileJson } from "lucide-react";
 import Link from "next/link";
-import mammoth from "mammoth";
 
 export default function DocxToHtml() {
   const { t } = useI18n();
@@ -16,6 +15,7 @@ export default function DocxToHtml() {
     const arrayBuffer = await file.arrayBuffer();
     
     try {
+      const mammoth = (await import("mammoth")).default;
       const result = await mammoth.convertToHtml({ arrayBuffer });
       setHtmlContent(result.value);
       

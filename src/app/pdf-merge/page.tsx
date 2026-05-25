@@ -6,12 +6,12 @@ import RelatedTools from "@/components/RelatedTools";
 import FileUpload from "@/components/FileUpload";
 import { FileStack, CheckCircle2, ShieldCheck, Zap, HelpCircle, ImageIcon, Scissors, Trash2, RotateCw, Images } from "lucide-react";
 import Link from "next/link";
-import { PDFDocument } from "pdf-lib";
 
 export default function PdfMerge() {
   const { t } = useI18n();
 
   const handleProcess = async (files: File[]) => {
+    const { PDFDocument } = await import("pdf-lib");
     const mergedPdf = await PDFDocument.create();
 
     for (const file of files) {

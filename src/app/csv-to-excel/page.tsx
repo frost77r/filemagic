@@ -7,7 +7,6 @@ import RelatedTools from "@/components/RelatedTools";
 import FileUpload from "@/components/FileUpload";
 import { FileSpreadsheet, Table, ShieldCheck, Zap, HelpCircle, FileStack, FileJson, Download, Globe, Info, FileText, Binary } from "lucide-react";
 import Link from "next/link";
-import * as XLSX from "xlsx";
 
 export default function CsvToExcel() {
   const { t } = useI18n();
@@ -16,6 +15,7 @@ export default function CsvToExcel() {
     const text = await file.text();
     
     try {
+      const XLSX = await import("xlsx");
       const workbook = XLSX.read(text, { type: "string" });
       const excelBuffer = XLSX.write(workbook, { bookType: "xlsx", type: "array" });
       

@@ -3,12 +3,12 @@
 import FileUpload from "@/components/FileUpload";
 import { Image as ImageIcon, CheckCircle2, ShieldCheck, Zap, HelpCircle, FileStack, Scissors, Trash2, RotateCw, Images } from "lucide-react";
 import Link from "next/link";
-import { PDFDocument } from "pdf-lib";
 import { useI18n } from "@/lib/i18n/context";
 
 export default function JpgToPdf() {
   const { t } = useI18n();
   const handleProcess = async (files: File[]) => {
+    const { PDFDocument } = await import("pdf-lib");
     const pdfDoc = await PDFDocument.create();
 
     for (const file of files) {

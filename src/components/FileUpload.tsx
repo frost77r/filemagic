@@ -11,7 +11,7 @@ interface FileUploadProps {
   multiple?: boolean;
   maxSizeMB?: number;
   successMessage?: string;
-  onProcess: (files: File[]) => Promise<{ blob: Blob; fileName: string }>;
+  onProcess?: (files: File[]) => Promise<{ blob: Blob; fileName: string }>;
   onSuccess?: (result: { blob: Blob; fileName: string }) => void;
   onFileSelect?: (files: File[]) => void;
   children?: React.ReactNode;
@@ -65,9 +65,13 @@ export default function FileUpload({ acceptedTypes, label, multiple = false, max
   };
 
   const handleConvert = async () => {
-    if (files.length === 0) return;
+    if (files.length === 0 || !onProcess) return;
 
     setState("processing");
+    
+    // Yield to the main thread so the "processing" spinner can render
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    
     try {
       const result = await onProcess(files);
       setDownloadBlob(result.blob);

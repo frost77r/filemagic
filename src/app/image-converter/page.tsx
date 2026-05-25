@@ -1,0 +1,172 @@
+"use client";
+
+import { useState } from "react";
+import FileUpload from "@/components/FileUpload";
+import { ArrowRightLeft, CheckCircle2, ShieldCheck, Zap, HelpCircle, Info } from "lucide-react";
+import { useI18n } from "@/lib/i18n/context";
+import RelatedTools from "@/components/RelatedTools";
+import PrivacyBadge from "@/components/PrivacyBadge";
+
+export default function ImageConverter() {
+  const { t } = useI18n();
+  const [targetFormat, setTargetFormat] = useState<"webp" | "jpeg" | "png">("webp");
+
+  const handleProcess = async (files: File[]) => {
+    const results: { blob: Blob; fileName: string }[] = [];
+
+    for (const file of files) {
+      try {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        
+        await new Promise((resolve, reject) => {
+          img.onload = resolve;
+          img.onerror = () => reject(new Error("Image load failed"));
+          img.src = url;
+        });
+
+        const canvas = document.createElement("canvas");
+        canvas.width = img.width;
+        canvas.height = img.height;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) throw new Error("Canvas context null");
+        
+        ctx.drawImage(img, 0, 0);
+        
+        const mimeType = `image/${targetFormat}`;
+        const blob = await new Promise<Blob | null>((resolve) => 
+          canvas.toBlob(resolve, mimeType, 0.9)
+        );
+        
+        URL.revokeObjectURL(url);
+        
+        if (!blob) throw new Error("Canvas toBlob failed");
+        
+        const baseName = file.name.substring(0, file.name.lastIndexOf(".")) || file.name;
+        results.push({
+          blob,
+          fileName: `${baseName}.${targetFormat}`
+        });
+      } catch (err) {
+        console.error(`Error processing ${file.name}:`, err);
+        throw new Error(`Failed to convert ${file.name}`);
+      }
+    }
+
+    if (results.length === 1) {
+      return results[0];
+    } else {
+      // If jszip was needed, we'd use it here. But FileUpload handles single or array? 
+      // Actually FileUpload expected {blob, fileName} or throws.
+      // Let's use JSZip since it's already in package.json
+      const JSZip = (await import("jszip")).default;
+      const zip = new JSZip();
+      results.forEach(res => {
+        zip.file(res.fileName, res.blob);
+      });
+      const zipBlob = await zip.generateAsync({ type: "blob" });
+      return { blob: zipBlob, fileName: "converted_images.zip" };
+    }
+  };
+
+  return (
+    <div className="container mx-auto px-4 py-12">
+      <div className="text-center mb-12">
+        <h1 className="text-4xl md:text-5xl font-extrabold mb-4 bg-gradient-to-r from-indigo-600 to-indigo-400 bg-clip-text text-transparent">
+          {t("tools.imageConverter.title")}
+        </h1>
+        <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg">
+          {t("tools.imageConverter.subtitle")}
+        </p>
+        <PrivacyBadge />
+      </div>
+
+      <div className="max-w-4xl mx-auto mb-8 bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm flex flex-wrap items-center justify-center gap-4">
+        <label className="font-bold text-gray-700 dark:text-gray-300">{t("tools.imageConverter.formatLabel")}:</label>
+        <div className="flex gap-2">
+          {(["webp", "jpeg", "png"] as const).map((format) => (
+            <button
+              key={format}
+              onClick={() => setTargetFormat(format)}
+              className={`px-4 py-2 rounded-full text-sm font-bold uppercase transition-all ${
+                targetFormat === format
+                  ? "bg-indigo-600 text-white shadow-md shadow-indigo-500/20"
+                  : "bg-gray-100 dark:bg-gray-900 text-gray-500 hover:bg-gray-200 dark:hover:bg-gray-800"
+              }`}
+            >
+              {format}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="mb-16">
+        <FileUpload
+          onProcess={handleProcess}
+          acceptedTypes="image/jpeg,image/png,image/webp"
+          label={t("tools.imageConverter.uploadLabel")}
+          multiple={true}
+          maxSizeMB={20}
+        />
+        <div className="mt-4 flex items-center justify-center gap-2 text-sm text-gray-500">
+          <Info className="w-4 h-4 text-indigo-500" />
+          <p>Processing a large number of images may take a few moments.</p>
+        </div>
+      </div>
+
+      <div className="max-w-4xl mx-auto prose dark:prose-invert">
+        <h2 className="text-3xl font-bold mb-6">{t("tools.imageConverter.whyTitle")}</h2>
+        <p>{t("tools.imageConverter.intro.p1")}</p>
+        <p>{t("tools.imageConverter.intro.p2")}</p>
+
+        <h3 className="text-2xl font-bold mt-10 mb-4">{t("tools.imageConverter.howTo.title")}</h3>
+        <div className="bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm not-prose">
+          <ol className="space-y-4">
+            <li className="flex gap-4">
+              <div className="w-8 h-8 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
+              <p className="text-gray-700 dark:text-gray-300">{t("tools.imageConverter.howTo.step1")}</p>
+            </li>
+            <li className="flex gap-4">
+              <div className="w-8 h-8 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
+              <p className="text-gray-700 dark:text-gray-300">{t("tools.imageConverter.howTo.step2")}</p>
+            </li>
+            <li className="flex gap-4">
+              <div className="w-8 h-8 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
+              <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.imageConverter.howTo.step3") }} />
+            </li>
+          </ol>
+        </div>
+
+        <h3 className="text-2xl font-bold mt-12 mb-4">{t("tools.imageConverter.features.title")}</h3>
+        <div className="grid md:grid-cols-2 gap-6 not-prose">
+          {[1, 2, 3, 4].map((i) => (
+            <div key={i} className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
+              <div className="flex items-center gap-2 mb-2 font-bold text-indigo-600">
+                <CheckCircle2 className="w-5 h-5" /> <span>{t(`tools.imageConverter.features.item${i}Title`)}</span>
+              </div>
+              <p className="text-sm text-gray-600 dark:text-gray-400">{t(`tools.imageConverter.features.item${i}Desc`)}</p>
+            </div>
+          ))}
+        </div>
+
+        <h3 className="text-2xl font-bold mt-12 mb-4">{t("tools.imageConverter.privacy.title")}</h3>
+        <p>{t("tools.imageConverter.privacy.desc")}</p>
+
+        <h3 className="text-2xl font-bold mt-12 mb-6 flex items-center gap-2">
+          <HelpCircle className="w-7 h-7 text-indigo-600" />
+          {t("tools.imageConverter.faq.title")}
+        </h3>
+        <div className="space-y-6 not-prose">
+          {[1, 2, 3].map((i) => (
+            <div key={i} className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm">
+              <h4 className="font-bold text-lg mb-2">{t(`tools.imageConverter.faq.q${i}`)}</h4>
+              <p className="text-gray-600 dark:text-gray-400">{t(`tools.imageConverter.faq.a${i}`)}</p>
+            </div>
+          ))}
+        </div>
+
+        <RelatedTools currentPath="/image-converter" />
+      </div>
+    </div>
+  );
+}

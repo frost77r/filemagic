@@ -4,7 +4,6 @@ import { useState } from "react";
 import FileUpload from "@/components/FileUpload";
 import { ImageIcon, ShieldCheck, Zap, HelpCircle, FileStack, Scissors, Download, CheckCircle2, Info, Maximize, Images } from "lucide-react";
 import Link from "next/link";
-import imageCompression from "browser-image-compression";
 import { useI18n } from "@/lib/i18n/context";
 import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
@@ -30,6 +29,7 @@ export default function ImageCompressor() {
     };
 
     try {
+      const imageCompression = (await import("browser-image-compression")).default;
       const compressedFile = await imageCompression(file, options);
       const ratio = (((file.size - compressedFile.size) / file.size) * 100).toFixed(1);
 

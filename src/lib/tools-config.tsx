@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import {
   FileStack, Scissors, Image as ImageIcon, Zap, Maximize, Code, Table,
   FileSpreadsheet, FileJson, Type, Palette, Binary, Globe, Clock,
-  Fingerprint, CaseSensitive, RotateCw, Trash2, Images
+  Fingerprint, CaseSensitive, RotateCw, Trash2, Images, ArrowRightLeft, ShieldOff, FileImage, Layers
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
 
@@ -17,10 +17,12 @@ export function useToolsConfig() {
       tools: [
         { name: t("home.tools.mergePdf"), desc: t("home.tools.mergePdfDesc"), href: "/pdf-merge", icon: <FileStack className="w-6 h-6 text-orange-500" />, color: "bg-orange-50", popular: true },
         { name: t("home.tools.splitPdf"), desc: t("home.tools.splitPdfDesc"), href: "/pdf-split", icon: <Scissors className="w-6 h-6 text-red-500" />, color: "bg-red-50" },
+        { name: t("home.tools.pdfReorder"), desc: t("home.tools.pdfReorderDesc"), href: "/pdf-reorder", icon: <Layers className="w-6 h-6 text-blue-500" />, color: "bg-blue-50", popular: true },
         { name: t("home.tools.removePages"), desc: t("home.tools.removePagesDesc"), href: "/pdf-remove-pages", icon: <Trash2 className="w-6 h-6 text-red-600" />, color: "bg-red-50", popular: true },
         { name: t("home.tools.rotatePdf"), desc: t("home.tools.rotatePdfDesc"), href: "/pdf-rotate", icon: <RotateCw className="w-6 h-6 text-green-600" />, color: "bg-green-50" },
         { name: t("home.tools.jpgToPdf"), desc: t("home.tools.jpgToPdfDesc"), href: "/jpg-to-pdf", icon: <ImageIcon className="w-6 h-6 text-purple-500" />, color: "bg-purple-50" },
         { name: t("home.tools.imagesToPdf"), desc: t("home.tools.imagesToPdfDesc"), href: "/images-to-pdf", icon: <Images className="w-6 h-6 text-indigo-500" />, color: "bg-indigo-50", popular: true },
+        { name: t("home.tools.pdfToImages"), desc: t("home.tools.pdfToImagesDesc"), href: "/pdf-to-images", icon: <FileImage className="w-6 h-6 text-emerald-500" />, color: "bg-emerald-50" },
       ]
     },
     {
@@ -28,7 +30,9 @@ export function useToolsConfig() {
       title: t("home.categories.imageTools"),
       desc: t("home.categories.imageToolsDesc"),
       tools: [
+        { name: t("home.tools.imageConverter"), desc: t("home.tools.imageConverterDesc"), href: "/image-converter", icon: <ArrowRightLeft className="w-6 h-6 text-indigo-500" />, color: "bg-indigo-50", popular: true },
         { name: t("home.tools.compressImage"), desc: t("home.tools.compressImageDesc"), href: "/image-compressor", icon: <Zap className="w-6 h-6 text-orange-500" />, color: "bg-orange-50", popular: true },
+        { name: t("home.tools.removeExif"), desc: t("home.tools.removeExifDesc"), href: "/remove-exif", icon: <ShieldOff className="w-6 h-6 text-rose-500" />, color: "bg-rose-50" },
         { name: t("home.tools.resizeImage"), desc: t("home.tools.resizeImageDesc"), href: "/image-resizer", icon: <Maximize className="w-6 h-6 text-purple-500" />, color: "bg-purple-50" },
         { name: t("home.tools.imageBackgroundColor"), desc: t("home.tools.imageBackgroundColorDesc"), href: "/image-background-color", icon: <ImageIcon className="w-6 h-6 text-blue-500" />, color: "bg-blue-50" },
       ]

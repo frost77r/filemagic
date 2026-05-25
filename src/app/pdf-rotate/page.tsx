@@ -5,7 +5,6 @@ import { useState } from "react";
 import FileUpload from "@/components/FileUpload";
 import { RotateCw, CheckCircle2, ShieldCheck, Zap, HelpCircle, FileStack, Scissors, Trash2, ImageIcon, Images } from "lucide-react";
 import Link from "next/link";
-import { PDFDocument, degrees } from "pdf-lib";
 
 export default function PdfRotate() {
   const { t } = useI18n();
@@ -18,7 +17,8 @@ export default function PdfRotate() {
     try {
       const file = files[0];
       const arrayBuffer = await file.arrayBuffer();
-      const pdfDoc = await PDFDocument.load(arrayBuffer);
+      const { PDFDocument, degrees } = await import("pdf-lib");
+    const pdfDoc = await PDFDocument.load(arrayBuffer);
       setTotalPages(pdfDoc.getPageCount());
     } catch (e) {
       console.error("Error reading PDF pages", e);
@@ -75,6 +75,7 @@ export default function PdfRotate() {
   const handleProcess = async (files: File[]) => {
     const file = files[0];
     const arrayBuffer = await file.arrayBuffer();
+    const { PDFDocument, degrees } = await import("pdf-lib");
     const pdfDoc = await PDFDocument.load(arrayBuffer);
     const maxPages = pdfDoc.getPageCount();
 

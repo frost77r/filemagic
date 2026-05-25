@@ -7,7 +7,6 @@ import { useState } from "react";
 import FileUpload from "@/components/FileUpload";
 import { Trash2, CheckCircle2, ShieldCheck, Zap, HelpCircle, FileStack, Scissors, RotateCw, ImageIcon, Images } from "lucide-react";
 import Link from "next/link";
-import { PDFDocument } from "pdf-lib";
 
 export default function PdfRemovePages() {
   const { t } = useI18n();
@@ -43,6 +42,7 @@ export default function PdfRemovePages() {
 
     const file = files[0];
     const arrayBuffer = await file.arrayBuffer();
+    const { PDFDocument } = await import("pdf-lib");
     const pdfDoc = await PDFDocument.load(arrayBuffer);
     const totalPages = pdfDoc.getPageCount();
 

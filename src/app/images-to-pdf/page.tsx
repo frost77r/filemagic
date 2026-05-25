@@ -3,7 +3,6 @@
 import FileUpload from "@/components/FileUpload";
 import { ImageIcon, CheckCircle2, ShieldCheck, Zap, HelpCircle, FileStack, Scissors, FileText, Maximize, RotateCw } from "lucide-react";
 import Link from "next/link";
-import { PDFDocument } from "pdf-lib";
 import { useI18n } from "@/lib/i18n/context";
 import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
@@ -12,6 +11,7 @@ export default function ImagesToPdf() {
   const { t } = useI18n();
 
   const handleProcess = async (files: File[]) => {
+    const { PDFDocument } = await import("pdf-lib");
     const pdfDoc = await PDFDocument.create();
 
     for (const file of files) {
