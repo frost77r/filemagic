@@ -11,6 +11,7 @@ import {
 import { useI18n } from "@/lib/i18n/context";
 import { NativeAd } from "@/components/ads";
 import ResponsiveBanner from "@/components/ads/ResponsiveBanner";
+import SchemaOrg from "@/components/SchemaOrg";
 
 export default function Home() {
   const { t, dict, locale } = useI18n();
@@ -90,6 +91,7 @@ export default function Home() {
 
   return (
     <div className="flex flex-col items-center">
+      <SchemaOrg faqs={faqData} />
       {/* Hero Section */}
       <section className="w-full pt-12 pb-16 md:pt-20 md:pb-24 px-4 bg-gradient-to-b from-white to-gray-50 dark:from-gray-950 dark:to-gray-900">
         <div className="max-w-6xl mx-auto text-center">

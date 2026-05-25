@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://filemagic.eu.cc"),
   title: "FileMagic | Free Browser-Based File Tools",
   description: "Free browser-based tools for PDF, image, document, data, JSON, and text tasks. Process common files directly in your browser with no account required.",
+  alternates: {
+    canonical: "/",
+  },
   robots: {
     index: true,
     follow: true,
@@ -29,7 +32,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 overflow-x-hidden">
         <I18nProvider>
           <Navbar />

@@ -1,13 +1,24 @@
 import { Metadata } from "next";
-import { getStaticMetadata } from "@/lib/i18n/server";
+import { getStaticMetadata, getStaticFaqs } from "@/lib/i18n/server";
+import SchemaOrg from "@/components/SchemaOrg";
 
-const meta = getStaticMetadata("tools.csvToExcel.title", "tools.csvToExcel.subtitle");
 
-export const metadata: Metadata = {
-  title: `${meta.title} | FileMagic`,
-  description: meta.description,
-};
+export const metadata: Metadata = getStaticMetadata("tools.csvToExcel.title", "tools.csvToExcel.subtitle", '/csv-to-excel');
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  const meta = getStaticMetadata("tools.csvToExcel.title", "tools.csvToExcel.subtitle", "/csv-to-excel");
+  const faqs = getStaticFaqs("tools.csvToExcel");
+
+  return (
+    <>
+      <SchemaOrg 
+        isApp={true} 
+        toolName={meta.title as string} 
+        toolDescription={meta.description as string} 
+        url={meta.alternates?.canonical as string} 
+        faqs={faqs} 
+      />
+      {children}
+    </>
+  );
 }

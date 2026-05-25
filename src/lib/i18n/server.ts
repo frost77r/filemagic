@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import type { Metadata } from "next";
 import en from "./en";
 import zh from "./zh";
 import ja from "./ja";
@@ -56,10 +57,55 @@ export function getMetadata(
 /** Sync version that reads directly from English — no cookies/async needed. Use in layout.tsx for static metadata. */
 export function getStaticMetadata(
   titleKey: string,
-  descKey: string
-): { title: string; description: string } {
+  descKey: string,
+  path: string
+): Metadata {
   const dict = en as Record<string, unknown>;
-  const title = (getNestedValue(dict, titleKey) as string) || titleKey;
+  const rawTitle = (getNestedValue(dict, titleKey) as string) || titleKey;
   const description = (getNestedValue(dict, descKey) as string) || descKey;
-  return { title, description };
+  const title = `${rawTitle} | FileMagic`;
+  const url = `https://filemagic.eu.cc${path}`;
+  
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: url,
+    },
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: "FileMagic",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
+  };
+}
+
+export function getStaticFaqs(toolKey: string): { q: string; a: string }[] {
+  const dict = en as Record<string, unknown>;
+  const faqObj = getNestedValue(dict, `${toolKey}.faq`) as Record<string, string>;
+  const faqs: { q: string; a: string }[] = [];
+  
+  if (faqObj) {
+    if (Array.isArray(faqObj)) {
+      return faqObj as { q: string; a: string }[];
+    }
+    
+    let i = 1;
+    while (faqObj[`q${i}`] && faqObj[`a${i}`]) {
+      faqs.push({
+        q: faqObj[`q${i}`],
+        a: faqObj[`a${i}`],
+      });
+      i++;
+    }
+  }
+  
+  return faqs;
 }
