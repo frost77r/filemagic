@@ -24,6 +24,8 @@ export default function Footer() {
               <li><Link href="/pdf-split" className="hover:text-primary-600">{t("footer.splitPdf")}</Link></li>
               <li><Link href="/pdf-remove-pages" className="hover:text-primary-600">{t("footer.removePages")}</Link></li>
               <li><Link href="/pdf-rotate" className="hover:text-primary-600">{t("footer.rotatePdf")}</Link></li>
+              <li><Link href="/jpg-to-pdf" className="hover:text-primary-600">{t("footer.jpgToPdf")}</Link></li>
+              <li><Link href="/images-to-pdf" className="hover:text-primary-600">{t("footer.imagesToPdf")}</Link></li>
               <li><Link href="/image-compressor" className="hover:text-primary-600">{t("footer.compressImage")}</Link></li>
               <li><Link href="/image-resizer" className="hover:text-primary-600">{t("footer.resizeImage")}</Link></li>
               <li><Link href="/image-background-color" className="hover:text-primary-600">{t("footer.imageBackgroundColor")}</Link></li>
