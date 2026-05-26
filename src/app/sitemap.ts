@@ -3,7 +3,6 @@ import { getAllBlogPosts } from '@/lib/blog';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://filemagic.eu.cc';
-  const lastModified = new Date();
 
   const routes = [
     '',
@@ -42,16 +41,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const baseRoutes = routes.map((route) => ({
     url: `${baseUrl}${route}`,
-    lastModified,
-    changeFrequency: route === '' ? 'daily' : 'weekly' as any,
-    priority: route === '' ? 1 : 0.8,
   }));
 
   const blogRoutes = getAllBlogPosts().map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
-    lastModified: new Date(post.date),
-    changeFrequency: 'monthly' as any,
-    priority: 0.6,
+    lastModified: post.date,
   }));
 
   return [...baseRoutes, ...blogRoutes];

@@ -90,7 +90,7 @@ const en = {
       },
       {
         q: "Which tools run locally?",
-        a: "The vast majority of our tools, including PDF Merging, Image Compression, JSON formatting, and text converters, run 100% locally in your browser using modern web APIs and WebAssembly.",
+        a: "The vast majority of our tools, including PDF Merging, Image Compression, JSON formatting, and text converters, run locally in your browser using modern web APIs and WebAssembly.",
       },
     ],
     categories: {
@@ -167,7 +167,7 @@ const en = {
       whyTitle: "Why Use Our Image Converter?",
       intro: {
         p1: "Need to convert a WebP to JPG or a PNG to WebP? Our free online image converter handles the most popular web formats with ease.",
-        p2: "Privacy is our priority. Your images are converted locally on your device using your browser's capabilities, meaning your personal photos are never uploaded to our servers.",
+        p2: "Privacy is our priority. Your images are converted locally on your device using your browser's capabilities, meaning your personal photos are not intentionally uploaded to FileMagic servers for local-only tools.",
       },
       howTo: {
         title: "How to convert images online",
@@ -221,7 +221,7 @@ const en = {
         item1Title: "GPS & Location Stripping",
         item1Desc: "Ensure your home or private locations aren't shared through your photo metadata.",
         item2Title: "Total Privacy",
-        item2Desc: "Cleaning happens entirely in your browser. Your sensitive photos never leave your device.",
+        item2Desc: "Cleaning happens entirely in your browser. Your sensitive photos are not intentionally sent to FileMagic servers.",
         item3Title: "Camera Info Removal",
         item3Desc: "Remove technical details like ISO, shutter speed, and camera serial numbers.",
         item4Title: "Fast & Free",
@@ -305,7 +305,7 @@ const en = {
         item2Title: "Drag & Drop Interface",
         item2Desc: "Our intuitive UI makes reordering pages as simple as moving icons on your desktop.",
         item3Title: "Local-First Privacy",
-        item3Desc: "Everything happens on your machine. We never see or store your sensitive PDF content.",
+        item3Desc: "Everything happens on your machine. We do not intentionally see or store your sensitive PDF content.",
         item4Title: "Fast & Responsive",
         item4Desc: "No server-side processing means instant updates and zero lag while editing your PDF.",
       },
@@ -331,7 +331,7 @@ pdfMerge: {
       whyTitle: "Why Use Our Free PDF Merger?",
       intro: {
         p1: "Combining multiple PDF documents shouldn't require expensive software or risky online uploads. Our free online PDF merger lets you join PDFs instantly.",
-        p2: "Designed with privacy in mind, our tool processes your files directly in your web browser. This means your sensitive documents are designed to stay on your device for supported tasks, ensuring complete confidentiality.",
+        p2: "Designed with privacy in mind, our tool processes your files directly in your web browser. This means your sensitive documents are designed to stay on your device for supported tasks, ensuring enhanced privacy.",
       },
       howTo: {
         title: "How to merge PDFs online",
@@ -455,7 +455,7 @@ pdfMerge: {
         q2: "Do I need to install any software?",
         a2: "No installation is required. Everything runs directly inside your modern web browser.",
         q3: "Can anyone else see the pages I removed?",
-        a3: "No.. Your files are processed locally on your device, meaning we have zero access to your documents or the removed pages.",
+        a3: "No. Your files are processed locally on your device, meaning we have no intentional access to your documents or the removed pages.",
       },
       exploreMore: "Explore Related Tools"
     },    pdfRotate: {
@@ -538,7 +538,7 @@ pdfMerge: {
         item2Title: "High Quality Results",
         item2Desc: "Our algorithm maintains the original resolution and color profile of your images without intentionally reducing image resolution.",
         item3Title: "Safe and Secure",
-        item3Desc: "All transfers are encrypted. We respect your privacy and never share your data with third parties.",
+        item3Desc: "All transfers are encrypted. We respect your privacy and do not intentionally share your data with third parties.",
         item4Title: "Multi-Format Support",
         item4Desc: "Whether it's a photograph in JPG format or a screenshot in PNG, we handle them all with ease.",
       },
@@ -610,7 +610,7 @@ pdfMerge: {
       exploreMore: "Explore Related Tools"
     },    compressImage: {
       title: "Compress Image Online for Free",
-      subtitle: "Reduce image file size significantly without losing visible quality. Free local-first image compressor. No uploads, no account required.",
+      subtitle: "Reduce image file size significantly without losing visible quality. Free local-first image compressor. Local processing, no account required.",
       uploadLabel: "Select an image to compress",
       whyTitle: "Why Use Our Free Image Compressor?",
       intro: {
@@ -824,7 +824,7 @@ pdfMerge: {
       },
       features: {
         title: "Key Features",
-        item1Title: "100% Privacy",
+        item1Title: "Privacy First",
         item1Desc: "Your financial or personal CSV data is do not store your files. Conversion happens entirely on your device.",
         item2Title: "Fast & Free",
         item2Desc: "Convert files instantly without any paywalls, subscriptions, or wait times.",
@@ -842,7 +842,7 @@ pdfMerge: {
         q1: "Can I convert large CSV files?",
         a1: "Yes, you can convert files up to 20MB. Because the process happens in your browser, extremely large files might slow down your device temporarily.",
         q2: "Will my data be stored on your servers?",
-        a2: "No. FileMagic's CSV to Excel converter operates 100% locally. Your data is strictly kept on your machine.",
+        a2: "No. FileMagic's CSV to Excel converter operates locally. Your data is strictly kept on your machine.",
         q3: "Do I need Microsoft Excel installed?",
         a3: "No, you don't need Excel installed to perform the conversion. However, you will need compatible software (like Excel, Google Sheets, or Numbers) to open the resulting .xlsx file.",
       },
@@ -921,7 +921,7 @@ pdfMerge: {
         item2Title: "Syntax Validation",
         item2Desc: "Quickly spot syntax errors. The tool will alert you if your JSON is invalid.",
         item3Title: "Privacy Focused",
-        item3Desc: "Your JSON data is are not sent to our servers for local-only tools. Formatting happens locally.",
+        item3Desc: "Your JSON data are not sent to our servers for local-only tools. Formatting happens locally.",
         item4Title: "No Account Required",
         item4Desc: "A completely free developer tool with no sign-up or usage limits.",
       },
@@ -932,7 +932,7 @@ pdfMerge: {
       faq: {
         title: "Frequently Asked Questions",
         q1: "Does this tool log my JSON data?",
-        a1: "No.. The JSON formatting and validation logic runs entirely via JavaScript in your web browser. No data is sent to our servers.",
+        a1: "No. The JSON formatting and validation logic runs entirely via JavaScript in your web browser. No data is sent to our servers.",
         q2: "Can it handle large JSON files?",
         a2: "Yes, modern browsers can handle surprisingly large JSON objects. However, extremely massive files (e.g., hundreds of megabytes) might slow down the browser.",
         q3: "What indentation does it use?",
@@ -982,7 +982,7 @@ pdfMerge: {
       faq: {
         title: "Frequently Asked Questions",
         q1: "Is my text saved or uploaded anywhere?",
-        a1: "No.. Our word counter relies entirely on client-side JavaScript. Your text is analyzed within your browser and never leaves your device.",
+        a1: "No. Our word counter relies entirely on client-side JavaScript. Your text is analyzed within your browser and is not intentionally sent to FileMagic servers.",
         q2: "How is reading time calculated?",
         a2: "We estimate reading time based on an average reading speed of roughly 225 words per minute.",
         q3: "Does it count spaces as characters?",
@@ -1075,7 +1075,7 @@ pdfMerge: {
         q1: "Is Base64 a form of encryption?",
         a1: "No, Base64 is an encoding scheme, not an encryption method. It is used to safely transport data, but it does not hide or secure the data from being read. Do not use Base64 to secure sensitive passwords.",
         q2: "Is my data sent to your servers during conversion?",
-        a2: "No. The entire conversion process occurs locally on your device via JavaScript. Your text is are not sent to our servers for local-only tools.",
+        a2: "No. The entire conversion process occurs locally on your device via JavaScript. Your text are not sent to our servers for local-only tools.",
         q3: "Why am I getting an 'Invalid Input' error?",
         a3: "This error occurs when you try to decode a string that is not properly formatted Base64 data.",
       },
@@ -1117,7 +1117,7 @@ pdfMerge: {
       },
       privacy: {
         title: "Privacy Note",
-        desc: "All URL encoding and decoding happens locally in your browser. Your data is never sent to any server.",
+        desc: "All URL encoding and decoding happens locally in your browser. Your data is not intentionally sent to FileMagic servers.",
       },
       faq: {
         title: "Frequently Asked Questions",
@@ -1264,11 +1264,11 @@ pdfMerge: {
         item3Title: "One-Click Copy",
         item3Desc: "Hover over any result and copy it to your clipboard with a single click.",
         item4Title: "Privacy Protected",
-        item4Desc: "All text processing happens locally in your browser. Your text is never sent to any server.",
+        item4Desc: "All text processing happens locally in your browser. Your text is not intentionally sent to FileMagic servers.",
       },
       privacy: {
         title: "Privacy Note",
-        desc: "All text conversion happens locally in your browser. Your text is never sent to any server.",
+        desc: "All text conversion happens locally in your browser. Your text is not intentionally sent to FileMagic servers.",
       },
       faq: {
         title: "Frequently Asked Questions",
