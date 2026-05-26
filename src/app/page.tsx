@@ -9,8 +9,6 @@ import { User,
   Palette, Binary, Globe, Clock, Fingerprint, CaseSensitive
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
-import { NativeAd } from "@/components/ads";
-import ResponsiveBanner from "@/components/ads/ResponsiveBanner";
 import SchemaOrg from "@/components/SchemaOrg";
 
 export default function Home() {
@@ -138,8 +136,6 @@ export default function Home() {
           )}
 
           <div className="space-y-12">
-            {/* <ResponsiveBanner /> */}
-
             {filteredCategories.map((category) => (
               <div key={category.id} id={category.id} className="text-left scroll-mt-20">
                 <h2 className="text-xl font-bold mb-6 flex items-center gap-3 text-gray-900 dark:text-white">
@@ -246,7 +242,6 @@ export default function Home() {
       {/* FAQ Section */}
       <section className="w-full py-16 px-4">
         <div className="max-w-3xl mx-auto">
-          <NativeAd />
           <h2 className="text-2xl md:text-3xl font-bold mb-10 text-center flex items-center justify-center gap-3">
             <HelpCircle className="w-6 h-6 text-primary-600" />
             Frequently Asked Questions
@@ -262,12 +257,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Future ad slot: place responsive ad here, away from buttons */}
-      {/* <div className="w-full py-8 flex justify-center">
-        <div className="w-full max-w-4xl h-32 bg-gray-50 dark:bg-gray-900 rounded-xl border border-dashed border-gray-200 dark:border-gray-800 flex items-center justify-center text-gray-400 text-xs">
-          Future Ad Slot
-        </div>
-      </div> */}
     </div>
   );
 }

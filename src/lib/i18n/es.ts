@@ -76,7 +76,7 @@ const es = {
       },
       {
         q: "¿FileMagic es de uso gratuito?",
-        a: "Sí, todas las herramientas de FileMagic son actualmente de uso gratuito. Podemos mostrar anuncios no intrusivos para respaldar los costos de alojamiento y desarrollo continuo."
+        a: "Sí, todas las herramientas de FileMagic son actualmente de uso gratuito. Somos un proyecto independiente de utilidades basado en navegador sin necesidad de cuenta."
       },
       {
         q: "¿Cuáles son los límites de tamaño de archivo?",
@@ -228,7 +228,7 @@ const es = {
         q3: "¿Existe un límite de tamaño de archivo?",
         a3: "Admitimos archivos PDF de hasta 20 MB. Esto garantiza que podamos proporcionar un servicio rápido y confiable para todos nuestros usuarios.",
         q4: "¿Esta herramienta es de uso gratuito?",
-        a4: "Sí, nuestra herramienta de extracción es actualmente de uso gratuito. Contamos con el respaldo de anuncios no intrusivos en el sitio.",
+        a4: "Sí, nuestra herramienta de extracción es actualmente de uso gratuito. No se requiere cuenta ni pago.",
         q5: "¿Necesito instalar algún software?",
         a5: "No, todo sucede en tu navegador web. No se requiere instalación en su dispositivo."
       },
@@ -859,7 +859,7 @@ const es = {
       storyTitle: "La historia detrás de FileMagic",
       storyDesc: "FileMagic se inició como un esfuerzo independiente para crear un sitio web de utilidad transparente. Nuestro objetivo es demostrar que muchas tareas documentales pueden y deben manejarse localmente siempre que sea posible.",
       supportTitle: "Soporte y desarrollo",
-      supportDesc: "FileMagic puede mostrar anuncios o patrocinios no intrusivos para respaldar el alojamiento y el desarrollo continuo. Estos nos permiten mantener las herramientas gratuitas para todos.",
+      supportDesc: "FileMagic es un proyecto independiente de utilidades basado en navegador, enfocado en herramientas útiles de PDF, imagen, documento, datos y desarrollador.",
       contactTitle: "Información de contacto",
       contactDesc: "Si tiene alguna pregunta o comentario, visite nuestra <a href=\"/contact\">página de contacto</a> o envíe un correo electrónico a <strong>newfrost77r1@gmail.com</strong>."
     },
@@ -910,11 +910,11 @@ const es = {
       s5Desc: "Utilizamos tecnologías como cookies y almacenamiento local:",
       s5Item1: "<strong>Almacenamiento local:</strong> se utiliza para realizar un seguimiento de las preferencias de uso básicas de su dispositivo.",
       s5Item2: "<strong>Cookies:</strong> pequeños archivos que nos ayudan a comprender el tráfico del sitio y proporcionan funciones esenciales.",
-      s6Title: "6. Google AdSense y la publicidad",
-      s6Desc: "Podemos utilizar empresas de publicidad de terceros, incluido Google AdSense, para publicar anuncios.",
-      s6Note: "Google, como proveedor externo, utiliza cookies para publicar anuncios en este sitio.",
-      s7Title: "7. Anuncios y opciones personalizados",
-      s7Desc: "Los usuarios pueden optar por no recibir publicidad personalizada visitando la <a href=\"https://www.google.com/settings/ads\" target=\"_blank\" rel=\"noopener noreferrer\">Configuración de anuncios de Google</a>.",
+      s6Title: "6. Publicidad",
+      s6Desc: "FileMagic actualmente no muestra anuncios de terceros. Si se agregan anuncios en el futuro, esta política se actualizará en consecuencia.",
+      s6Note: "",
+      s7Title: "7. Sus opciones",
+      s7Desc: "Puede controlar las preferencias de cookies a través de la configuración de su navegador.",
       s8Title: "8. Seguridad",
       s8Desc: "Si bien aprovechamos el procesamiento del navegador local para maximizar la privacidad, tenga en cuenta que ningún método de interacción electrónica es 100 % seguro.",
       s9Title: "9. Contacto",
@@ -989,7 +989,7 @@ const es = {
       s4Title: "Sin garantías absolutas",
       s4Desc: "Si bien el procesamiento basado en navegador reduce significativamente los riesgos de privacidad, recuerde que ninguna interacción electrónica es completamente inmune a todas las amenazas.",
       s5Title: "Servicios de terceros",
-      s5Item1: "<strong>Anuncios:</strong> Los proveedores externos pueden utilizar cookies, pero no tienen acceso a los documentos que usted procesa localmente.",
+      s5Item1: "<strong>Analítica:</strong> Utilizamos Google Analytics para comprender el tráfico del sitio. Actualmente no se utilizan cookies publicitarias.",
       s6Title: "Contáctenos",
       s6Desc: "Si tiene preguntas sobre nuestro modelo de seguridad, contáctenos en <strong>newfrost77r1@gmail.com</strong>.",
       lastUpdated: "Última actualización: 10 de mayo de 2024"
