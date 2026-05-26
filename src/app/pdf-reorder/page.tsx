@@ -182,20 +182,20 @@ export default function PdfReorder() {
 
         <h3 className="text-2xl font-bold mt-10 mb-4">{t("tools.pdfReorder.howTo.title")}</h3>
         <div className="bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm not-prose">
-          <ol className="space-y-4">
-            <li className="flex gap-4">
+          <div className="space-y-4">
+            <div className="flex gap-4">
               <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 text-blue-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
               <p className="text-gray-700 dark:text-gray-300">{t("tools.pdfReorder.howTo.step1")}</p>
-            </li>
-            <li className="flex gap-4">
+            </div>
+            <div className="flex gap-4">
               <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 text-blue-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
               <p className="text-gray-700 dark:text-gray-300">{t("tools.pdfReorder.howTo.step2")}</p>
-            </li>
-            <li className="flex gap-4">
+            </div>
+            <div className="flex gap-4">
               <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 text-blue-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
               <p className="text-gray-700 dark:text-gray-300">{t("tools.pdfReorder.howTo.step3")}</p>
-            </li>
-          </ol>
+            </div>
+          </div>
         </div>
 
         <h3 className="text-2xl font-bold mt-12 mb-4">{t("tools.pdfReorder.features.title")}</h3>

@@ -325,6 +325,14 @@ const en = {
       exploreMore: "Explore Related Tools"
     },
 pdfMerge: {
+      useCases: {
+        title: "Common Use Cases",
+        item1: "Combine monthly reports into an annual summary",
+        item2: "Merge scanned pages into a single document",
+        item3: "Create a comprehensive portfolio",
+        item4: "Consolidate invoices for tax purposes"
+      },
+      
       title: "Merge PDF Online for Free",
       subtitle: "Merge multiple PDF files into a single document instantly in your browser. Free, secure, no account required. Process PDFs locally without uploading.",
       uploadLabel: "Select PDF files to merge",
@@ -355,6 +363,10 @@ pdfMerge: {
         desc: "This tool is designed to process files in your browser when supported. Some advanced features may require server-side processing in the future and will be clearly labeled.",
       },
       faq: {
+        q4: "Is there a limit on the number of PDFs?",
+        a4: "You can merge multiple PDFs, though performance depends on your device.",
+        q5: "Does merging reduce quality?",
+        a5: "No, the original quality of your PDFs is preserved.",
         title: "Frequently Asked Questions",
         q1: "Are my PDF files uploaded to your servers?",
         a1: "No. Our Merge PDF tool utilizes modern WebAssembly to process and combine your files entirely within your local web browser. Your data remains privacy-focused.",
@@ -419,6 +431,18 @@ pdfMerge: {
       exploreMore: "Explore More Tools",
     },
     pdfRemovePages: {
+      pagesInputLabel: "Pages to Remove",
+      pagesInputPlaceholder: "e.g., 1, 3, 5-8",
+      useCases: {
+        title: "Common Use Cases",
+        intro: "Here is why people use our page remover:",
+        item1: "Remove blank pages from scanned documents",
+        item2: "Delete confidential information before sharing",
+        item3: "Extract only the relevant chapters",
+        item4: "Reduce file size by dropping unused sections",
+        item5: "Clean up presentation slides"
+      },
+
       title: "Remove Pages from PDF Online for Free",
       subtitle: "Easily delete and remove pages from your PDF documents directly in your browser. Fast, free, and secure local processing without sign-up.",
       uploadLabel: "Select PDF file to remove pages from",
@@ -426,9 +450,9 @@ pdfMerge: {
       intro: {
         p1: "Got a large PDF with unnecessary pages? Removing unwanted pages from a PDF shouldn't be a hassle. Our free online tool makes it incredibly easy.",
         p2: "Unlike other tools that force you to upload your confidential files to the cloud, our page remover works entirely in your browser to protect your privacy.",
+        p3: "Quickly trim your document by removing unnecessary pages.",
       },
-      howTo: {
-        title: "How to remove pages from a PDF",
+      howTo: {        title: "How to remove pages from a PDF",
         step1: "Upload the PDF document you want to edit by dragging and dropping it into the area above.",
         step2: "Select the specific pages you wish to remove. You can preview the pages to ensure you're deleting the right ones.",
         step3: "Click <strong>Process Now</strong>. The selected pages will be deleted and the new, smaller PDF will be downloaded locally.",
@@ -449,6 +473,10 @@ pdfMerge: {
         desc: "This tool is designed to process files in your browser when supported. Some advanced features may require server-side processing in the future and will be clearly labeled.",
       },
       faq: {
+        q4: "Can I remove multiple ranges at once?",
+        a4: "Yes, you can specify multiple pages and ranges like 1, 3, 5-8.",
+        q5: "Will the remaining pages be modified?",
+        a5: "No, the remaining pages are kept exactly as they were.",
         title: "Frequently Asked Questions",
         q1: "Will this tool reduce my PDF file size?",
         a1: "Yes, removing pages from your PDF will naturally reduce its overall file size.",
@@ -575,10 +603,18 @@ pdfMerge: {
       whyTitle: "Why Convert Images to PDF?",
       intro: {
         p1: "Sharing multiple photos or scans can be messy. Converting your images into a single, organized PDF file ensures they are viewed in the correct order and format.",
-        p2: "Whether you are compiling receipts, sharing a portfolio, or sending scanned documents, our local browser-based tool makes it fast and privacy-focused.",
+        p2: "Whether you are compiling receipts, sharing a portfolio, or sending scanned documents, our browser-based tool makes it fast and privacy-focused.",
+        p3: "Create a cohesive document from your scattered image files in seconds."
       },
-      howTo: {
-        title: "How to convert images to PDF online",
+      useCases: {
+        title: "Common Use Cases",
+        item1: "Creating portfolios from design mocks",
+        item2: "Compiling scanned receipts into one document",
+        item3: "Sharing photo albums easily",
+        item4: "Preparing documents for print",
+        item5: "Consolidating lecture notes"
+      },
+      howTo: {        title: "How to convert images to PDF online",
         step1: "Drag and drop your images (JPG, PNG, WebP) into the upload box.",
         step2: "Reorder the images by dragging them into your preferred sequence.",
         step3: "Click <strong>Process Now</strong> to instantly generate and download your new PDF document.",
@@ -599,6 +635,10 @@ pdfMerge: {
         desc: "This tool is designed to process files in your browser when supported. Some advanced features may require server-side processing in the future and will be clearly labeled.",
       },
       faq: {
+        q4: "Can I reorder images after uploading?",
+        a4: "Yes, you can drag and drop images to reorder them.",
+        q5: "Are my images cropped?",
+        a5: "No, images are scaled to fit the PDF pages properly.",
         title: "Frequently Asked Questions",
         q1: "Is there a limit on how many images I can convert?",
         a1: "You can convert multiple images at once, as long as the total combined file size remains under 20MB for optimal browser performance.",
@@ -609,6 +649,15 @@ pdfMerge: {
       },
       exploreMore: "Explore Related Tools"
     },    compressImage: {
+      optimizationTitle: "Advanced Optimization",
+      optimizationIntro: "Our tool uses advanced algorithms to reduce file size:",
+      optimizationItems: [
+        "Intelligent color quantization",
+        "Removal of unnecessary metadata",
+        "Optimal compression ratio selection",
+        "Lossless optimization where possible"
+      ],
+      
       title: "Compress Image Online for Free",
       subtitle: "Reduce image file size significantly without losing visible quality. Free local-first image compressor. Local processing, no account required.",
       uploadLabel: "Select an image to compress",
@@ -639,6 +688,8 @@ pdfMerge: {
         desc: "This tool is designed to process files in your browser when supported. Some advanced features may require server-side processing in the future and will be clearly labeled.",
       },
       faq: {
+        q4: "Is there a limit on image dimensions?",
+        a4: "No strict limit, but extremely large images might take longer to process.",
         title: "Frequently Asked Questions",
         q1: "Will compressing my image make it blurry?",
         a1: "Our smart compression uses optimized algorithms that significantly reduce file size while maintaining high visual quality. Most users cannot tell the difference.",
@@ -768,6 +819,15 @@ pdfMerge: {
       exploreImagesToPdf: "Images to PDF",
     },
     excelToCsv: {
+      proTip: "Pro Tip: CSV files are smaller and faster to process.",
+      whyCsvTitle: "Why use CSV?",
+      whyCsvItems: [
+        "CSV is widely supported by almost all data tools.",
+        "CSV is plain text and easy to read.",
+        "CSV is lightweight.",
+        "CSV is perfect for database imports."
+      ],
+      
       title: "Convert Excel to CSV Online for Free",
       subtitle: "Transform Excel files (XLSX, XLS) into CSV format securely in your browser. Free, fast data conversion tool with no sign-up required.",
       uploadLabel: "Select Excel file (XLSX, XLS)",
@@ -798,6 +858,8 @@ pdfMerge: {
         desc: "This tool is designed to process files in your browser when supported. Some advanced features may require server-side processing in the future and will be clearly labeled.",
       },
       faq: {
+        q4: "Will my formulas be preserved?",
+        a4: "No, CSV format only stores the computed values, not formulas.",
         title: "Frequently Asked Questions",
         q1: "Which Excel formats are supported?",
         a1: "Our tool fully supports standard modern Excel formats, specifically .xlsx and .xls files.",
@@ -808,6 +870,15 @@ pdfMerge: {
       },
       exploreMore: "Explore Related Tools"
     },    csvToExcel: {
+      whyXlsx: "XLSX is the standard format for modern Microsoft Excel documents.",
+      excelVsCsvTitle: "CSV vs Excel (XLSX)",
+      excelVsCsvItems: [
+        "CSV is plain text, Excel supports formatting.",
+        "CSV cannot hold formulas, Excel can.",
+        "CSV is generally smaller, Excel files are larger.",
+        "CSV only supports one sheet, Excel supports multiple sheets."
+      ],
+      
       title: "Convert CSV to Excel Online for Free",
       subtitle: "Convert CSV data to Excel spreadsheets instantly in your web browser. Free local conversion, privacy-focused with no account required.",
       uploadLabel: "Select CSV file to convert",
@@ -838,6 +909,8 @@ pdfMerge: {
         desc: "This tool is designed to process files in your browser when supported. Some advanced features may require server-side processing in the future and will be clearly labeled.",
       },
       faq: {
+        q4: "Can I convert large CSV files?",
+        a4: "Yes, our local processing can handle large CSV files efficiently.",
         title: "Frequently Asked Questions",
         q1: "Can I convert large CSV files?",
         a1: "Yes, you can convert files up to 20MB. Because the process happens in your browser, extremely large files might slow down your device temporarily.",
@@ -901,6 +974,25 @@ pdfMerge: {
       exploreMore: "Explore More Tools",
     },
     jsonFormatter: {
+      jsonInput: "JSON Input",
+      format: "Format",
+      minify: "Minify",
+      pastePlaceholder: "Paste your JSON data here...",
+      validate: "Validate",
+      copy: "Copy",
+      download: "Download",
+      uploadLabel: "Upload JSON file",
+      whyFormatTitle: "Why format JSON?",
+      whyFormatDesc: "Formatting makes your JSON readable and easier to debug.",
+      deepDive: "Well-structured JSON is critical for modern web applications.",
+      integrityTitle: "Data Integrity",
+      integrityItems: [
+        "All formatting is done locally in your browser.",
+        "Your data is not intentionally sent to FileMagic servers.",
+        "Original data structure is preserved.",
+        "Syntax errors are highlighted without modifying your data."
+      ],
+      
       title: "Format and Beautify JSON Online for Free",
       subtitle: "Format, validate, and beautify your JSON code instantly. A free, private, browser-based JSON formatter and validator with no sign-up needed.",
       whyTitle: "Why Use Our JSON Formatter?",
@@ -930,6 +1022,8 @@ pdfMerge: {
         desc: "This tool is designed to process files in your browser when supported. Some advanced features may require server-side processing in the future and will be clearly labeled.",
       },
       faq: {
+        q4: "Does it support large JSON files?",
+        a4: "Yes, our tool can format reasonably large JSON files directly in your browser.",
         title: "Frequently Asked Questions",
         q1: "Does this tool log my JSON data?",
         a1: "No. The JSON formatting and validation logic runs entirely via JavaScript in your web browser. No data is sent to our servers.",
@@ -940,6 +1034,21 @@ pdfMerge: {
       },
       exploreMore: "Explore Related Tools"
     },    wordCounter: {
+      textPlaceholder: "Type or paste your text here...",
+      wordCount: "Words",
+      charCount: "Characters",
+      sentenceCount: "Sentences",
+      paragraphCount: "Paragraphs",
+      readingTimeShort: "min read",
+      whyUseTitle: "Why Use Our Word Counter?",
+      whyUseItems: [
+        "Perfect for essays and assignments with strict word limits.",
+        "Helps optimize SEO content length.",
+        "Calculates estimated reading time automatically.",
+        "Privacy First – text is processed locally.",
+        "Works instantly as you type."
+      ],
+      
       title: "Online Word and Character Counter for Free",
       subtitle: "Count words, characters, and sentences instantly in your browser. Free local text analysis tool perfect for writers and SEO professionals.",
       inputLabel: "Type or paste your text here",
@@ -980,6 +1089,8 @@ pdfMerge: {
         desc: "This tool is designed to process files in your browser when supported. Some advanced features may require server-side processing in the future and will be clearly labeled.",
       },
       faq: {
+        q4: "How is reading time calculated?",
+        a4: "Reading time is estimated based on an average reading speed of 225 words per minute.",
         title: "Frequently Asked Questions",
         q1: "Is my text saved or uploaded anywhere?",
         a1: "No. Our word counter relies entirely on client-side JavaScript. Your text is analyzed within your browser and is not intentionally sent to FileMagic servers.",
@@ -1133,6 +1244,9 @@ pdfMerge: {
       exploreMore: "Explore More Tools",
     },
     timestampConverter: {
+      currentTime: "Current Time",
+      timestampPlaceholder: "Enter Unix timestamp...",
+      useNow: "Use Now",
       title: "Unix Epoch Timestamp Converter Online for Free",
       subtitle: "Convert Unix epoch timestamps to human-readable dates and vice-versa. Free browser-based time converter for developers. No sign-up needed.",
       currentEpoch: "Current Unix Epoch Time:",
@@ -1184,6 +1298,9 @@ pdfMerge: {
       },
       exploreMore: "Explore Related Tools"
     },    uuidGenerator: {
+      count: "Number of UUIDs",
+      noDashes: "Remove Dashes",
+      generate: "Generate",
       title: "Generate UUIDs and GUIDs Online for Free",
       subtitle: "Generate secure version 4 UUIDs instantly in your browser. Free random GUID generator tool for developers with no account or sign-up required.",
       generateBtn: "Generate New UUIDs",

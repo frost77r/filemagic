@@ -137,14 +137,14 @@ export default function Base64Converter() {
 
         <h3>{t("tools.base64Converter.howTo.title")}</h3>
         <div className="bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm not-prose">
-          <ol className="space-y-4">
+          <div className="space-y-4">
             {[1, 2, 3].map((i) => (
-              <li key={i} className="flex gap-4">
+              <div key={i} className="flex gap-4">
                 <div className="w-8 h-8 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">{i}</div>
                 <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t(`tools.base64Converter.howTo.step${i}`) }} />
-              </li>
+              </div>
             ))}
-          </ol>
+          </div>
         </div>
 
         <h3>{t("tools.base64Converter.features.title")}</h3>

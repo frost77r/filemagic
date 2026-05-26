@@ -104,6 +104,19 @@ export default function Home() {
             {t("home.heroSubtitle")}
           </p>
 
+          {/* Main CTAs */}
+          <div className="flex flex-wrap justify-center gap-4 mb-10">
+            <Link href="/pdf-merge" className="px-8 py-3 bg-primary-600 text-white rounded-xl font-bold text-lg hover:bg-primary-700 transition-colors shadow-md">
+              {t("home.tools.mergePdf")}
+            </Link>
+            <Link href="/image-compressor" className="px-8 py-3 bg-gray-900 text-white dark:bg-gray-100 dark:text-gray-900 rounded-xl font-bold text-lg hover:bg-gray-800 dark:hover:bg-white transition-colors shadow-md">
+              {t("home.tools.compressImage")}
+            </Link>
+            <Link href="/json-formatter" className="px-8 py-3 bg-gray-900 text-white dark:bg-gray-100 dark:text-gray-900 rounded-xl font-bold text-lg hover:bg-gray-800 dark:hover:bg-white transition-colors shadow-md">
+              {t("home.tools.jsonFormatter")}
+            </Link>
+          </div>
+
           {/* Search Bar */}
           <div className="max-w-xl mx-auto mb-10 relative">
             <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
