@@ -29,6 +29,10 @@ export default function Footer() {
               <li><Link href="/image-compressor" className="hover:text-primary-600">{t("footer.compressImage")}</Link></li>
               <li><Link href="/image-resizer" className="hover:text-primary-600">{t("footer.resizeImage")}</Link></li>
               <li><Link href="/image-background-color" className="hover:text-primary-600">{t("footer.imageBackgroundColor")}</Link></li>
+              <li><Link href="/pdf-reorder" className="hover:text-primary-600">{t("footer.pdfReorder")}</Link></li>
+              <li><Link href="/pdf-to-images" className="hover:text-primary-600">{t("footer.pdfToImages")}</Link></li>
+              <li><Link href="/image-converter" className="hover:text-primary-600">{t("footer.imageConverter")}</Link></li>
+              <li><Link href="/remove-exif" className="hover:text-primary-600">{t("footer.removeExif")}</Link></li>
             </ul>
           </div>
 

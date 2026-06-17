@@ -2,11 +2,11 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
-import { User, 
-  FileStack, Scissors, FileText, Image as ImageIcon, Lock, ShieldCheck, Zap,
-  ArrowRight, CheckCircle2, HelpCircle, Table, FileSpreadsheet, FileJson,
+import { User,
+  FileStack, Scissors, Image as ImageIcon, ShieldCheck, Zap,
+  ArrowRight, HelpCircle, Table, FileSpreadsheet, FileJson,
   Type, Maximize, Code, RotateCw, Trash2, Images, Search,
-  Palette, Binary, Globe, Clock, Fingerprint, CaseSensitive
+  Palette, Binary, Globe, Clock, Fingerprint, CaseSensitive, ArrowRightLeft, Layers
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
 import SchemaOrg from "@/components/SchemaOrg";
@@ -27,6 +27,8 @@ export default function Home() {
         { name: t("home.tools.rotatePdf"), desc: t("home.tools.rotatePdfDesc"), href: "/pdf-rotate", icon: <RotateCw className="w-6 h-6 text-green-600" />, color: "bg-green-50" },
         { name: t("home.tools.jpgToPdf"), desc: t("home.tools.jpgToPdfDesc"), href: "/jpg-to-pdf", icon: <ImageIcon className="w-6 h-6 text-purple-500" />, color: "bg-purple-50" },
         { name: t("home.tools.imagesToPdf"), desc: t("home.tools.imagesToPdfDesc"), href: "/images-to-pdf", icon: <Images className="w-6 h-6 text-indigo-500" />, color: "bg-indigo-50", popular: true },
+        { name: t("home.tools.pdfReorder"), desc: t("home.tools.pdfReorderDesc"), href: "/pdf-reorder", icon: <Layers className="w-6 h-6 text-teal-500" />, color: "bg-teal-50" },
+        { name: t("home.tools.pdfToImages"), desc: t("home.tools.pdfToImagesDesc"), href: "/pdf-to-images", icon: <ImageIcon className="w-6 h-6 text-cyan-500" />, color: "bg-cyan-50" },
       ]
     },
     {
@@ -37,6 +39,8 @@ export default function Home() {
         { name: t("home.tools.compressImage"), desc: t("home.tools.compressImageDesc"), href: "/image-compressor", icon: <Zap className="w-6 h-6 text-orange-500" />, color: "bg-orange-50", popular: true },
         { name: t("home.tools.resizeImage"), desc: t("home.tools.resizeImageDesc"), href: "/image-resizer", icon: <Maximize className="w-6 h-6 text-purple-500" />, color: "bg-purple-50" },
         { name: t("home.tools.imageBackgroundColor"), desc: t("home.tools.imageBackgroundColorDesc"), href: "/image-background-color", icon: <ImageIcon className="w-6 h-6 text-blue-500" />, color: "bg-blue-50" },
+        { name: t("home.tools.imageConverter"), desc: t("home.tools.imageConverterDesc"), href: "/image-converter", icon: <ArrowRightLeft className="w-6 h-6 text-lime-500" />, color: "bg-lime-50" },
+        { name: t("home.tools.removeExif"), desc: t("home.tools.removeExifDesc"), href: "/remove-exif", icon: <ShieldCheck className="w-6 h-6 text-slate-500" />, color: "bg-slate-50" },
       ]
     },
     {
