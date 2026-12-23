@@ -1,0 +1,43 @@
+"use client";
+
+import { useState } from "react";
+import { useI18n } from "@/lib/i18n/context";
+import PrivacyBadge from "@/components/PrivacyBadge";
+import RelatedTools from "@/components/RelatedTools";
+
+const MAX_BYTES = 100 * 1024 * 1024;
+export default function FileHashChecker() {
+  const { t } = useI18n();
+  const [file, setFile] = useState<File | null>(null);
+  const [algorithm, setAlgorithm] = useState<"SHA-256" | "SHA-384" | "SHA-512">("SHA-256");
+  const [digest, setDigest] = useState("");
+  const [expected, setExpected] = useState("");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  async function calculate(nextFile: File | null, nextAlgorithm = algorithm) {
+    setFile(nextFile); setDigest(""); setError("");
+    if (!nextFile) return;
+    if (nextFile.size > MAX_BYTES) { setError(t("hash.tooLarge")); return; }
+    if (!globalThis.crypto?.subtle) { setError(t("hash.unsupported")); return; }
+    setBusy(true);
+    try {
+      const bytes = await nextFile.arrayBuffer();
+      const result = await crypto.subtle.digest(nextAlgorithm, bytes);
+      setDigest(Array.from(new Uint8Array(result), b => b.toString(16).padStart(2, "0")).join(""));
+    } catch { setError(t("hash.failed")); } finally { setBusy(false); }
+  }
+  const expectedValid = !expected.trim() || /^[a-f\d]+$/i.test(expected.trim());
+  const match = !!digest && !!expected.trim() && expectedValid && digest === expected.trim().toLowerCase();
+  return <main className="container mx-auto max-w-3xl px-4 py-12"><header className="text-center mb-10"><h1 className="text-4xl font-extrabold mb-3">{t("hash.title")}</h1><p className="text-gray-600 dark:text-gray-400">{t("hash.subtitle")}</p><PrivacyBadge localProcessing /></header>
+    <section className="space-y-5 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6">
+      <label className="block font-medium">{t("hash.file")}<input type="file" onChange={e => void calculate(e.target.files?.[0] ?? null)} className="mt-2 block w-full" /></label>
+      <label className="block font-medium">{t("hash.algorithm")}<select value={algorithm} onChange={e => { const next = e.target.value as typeof algorithm; setAlgorithm(next); if (file) void calculate(file, next); }} className="mt-2 block rounded-lg border bg-gray-50 dark:bg-gray-800 p-2"><option>SHA-256</option><option>SHA-384</option><option>SHA-512</option></select></label>
+      {file && <p className="text-sm text-gray-500">{file.name} · {file.size.toLocaleString()} bytes</p>}
+      {busy && <p aria-live="polite">{t("hash.calculating")}</p>}
+      {digest && <label className="block font-medium">{t("hash.result")}<textarea readOnly value={digest} rows={3} className="mt-2 block w-full break-all rounded-lg border bg-gray-50 dark:bg-gray-800 p-3 font-mono text-sm" /></label>}
+      <label className="block font-medium">{t("hash.expected")}<input value={expected} onChange={e => setExpected(e.target.value)} className="mt-2 block w-full rounded-lg border bg-gray-50 dark:bg-gray-800 p-3 font-mono" /></label>
+      {error && <p role="alert" className="text-red-600">{error}</p>}{expected && !expectedValid && <p role="alert" className="text-red-600">{t("hash.invalidExpected")}</p>}
+      {digest && expectedValid && expected.trim() && <p aria-live="polite" className={match ? "text-green-600" : "text-red-600"}>{match ? t("hash.match") : t("hash.noMatch")}</p>}
+      <p className="text-sm text-gray-500">{t("hash.note")}</p>
+    </section><div className="mt-10"><RelatedTools currentPath="/file-hash-checker" /></div></main>;
+}

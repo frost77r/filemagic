@@ -2,7 +2,8 @@ import { useMemo } from "react";
 import {
   FileStack, Scissors, Image as ImageIcon, Zap, Maximize, Code, Table,
   FileSpreadsheet, FileJson, Type, Palette, Binary, Globe, Clock,
-  Fingerprint, CaseSensitive, RotateCw, Trash2, Images, ArrowRightLeft, ShieldOff, FileImage, Layers
+  Fingerprint, CaseSensitive, RotateCw, Trash2, Images, ArrowRightLeft, ShieldOff, FileImage, Layers,
+  QrCode, Hash, KeyRound, Braces, CalendarClock
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
 
@@ -45,6 +46,18 @@ export function useToolsConfig() {
         { name: t("home.tools.docxToHtml"), desc: t("home.tools.docxToHtmlDesc"), href: "/docx-to-html", icon: <Code className="w-6 h-6 text-red-500" />, color: "bg-red-50" },
         { name: t("home.tools.excelToCsv"), desc: t("home.tools.excelToCsvDesc"), href: "/excel-to-csv", icon: <Table className="w-6 h-6 text-green-600" />, color: "bg-green-50" },
         { name: t("home.tools.csvToExcel"), desc: t("home.tools.csvToExcelDesc"), href: "/csv-to-excel", icon: <FileSpreadsheet className="w-6 h-6 text-green-500" />, color: "bg-green-50" },
+      ]
+    },
+    {
+      id: "developer-tools",
+      title: t("home.categories.developerTools"),
+      desc: t("home.categories.developerToolsDesc"),
+      tools: [
+        { name: t("home.tools.qrCodeGenerator"), desc: t("home.tools.qrCodeGeneratorDesc"), href: "/qr-code-generator", icon: <QrCode className="w-6 h-6 text-blue-500" />, color: "bg-blue-50" },
+        { name: t("home.tools.fileHashChecker"), desc: t("home.tools.fileHashCheckerDesc"), href: "/file-hash-checker", icon: <Hash className="w-6 h-6 text-emerald-500" />, color: "bg-emerald-50" },
+        { name: t("home.tools.passwordGenerator"), desc: t("home.tools.passwordGeneratorDesc"), href: "/password-generator", icon: <KeyRound className="w-6 h-6 text-violet-500" />, color: "bg-violet-50" },
+        { name: t("home.tools.jwtDecoder"), desc: t("home.tools.jwtDecoderDesc"), href: "/jwt-decoder", icon: <Braces className="w-6 h-6 text-amber-500" />, color: "bg-amber-50" },
+        { name: t("home.tools.crontabGenerator"), desc: t("home.tools.crontabGeneratorDesc"), href: "/crontab-generator", icon: <CalendarClock className="w-6 h-6 text-cyan-500" />, color: "bg-cyan-50" },
       ]
     },
     {
