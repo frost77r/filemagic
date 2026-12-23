@@ -58,7 +58,7 @@ function formatSql(sql: string, width: number, casing: string): string {
   const append = (value: string) => { if (current && !current.endsWith(" ") && !current.endsWith("(")) current += " "; current += value; };
   const transform = (value: string) => casing === "upper" && keywordSet.has(value.toUpperCase()) ? value.toUpperCase() : casing === "lower" && keywordSet.has(value.toUpperCase()) ? value.toLowerCase() : value;
   const pairClauses = new Set(["GROUP BY", "ORDER BY", "LEFT JOIN", "RIGHT JOIN", "FULL JOIN", "INNER JOIN", "OUTER JOIN", "CROSS JOIN", "UNION ALL", "INSERT INTO", "DELETE FROM"]);
-  const singleClauses = new Set(["SELECT", "FROM", "WHERE", "JOIN", "ON", "HAVING", "LIMIT", "OFFSET", "UNION", "INSERT", "UPDATE", "DELETE", "VALUES", "SET", "RETURNING"]);
+  const singleClauses = new Set(["SELECT", "FROM", "WHERE", "JOIN", "ON", "HAVING", "LIMIT", "OFFSET", "UNION", "UPDATE", "VALUES", "SET", "RETURNING"]);
   for (let index = 0; index < tokens.length; index++) {
     const token = tokens[index];
     if (token.kind === "comment") { flush(); lines.push(pad() + token.value); continue; }

@@ -164,12 +164,6 @@ function parseDateTime(value: string, line: number): string | undefined {
   return value;
 }
 
-function valueType(value: TomlValue): string {
-  if (Array.isArray(value)) return `array:${value.length ? valueType(value[0]) : "empty"}`;
-  if (value !== null && typeof value === "object") return "table";
-  return typeof value;
-}
-
 function splitList(inside: string, line: number): string[] {
   if (!inside.trim()) return [];
   const parts = splitTop(inside, ",", line);
@@ -201,7 +195,6 @@ function parseValue(text: string, line: number): TomlValue {
   if (value === "true" || value === "false") return value === "true";
   if (value.startsWith("[") && value.endsWith("]")) {
     const values = splitList(value.slice(1, -1), line).map(part => parseValue(part, line));
-    if (values.length > 1 && values.some(item => valueType(item) !== valueType(values[0]))) fail("array elements must have the same type", line);
     return values;
   }
   if (value.startsWith("{") && value.endsWith("}")) {
