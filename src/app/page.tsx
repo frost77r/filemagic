@@ -6,7 +6,8 @@ import { User,
   FileStack, Scissors, Image as ImageIcon, ShieldCheck, Zap,
   ArrowRight, HelpCircle, Table, FileSpreadsheet, FileJson,
   Type, Maximize, Code, RotateCw, Trash2, Images, Search,
-  Palette, Binary, Globe, Clock, Fingerprint, CaseSensitive, ArrowRightLeft, Layers
+  Palette, Binary, Globe, Clock, Fingerprint, CaseSensitive, ArrowRightLeft, Layers,
+  QrCode, Hash, KeyRound, Braces, CalendarClock
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
 import SchemaOrg from "@/components/SchemaOrg";
@@ -54,9 +55,21 @@ export default function Home() {
       ]
     },
     {
+      id: "developer-tools",
+      title: t("home.categories.developerTools"),
+      desc: t("home.categories.developerToolsDesc"),
+      tools: [
+        { name: t("home.tools.qrCodeGenerator"), desc: t("home.tools.qrCodeGeneratorDesc"), href: "/qr-code-generator", icon: <QrCode className="w-6 h-6 text-blue-500" />, color: "bg-blue-50" },
+        { name: t("home.tools.fileHashChecker"), desc: t("home.tools.fileHashCheckerDesc"), href: "/file-hash-checker", icon: <Hash className="w-6 h-6 text-emerald-500" />, color: "bg-emerald-50" },
+        { name: t("home.tools.passwordGenerator"), desc: t("home.tools.passwordGeneratorDesc"), href: "/password-generator", icon: <KeyRound className="w-6 h-6 text-violet-500" />, color: "bg-violet-50" },
+        { name: t("home.tools.jwtDecoder"), desc: t("home.tools.jwtDecoderDesc"), href: "/jwt-decoder", icon: <Braces className="w-6 h-6 text-amber-500" />, color: "bg-amber-50" },
+        { name: t("home.tools.crontabGenerator"), desc: t("home.tools.crontabGeneratorDesc"), href: "/crontab-generator", icon: <CalendarClock className="w-6 h-6 text-cyan-500" />, color: "bg-cyan-50" },
+      ]
+    },
+    {
       id: "utility-tools",
       title: t("home.categories.utilityTools"),
-        desc: t("home.categories.utilityToolsDesc"),
+      desc: t("home.categories.utilityToolsDesc"),
       tools: [
         { name: t("home.tools.jsonFormatter"), desc: t("home.tools.jsonFormatterDesc"), href: "/json-formatter", icon: <FileJson className="w-6 h-6 text-yellow-500" />, color: "bg-yellow-50", popular: true },
         { name: t("home.tools.wordCounter"), desc: t("home.tools.wordCounterDesc"), href: "/word-counter", icon: <Type className="w-6 h-6 text-blue-500" />, color: "bg-blue-50", popular: true },

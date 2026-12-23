@@ -39,6 +39,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/timestamp-converter',
     '/uuid-generator',
     '/text-case-converter',
+    '/qr-code-generator',
+    '/file-hash-checker',
+    '/password-generator',
+    '/jwt-decoder',
+    '/crontab-generator',
   ];
 
   const baseRoutes = routes.map((route) => ({
