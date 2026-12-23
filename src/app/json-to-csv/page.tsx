@@ -14,6 +14,7 @@ function convert(input: string): string {
   const rows = data as Record<string, unknown>[];
   if (!rows.length) return "";
   const columns = Array.from(new Set(rows.flatMap(row => Object.keys(row))));
+  if (!columns.length) return "";
   return [columns.map(csvCell).join(","), ...rows.map(row => columns.map(key => csvCell(row[key])).join(","))].join("\r\n");
 }
 function download(text: string, filename: string) {
