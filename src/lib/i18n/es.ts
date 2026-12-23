@@ -135,6 +135,11 @@ const es = {
       regexTesterDesc: 'Prueba expresiones regulares localmente',
       ipv4SubnetCalculator: 'Calculadora de subred IPv4',
       ipv4SubnetCalculatorDesc: 'Calcula datos de subred IPv4',
+      htmlEntityConverter: 'Codificador HTML', htmlEntityConverterDesc: 'Codifica y decodifica entidades HTML localmente',
+      urlSlugGenerator: 'Generador de URL Slug', urlSlugGeneratorDesc: 'Crea slugs URL claros y optimizados para SEO',
+      loremIpsumGenerator: 'Generador Lorem Ipsum', loremIpsumGeneratorDesc: 'Genera texto de relleno',
+      romanNumeralConverter: 'Conversor de números romanos', romanNumeralConverterDesc: 'Convierte números y números romanos',
+      morseCodeConverter: 'Conversor de código Morse', morseCodeConverterDesc: 'Codifica y decodifica código Morse',
     openTool: "Abrir herramienta"
   },
   tools: {
@@ -1021,6 +1026,11 @@ const es = {
   markdown: { title: 'Vista previa Markdown a HTML', subtitle: 'Previsualiza Markdown como HTML localmente en tu navegador.', input: 'Entrada Markdown', preview: 'Vista previa', tab: 'Vista previa', unused: 'Previsualizar' },
   regex: { title: 'Probador de expresiones regulares', subtitle: 'Prueba expresiones regulares e inspecciona coincidencias localmente.', pattern: 'Patrón', flags: 'Banderas', testText: 'Texto de prueba', matches: 'Coincidencias: {count}', index: 'Índice', invalid: 'Invalid regular expression or flags.' },
   subnet: { title: 'Calculadora de subred IPv4', subtitle: 'Calcula datos de red IPv4 localmente en tu navegador.', address: 'Dirección IPv4', prefix: 'Longitud de prefijo (0–32)', network: 'Dirección de red', mask: 'Máscara de subred', broadcast: 'Dirección de difusión', first: 'Primera dirección utilizable', last: 'Última dirección utilizable', usable: 'Direcciones utilizables', invalid: 'Introduce una dirección IPv4 y prefijo válidos.', faqQ: '¿Se envían las direcciones?', faqA: 'No. Los cálculos se realizan localmente en tu navegador.', faq: { q1: '¿Se envían las direcciones?', a1: 'No. Los cálculos se realizan localmente en tu navegador.' } },
+  entities: { title: 'Codificador HTML', subtitle: 'Codifica y decodifica entidades HTML localmente', mode: '模式', encode: '编码', decode: '解码', input: '输入', output: '输出', result: '结果', paragraphs: '段落数', generate: '生成', number: '数字', numeral: '罗马数字', separator: '分隔符', hyphen: '连字符', underscore: '下划线', invalid: '请输入有效内容。' },
+  slug: { title: 'Generador de URL Slug', subtitle: 'Crea slugs URL claros y optimizados para SEO', mode: '模式', encode: '编码', decode: '解码', input: '输入', output: '输出', result: '结果', paragraphs: '段落数', generate: '生成', number: '数字', numeral: '罗马数字', separator: '分隔符', hyphen: '连字符', underscore: '下划线', invalid: '请输入有效内容。' },
+  lorem: { title: 'Generador Lorem Ipsum', subtitle: 'Genera texto de relleno', mode: '模式', encode: '编码', decode: '解码', input: '输入', output: '输出', result: '结果', paragraphs: '段落数', generate: '生成', number: '数字', numeral: '罗马数字', separator: '分隔符', hyphen: '连字符', underscore: '下划线', invalid: '请输入有效内容。' },
+  roman: { title: 'Conversor de números romanos', subtitle: 'Convierte números y números romanos', mode: '模式', encode: '编码', decode: '解码', input: '输入', output: '输出', result: '结果', paragraphs: '段落数', generate: '生成', number: '数字', numeral: '罗马数字', separator: '分隔符', hyphen: '连字符', underscore: '下划线', invalid: '请输入有效内容。' },
+  morse: { title: 'Conversor de código Morse', subtitle: 'Codifica y decodifica código Morse', mode: '模式', encode: '编码', decode: '解码', input: '输入', output: '输出', result: '结果', paragraphs: '段落数', generate: '生成', number: '数字', numeral: '罗马数字', separator: '分隔符', hyphen: '连字符', underscore: '下划线', invalid: '请输入有效内容。' },
 };
 
 export default es;

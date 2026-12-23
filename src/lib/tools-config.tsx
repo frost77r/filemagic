@@ -3,7 +3,7 @@ import {
   FileStack, Scissors, Image as ImageIcon, Zap, Maximize, Code, Table,
   FileSpreadsheet, FileJson, Type, Palette, Binary, Globe, Clock,
   Fingerprint, CaseSensitive, RotateCw, Trash2, Images, ArrowRightLeft, ShieldOff, FileImage, Layers,
-  QrCode, Hash, KeyRound, Braces, CalendarClock
+  QrCode, Hash, KeyRound, Braces, CalendarClock, Code2, Link, FileText, BookType, Radio
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
 
@@ -63,6 +63,11 @@ export function useToolsConfig() {
         { name: t("home.tools.markdownPreview"), desc: t("home.tools.markdownPreviewDesc"), href: "/markdown-preview", icon: <Code className="w-6 h-6 text-purple-500" />, color: "bg-purple-50" },
         { name: t("home.tools.regexTester"), desc: t("home.tools.regexTesterDesc"), href: "/regex-tester", icon: <Braces className="w-6 h-6 text-pink-500" />, color: "bg-pink-50" },
         { name: t("home.tools.ipv4SubnetCalculator"), desc: t("home.tools.ipv4SubnetCalculatorDesc"), href: "/ipv4-subnet-calculator", icon: <Globe className="w-6 h-6 text-blue-500" />, color: "bg-blue-50" },
+        { name: t("home.tools.htmlEntityConverter"), desc: t("home.tools.htmlEntityConverterDesc"), href: "/html-entity-converter", icon: <Code2 className="w-6 h-6 text-orange-500" />, color: "bg-orange-50" },
+        { name: t("home.tools.urlSlugGenerator"), desc: t("home.tools.urlSlugGeneratorDesc"), href: "/url-slug-generator", icon: <Link className="w-6 h-6 text-blue-500" />, color: "bg-blue-50" },
+        { name: t("home.tools.loremIpsumGenerator"), desc: t("home.tools.loremIpsumGeneratorDesc"), href: "/lorem-ipsum-generator", icon: <FileText className="w-6 h-6 text-amber-500" />, color: "bg-amber-50" },
+        { name: t("home.tools.romanNumeralConverter"), desc: t("home.tools.romanNumeralConverterDesc"), href: "/roman-numeral-converter", icon: <BookType className="w-6 h-6 text-violet-500" />, color: "bg-violet-50" },
+        { name: t("home.tools.morseCodeConverter"), desc: t("home.tools.morseCodeConverterDesc"), href: "/morse-code-converter", icon: <Radio className="w-6 h-6 text-emerald-500" />, color: "bg-emerald-50" },
 
       ]
     },

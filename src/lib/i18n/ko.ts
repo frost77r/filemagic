@@ -135,6 +135,11 @@ const ko = {
       regexTesterDesc: '정규식을 로컬에서 테스트',
       ipv4SubnetCalculator: 'IPv4 서브넷 계산기',
       ipv4SubnetCalculatorDesc: 'IPv4 서브넷 정보 계산',
+      htmlEntityConverter: 'HTML 엔티티 변환기', htmlEntityConverterDesc: 'HTML 엔티티를 브라우저에서 변환',
+      urlSlugGenerator: 'URL 슬러그 생성기', urlSlugGeneratorDesc: 'SEO 친화적인 URL 슬러그 생성',
+      loremIpsumGenerator: 'Lorem Ipsum 생성기', loremIpsumGeneratorDesc: '더미 텍스트 생성',
+      romanNumeralConverter: '로마 숫자 변환기', romanNumeralConverterDesc: '숫자와 로마 숫자 변환',
+      morseCodeConverter: '모스 부호 변환기', morseCodeConverterDesc: '모스 부호 인코딩 및 디코딩',
     openTool: "도구 열기"
   },
   tools: {
@@ -1015,6 +1020,11 @@ const ko = {
   markdown: { title: 'Markdown HTML 미리보기', subtitle: 'Markdown을 브라우저에서 HTML로 미리 봅니다.', input: 'Markdown 입력', preview: '미리보기', tab: '미리보기', unused: '미리보기' },
   regex: { title: '정규식 테스터', subtitle: '정규식을 로컬에서 테스트하고 일치 결과를 확인합니다.', pattern: '패턴', flags: '플래그', testText: '테스트 텍스트', matches: '일치: {count}', index: '위치', invalid: 'Invalid regular expression or flags.' },
   subnet: { title: 'IPv4 서브넷 계산기', subtitle: 'IPv4 네트워크 정보를 브라우저에서 계산합니다.', address: 'IPv4 주소', prefix: '프리픽스 길이 (0–32)', network: '네트워크 주소', mask: '서브넷 마스크', broadcast: '브로드캐스트 주소', first: '첫 사용 가능 주소', last: '마지막 사용 가능 주소', usable: '사용 가능 주소 수', invalid: '올바른 IPv4 주소와 프리픽스를 입력하세요.', faqQ: '주소가 전송되나요?', faqA: '아니요. 계산은 브라우저에서 수행됩니다.', faq: { q1: '주소가 전송되나요?', a1: '아니요. 계산은 브라우저에서 수행됩니다.' } },
+  entities: { title: 'HTML 엔티티 변환기', subtitle: 'HTML 엔티티를 브라우저에서 변환', mode: '模式', encode: '编码', decode: '解码', input: '输入', output: '输出', result: '结果', paragraphs: '段落数', generate: '生成', number: '数字', numeral: '罗马数字', separator: '分隔符', hyphen: '连字符', underscore: '下划线', invalid: '请输入有效内容。' },
+  slug: { title: 'URL 슬러그 생성기', subtitle: 'SEO 친화적인 URL 슬러그 생성', mode: '模式', encode: '编码', decode: '解码', input: '输入', output: '输出', result: '结果', paragraphs: '段落数', generate: '生成', number: '数字', numeral: '罗马数字', separator: '分隔符', hyphen: '连字符', underscore: '下划线', invalid: '请输入有效内容。' },
+  lorem: { title: 'Lorem Ipsum 생성기', subtitle: '더미 텍스트 생성', mode: '模式', encode: '编码', decode: '解码', input: '输入', output: '输出', result: '结果', paragraphs: '段落数', generate: '生成', number: '数字', numeral: '罗马数字', separator: '分隔符', hyphen: '连字符', underscore: '下划线', invalid: '请输入有效内容。' },
+  roman: { title: '로마 숫자 변환기', subtitle: '숫자와 로마 숫자 변환', mode: '模式', encode: '编码', decode: '解码', input: '输入', output: '输出', result: '结果', paragraphs: '段落数', generate: '生成', number: '数字', numeral: '罗马数字', separator: '分隔符', hyphen: '连字符', underscore: '下划线', invalid: '请输入有效内容。' },
+  morse: { title: '모스 부호 변환기', subtitle: '모스 부호 인코딩 및 디코딩', mode: '模式', encode: '编码', decode: '解码', input: '输入', output: '输出', result: '结果', paragraphs: '段落数', generate: '生成', number: '数字', numeral: '罗马数字', separator: '分隔符', hyphen: '连字符', underscore: '下划线', invalid: '请输入有效内容。' },
 };
 
 export default ko;

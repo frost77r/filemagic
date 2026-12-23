@@ -180,6 +180,11 @@ const en = {
       regexTesterDesc: 'Test regular expressions locally',
       ipv4SubnetCalculator: 'IPv4 Subnet Calculator',
       ipv4SubnetCalculatorDesc: 'Calculate IPv4 subnet details',
+      htmlEntityConverter: 'HTML Entity Converter', htmlEntityConverterDesc: 'Encode and decode HTML entities locally',
+      urlSlugGenerator: 'URL Slug Generator', urlSlugGeneratorDesc: 'Create clean, SEO-friendly URL slugs',
+      loremIpsumGenerator: 'Lorem Ipsum Generator', loremIpsumGeneratorDesc: 'Generate placeholder text',
+      romanNumeralConverter: 'Roman Numeral Converter', romanNumeralConverterDesc: 'Convert numbers and Roman numerals',
+      morseCodeConverter: 'Morse Code Converter', morseCodeConverterDesc: 'Encode and decode Morse code',
     openTool: "Open tool",
   },
   // ==================== TOOL PAGES ====================
@@ -1638,6 +1643,11 @@ pdfMerge: {
   markdown: { title: "Markdown to HTML Preview", subtitle: "Preview Markdown as HTML locally in your browser.", input: "Markdown input", preview: "Preview" },
   regex: { title: "Regular Expression Tester", subtitle: "Test regular expressions and inspect matches locally.", pattern: "Pattern", flags: "Flags", testText: "Test text", matches: "Matches: {count}", index: "Index", invalid: "Invalid regular expression or flags." },
   subnet: { title: "IPv4 Subnet Calculator", subtitle: "Calculate IPv4 network details locally in your browser.", address: "IPv4 address", prefix: "Prefix length (0–32)", network: "Network address", mask: "Subnet mask", broadcast: "Broadcast address", first: "First usable address", last: "Last usable address", usable: "Usable addresses", invalid: "Enter a valid IPv4 address and prefix.", faq: { q1: "Are addresses sent anywhere?", a1: "No. Calculations run locally in your browser." } },
+  entities: { title: 'HTML Entity Converter', subtitle: 'Encode and decode HTML entities locally', mode: 'Mode', encode: 'Encode', decode: 'Decode', input: 'Input', output: 'Output', result: 'Result', paragraphs: 'Paragraphs', generate: 'Generate', number: 'Number', numeral: 'Roman numeral', separator: 'Separator', hyphen: 'Hyphen', underscore: 'Underscore', invalid: 'Enter valid input.' },
+  slug: { title: 'URL Slug Generator', subtitle: 'Create clean, SEO-friendly URL slugs', mode: 'Mode', encode: 'Encode', decode: 'Decode', input: 'Input', output: 'Output', result: 'Result', paragraphs: 'Paragraphs', generate: 'Generate', number: 'Number', numeral: 'Roman numeral', separator: 'Separator', hyphen: 'Hyphen', underscore: 'Underscore', invalid: 'Enter valid input.' },
+  lorem: { title: 'Lorem Ipsum Generator', subtitle: 'Generate placeholder text', mode: 'Mode', encode: 'Encode', decode: 'Decode', input: 'Input', output: 'Output', result: 'Result', paragraphs: 'Paragraphs', generate: 'Generate', number: 'Number', numeral: 'Roman numeral', separator: 'Separator', hyphen: 'Hyphen', underscore: 'Underscore', invalid: 'Enter valid input.' },
+  roman: { title: 'Roman Numeral Converter', subtitle: 'Convert numbers and Roman numerals', mode: 'Mode', encode: 'Encode', decode: 'Decode', input: 'Input', output: 'Output', result: 'Result', paragraphs: 'Paragraphs', generate: 'Generate', number: 'Number', numeral: 'Roman numeral', separator: 'Separator', hyphen: 'Hyphen', underscore: 'Underscore', invalid: 'Enter valid input.' },
+  morse: { title: 'Morse Code Converter', subtitle: 'Encode and decode Morse code', mode: 'Mode', encode: 'Encode', decode: 'Decode', input: 'Input', output: 'Output', result: 'Result', paragraphs: 'Paragraphs', generate: 'Generate', number: 'Number', numeral: 'Roman numeral', separator: 'Separator', hyphen: 'Hyphen', underscore: 'Underscore', invalid: 'Enter valid input.' },
 };
 
 

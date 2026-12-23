@@ -138,6 +138,11 @@ const ja = {
       regexTesterDesc: '正規表現をローカルでテスト',
       ipv4SubnetCalculator: 'IPv4サブネット計算機',
       ipv4SubnetCalculatorDesc: 'IPv4サブネット情報を計算',
+      htmlEntityConverter: 'HTMLエンティティ変換', htmlEntityConverterDesc: 'HTMLエンティティをローカルで変換',
+      urlSlugGenerator: 'URLスラッグ生成', urlSlugGeneratorDesc: 'SEO向けURLスラッグを作成',
+      loremIpsumGenerator: 'Lorem Ipsum生成', loremIpsumGeneratorDesc: 'ダミーテキストを生成',
+      romanNumeralConverter: 'ローマ数字変換', romanNumeralConverterDesc: '数値とローマ数字を変換',
+      morseCodeConverter: 'モールス信号変換', morseCodeConverterDesc: 'モールス信号を変換',
     openTool: "ツールを開く"
   },
   tools: {
@@ -1013,6 +1018,11 @@ const ja = {
   jwt: { title: "JWTデコーダー - デコードのみ、署名未検証", subtitle: "JWTのヘッダーとペイロードをローカルでデコードします。署名や信頼性は検証しません。", input: "JWTを貼り付け", header: "デコード済みヘッダー", payload: "デコード済みペイロード", signature: "署名セグメント", warning: "デコードのみ：署名、issuer、audience、権限、真正性は検証されません。JWEは非対応です。", tooLarge: "トークンが大きすぎます（最大1 MiB）。", parts: "3つのセグメントを持つJWTが必要です。", invalid: "Base64URLまたはUTF-8が無効です。", faq: { q1: "JWT署名を検証しますか？", a1: "いいえ。ローカルでデコードするだけです。内容は信頼せず、認可に使用しないでください。" } },
   cron: { title: "Crontab生成・解析", subtitle: "標準的な5フィールドcron式をローカルで作成・説明します。コマンドは実行しません。", generateMode: "生成", parseMode: "解析", expression: "5フィールドcron式", result: "式", minute: "分", hour: "時", day: "日", month: "月", weekday: "曜日", invalid: "有効な5フィールドを入力してください（*、整数、範囲、ステップ、カンマ区切りリスト）。", warning: "POSIX形式の限定的な5フィールド構文のみ対応。Quartz拡張や次回実行予測には非対応です。日と曜日の挙動は実装により異なります。", faq: { q1: "cronコマンドを実行しますか？", a1: "いいえ。ブラウザー内で式を検証・説明するだけで、コマンド実行やcrontab書き込みはしません。" } },
   qr: { title: "Wi-Fi対応QRコード生成", subtitle: "テキスト、URL、Wi-FiのQRコードをブラウザー内で生成して保存します。", textMode: "テキスト / URL", wifiMode: "Wi-Fi", content: "テキストまたはURL", ssid: "ネットワーク名（SSID）", security: "セキュリティ", open: "パスワードなし", password: "パスワード", hidden: "非公開ネットワーク", size: "画像サイズ", level: "誤り訂正", foreground: "前景色", background: "背景色", preview: "QRコードプレビュー", empty: "内容を入力してください", download: "PNGをダウンロード", note: "Wi-Fi形式の対応はスキャナーによって異なります。入力はブラウザー内で処理されます。", error: "QRコードを生成できません。", faq: { q1: "QRコードはローカルで生成されますか？", a1: "はい。ブラウザー内で生成され、アップロードされません。" } },
+  entities: { title: 'HTMLエンティティ変換', subtitle: 'HTMLエンティティをローカルで変換', mode: '模式', encode: '编码', decode: '解码', input: '输入', output: '输出', result: '结果', paragraphs: '段落数', generate: '生成', number: '数字', numeral: '罗马数字', separator: '分隔符', hyphen: '连字符', underscore: '下划线', invalid: '请输入有效内容。' },
+  slug: { title: 'URLスラッグ生成', subtitle: 'SEO向けURLスラッグを作成', mode: '模式', encode: '编码', decode: '解码', input: '输入', output: '输出', result: '结果', paragraphs: '段落数', generate: '生成', number: '数字', numeral: '罗马数字', separator: '分隔符', hyphen: '连字符', underscore: '下划线', invalid: '请输入有效内容。' },
+  lorem: { title: 'Lorem Ipsum生成', subtitle: 'ダミーテキストを生成', mode: '模式', encode: '编码', decode: '解码', input: '输入', output: '输出', result: '结果', paragraphs: '段落数', generate: '生成', number: '数字', numeral: '罗马数字', separator: '分隔符', hyphen: '连字符', underscore: '下划线', invalid: '请输入有效内容。' },
+  roman: { title: 'ローマ数字変換', subtitle: '数値とローマ数字を変換', mode: '模式', encode: '编码', decode: '解码', input: '输入', output: '输出', result: '结果', paragraphs: '段落数', generate: '生成', number: '数字', numeral: '罗马数字', separator: '分隔符', hyphen: '连字符', underscore: '下划线', invalid: '请输入有效内容。' },
+  morse: { title: 'モールス信号変換', subtitle: 'モールス信号を変換', mode: '模式', encode: '编码', decode: '解码', input: '输入', output: '输出', result: '结果', paragraphs: '段落数', generate: '生成', number: '数字', numeral: '罗马数字', separator: '分隔符', hyphen: '连字符', underscore: '下划线', invalid: '请输入有效内容。' },
 };
 
 

@@ -173,6 +173,11 @@ const zh = {
       regexTesterDesc: '本地测试正则表达式',
       ipv4SubnetCalculator: 'IPv4 子网计算器',
       ipv4SubnetCalculatorDesc: '计算 IPv4 子网信息',
+      htmlEntityConverter: 'HTML 实体编解码器', htmlEntityConverterDesc: '在浏览器本地编码和解码 HTML 实体',
+      urlSlugGenerator: 'URL Slug 生成器', urlSlugGeneratorDesc: '生成简洁、适合 SEO 的 URL Slug',
+      loremIpsumGenerator: 'Lorem Ipsum 生成器', loremIpsumGeneratorDesc: '生成占位文本',
+      romanNumeralConverter: '罗马数字转换器', romanNumeralConverterDesc: '转换数字和罗马数字',
+      morseCodeConverter: '摩斯电码转换器', morseCodeConverterDesc: '编码和解码摩斯电码',
     openTool: "打开工具",
   },
   // ==================== 工具页面 ====================
@@ -1462,6 +1467,11 @@ const zh = {
   markdown: { title: "Markdown 转 HTML 预览", subtitle: "在浏览器本地预览 Markdown HTML。", input: "Markdown 输入", preview: "预览" },
   regex: { title: "正则表达式测试器", subtitle: "在本地测试正则并查看匹配结果。", pattern: "正则表达式", flags: "标志", testText: "测试文本", matches: "匹配数：{count}", index: "位置", invalid: "正则表达式或标志无效。" },
   subnet: { title: "IPv4 子网计算器", subtitle: "在浏览器本地计算 IPv4 子网信息。", address: "IPv4 地址", prefix: "前缀长度（0–32）", network: "网络地址", mask: "子网掩码", broadcast: "广播地址", first: "首个可用地址", last: "末个可用地址", usable: "可用地址数", invalid: "请输入有效的 IPv4 地址和前缀。", faq: { q1: "地址会被发送吗？", a1: "不会，计算完全在浏览器本地完成。" } },
+  entities: { title: 'HTML 实体编解码器', subtitle: '在浏览器本地编码和解码 HTML 实体', mode: '模式', encode: '编码', decode: '解码', input: '输入', output: '输出', result: '结果', paragraphs: '段落数', generate: '生成', number: '数字', numeral: '罗马数字', separator: '分隔符', hyphen: '连字符', underscore: '下划线', invalid: '请输入有效内容。' },
+  slug: { title: 'URL Slug 生成器', subtitle: '生成简洁、适合 SEO 的 URL Slug', mode: '模式', encode: '编码', decode: '解码', input: '输入', output: '输出', result: '结果', paragraphs: '段落数', generate: '生成', number: '数字', numeral: '罗马数字', separator: '分隔符', hyphen: '连字符', underscore: '下划线', invalid: '请输入有效内容。' },
+  lorem: { title: 'Lorem Ipsum 生成器', subtitle: '生成占位文本', mode: '模式', encode: '编码', decode: '解码', input: '输入', output: '输出', result: '结果', paragraphs: '段落数', generate: '生成', number: '数字', numeral: '罗马数字', separator: '分隔符', hyphen: '连字符', underscore: '下划线', invalid: '请输入有效内容。' },
+  roman: { title: '罗马数字转换器', subtitle: '转换数字和罗马数字', mode: '模式', encode: '编码', decode: '解码', input: '输入', output: '输出', result: '结果', paragraphs: '段落数', generate: '生成', number: '数字', numeral: '罗马数字', separator: '分隔符', hyphen: '连字符', underscore: '下划线', invalid: '请输入有效内容。' },
+  morse: { title: '摩斯电码转换器', subtitle: '编码和解码摩斯电码', mode: '模式', encode: '编码', decode: '解码', input: '输入', output: '输出', result: '结果', paragraphs: '段落数', generate: '生成', number: '数字', numeral: '罗马数字', separator: '分隔符', hyphen: '连字符', underscore: '下划线', invalid: '请输入有效内容。' },
 };
 
 
