@@ -128,6 +128,16 @@ const ja = {
       wordCounter: "ワードカウンター",
       wordCounterDesc: "単語数と読書時間を数える"
     },
+      textDiff: 'テキスト差分比較',
+      textDiffDesc: 'テキストを行単位で比較',
+      jsonYamlConverter: 'JSON / YAML変換',
+      jsonYamlConverterDesc: 'JSONとYAMLをローカル変換',
+      markdownPreview: 'Markdownプレビュー',
+      markdownPreviewDesc: 'MarkdownをHTMLプレビュー',
+      regexTester: '正規表現テスター',
+      regexTesterDesc: '正規表現をローカルでテスト',
+      ipv4SubnetCalculator: 'IPv4サブネット計算機',
+      ipv4SubnetCalculatorDesc: 'IPv4サブネット情報を計算',
     openTool: "ツールを開く"
   },
   tools: {
