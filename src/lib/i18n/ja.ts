@@ -95,7 +95,10 @@ const ja = {
       pdfTools: "PDF ツール",
       imageTools: "画像ツール",
       dataTools: "ドキュメントおよびデータツール",
-      utilityTools: "テキストとユーティリティツール"
+      utilityTools: "テキストとユーティリティツール",
+      utilityToolsDesc: "コード整形、文字数カウント、テキスト変換を行います。",
+      developerTools: "開発者ツール",
+      developerToolsDesc: "QR、ハッシュ、パスワード、JWT、Cronのローカルツール。",
     },
     tools: {
       mergePdf: "PDFを結合",
@@ -994,8 +997,14 @@ const ja = {
       s6Desc: "弊社のセキュリティ モデルについてご質問がある場合は、<strong>newfrost77r1@gmail.com</strong> までお問い合わせください。",
       lastUpdated: "最終更新日: 2024 年 5 月 10 日"
     }
-  }
+  },
+  hash: { title: "ファイルハッシュチェッカー - SHA-256、SHA-384、SHA-512", subtitle: "ファイルのハッシュをブラウザー内で計算・比較します。ファイルはアップロードされません。", file: "ファイルを選択（最大100 MiB）", algorithm: "ハッシュアルゴリズム", result: "ファイルダイジェスト", expected: "期待するSHAダイジェスト（任意）", calculating: "計算中…", tooLarge: "ファイルが100 MiBの上限を超えています。", unsupported: "Web Cryptoを利用できません。HTTPSまたはlocalhostを使用してください。", failed: "ハッシュを計算できませんでした。", invalidExpected: "16進数のダイジェストを入力してください。", match: "一致：ダイジェストは同じです。", noMatch: "不一致：ダイジェストが異なります。", note: "ファイル全体をメモリに読み込みます。一致しても公開元の証明にはなりません。", faq: { q1: "ファイルはアップロードされますか？", a1: "いいえ。ファイルはブラウザー内で読み込まれ、ハッシュ化されます。" } },
+  password: { title: "パスワード・トークン生成", subtitle: "ブラウザーの暗号学的乱数を使い、パスワードと不透明トークンをローカル生成します。", passwordMode: "パスワード", tokenMode: "不透明トークン", length: "長さ（8～128）", bytes: "乱数バイト（1～128）", format: "形式", count: "生成数（1～20）", lower: "小文字", upper: "大文字", digits: "数字", symbols: "記号", generate: "生成", copy: "すべてコピー", copied: "コピーしました", noCharset: "文字セットを1つ以上選択してください。", unsupported: "安全な乱数を利用できません。", note: "値は保存されません。トークンはJWTではありません。パスワード管理ツールをご利用ください。", faq: { q1: "生成したパスワードは送信されますか？", a1: "いいえ。ブラウザー内で生成され、アップロード・保存されません。" } },
+  jwt: { title: "JWTデコーダー - デコードのみ、署名未検証", subtitle: "JWTのヘッダーとペイロードをローカルでデコードします。署名や信頼性は検証しません。", input: "JWTを貼り付け", header: "デコード済みヘッダー", payload: "デコード済みペイロード", signature: "署名セグメント", warning: "デコードのみ：署名、issuer、audience、権限、真正性は検証されません。JWEは非対応です。", tooLarge: "トークンが大きすぎます（最大1 MiB）。", parts: "3つのセグメントを持つJWTが必要です。", invalid: "Base64URLまたはUTF-8が無効です。", faq: { q1: "JWT署名を検証しますか？", a1: "いいえ。ローカルでデコードするだけです。内容は信頼せず、認可に使用しないでください。" } },
+  cron: { title: "Crontab生成・解析", subtitle: "標準的な5フィールドcron式をローカルで作成・説明します。コマンドは実行しません。", generateMode: "生成", parseMode: "解析", expression: "5フィールドcron式", result: "式", minute: "分", hour: "時", day: "日", month: "月", weekday: "曜日", invalid: "有効な5フィールドを入力してください（*、整数、範囲、ステップ、カンマ区切りリスト）。", warning: "POSIX形式の限定的な5フィールド構文のみ対応。Quartz拡張や次回実行予測には非対応です。日と曜日の挙動は実装により異なります。", faq: { q1: "cronコマンドを実行しますか？", a1: "いいえ。ブラウザー内で式を検証・説明するだけで、コマンド実行やcrontab書き込みはしません。" } },
+  qr: { title: "Wi-Fi対応QRコード生成", subtitle: "テキスト、URL、Wi-FiのQRコードをブラウザー内で生成して保存します。", textMode: "テキスト / URL", wifiMode: "Wi-Fi", content: "テキストまたはURL", ssid: "ネットワーク名（SSID）", security: "セキュリティ", open: "パスワードなし", password: "パスワード", hidden: "非公開ネットワーク", size: "画像サイズ", level: "誤り訂正", foreground: "前景色", background: "背景色", preview: "QRコードプレビュー", empty: "内容を入力してください", download: "PNGをダウンロード", note: "Wi-Fi形式の対応はスキャナーによって異なります。入力はブラウザー内で処理されます。", error: "QRコードを生成できません。", faq: { q1: "QRコードはローカルで生成されますか？", a1: "はい。ブラウザー内で生成され、アップロードされません。" } },
 };
+
 
 export default ja;
 export type JaTranslations = typeof ja;

@@ -105,6 +105,7 @@ const en = {
       dataTools: "Document & Data Tools",
       dataToolsDesc: "Convert between various document and spreadsheet formats.",
       utilityTools: "Text & Utility Tools",
+      utilityToolsDesc: "Format code, count words, and convert text encodings.",
       developerTools: "Developer Tools",
       developerToolsDesc: "Local tools for QR codes, hashes, credentials, tokens, and schedules.",
     },
