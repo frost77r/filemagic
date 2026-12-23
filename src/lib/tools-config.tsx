@@ -3,7 +3,7 @@ import {
   FileStack, Scissors, Image as ImageIcon, Zap, Maximize, Code, Table,
   FileSpreadsheet, FileJson, Type, Palette, Binary, Globe, Clock,
   Fingerprint, CaseSensitive, RotateCw, Trash2, Images, ArrowRightLeft, ShieldOff, FileImage, Layers,
-  QrCode, Hash, KeyRound, Braces, CalendarClock, Code2, Link, FileText, BookType, Radio
+  QrCode, Hash, KeyRound, Braces, CalendarClock, Code2, Link, FileText, BookType, Radio, Calculator
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
 
@@ -68,6 +68,7 @@ export function useToolsConfig() {
         { name: t("home.tools.loremIpsumGenerator"), desc: t("home.tools.loremIpsumGeneratorDesc"), href: "/lorem-ipsum-generator", icon: <FileText className="w-6 h-6 text-amber-500" />, color: "bg-amber-50" },
         { name: t("home.tools.romanNumeralConverter"), desc: t("home.tools.romanNumeralConverterDesc"), href: "/roman-numeral-converter", icon: <BookType className="w-6 h-6 text-violet-500" />, color: "bg-violet-50" },
         { name: t("home.tools.morseCodeConverter"), desc: t("home.tools.morseCodeConverterDesc"), href: "/morse-code-converter", icon: <Radio className="w-6 h-6 text-emerald-500" />, color: "bg-emerald-50" },
+        { name: t("home.tools.baseConverter"), desc: t("home.tools.baseConverterDesc"), href: "/base-converter", icon: <Calculator className="w-6 h-6 text-indigo-500" />, color: "bg-indigo-50" },
 
       ]
     },

@@ -95,7 +95,9 @@ const es = {
       pdfTools: "Herramientas PDF",
       imageTools: "Herramientas de imagen",
       dataTools: "Herramientas de documentos y datos",
-      utilityTools: "Herramientas de texto y utilidades"
+      utilityTools: "Herramientas de texto y utilidades",
+      developerTools: "Herramientas para desarrolladores",
+      developerToolsDesc: "Herramientas locales para códigos QR, hashes, contraseñas, tokens y tareas programadas"
     },
     tools: {
       mergePdf: "Fusionar PDF",
@@ -123,23 +125,25 @@ const es = {
       jsonFormatter: "Formateador JSON",
       jsonFormatterDesc: "Formatear y validar JSON",
       wordCounter: "Contador de palabras",
-      wordCounterDesc: "Contar palabras y tiempo de lectura."
-    },
-      textDiff: 'Comparador de texto',
-      textDiffDesc: 'Compara textos línea a línea',
-      jsonYamlConverter: 'Conversor JSON / YAML',
-      jsonYamlConverterDesc: 'Convierte JSON y YAML localmente',
-      markdownPreview: 'Vista previa Markdown',
-      markdownPreviewDesc: 'Previsualiza Markdown como HTML',
-      regexTester: 'Probador de regex',
-      regexTesterDesc: 'Prueba expresiones regulares localmente',
-      ipv4SubnetCalculator: 'Calculadora de subred IPv4',
-      ipv4SubnetCalculatorDesc: 'Calcula datos de subred IPv4',
+      wordCounterDesc: "Contar palabras y tiempo de lectura.",
+      textDiff: "Comparador de texto",
+      textDiffDesc: "Compara textos línea a línea",
+      jsonYamlConverter: "Conversor JSON / YAML",
+      jsonYamlConverterDesc: "Convierte JSON y YAML localmente",
+      markdownPreview: "Vista previa Markdown",
+      markdownPreviewDesc: "Previsualiza Markdown como HTML",
+      regexTester: "Probador de regex",
+      regexTesterDesc: "Prueba expresiones regulares localmente",
+      ipv4SubnetCalculator: "Calculadora de subred IPv4",
+      ipv4SubnetCalculatorDesc: "Calcula datos de subred IPv4",
       htmlEntityConverter: 'Codificador HTML', htmlEntityConverterDesc: 'Codifica y decodifica entidades HTML localmente',
       urlSlugGenerator: 'Generador de URL Slug', urlSlugGeneratorDesc: 'Crea slugs URL claros y optimizados para SEO',
       loremIpsumGenerator: 'Generador Lorem Ipsum', loremIpsumGeneratorDesc: 'Genera texto de relleno',
       romanNumeralConverter: 'Conversor de números romanos', romanNumeralConverterDesc: 'Convierte números y números romanos',
       morseCodeConverter: 'Conversor de código Morse', morseCodeConverterDesc: 'Codifica y decodifica código Morse',
+      baseConverter: 'Conversor de bases numéricas', baseConverterDesc: 'Convierte números entre binario, octal, decimal y hexadecimal',
+
+    },
     openTool: "Abrir herramienta"
   },
   tools: {
@@ -1030,7 +1034,7 @@ const es = {
   slug: { title: 'Generador de URL Slug', subtitle: 'Crea slugs URL claros y optimizados para SEO', mode: '模式', encode: '编码', decode: '解码', input: '输入', output: '输出', result: '结果', paragraphs: '段落数', generate: '生成', number: '数字', numeral: '罗马数字', separator: '分隔符', hyphen: '连字符', underscore: '下划线', invalid: '请输入有效内容。' },
   lorem: { title: 'Generador Lorem Ipsum', subtitle: 'Genera texto de relleno', mode: '模式', encode: '编码', decode: '解码', input: '输入', output: '输出', result: '结果', paragraphs: '段落数', generate: '生成', number: '数字', numeral: '罗马数字', separator: '分隔符', hyphen: '连字符', underscore: '下划线', invalid: '请输入有效内容。' },
   roman: { title: 'Conversor de números romanos', subtitle: 'Convierte números y números romanos', mode: '模式', encode: '编码', decode: '解码', input: '输入', output: '输出', result: '结果', paragraphs: '段落数', generate: '生成', number: '数字', numeral: '罗马数字', separator: '分隔符', hyphen: '连字符', underscore: '下划线', invalid: '请输入有效内容。' },
-  morse: { title: 'Conversor de código Morse', subtitle: 'Codifica y decodifica código Morse', mode: '模式', encode: '编码', decode: '解码', input: '输入', output: '输出', result: '结果', paragraphs: '段落数', generate: '生成', number: '数字', numeral: '罗马数字', separator: '分隔符', hyphen: '连字符', underscore: '下划线', invalid: '请输入有效内容。' },
+  baseN: { title: 'Conversor de bases numéricas', subtitle: 'Convierte valores entre binario, octal, decimal y hexadecimal localmente.', input: 'Número', source: 'Base de entrada', base: 'Base', invalid: 'Introduce un entero no negativo válido para la base seleccionada.' },
 };
 
 export default es;

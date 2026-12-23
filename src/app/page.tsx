@@ -7,7 +7,7 @@ import { User,
   ArrowRight, HelpCircle, Table, FileSpreadsheet, FileJson,
   Type, Maximize, Code, RotateCw, Trash2, Images, Search,
   Palette, Binary, Globe, Clock, Fingerprint, CaseSensitive, ArrowRightLeft, Layers,
-  QrCode, Hash, KeyRound, Braces, CalendarClock
+  QrCode, Hash, KeyRound, Braces, CalendarClock, Calculator
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
 import SchemaOrg from "@/components/SchemaOrg";
@@ -69,7 +69,7 @@ export default function Home() {
         { name: t("home.tools.markdownPreview"), desc: t("home.tools.markdownPreviewDesc"), href: "/markdown-preview", icon: <Code className="w-6 h-6 text-purple-500" />, color: "bg-purple-50" },
         { name: t("home.tools.regexTester"), desc: t("home.tools.regexTesterDesc"), href: "/regex-tester", icon: <Braces className="w-6 h-6 text-pink-500" />, color: "bg-pink-50" },
         { name: t("home.tools.ipv4SubnetCalculator"), desc: t("home.tools.ipv4SubnetCalculatorDesc"), href: "/ipv4-subnet-calculator", icon: <Globe className="w-6 h-6 text-blue-500" />, color: "bg-blue-50" },
-
+        { name: t("home.tools.baseConverter"), desc: t("home.tools.baseConverterDesc"), href: "/base-converter", icon: <Calculator className="w-6 h-6 text-indigo-500" />, color: "bg-indigo-50" },
       ]
     },
     {

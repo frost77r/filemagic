@@ -95,7 +95,9 @@ const ko = {
       pdfTools: "PDF 도구",
       imageTools: "이미지 도구",
       dataTools: "문서 및 데이터 도구",
-      utilityTools: "텍스트 및 유틸리티 도구"
+      utilityTools: "텍스트 및 유틸리티 도구",
+      developerTools: "개발자 도구",
+      developerToolsDesc: "QR 코드, 해시, 비밀번호, 토큰 및 일정을 위한 로컬 도구"
     },
     tools: {
       mergePdf: "PDF 병합",
@@ -123,23 +125,24 @@ const ko = {
       jsonFormatter: "JSON 포맷터",
       jsonFormatterDesc: "JSON 형식 지정 및 유효성 검사",
       wordCounter: "단어 카운터",
-      wordCounterDesc: "단어 계산 및 읽기 시간"
-    },
-      textDiff: '텍스트 Diff 비교',
-      textDiffDesc: '텍스트를 줄 단위로 비교',
-      jsonYamlConverter: 'JSON / YAML 변환기',
-      jsonYamlConverterDesc: 'JSON과 YAML을 로컬 변환',
-      markdownPreview: 'Markdown 미리보기',
-      markdownPreviewDesc: 'Markdown HTML 미리보기',
-      regexTester: '정규식 테스터',
-      regexTesterDesc: '정규식을 로컬에서 테스트',
-      ipv4SubnetCalculator: 'IPv4 서브넷 계산기',
-      ipv4SubnetCalculatorDesc: 'IPv4 서브넷 정보 계산',
+      wordCounterDesc: "단어 계산 및 읽기 시간",
+      textDiff: "텍스트 Diff 비교",
+      textDiffDesc: "텍스트를 줄 단위로 비교",
+      jsonYamlConverter: "JSON / YAML 변환기",
+      jsonYamlConverterDesc: "JSON과 YAML을 로컬 변환",
+      markdownPreview: "Markdown 미리보기",
+      markdownPreviewDesc: "Markdown HTML 미리보기",
+      regexTester: "정규식 테스터",
+      regexTesterDesc: "정규식을 로컬에서 테스트",
+      ipv4SubnetCalculator: "IPv4 서브넷 계산기",
+      ipv4SubnetCalculatorDesc: "IPv4 서브넷 정보 계산",
       htmlEntityConverter: 'HTML 엔티티 변환기', htmlEntityConverterDesc: 'HTML 엔티티를 브라우저에서 변환',
       urlSlugGenerator: 'URL 슬러그 생성기', urlSlugGeneratorDesc: 'SEO 친화적인 URL 슬러그 생성',
       loremIpsumGenerator: 'Lorem Ipsum 생성기', loremIpsumGeneratorDesc: '더미 텍스트 생성',
       romanNumeralConverter: '로마 숫자 변환기', romanNumeralConverterDesc: '숫자와 로마 숫자 변환',
       morseCodeConverter: '모스 부호 변환기', morseCodeConverterDesc: '모스 부호 인코딩 및 디코딩',
+      baseConverter: '진법 변환기', baseConverterDesc: '2진수, 8진수, 10진수, 16진수 간 숫자 변환',
+    },
     openTool: "도구 열기"
   },
   tools: {
@@ -1024,7 +1027,7 @@ const ko = {
   slug: { title: 'URL 슬러그 생성기', subtitle: 'SEO 친화적인 URL 슬러그 생성', mode: '模式', encode: '编码', decode: '解码', input: '输入', output: '输出', result: '结果', paragraphs: '段落数', generate: '生成', number: '数字', numeral: '罗马数字', separator: '分隔符', hyphen: '连字符', underscore: '下划线', invalid: '请输入有效内容。' },
   lorem: { title: 'Lorem Ipsum 생성기', subtitle: '더미 텍스트 생성', mode: '模式', encode: '编码', decode: '解码', input: '输入', output: '输出', result: '结果', paragraphs: '段落数', generate: '生成', number: '数字', numeral: '罗马数字', separator: '分隔符', hyphen: '连字符', underscore: '下划线', invalid: '请输入有效内容。' },
   roman: { title: '로마 숫자 변환기', subtitle: '숫자와 로마 숫자 변환', mode: '模式', encode: '编码', decode: '解码', input: '输入', output: '输出', result: '结果', paragraphs: '段落数', generate: '生成', number: '数字', numeral: '罗马数字', separator: '分隔符', hyphen: '连字符', underscore: '下划线', invalid: '请输入有效内容。' },
-  morse: { title: '모스 부호 변환기', subtitle: '모스 부호 인코딩 및 디코딩', mode: '模式', encode: '编码', decode: '解码', input: '输入', output: '输出', result: '结果', paragraphs: '段落数', generate: '生成', number: '数字', numeral: '罗马数字', separator: '分隔符', hyphen: '连字符', underscore: '下划线', invalid: '请输入有效内容。' },
+  baseN: { title: '진법 변환기', subtitle: '2진수, 8진수, 10진수, 16진수를 브라우저에서 변환합니다.', input: '숫자', source: '입력 진법', base: '진법', invalid: '선택한 진법에 맞는 0 이상의 정수를 입력하세요.' },
 };
 
 export default ko;
