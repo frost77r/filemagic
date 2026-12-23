@@ -1,0 +1,32 @@
+"use client";
+
+import { useState } from "react";
+import PrivacyBadge from "@/components/PrivacyBadge";
+import RelatedTools from "@/components/RelatedTools";
+
+export type EmailResult = { line: number; original: string; normalized?: string; error?: string };
+export function normalizeEmails(input: string, deduplicate: boolean): EmailResult[] {
+  const lines = input.split(/\r?\n/);
+  if (lines.length > 500) throw new Error("Enter no more than 500 lines.");
+  const seen = new Set<string>();
+  return lines.map((raw, index) => {
+    const value = raw.trim();
+    if (!value) return { line: index + 1, original: raw, error: "Blank line ignored." };
+    if (/[\u0000-\u001f\u007f]/.test(value)) return { line: index + 1, original: raw, error: "Control characters are not supported." };
+    const at = value.indexOf("@");
+    if (at < 1 || at !== value.lastIndexOf("@") || at === value.length - 1) return { line: index + 1, original: raw, error: "Use one address with a non-empty local part and domain." };
+    const local = value.slice(0, at), domain = value.slice(at + 1);
+    if (local.length > 64 || value.length > 254 || !/^[A-Za-z0-9!#$%&'*+\-/=?^_`{|}~.]+$/.test(local) || local.startsWith(".") || local.endsWith(".") || local.includes("..")) return { line: index + 1, original: raw, error: "Local part is outside the supported simple ASCII format." };
+    if (domain.length > 253 || !/^(?=.{1,253}$)(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)(?:\.(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?))*$/.test(domain)) return { line: index + 1, original: raw, error: "Domain is outside the supported ASCII hostname format." };
+    const normalized = `${local}@${domain.toLowerCase()}`;
+    if (deduplicate && seen.has(normalized)) return { line: index + 1, original: raw, normalized, error: "Duplicate omitted." };
+    seen.add(normalized); return { line: index + 1, original: raw, normalized };
+  });
+}
+export default function EmailNormalizer() {
+  const [input, setInput] = useState(" Alice@Example.com \nBob@example.org\nalice@example.com"), [deduplicate, setDeduplicate] = useState(true), [results, setResults] = useState<EmailResult[]>([]), [error, setError] = useState(""), [status, setStatus] = useState("");
+  function run() { try { setResults(normalizeEmails(input, deduplicate)); setError(""); setStatus(""); } catch (e) { setResults([]); setError(e instanceof Error ? e.message : "Could not normalize addresses."); } }
+  const addresses = results.filter(r => r.normalized && r.error !== "Duplicate omitted.").map(r => r.normalized!);
+  async function copy() { try { await navigator.clipboard.writeText(addresses.join("\n")); setStatus("Copied normalized addresses."); } catch { setStatus("Clipboard unavailable; select and copy manually."); } }
+  return <main className="container mx-auto max-w-3xl px-4 py-12"><header className="mb-8 text-center"><h1 className="mb-3 text-4xl font-extrabold">Email Normalizer</h1><p className="text-gray-600 dark:text-gray-400">Trim addresses and lowercase domains without changing local-part case.</p><PrivacyBadge localProcessing /></header><section className="space-y-5 rounded-2xl border bg-white p-6 dark:bg-gray-900"><label className="block">Email addresses (one per line)<textarea value={input} onChange={e => setInput(e.target.value)} rows={8} className="mt-2 block w-full rounded border bg-gray-50 p-3 font-mono dark:bg-gray-800" /></label><label className="flex items-center gap-2"><input type="checkbox" checked={deduplicate} onChange={e => setDeduplicate(e.target.checked)} />Remove exact normalized duplicates</label><div className="flex gap-3"><button onClick={run} className="rounded-full bg-violet-600 px-5 py-2 text-white">Normalize</button><button onClick={() => { setInput(""); setResults([]); setError(""); }} className="rounded-full border px-5 py-2">Clear</button></div>{error && <p role="alert" className="text-red-600">{error}</p>}{results.length > 0 && <div><h2 className="font-semibold">Line-by-line results</h2><ul className="mt-2 space-y-2">{results.map(r => <li key={r.line} className="rounded bg-gray-50 p-3 dark:bg-gray-800"><span className="text-sm text-gray-500">Line {r.line}: </span><code>{r.original || "(blank)"}</code>{r.normalized && <p className="break-all font-mono">→ {r.normalized}</p>}{r.error && <p className="text-sm text-amber-700 dark:text-amber-300">{r.error}</p>}</li>)}</ul><label className="mt-4 block">Normalized output<textarea readOnly value={addresses.join("\n")} rows={Math.min(10, Math.max(2, addresses.length))} className="mt-2 block w-full rounded border bg-gray-50 p-3 font-mono dark:bg-gray-800" /></label><button onClick={() => void copy()} className="mt-3 text-violet-600">Copy output</button></div>}{status && <p role="status">{status}</p>}<p className="text-sm text-gray-600 dark:text-gray-400">Supports simple ASCII dot-atom local parts and ASCII hostnames only. This checks syntax, not mailbox existence; no DNS or delivery checks are made. Blank lines and duplicates are reported.</p></section><div className="mt-10"><RelatedTools currentPath="/email-normalizer" /></div></main>;
+}
