@@ -21,3 +21,12 @@
 验证情况：`npm run lint` 未能运行检查，`next lint` 在本仓库尚未配置 ESLint 时进入交互式初始化并以退出码 1 结束；`npx tsc --noEmit` 也未通过，但错误来自本轮范围外的 `src/lib/i18n/ko.ts`（重复 `const ko` 导致 TS1005 语法错误），本轮未修改该共享文件。未执行完整静态导出构建或浏览器交互测试。
 
 本次改动仅涉及 `src/app/json-to-csv/page.tsx`、`src/app/palette-generator/page.tsx` 与本文档；共享 i18n、工具注册及 sitemap 不在本轮允许的修改范围内。
+
+## 第 2 轮对照验收
+
+复核范围仍为四个 batch4rest 工具目录，并逐项对照 `docs/batch4rest-plan.md` 的 CSV 空行、引号字段与错误策略等验收点。
+
+- **已修复：CSV 转 JSON 将带引号的空字段行误当成空行丢弃。** 原实现通过 `row.length === 1 && row[0] === ""` 跳过空行，因此合法记录 `""` 会被无声丢弃。现在 CSV 解析器记录行是否真正为空：物理空行继续忽略，显式引用的空字符串行保留为记录；例如输入 `name\n""` 会输出一个 `name` 为空字符串的对象（`src/app/csv-to-json/page.tsx`）。
+- 其余核对项未发现可明确复现且违反计划的缺陷；本结论是源码审查，不等同于完整浏览器手工验收。
+
+验证限制：本轮执行了 `git diff --check`（通过）和 `npx tsc --noEmit`（失败，报错均在范围外的 `src/lib/i18n/ko.ts`，与本轮 CSV 修改无关）；未运行 lint、静态导出构建或浏览器交互测试。修复范围仅涉及 `src/app/csv-to-json/page.tsx` 与本文档；不修改共享注册文件或其他批次目录。

@@ -4,40 +4,41 @@ import { useI18n } from "@/lib/i18n/context";
 import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
 
-function parseCsv(text: string): string[][] {
-  const rows: string[][] = []; let row: string[] = []; let cell = ""; let quoted = false; let afterQuote = false;
+function parseCsv(text: string): { cells: string[]; blank: boolean }[] {
+  const rows: { cells: string[]; blank: boolean }[] = []; let row: string[] = []; let cell = ""; let quoted = false; let afterQuote = false; let rowHasSyntax = false;
   for (let i = 0; i < text.length; i++) {
     const ch = text[i];
     if (quoted) {
+      rowHasSyntax = true;
       if (ch === '"' && text[i + 1] === '"') { cell += '"'; i++; }
       else if (ch === '"') { quoted = false; afterQuote = true; }
       else cell += ch;
     } else if (afterQuote) {
-      if (ch === ",") { row.push(cell); cell = ""; afterQuote = false; }
-      else if (ch === "\r" && text[i + 1] === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; afterQuote = false; i++; }
-      else if (ch === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; afterQuote = false; }
+      if (ch === ",") { row.push(cell); cell = ""; afterQuote = false; rowHasSyntax = true; }
+      else if (ch === "\r" && text[i + 1] === "\n") { row.push(cell); rows.push({ cells: row, blank: !rowHasSyntax }); row = []; cell = ""; afterQuote = false; rowHasSyntax = false; i++; }
+      else if (ch === "\n") { row.push(cell); rows.push({ cells: row, blank: !rowHasSyntax }); row = []; cell = ""; afterQuote = false; rowHasSyntax = false; }
       else throw new Error("Unexpected character after closing quote.");
     } else if (ch === '"') {
       if (cell !== "") throw new Error("Quote must start at the beginning of a field.");
-      quoted = true;
-    } else if (ch === ",") { row.push(cell); cell = ""; }
-    else if (ch === "\r" && text[i + 1] === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; i++; }
-    else if (ch === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
-    else if (ch !== "\r") cell += ch;
+      quoted = true; rowHasSyntax = true;
+    } else if (ch === ",") { row.push(cell); cell = ""; rowHasSyntax = true; }
+    else if (ch === "\r" && text[i + 1] === "\n") { row.push(cell); rows.push({ cells: row, blank: !rowHasSyntax }); row = []; cell = ""; rowHasSyntax = false; i++; }
+    else if (ch === "\n") { row.push(cell); rows.push({ cells: row, blank: !rowHasSyntax }); row = []; cell = ""; rowHasSyntax = false; }
+    else if (ch !== "\r") { cell += ch; rowHasSyntax = true; }
     else throw new Error("Unexpected carriage return.");
   }
   if (quoted) throw new Error("Unclosed quoted field.");
-  if (cell !== "" || row.length || afterQuote) { row.push(cell); rows.push(row); }
+  if (cell !== "" || row.length || afterQuote || rowHasSyntax) { row.push(cell); rows.push({ cells: row, blank: false }); }
   return rows;
 }
 function convert(input: string): string {
   if (!input.trim()) return "[]";
   const rows = parseCsv(input.replace(/^﻿/, ""));
-  const headers = rows[0];
+  const headers = rows[0]?.cells;
   if (!headers || headers.some(h => !h.trim()) || new Set(headers).size !== headers.length) throw new Error("Invalid headers.");
   const objects: Record<string, string>[] = [];
-  for (const [index, row] of rows.slice(1).entries()) {
-    if (row.length === 1 && row[0] === "") continue;
+  for (const [index, { cells: row, blank }] of rows.slice(1).entries()) {
+    if (blank) continue;
     if (row.length > headers.length) throw new Error(`Row ${index + 2} has too many columns.`);
     const object = Object.create(null) as Record<string, string>;
     headers.forEach((header, i) => { object[header] = row[i] ?? ""; });
