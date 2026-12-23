@@ -144,6 +144,16 @@ const es = {
       baseConverter: 'Conversor de bases numéricas', baseConverterDesc: 'Convierte números entre binario, octal, decimal y hexadecimal',
 
     },
+      textDiff: 'Comparador de texto',
+      textDiffDesc: 'Compara textos línea a línea',
+      jsonYamlConverter: 'Conversor JSON / YAML',
+      jsonYamlConverterDesc: 'Convierte JSON y YAML localmente',
+      markdownPreview: 'Vista previa Markdown',
+      markdownPreviewDesc: 'Previsualiza Markdown como HTML',
+      regexTester: 'Probador de regex',
+      regexTesterDesc: 'Prueba expresiones regulares localmente',
+      ipv4SubnetCalculator: 'Calculadora de subred IPv4',
+      ipv4SubnetCalculatorDesc: 'Calcula datos de subred IPv4',
     openTool: "Abrir herramienta"
   },
   tools: {

@@ -143,6 +143,16 @@ const ko = {
       morseCodeConverter: '모스 부호 변환기', morseCodeConverterDesc: '모스 부호 인코딩 및 디코딩',
       baseConverter: '진법 변환기', baseConverterDesc: '2진수, 8진수, 10진수, 16진수 간 숫자 변환',
     },
+      textDiff: '텍스트 Diff 비교',
+      textDiffDesc: '텍스트를 줄 단위로 비교',
+      jsonYamlConverter: 'JSON / YAML 변환기',
+      jsonYamlConverterDesc: 'JSON과 YAML을 로컬 변환',
+      markdownPreview: 'Markdown 미리보기',
+      markdownPreviewDesc: 'Markdown HTML 미리보기',
+      regexTester: '정규식 테스터',
+      regexTesterDesc: '정규식을 로컬에서 테스트',
+      ipv4SubnetCalculator: 'IPv4 서브넷 계산기',
+      ipv4SubnetCalculatorDesc: 'IPv4 서브넷 정보 계산',
     openTool: "도구 열기"
   },
   tools: {
