@@ -1,0 +1,31 @@
+"use client";
+import { useState } from "react";
+import PrivacyBadge from "@/components/PrivacyBadge";
+
+function escapeXml(value: string): string { return value.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;"); }
+function formatXml(input: string, spaces: number): string {
+  if (!input.trim()) throw new Error("Enter XML to format.");
+  if (/<!DOCTYPE/i.test(input)) throw new Error("DOCTYPE and external entities are not supported.");
+  const parsed = new DOMParser().parseFromString(input, "application/xml");
+  const parserError = parsed.querySelector("parsererror");
+  if (parserError) throw new Error("Invalid XML: the document could not be parsed.");
+  const indent = " ".repeat(spaces);
+  const serialize = (node: Node, depth: number): string => {
+    const pad = indent.repeat(depth);
+    if (node.nodeType === Node.DOCUMENT_NODE) return Array.from(node.childNodes).map(child => serialize(child, depth)).filter(Boolean).join("\n");
+    if (node.nodeType === Node.PROCESSING_INSTRUCTION_NODE) return `${pad}<?${node.nodeName}${node.nodeValue ? ` ${node.nodeValue}` : ""}?>`;
+    if (node.nodeType === Node.COMMENT_NODE) return `${pad}<!--${node.nodeValue ?? ""}-->`;
+    if (node.nodeType === Node.CDATA_SECTION_NODE) return `${pad}<![CDATA[${node.nodeValue ?? ""}]]>`;
+    if (node.nodeType !== Node.ELEMENT_NODE) return node.nodeValue?.trim() ? `${pad}${escapeXml(node.nodeValue)}` : "";
+    const element = node as Element;
+    const attrs = Array.from(element.attributes).map(a => ` ${a.name}="${escapeXml(a.value)}"`).join("");
+    const children = Array.from(element.childNodes);
+    if (!children.length) return `${pad}<${element.tagName}${attrs} />`;
+    const hasElements = children.some(child => child.nodeType === Node.ELEMENT_NODE || child.nodeType === Node.COMMENT_NODE || child.nodeType === Node.CDATA_SECTION_NODE);
+    if (!hasElements) return `${pad}<${element.tagName}${attrs}>${children.map(child => child.nodeValue ?? "").join("")}</${element.tagName}>`;
+    const rendered = children.map(child => serialize(child, depth + 1)).filter(Boolean).join("\n");
+    return `${pad}<${element.tagName}${attrs}>\n${rendered}\n${pad}</${element.tagName}>`;
+  };
+  return serialize(parsed, 0) + "\n";
+}
+export default function XmlFormatter(){const[input,setInput]=useState('<catalog><book id="1"><title>Local XML</title></book></catalog>');const[output,setOutput]=useState("");const[error,setError]=useState("");const[spaces,setSpaces]=useState(2);const[notice,setNotice]=useState("");const format=()=>{try{setOutput(formatXml(input,spaces));setError("");}catch(e){setOutput("");setError(e instanceof Error?e.message:"Unable to format XML.");}};const copy=async()=>{try{await navigator.clipboard.writeText(output);setNotice("Copied to clipboard.");}catch{setNotice("Copy was not available in this browser.");}};return <main className="container mx-auto max-w-5xl px-4 py-12"><header className="mb-8 text-center"><h1 className="mb-3 text-4xl font-extrabold">XML Formatter</h1><p className="text-gray-600 dark:text-gray-400">Pretty-print XML safely and locally in your browser.</p><PrivacyBadge localProcessing/></header><section className="rounded-2xl border bg-white p-5 dark:bg-gray-900"><label className="font-medium">Indentation<select value={spaces} onChange={e=>setSpaces(Number(e.target.value))} className="ml-3 rounded-lg border bg-gray-50 p-2 dark:bg-gray-800"><option value={2}>2 spaces</option><option value={4}>4 spaces</option></select></label><div className="mt-4 grid gap-4 md:grid-cols-2"><label className="font-medium">XML input<textarea value={input} onChange={e=>setInput(e.target.value)} rows={16} spellCheck={false} className="mt-2 block w-full rounded-lg border bg-gray-50 p-3 font-mono text-sm dark:bg-gray-800"/></label><label className="font-medium">Formatted XML<textarea readOnly value={output} rows={16} className="mt-2 block w-full rounded-lg border bg-gray-50 p-3 font-mono text-sm dark:bg-gray-800"/></label></div>{error&&<p role="alert" className="mt-3 text-red-600">{error}</p>}{notice&&<p className="mt-3 text-green-600" aria-live="polite">{notice}</p>}<div className="mt-4 flex flex-wrap gap-3"><button onClick={format} className="rounded-lg bg-primary-600 px-5 py-2 font-semibold text-white">Format XML</button><button onClick={copy} disabled={!output} className="rounded-lg border px-5 py-2 disabled:opacity-50">Copy output</button><button onClick={()=>{setInput("");setOutput("");setError("");}} className="rounded-lg border px-5 py-2">Clear</button></div><p className="mt-4 text-sm text-gray-500">The browser XML parser is used locally. External entities and network resources are not loaded; mixed text content is kept on one line to avoid changing its meaning.</p></section></main>;}
