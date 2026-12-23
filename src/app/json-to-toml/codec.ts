@@ -1,7 +1,7 @@
 type JsonValue = null | boolean | number | string | JsonValue[] | { [key: string]: JsonValue };
 
 function keyPart(key: string): string {
-  return /^[A-Za-z_][A-Za-z0-9_-]*$/.test(key) ? key : JSON.stringify(key);
+  return /^[A-Za-z0-9_-]+$/.test(key) ? key : JSON.stringify(key);
 }
 
 function scalar(value: JsonValue): string {
@@ -12,12 +12,7 @@ function scalar(value: JsonValue): string {
     if (!Number.isFinite(value)) throw new Error("TOML cannot represent non-finite numbers.");
     return Object.is(value, -0) ? "-0.0" : String(value);
   }
-  if (Array.isArray(value)) {
-    return `[${value.map((item) => {
-      if (item !== null && typeof item === "object" && !Array.isArray(item)) return inlineTable(item as Record<string, JsonValue>);
-      return scalar(item);
-    }).join(", ")}]`;
-  }
+  if (Array.isArray(value)) return `[${value.map(item => item !== null && typeof item === "object" && !Array.isArray(item) ? inlineTable(item as Record<string, JsonValue>) : scalar(item)).join(", ")}]`;
   return inlineTable(value as Record<string, JsonValue>);
 }
 
@@ -27,12 +22,10 @@ function inlineTable(value: Record<string, JsonValue>): string {
 
 export function jsonToToml(input: string): string {
   let value: JsonValue;
-  try { value = JSON.parse(input) as JsonValue; } catch (error) {
-    throw new Error(`Invalid JSON: ${error instanceof Error ? error.message : "parse error"}`);
-  }
-  if (!value || Array.isArray(value) || typeof value !== "object") {
-    throw new Error("The JSON root must be an object.");
-  }
+  try { value = JSON.parse(input) as JsonValue; }
+  catch (error) { throw new Error(`Invalid JSON: ${error instanceof Error ? error.message : "parse error"}`); }
+  if (!value || Array.isArray(value) || typeof value !== "object") throw new Error("The JSON root must be an object.");
+
   const lines: string[] = [];
   function emitObject(object: Record<string, JsonValue>, path: string[]) {
     const scalarEntries: [string, JsonValue][] = [];
