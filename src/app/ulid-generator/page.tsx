@@ -1,0 +1,70 @@
+"use client";
+
+import { useState } from "react";
+import PrivacyBadge from "@/components/PrivacyBadge";
+import RelatedTools from "@/components/RelatedTools";
+
+const ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+
+/** Encode the 128 ULID bits as 26 Crockford Base32 characters without Number precision loss. */
+export function encodeUlid(timestamp: number, randomness: Uint8Array): string {
+  if (!Number.isSafeInteger(timestamp) || timestamp < 0 || timestamp > 0xffffffffffff) throw new Error("Timestamp must fit in 48 bits.");
+  if (randomness.length !== 10) throw new Error("Randomness must contain 80 bits.");
+  const bytes = new Uint8Array(16);
+  let time = timestamp;
+  for (let i = 5; i >= 0; i -= 1) { bytes[i] = time & 0xff; time = Math.floor(time / 256); }
+  bytes.set(randomness, 6);
+  let output = "";
+  let buffer = 0;
+  let bits = 0;
+  for (const byte of bytes) {
+    buffer = buffer * 256 + byte;
+    bits += 8;
+    while (bits >= 5) {
+      bits -= 5;
+      output += ALPHABET[Math.floor(buffer / 2 ** bits) & 31];
+      buffer %= 2 ** bits;
+    }
+  }
+  if (bits > 0) output += ALPHABET[(buffer * 2 ** (5 - bits)) & 31];
+  return output;
+}
+
+function makeUlid(): string {
+  if (globalThis.isSecureContext !== true || !globalThis.crypto?.getRandomValues) throw new Error("Secure Web Crypto is unavailable in this browser context.");
+  return encodeUlid(Date.now(), crypto.getRandomValues(new Uint8Array(10)));
+}
+
+export default function UlidGenerator() {
+  const [count, setCount] = useState("5");
+  const [results, setResults] = useState<string[]>([]);
+  const [error, setError] = useState("");
+  const [status, setStatus] = useState("");
+
+  function generate() {
+    const quantity = Number(count);
+    if (!/^[0-9]+$/.test(count) || !Number.isInteger(quantity) || quantity < 1 || quantity > 20) {
+      setError("Enter a whole number from 1 to 20."); setResults([]); return;
+    }
+    try { setError(""); setStatus(""); setResults(Array.from({ length: quantity }, makeUlid)); }
+    catch (cause) { setError(cause instanceof Error ? cause.message : "Secure random generation failed."); setResults([]); }
+  }
+
+  async function copy(value: string) {
+    try { await navigator.clipboard.writeText(value); setStatus("Copied to clipboard."); }
+    catch { setStatus("Clipboard is unavailable; select and copy manually."); }
+  }
+
+  return <main className="container mx-auto max-w-3xl px-4 py-12">
+    <header className="mb-8 text-center"><h1 className="mb-3 text-4xl font-extrabold">ULID Generator</h1><p className="text-gray-600 dark:text-gray-400">Create uppercase 26-character ULIDs in your browser using the current millisecond and secure randomness.</p><PrivacyBadge localProcessing /></header>
+    <section className="space-y-5 rounded-2xl border bg-white p-6 dark:bg-gray-900">
+      <label className="block font-medium">Number to generate (1–20)<input aria-label="Number of ULIDs" type="number" min="1" max="20" value={count} onChange={e => setCount(e.target.value)} className="mt-2 block w-full rounded border bg-gray-50 p-3 dark:bg-gray-800" /></label>
+      <button type="button" onClick={generate} className="rounded-full bg-violet-600 px-5 py-2 text-white">Generate ULIDs</button>
+      {error && <p role="alert" className="text-red-600">{error}</p>}
+      {results.length > 0 && <><ul className="space-y-2">{results.map((result, index) => <li key={`${result}-${index}`} className="flex items-center justify-between gap-3 rounded bg-gray-50 p-3 dark:bg-gray-800"><div><code className="break-all font-mono">{result}</code><p className="text-xs text-gray-500">First 10 characters: millisecond timestamp · last 16: random data</p></div><button type="button" onClick={() => void copy(result)} className="shrink-0 text-sm text-violet-600">Copy</button></li>)}</ul><button type="button" onClick={() => void copy(results.join("\n"))} className="text-violet-600">Copy all</button></>}
+      {status && <p role="status" aria-live="polite" className="text-sm text-violet-600">{status}</p>}
+      <p className="text-sm text-gray-600 dark:text-gray-400">The clock comes from this browser and is not an accuracy guarantee. Batch values from the same millisecond are not promised to be monotonic, and global uniqueness is not guaranteed.</p>
+    </section><div className="mt-10"><RelatedTools currentPath="/ulid-generator" /></div>
+  </main>;
+}
+export {};
