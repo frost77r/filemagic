@@ -39,7 +39,7 @@ function convert(input: string): string {
   for (const [index, row] of rows.slice(1).entries()) {
     if (row.length === 1 && row[0] === "") continue;
     if (row.length > headers.length) throw new Error(`Row ${index + 2} has too many columns.`);
-    const object: Record<string, string> = {};
+    const object = Object.create(null) as Record<string, string>;
     headers.forEach((header, i) => { object[header] = row[i] ?? ""; });
     objects.push(object);
   }
