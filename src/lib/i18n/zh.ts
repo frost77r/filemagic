@@ -1395,6 +1395,14 @@ const zh = {
       lastUpdated: "最后更新：2024 年 5 月 10 日",
     },
   },
+  password: {
+    title: "密码和 Token 生成器",
+    subtitle: "使用浏览器的加密安全随机源在本地生成随机密码和不透明 Token。",
+    passwordMode: "密码", tokenMode: "不透明 Token", length: "密码长度（8–128）", bytes: "随机字节数（1–128）", format: "输出格式", count: "生成数量（1–20）",
+    lower: "小写字母", upper: "大写字母", digits: "数字", symbols: "符号", generate: "生成", copy: "复制全部", copied: "已复制", noCharset: "至少选择一种字符集。", unsupported: "浏览器安全随机数不可用。",
+    note: "生成的内容不会保存。Token 是随机不透明值，不是 JWT。熵估算假设随机分布均匀；请使用密码管理器。",
+    faq: { q1: "生成的密码会发送到其他地方吗？", a1: "不会。密码由浏览器加密安全随机数生成器产生，不会上传或保存。" },
+  },
   hash: {
     title: "文件哈希校验器 - SHA-256、SHA-384 和 SHA-512",
     subtitle: "在浏览器本地计算和比较文件哈希；文件不会由此工具上传。",

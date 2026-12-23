@@ -1570,6 +1570,14 @@ pdfMerge: {
       lastUpdated: "Last updated: May 10, 2024",
     },
   },
+  password: {
+    title: "Password & Token Generator",
+    subtitle: "Generate random passwords and opaque tokens locally using your browser's cryptographic random source.",
+    passwordMode: "Password", tokenMode: "Opaque token", length: "Password length (8–128)", bytes: "Random bytes (1–128)", format: "Output format", count: "Number to generate (1–20)",
+    lower: "Lowercase letters", upper: "Uppercase letters", digits: "Digits", symbols: "Symbols", generate: "Generate", copy: "Copy all", copied: "Copied", noCharset: "Select at least one character set.", unsupported: "Secure browser randomness is unavailable.",
+    note: "Generated values are not saved. Tokens are random opaque values, not JWTs. Entropy estimates assume uniform randomness; use a password manager.",
+    faq: { q1: "Are generated passwords sent anywhere?", a1: "No. Generation uses your browser's cryptographic random number generator and values are not uploaded or saved." },
+  },
   hash: {
     title: "File Hash Checker - SHA-256, SHA-384 & SHA-512",
     subtitle: "Calculate and compare file hashes locally in your browser. Files are never uploaded by this tool.",
