@@ -65,12 +65,12 @@ function formatSql(sql: string, width: number, casing: string): string {
     if (token.kind === "string" || token.kind === "quoted") { append(token.value); continue; }
     if (token.kind === "word") {
       const upper = token.value.toUpperCase();
-      const prev = tokens[index - 1];
-      const previousWord = prev?.kind === "word" ? prev.value.toUpperCase() : "";
+      const previousWord = tokens[index - 1]?.kind === "word" ? tokens[index - 1].value.toUpperCase() : "";
       const pair = `${previousWord} ${upper}`;
       if (pairClauses.has(pair)) {
+        const previous = tokens[index - 1];
         if (current.trim().toUpperCase().endsWith(previousWord)) current = current.trimEnd().slice(0, -previousWord.length).trimEnd();
-        flush(); current = `${transform(prev!.value)} ${transform(token.value)}`; flush(); continue;
+        flush(); current = `${transform(previous!.value)} ${transform(token.value)}`; flush(); continue;
       }
       if (singleClauses.has(upper)) { flush(); current = transform(token.value); flush(); continue; }
       if (upper === "AND" || upper === "OR") { flush(); current = transform(token.value); continue; }
