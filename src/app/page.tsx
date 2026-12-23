@@ -64,6 +64,12 @@ export default function Home() {
         { name: t("home.tools.passwordGenerator"), desc: t("home.tools.passwordGeneratorDesc"), href: "/password-generator", icon: <KeyRound className="w-6 h-6 text-violet-500" />, color: "bg-violet-50" },
         { name: t("home.tools.jwtDecoder"), desc: t("home.tools.jwtDecoderDesc"), href: "/jwt-decoder", icon: <Braces className="w-6 h-6 text-amber-500" />, color: "bg-amber-50" },
         { name: t("home.tools.crontabGenerator"), desc: t("home.tools.crontabGeneratorDesc"), href: "/crontab-generator", icon: <CalendarClock className="w-6 h-6 text-cyan-500" />, color: "bg-cyan-50" },
+        { name: t("home.tools.textDiff"), desc: t("home.tools.textDiffDesc"), href: "/text-diff", icon: <Braces className="w-6 h-6 text-cyan-500" />, color: "bg-cyan-50" },
+        { name: t("home.tools.jsonYamlConverter"), desc: t("home.tools.jsonYamlConverterDesc"), href: "/json-yaml-converter", icon: <FileJson className="w-6 h-6 text-yellow-500" />, color: "bg-yellow-50" },
+        { name: t("home.tools.markdownPreview"), desc: t("home.tools.markdownPreviewDesc"), href: "/markdown-preview", icon: <Code className="w-6 h-6 text-purple-500" />, color: "bg-purple-50" },
+        { name: t("home.tools.regexTester"), desc: t("home.tools.regexTesterDesc"), href: "/regex-tester", icon: <Braces className="w-6 h-6 text-pink-500" />, color: "bg-pink-50" },
+        { name: t("home.tools.ipv4SubnetCalculator"), desc: t("home.tools.ipv4SubnetCalculatorDesc"), href: "/ipv4-subnet-calculator", icon: <Globe className="w-6 h-6 text-blue-500" />, color: "bg-blue-50" },
+
       ]
     },
     {

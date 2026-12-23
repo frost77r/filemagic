@@ -125,6 +125,16 @@ const es = {
       wordCounter: "Contador de palabras",
       wordCounterDesc: "Contar palabras y tiempo de lectura."
     },
+      textDiff: 'Comparador de texto',
+      textDiffDesc: 'Compara textos línea a línea',
+      jsonYamlConverter: 'Conversor JSON / YAML',
+      jsonYamlConverterDesc: 'Convierte JSON y YAML localmente',
+      markdownPreview: 'Vista previa Markdown',
+      markdownPreviewDesc: 'Previsualiza Markdown como HTML',
+      regexTester: 'Probador de regex',
+      regexTesterDesc: 'Prueba expresiones regulares localmente',
+      ipv4SubnetCalculator: 'Calculadora de subred IPv4',
+      ipv4SubnetCalculatorDesc: 'Calcula datos de subred IPv4',
     openTool: "Abrir herramienta"
   },
   tools: {
@@ -1006,6 +1016,11 @@ const es = {
   qr: { title: "Generador de códigos QR con Wi-Fi", subtitle: "Crea códigos QR para texto, enlaces y Wi-Fi localmente en tu navegador.", textMode: "Texto / URL", wifiMode: "Wi-Fi", content: "Texto o URL", ssid: "Nombre de red (SSID)", security: "Seguridad", open: "Sin contraseña", password: "Contraseña", hidden: "Red oculta", size: "Tamaño de imagen", level: "Corrección de errores", foreground: "Primer plano", background: "Fondo", preview: "Vista previa", empty: "Introduce contenido para generar el código QR", download: "Descargar PNG", note: "La compatibilidad Wi-Fi varía según el lector. La entrada permanece en este navegador.", error: "No se pudo generar el código QR.", faq: { q1: "¿El código QR se genera localmente?", a1: "Sí, se genera en tu navegador y no se sube." } },
   jwt: { title: "Decodificador JWT - solo decodifica, no verifica la firma", subtitle: "Decodifica localmente la cabecera y el contenido de un JWT compacto. No verifica firmas ni confianza.", input: "Pega un JWT compacto", header: "Cabecera decodificada", payload: "Contenido decodificado", signature: "Segmento de firma", warning: "Solo decodifica: no verifica firma, emisor, audiencia, permisos ni autenticidad. JWE no es compatible.", tooLarge: "Token demasiado grande (máx. 1 MiB).", parts: "Se requieren exactamente tres segmentos.", invalid: "No se pudo decodificar: Base64URL o UTF-8 no válido.", faq: { q1: "¿Verifica la firma JWT?", a1: "No. Solo decodifica localmente. Las declaraciones no son confiables y no deben autorizar acciones." } },
   cron: { title: "Generador y analizador Crontab", subtitle: "Crea y explica expresiones cron estándar de cinco campos localmente. No se ejecutan comandos.", generateMode: "Generar", parseMode: "Analizar", expression: "Expresión cron de cinco campos", result: "Expresión", minute: "Minuto", hour: "Hora", day: "Día del mes", month: "Mes", weekday: "Día de la semana", invalid: "Introduce cinco campos válidos: *, enteros, rangos, pasos y listas separadas por comas.", warning: "Solo sintaxis POSIX restringida de cinco campos; sin extensiones Quartz ni predicción de ejecución. El comportamiento de día y semana varía.", faq: { q1: "¿Esta herramienta ejecuta comandos cron?", a1: "No. Solo valida y explica la expresión en el navegador; no ejecuta comandos ni escribe crontab." } },
+  diff: { title: 'Comparador de diferencias de texto', subtitle: 'Compara dos textos línea a línea localmente en el navegador.', original: 'Texto original', changed: 'Texto modificado', result: 'Comparación', faqQ: '¿Cómo se comparan los textos?', faqA: 'Los dos textos se comparan localmente en el navegador.', faq: { q1: '¿Cómo se comparan los textos?', a1: 'Los dos textos se comparan localmente en el navegador.' } },
+  convert: { title: 'Conversor JSON y YAML', subtitle: 'Convierte JSON y YAML localmente en tu navegador.', direction: 'Dirección', input: 'Entrada', output: 'Salida', action: 'Convertir', invalid: 'Introduce JSON o YAML válido.' },
+  markdown: { title: 'Vista previa Markdown a HTML', subtitle: 'Previsualiza Markdown como HTML localmente en tu navegador.', input: 'Entrada Markdown', preview: 'Vista previa', tab: 'Vista previa', unused: 'Previsualizar' },
+  regex: { title: 'Probador de expresiones regulares', subtitle: 'Prueba expresiones regulares e inspecciona coincidencias localmente.', pattern: 'Patrón', flags: 'Banderas', testText: 'Texto de prueba', matches: 'Coincidencias: {count}', index: 'Índice', invalid: 'Invalid regular expression or flags.' },
+  subnet: { title: 'Calculadora de subred IPv4', subtitle: 'Calcula datos de red IPv4 localmente en tu navegador.', address: 'Dirección IPv4', prefix: 'Longitud de prefijo (0–32)', network: 'Dirección de red', mask: 'Máscara de subred', broadcast: 'Dirección de difusión', first: 'Primera dirección utilizable', last: 'Última dirección utilizable', usable: 'Direcciones utilizables', invalid: 'Introduce una dirección IPv4 y prefijo válidos.', faqQ: '¿Se envían las direcciones?', faqA: 'No. Los cálculos se realizan localmente en tu navegador.', faq: { q1: '¿Se envían las direcciones?', a1: 'No. Los cálculos se realizan localmente en tu navegador.' } },
 };
 
 export default es;

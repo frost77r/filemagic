@@ -170,6 +170,16 @@ const en = {
       crontabGenerator: "Crontab Generator",
       crontabGeneratorDesc: "Create and explain standard five-field cron expressions",
     },
+      textDiff: 'Text Diff',
+      textDiffDesc: 'Compare text line by line',
+      jsonYamlConverter: 'JSON / YAML Converter',
+      jsonYamlConverterDesc: 'Convert JSON and YAML locally',
+      markdownPreview: 'Markdown Preview',
+      markdownPreviewDesc: 'Preview Markdown as HTML',
+      regexTester: 'Regex Tester',
+      regexTesterDesc: 'Test regular expressions locally',
+      ipv4SubnetCalculator: 'IPv4 Subnet Calculator',
+      ipv4SubnetCalculatorDesc: 'Calculate IPv4 subnet details',
     openTool: "Open tool",
   },
   // ==================== TOOL PAGES ====================
@@ -1623,6 +1633,11 @@ pdfMerge: {
     error: "Unable to generate this QR code.",
     faq: { q1: "Is this QR code generated locally?", a1: "Yes. QR codes are generated in your browser and are not uploaded." },
   },
+  diff: { title: "Text Diff", subtitle: "Compare two texts line by line locally.", original: "Original text", changed: "Changed text", result: "Comparison", faq: { q1: "What is compared?", a1: "The two text inputs are compared in your browser." } },
+  convert: { title: "JSON and YAML Converter", subtitle: "Convert JSON and YAML locally in your browser.", direction: "Direction", input: "Input", output: "Output", action: "Convert", invalid: "Enter valid JSON or YAML." },
+  markdown: { title: "Markdown to HTML Preview", subtitle: "Preview Markdown as HTML locally in your browser.", input: "Markdown input", preview: "Preview" },
+  regex: { title: "Regular Expression Tester", subtitle: "Test regular expressions and inspect matches locally.", pattern: "Pattern", flags: "Flags", testText: "Test text", matches: "Matches: {count}", index: "Index", invalid: "Invalid regular expression or flags." },
+  subnet: { title: "IPv4 Subnet Calculator", subtitle: "Calculate IPv4 network details locally in your browser.", address: "IPv4 address", prefix: "Prefix length (0–32)", network: "Network address", mask: "Subnet mask", broadcast: "Broadcast address", first: "First usable address", last: "Last usable address", usable: "Usable addresses", invalid: "Enter a valid IPv4 address and prefix.", faq: { q1: "Are addresses sent anywhere?", a1: "No. Calculations run locally in your browser." } },
 };
 
 

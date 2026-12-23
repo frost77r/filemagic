@@ -163,6 +163,16 @@ const zh = {
       crontabGenerator: "Crontab 生成器",
       crontabGeneratorDesc: "生成并解释标准五字段 Cron 表达式",
     },
+      textDiff: '文本 Diff 对比',
+      textDiffDesc: '逐行比较文本',
+      jsonYamlConverter: 'JSON / YAML 互转',
+      jsonYamlConverterDesc: '本地转换 JSON 与 YAML',
+      markdownPreview: 'Markdown 预览',
+      markdownPreviewDesc: '预览 Markdown HTML',
+      regexTester: '正则表达式测试器',
+      regexTesterDesc: '本地测试正则表达式',
+      ipv4SubnetCalculator: 'IPv4 子网计算器',
+      ipv4SubnetCalculatorDesc: '计算 IPv4 子网信息',
     openTool: "打开工具",
   },
   // ==================== 工具页面 ====================
@@ -1447,6 +1457,11 @@ const zh = {
     error: "无法生成二维码。",
     faq: { q1: "二维码是在本地生成的吗？", a1: "是的，二维码在浏览器中生成，不会上传。" },
   },
+  diff: { title: "文本 Diff 对比", subtitle: "在浏览器本地逐行比较两段文本。", original: "原始文本", changed: "修改后文本", result: "对比结果", faq: { q1: "如何比较文本？", a1: "两段文本仅在浏览器本地进行比较。" } },
+  convert: { title: "JSON 与 YAML 互转", subtitle: "在浏览器本地转换 JSON 和 YAML。", direction: "转换方向", input: "输入", output: "输出", action: "开始转换", invalid: "请输入有效的 JSON 或 YAML。" },
+  markdown: { title: "Markdown 转 HTML 预览", subtitle: "在浏览器本地预览 Markdown HTML。", input: "Markdown 输入", preview: "预览" },
+  regex: { title: "正则表达式测试器", subtitle: "在本地测试正则并查看匹配结果。", pattern: "正则表达式", flags: "标志", testText: "测试文本", matches: "匹配数：{count}", index: "位置", invalid: "正则表达式或标志无效。" },
+  subnet: { title: "IPv4 子网计算器", subtitle: "在浏览器本地计算 IPv4 子网信息。", address: "IPv4 地址", prefix: "前缀长度（0–32）", network: "网络地址", mask: "子网掩码", broadcast: "广播地址", first: "首个可用地址", last: "末个可用地址", usable: "可用地址数", invalid: "请输入有效的 IPv4 地址和前缀。", faq: { q1: "地址会被发送吗？", a1: "不会，计算完全在浏览器本地完成。" } },
 };
 
 

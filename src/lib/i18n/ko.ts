@@ -125,6 +125,16 @@ const ko = {
       wordCounter: "단어 카운터",
       wordCounterDesc: "단어 계산 및 읽기 시간"
     },
+      textDiff: '텍스트 Diff 비교',
+      textDiffDesc: '텍스트를 줄 단위로 비교',
+      jsonYamlConverter: 'JSON / YAML 변환기',
+      jsonYamlConverterDesc: 'JSON과 YAML을 로컬 변환',
+      markdownPreview: 'Markdown 미리보기',
+      markdownPreviewDesc: 'Markdown HTML 미리보기',
+      regexTester: '정규식 테스터',
+      regexTesterDesc: '정규식을 로컬에서 테스트',
+      ipv4SubnetCalculator: 'IPv4 서브넷 계산기',
+      ipv4SubnetCalculatorDesc: 'IPv4 서브넷 정보 계산',
     openTool: "도구 열기"
   },
   tools: {
@@ -1000,6 +1010,11 @@ const ko = {
   jwt: { title: "JWT 디코더 - 디코딩 전용, 서명 미검증", subtitle: "JWT 헤더와 페이로드를 로컬에서 디코딩합니다. 서명이나 신뢰성은 검증하지 않습니다.", input: "JWT 붙여넣기", header: "디코딩된 헤더", payload: "디코딩된 페이로드", signature: "서명 구간", warning: "디코딩만 수행합니다. 서명, 발급자, 대상, 권한, 진위는 검증되지 않습니다. JWE는 지원하지 않습니다.", tooLarge: "토큰이 너무 큽니다 (최대 1 MiB).", parts: "정확히 세 구간의 JWT가 필요합니다.", invalid: "Base64URL 또는 UTF-8 데이터가 올바르지 않습니다.", faq: { q1: "JWT 서명을 검증하나요?", a1: "아니요. 로컬 디코딩만 수행합니다. 클레임은 신뢰할 수 없으며 권한 부여에 사용하면 안 됩니다." } },
   cron: { title: "Crontab 생성 및 분석기", subtitle: "표준 5필드 cron 표현식을 로컬에서 만들고 설명합니다. 명령을 실행하지 않습니다.", generateMode: "생성", parseMode: "분석", expression: "5필드 cron 표현식", result: "표현식", minute: "분", hour: "시", day: "일", month: "월", weekday: "요일", invalid: "유효한 5개 필드를 입력하세요: *, 정수, 범위, 단계, 쉼표 목록.", warning: "제한된 POSIX 스타일 5필드 문법만 지원합니다. Quartz 확장 및 다음 실행 예측은 지원하지 않으며 일/요일 의미는 구현마다 다릅니다.", faq: { q1: "cron 명령을 실행하나요?", a1: "아니요. 브라우저에서 표현식을 검증하고 설명할 뿐 실행하거나 crontab에 기록하지 않습니다." } },
   qr: { title: "Wi-Fi QR 코드 생성기", subtitle: "텍스트, URL, Wi-Fi QR 코드를 브라우저에서 생성하고 다운로드하세요.", textMode: "텍스트 / URL", wifiMode: "Wi-Fi", content: "텍스트 또는 URL", ssid: "네트워크 이름(SSID)", security: "보안", open: "비밀번호 없음", password: "비밀번호", hidden: "숨겨진 네트워크", size: "이미지 크기", level: "오류 정정", foreground: "전경색", background: "배경색", preview: "QR 코드 미리보기", empty: "내용을 입력하세요", download: "PNG 다운로드", note: "Wi-Fi 형식 지원은 스캐너마다 다를 수 있습니다. 입력은 브라우저에서 처리됩니다.", error: "QR 코드를 생성할 수 없습니다.", faq: { q1: "QR 코드는 로컬에서 생성되나요?", a1: "예. 브라우저에서 생성되며 업로드되지 않습니다." } },
+  diff: { title: '텍스트 Diff 비교', subtitle: '두 텍스트를 브라우저에서 줄 단위로 비교합니다.', original: '원본 텍스트', changed: '변경된 텍스트', result: '비교 결과', faqQ: '텍스트는 어떻게 비교되나요?', faqA: '두 입력은 브라우저에서 비교됩니다.', faq: { q1: '텍스트는 어떻게 비교되나요?', a1: '두 입력은 브라우저에서 비교됩니다.' } },
+  convert: { title: 'JSON 및 YAML 변환기', subtitle: 'JSON과 YAML을 브라우저에서 변환합니다.', direction: '변환 방향', input: '입력', output: '출력', action: '변환', invalid: '올바른 JSON 또는 YAML을 입력하세요.' },
+  markdown: { title: 'Markdown HTML 미리보기', subtitle: 'Markdown을 브라우저에서 HTML로 미리 봅니다.', input: 'Markdown 입력', preview: '미리보기', tab: '미리보기', unused: '미리보기' },
+  regex: { title: '정규식 테스터', subtitle: '정규식을 로컬에서 테스트하고 일치 결과를 확인합니다.', pattern: '패턴', flags: '플래그', testText: '테스트 텍스트', matches: '일치: {count}', index: '위치', invalid: 'Invalid regular expression or flags.' },
+  subnet: { title: 'IPv4 서브넷 계산기', subtitle: 'IPv4 네트워크 정보를 브라우저에서 계산합니다.', address: 'IPv4 주소', prefix: '프리픽스 길이 (0–32)', network: '네트워크 주소', mask: '서브넷 마스크', broadcast: '브로드캐스트 주소', first: '첫 사용 가능 주소', last: '마지막 사용 가능 주소', usable: '사용 가능 주소 수', invalid: '올바른 IPv4 주소와 프리픽스를 입력하세요.', faqQ: '주소가 전송되나요?', faqA: '아니요. 계산은 브라우저에서 수행됩니다.', faq: { q1: '주소가 전송되나요?', a1: '아니요. 계산은 브라우저에서 수행됩니다.' } },
 };
 
 export default ko;
