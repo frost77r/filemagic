@@ -3,6 +3,12 @@ type ObjectValue = { [key: string]: TomlValue };
 
 function fail(message: string, line: number): never { throw new Error(`TOML line ${line}: ${message}`); }
 
+function isEscaped(text: string, index: number): boolean {
+  let slashes = 0;
+  for (let cursor = index - 1; cursor >= 0 && text[cursor] === "\\"; cursor--) slashes++;
+  return slashes % 2 === 1;
+}
+
 function splitTop(text: string, separator: string, line: number): string[] {
   const result: string[] = [];
   let start = 0;
@@ -12,8 +18,8 @@ function splitTop(text: string, separator: string, line: number): string[] {
   for (let index = 0; index < text.length; index++) {
     const char = text[index];
     if (quote) {
-      if (triple && text.startsWith(quote.repeat(3), index)) { quote = ""; triple = false; index += 2; }
-      else if (!triple && char === quote && (quote === "'" || text[index - 1] !== "\\")) quote = "";
+      if (triple && text.startsWith(quote.repeat(3), index) && !isEscaped(text, index)) { quote = ""; triple = false; index += 2; }
+      else if (!triple && char === quote && (quote === "'" || !isEscaped(text, index))) quote = "";
       continue;
     }
     if ((char === '"' || char === "'") && text.startsWith(char.repeat(3), index)) { quote = char; triple = true; index += 2; continue; }
@@ -27,20 +33,63 @@ function splitTop(text: string, separator: string, line: number): string[] {
   return result;
 }
 
-function stripComment(text: string, line: number): string {
+function logicalLines(input: string): string[] {
+  const lines: string[] = [];
+  let current = "";
   let quote = "";
   let triple = false;
-  for (let index = 0; index < text.length; index++) {
-    const char = text[index];
+  let depth = 0;
+  let line = 1;
+  let index = 0;
+  while (index < input.length) {
+    const char = input[index];
     if (quote) {
-      if (triple && text.startsWith(quote.repeat(3), index)) { quote = ""; triple = false; index += 2; }
-      else if (!triple && char === quote && (quote === "'" || text[index - 1] !== "\\")) quote = "";
-    } else if ((char === '"' || char === "'") && text.startsWith(char.repeat(3), index)) { quote = char; triple = true; index += 2; }
-    else if (char === '"' || char === "'") quote = char;
-    else if (char === "#") return text.slice(0, index);
+      current += char;
+      if (triple && input.startsWith(quote.repeat(3), index) && !isEscaped(input, index)) {
+        current += input.slice(index + 1, index + 3);
+        index += 3;
+        quote = "";
+        triple = false;
+        continue;
+      }
+      if (!triple && char === quote && (quote === "'" || !isEscaped(input, index))) quote = "";
+      if (char === "\n") line++;
+      index++;
+      continue;
+    }
+    if (char === "#") {
+      while (index < input.length && input[index] !== "\n") index++;
+      continue;
+    }
+    if ((char === '"' || char === "'") && input.startsWith(char.repeat(3), index)) {
+      current += input.slice(index, index + 3);
+      quote = char;
+      triple = true;
+      index += 3;
+      continue;
+    }
+    if (char === '"' || char === "'") { current += char; quote = char; index++; continue; }
+    if (char === "[" || char === "{") { depth++; current += char; index++; continue; }
+    if (char === "]" || char === "}") {
+      depth--;
+      if (depth < 0) fail("unexpected closing bracket", line);
+      current += char;
+      index++;
+      continue;
+    }
+    if (char === "\n") {
+      if (quote || depth > 0) current += char;
+      else { lines.push(current); current = ""; }
+      line++;
+      index++;
+      continue;
+    }
+    current += char;
+    index++;
   }
-  if (quote) fail("unterminated string", line);
-  return text;
+  if (quote || depth !== 0) fail("unclosed string, array, or inline table", line);
+  lines.push(current);
+  return lines;
 }
 
 function unquoteKey(key: string, line: number): string {
@@ -49,7 +98,11 @@ function unquoteKey(key: string, line: number): string {
   if (value.startsWith('"') && value.endsWith('"')) {
     try { return JSON.parse(value) as string; } catch { return fail("invalid quoted key", line); }
   }
-  if (value.startsWith("'") && value.endsWith("'")) return value.slice(1, -1);
+  if (value.startsWith("'") && value.endsWith("'")) {
+    const body = value.slice(1, -1);
+    if (body.includes("'")) return fail("invalid quoted key", line);
+    return body;
+  }
   if (!/^[A-Za-z0-9_-]+$/.test(value)) fail(`invalid key: ${value}`, line);
   return value;
 }
@@ -60,14 +113,25 @@ function splitDotted(text: string, line: number): string[] {
   return parts;
 }
 
-function setPath(root: ObjectValue, path: string[], value: TomlValue, line: number): void {
-  let target = root;
-  for (const key of path.slice(0, -1)) {
-    const current = target[key];
-    if (current === undefined) target[key] = Object.create(null) as ObjectValue;
-    else if (typeof current !== "object" || Array.isArray(current)) fail(`key conflicts with table: ${key}`, line);
-    target = target[key] as ObjectValue;
+function objectChild(target: ObjectValue, key: string, line: number): ObjectValue {
+  const current = target[key];
+  if (current === undefined) {
+    target[key] = Object.create(null) as ObjectValue;
+    return target[key] as ObjectValue;
   }
+  if (Array.isArray(current)) {
+    const last = current[current.length - 1];
+    if (!last || typeof last !== "object" || Array.isArray(last)) fail(`key conflicts with array table: ${key}`, line);
+    return last as ObjectValue;
+  }
+  if (typeof current !== "object") fail(`key conflicts with table: ${key}`, line);
+  return current as ObjectValue;
+}
+
+function setPath(root: ObjectValue, path: string[], value: TomlValue, line: number): void {
+  if (!path.length) fail("empty key", line);
+  let target = root;
+  for (const key of path.slice(0, -1)) target = objectChild(target, key, line);
   const last = path[path.length - 1];
   if (!last || Object.prototype.hasOwnProperty.call(target, last)) fail(`duplicate key: ${path.join(".")}`, line);
   target[last] = value;
@@ -75,13 +139,43 @@ function setPath(root: ObjectValue, path: string[], value: TomlValue, line: numb
 
 function objectAt(root: ObjectValue, path: string[], line: number): ObjectValue {
   let target = root;
-  for (const key of path) {
-    const current = target[key];
-    if (current === undefined) target[key] = Object.create(null) as ObjectValue;
-    else if (typeof current !== "object" || Array.isArray(current)) fail(`key conflicts with table: ${key}`, line);
-    target = target[key] as ObjectValue;
-  }
+  for (const key of path) target = objectChild(target, key, line);
   return target;
+}
+
+function parseDateTime(value: string, line: number): string | undefined {
+  const date = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  const dateTime = /^(\d{4})-(\d{2})-(\d{2})[Tt ](\d{2}):(\d{2}):(\d{2})(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})?$/.exec(value);
+  const time = /^(\d{2}):(\d{2}):(\d{2})(?:\.\d+)?$/.exec(value);
+  if (!date && !dateTime && !time) return undefined;
+  const year = Number(date?.[1] ?? dateTime?.[1]);
+  const month = Number(date?.[2] ?? dateTime?.[2]);
+  const day = Number(date?.[3] ?? dateTime?.[3]);
+  if (date || dateTime) {
+    const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
+    if (month < 1 || month > 12 || day < 1 || day > daysInMonth) fail("invalid date", line);
+  }
+  const hour = Number(dateTime?.[4] ?? time?.[1] ?? 0);
+  const minute = Number(dateTime?.[5] ?? time?.[2] ?? 0);
+  const second = Number(dateTime?.[6] ?? time?.[3] ?? 0);
+  if (hour > 23 || minute > 59 || second > 59) fail("invalid time", line);
+  const offset = dateTime?.[0].match(/[+-](\d{2}):(\d{2})$/);
+  if (offset && (Number(offset[1]) > 23 || Number(offset[2]) > 59)) fail("invalid time offset", line);
+  return value;
+}
+
+function valueType(value: TomlValue): string {
+  if (Array.isArray(value)) return `array:${value.length ? valueType(value[0]) : "empty"}`;
+  if (value !== null && typeof value === "object") return "table";
+  return typeof value;
+}
+
+function splitList(inside: string, line: number): string[] {
+  if (!inside.trim()) return [];
+  const parts = splitTop(inside, ",", line);
+  if (parts[parts.length - 1].trim() === "") parts.pop();
+  if (parts.some(part => !part.trim())) fail("empty array element", line);
+  return parts;
 }
 
 function parseValue(text: string, line: number): TomlValue {
@@ -92,7 +186,8 @@ function parseValue(text: string, line: number): TomlValue {
     if (!value.endsWith(quote) || value.length < 6) return fail("unterminated multiline string", line);
     const body = value.slice(3, -3).replace(/^\r?\n/, "");
     if (quote === "'''") return body;
-    try { return JSON.parse(`"${body.replace(/\\\r?\n\s*/g, "")}"`) as string; }
+    const normalized = body.replace(/\\\r?\n[ \t]*/g, "").replace(/\r?\n/g, "\\n").replace(/\t/g, "\\t");
+    try { return JSON.parse(`"${normalized}"`) as string; }
     catch { return fail("invalid multiline basic string", line); }
   }
   if (value.startsWith('"')) {
@@ -105,26 +200,29 @@ function parseValue(text: string, line: number): TomlValue {
   }
   if (value === "true" || value === "false") return value === "true";
   if (value.startsWith("[") && value.endsWith("]")) {
-    const inside = value.slice(1, -1).trim();
-    return inside ? splitTop(inside, ",", line).filter(part => part.trim()).map(part => parseValue(part, line)) : [];
+    const values = splitList(value.slice(1, -1), line).map(part => parseValue(part, line));
+    if (values.length > 1 && values.some(item => valueType(item) !== valueType(values[0]))) fail("array elements must have the same type", line);
+    return values;
   }
   if (value.startsWith("{") && value.endsWith("}")) {
     const object: ObjectValue = Object.create(null) as ObjectValue;
-    const inside = value.slice(1, -1).trim();
-    for (const part of inside ? splitTop(inside, ",", line).filter(item => item.trim()) : []) {
+    const parts = splitList(value.slice(1, -1), line);
+    for (const part of parts) {
       const assignment = splitTop(part, "=", line);
       if (assignment.length !== 2) fail("invalid inline table", line);
       setPath(object, splitDotted(assignment[0], line), parseValue(assignment[1], line), line);
     }
     return object;
   }
+  const dateTime = parseDateTime(value, line);
+  if (dateTime) return dateTime;
+  if (/^\d{4}-\d\d-\d\d|^\d\d:\d\d:\d\d/.test(value)) return fail(`unsupported or invalid value: ${value}`, line);
   if (/^[+-]?(?:0|[1-9](?:_?\d)*)(?:\.\d(?:_?\d)*)?(?:[eE][+-]?\d(?:_?\d)*)?$/.test(value)) {
     const number = Number(value.replaceAll("_", ""));
     if (!Number.isFinite(number)) fail("number is outside the supported finite range", line);
     return number;
   }
   if (/^[+-]?(?:inf|nan)$/i.test(value)) return fail("non-finite numbers cannot be represented in JSON", line);
-  if (/^\d{4}-\d\d-\d\d(?:[Tt ].*)?$/.test(value)) return value;
   return fail(`unsupported or invalid value: ${value}`, line);
 }
 
@@ -133,12 +231,15 @@ export function tomlToJson(input: string): TomlValue {
   const root: ObjectValue = Object.create(null) as ObjectValue;
   let current: ObjectValue = root;
   const seenTables = new Set<string>();
-  for (const [index, raw] of input.split(/\r?\n/).entries()) {
+  for (const [index, raw] of logicalLines(input).entries()) {
     const line = index + 1;
-    const clean = stripComment(raw, line).trim();
+    const clean = raw.trim();
     if (!clean) continue;
     if (clean.startsWith("[[") && clean.endsWith("]]")) {
       const path = splitDotted(clean.slice(2, -2), line);
+      if (!path.length) fail("empty array table", line);
+      const pathKey = path.join(".");
+      if (seenTables.has(pathKey)) fail(`array table conflicts with table: ${pathKey}`, line);
       const parent = objectAt(root, path.slice(0, -1), line);
       const name = path[path.length - 1];
       const existing = parent[name];
@@ -154,6 +255,8 @@ export function tomlToJson(input: string): TomlValue {
       const path = splitDotted(clean.slice(1, -1), line);
       const pathKey = path.join(".");
       if (seenTables.has(pathKey)) fail(`duplicate table: ${pathKey}`, line);
+      const parent = objectAt(root, path.slice(0, -1), line);
+      if (Array.isArray(parent[path[path.length - 1]])) fail(`table conflicts with array table: ${pathKey}`, line);
       seenTables.add(pathKey);
       current = objectAt(root, path, line);
       continue;
