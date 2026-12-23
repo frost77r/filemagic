@@ -29,11 +29,15 @@ function formatXml(input: string, spaces: number): string {
     const children = Array.from(element.childNodes);
     if (!children.length) return `${pad}<${element.tagName}${attrs} />`;
     const hasMarkup = children.some(child => child.nodeType === Node.ELEMENT_NODE || child.nodeType === Node.COMMENT_NODE || child.nodeType === Node.CDATA_SECTION_NODE || child.nodeType === Node.PROCESSING_INSTRUCTION_NODE);
-    if (!hasMarkup) return `${pad}<${element.tagName}${attrs}>${children.map(child => child.nodeValue ?? "").join("")}</${element.tagName}>`;
+    const hasText = children.some(child => child.nodeType === Node.TEXT_NODE && (child.nodeValue ?? "").length > 0);
+    if (!hasMarkup) return `${pad}<${element.tagName}${attrs}>${children.map(child => child.nodeType === Node.TEXT_NODE ? escapeXml(child.nodeValue ?? "") : child.nodeValue ?? "").join("")}</${element.tagName}>`;
+    if (hasText) return `${pad}<${element.tagName}${attrs}>${children.map(child => child.nodeType === Node.TEXT_NODE ? escapeXml(child.nodeValue ?? "") : serialize(child, 0).trim()).join("")}</${element.tagName}>`;
     const rendered = children.map(child => serialize(child, depth + 1)).filter(Boolean).join("\n");
     return `${pad}<${element.tagName}${attrs}>\n${rendered}\n${pad}</${element.tagName}>`;
   };
-  return serialize(parsed, 0) + "\n";
+  const declaration = /^\s*(<\?xml\s+[^?]*\?>)/i.exec(input)?.[1];
+  const formatted = serialize(parsed, 0);
+  return `${declaration ? `${declaration}\n` : ""}${formatted}\n`;
 }
 
 export default function XmlFormatter() {

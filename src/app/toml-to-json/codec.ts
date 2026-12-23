@@ -64,7 +64,7 @@ function setPath(root: ObjectValue, path: string[], value: TomlValue, line: numb
   let target = root;
   for (const key of path.slice(0, -1)) {
     const current = target[key];
-    if (current === undefined) target[key] = {};
+    if (current === undefined) target[key] = Object.create(null) as ObjectValue;
     else if (typeof current !== "object" || Array.isArray(current)) fail(`key conflicts with table: ${key}`, line);
     target = target[key] as ObjectValue;
   }
@@ -77,7 +77,7 @@ function objectAt(root: ObjectValue, path: string[], line: number): ObjectValue 
   let target = root;
   for (const key of path) {
     const current = target[key];
-    if (current === undefined) target[key] = {};
+    if (current === undefined) target[key] = Object.create(null) as ObjectValue;
     else if (typeof current !== "object" || Array.isArray(current)) fail(`key conflicts with table: ${key}`, line);
     target = target[key] as ObjectValue;
   }
@@ -99,8 +99,8 @@ function parseValue(text: string, line: number): TomlValue {
     if (!value.endsWith('"')) return fail("unterminated string", line);
     try { return JSON.parse(value) as string; } catch { return fail("invalid string", line); }
   }
-  if (value.startsWith("'")) {
-    if (!value.endsWith("'")) return fail("unterminated literal string", line);
+  if (value.startsWith("'") && value.endsWith("'") && value.length >= 2) {
+    if (value.slice(1, -1).includes("'")) return fail("invalid literal string", line);
     return value.slice(1, -1);
   }
   if (value === "true" || value === "false") return value === "true";
@@ -109,7 +109,7 @@ function parseValue(text: string, line: number): TomlValue {
     return inside ? splitTop(inside, ",", line).filter(part => part.trim()).map(part => parseValue(part, line)) : [];
   }
   if (value.startsWith("{") && value.endsWith("}")) {
-    const object: ObjectValue = {};
+    const object: ObjectValue = Object.create(null) as ObjectValue;
     const inside = value.slice(1, -1).trim();
     for (const part of inside ? splitTop(inside, ",", line).filter(item => item.trim()) : []) {
       const assignment = splitTop(part, "=", line);
@@ -118,7 +118,7 @@ function parseValue(text: string, line: number): TomlValue {
     }
     return object;
   }
-  if (/^[+-]?(?:0|[1-9](?:_?\d)*)(?:\.(?:\d(?:_?\d)*)?)?(?:[eE][+-]?\d(?:_?\d)*)?$/.test(value)) {
+  if (/^[+-]?(?:0|[1-9](?:_?\d)*)(?:\.\d(?:_?\d)*)?(?:[eE][+-]?\d(?:_?\d)*)?$/.test(value)) {
     const number = Number(value.replaceAll("_", ""));
     if (!Number.isFinite(number)) fail("number is outside the supported finite range", line);
     return number;
@@ -129,7 +129,8 @@ function parseValue(text: string, line: number): TomlValue {
 }
 
 export function tomlToJson(input: string): TomlValue {
-  const root: ObjectValue = {};
+  if (!input.trim()) throw new Error("Enter TOML to convert.");
+  const root: ObjectValue = Object.create(null) as ObjectValue;
   let current: ObjectValue = root;
   const seenTables = new Set<string>();
   for (const [index, raw] of input.split(/\r?\n/).entries()) {
@@ -143,7 +144,7 @@ export function tomlToJson(input: string): TomlValue {
       const existing = parent[name];
       if (existing !== undefined && !Array.isArray(existing)) fail(`key is not an array table: ${name}`, line);
       const entries = (existing as TomlValue[] | undefined) ?? [];
-      const entry: ObjectValue = {};
+      const entry: ObjectValue = Object.create(null) as ObjectValue;
       entries.push(entry);
       parent[name] = entries;
       current = entry;

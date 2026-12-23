@@ -36,6 +36,12 @@ function render(value: JsonValue, name: string, level: number): string {
     return `${indent}<${tag}>\n${value.map(item => render(item, "item", level + 1)).join("\n")}\n${indent}</${tag}>`;
   }
   const entries = Object.entries(value);
+  const mappedNames = new Set<string>();
+  for (const [key] of entries) {
+    const mapped = xmlName(key);
+    if (mappedNames.has(mapped)) throw new Error(`Object keys map to the same XML element name: ${key}`);
+    mappedNames.add(mapped);
+  }
   if (!entries.length) return `${indent}<${tag} />`;
   return `${indent}<${tag}>\n${entries.map(([key, item]) => render(item, key, level + 1)).join("\n")}\n${indent}</${tag}>`;
 }
