@@ -142,7 +142,13 @@ const es = {
       romanNumeralConverter: 'Conversor de números romanos', romanNumeralConverterDesc: 'Convierte números y números romanos',
       morseCodeConverter: 'Conversor de código Morse', morseCodeConverterDesc: 'Codifica y decodifica código Morse',
       baseConverter: 'Conversor de bases numéricas', baseConverterDesc: 'Convierte números entre binario, octal, decimal y hexadecimal',
-
+      textDeduplicator: 'Eliminador de duplicados', textDeduplicatorDesc: 'Elimina líneas duplicadas y ordena texto',
+      csvToJson: 'CSV a JSON', csvToJsonDesc: 'Convierte CSV a JSON localmente', jsonToCsv: 'JSON a CSV', jsonToCsvDesc: 'Convierte objetos JSON a CSV localmente',
+      paletteGenerator: 'Generador de paletas', paletteGeneratorDesc: 'Crea una paleta a partir de un color HEX', chmodCalculator: 'Calculadora chmod', chmodCalculatorDesc: 'Convierte permisos Unix octales y simbólicos',
+      macAddressGenerator: 'Generador de direcciones MAC', macAddressGeneratorDesc: 'Genera valores aleatorios de direcciones MAC', randomPortGenerator: 'Generador de puertos', randomPortGeneratorDesc: 'Genera puertos TCP o UDP candidatos',
+      temperatureConverter: 'Conversor de temperatura', temperatureConverterDesc: 'Convierte Celsius, Fahrenheit y Kelvin', percentageCalculator: 'Calculadora de porcentajes', percentageCalculatorDesc: 'Calcula porcentajes y variaciones porcentuales',
+      jsonToToml: 'JSON a TOML', jsonToTomlDesc: 'Convierte objetos JSON a TOML localmente', jsonToXml: 'JSON a XML', jsonToXmlDesc: 'Convierte datos JSON a XML localmente',
+      tomlToJson: 'TOML a JSON', tomlToJsonDesc: 'Convierte TOML a JSON localmente', xmlFormatter: 'Formateador XML', xmlFormatterDesc: 'Formatea XML localmente', sqlFormatter: 'Formateador SQL', sqlFormatterDesc: 'Formatea SQL sin ejecutarlo',
     },
       textDiff: 'Comparador de texto',
       textDiffDesc: 'Compara textos línea a línea',
@@ -1044,7 +1050,12 @@ const es = {
   slug: { title: 'Generador de URL Slug', subtitle: 'Crea slugs URL claros y optimizados para SEO', mode: '模式', encode: '编码', decode: '解码', input: '输入', output: '输出', result: '结果', paragraphs: '段落数', generate: '生成', number: '数字', numeral: '罗马数字', separator: '分隔符', hyphen: '连字符', underscore: '下划线', invalid: '请输入有效内容。' },
   lorem: { title: 'Generador Lorem Ipsum', subtitle: 'Genera texto de relleno', mode: '模式', encode: '编码', decode: '解码', input: '输入', output: '输出', result: '结果', paragraphs: '段落数', generate: '生成', number: '数字', numeral: '罗马数字', separator: '分隔符', hyphen: '连字符', underscore: '下划线', invalid: '请输入有效内容。' },
   roman: { title: 'Conversor de números romanos', subtitle: 'Convierte números y números romanos', mode: '模式', encode: '编码', decode: '解码', input: '输入', output: '输出', result: '结果', paragraphs: '段落数', generate: '生成', number: '数字', numeral: '罗马数字', separator: '分隔符', hyphen: '连字符', underscore: '下划线', invalid: '请输入有效内容。' },
+  morse: { title: 'Conversor de código Morse', subtitle: 'Codifica y decodifica código Morse', mode: 'Modo', encode: 'Codificar', decode: 'Decodificar', input: 'Entrada', output: 'Salida', result: 'Resultado', paragraphs: 'Párrafos', generate: 'Generar', number: 'Número', numeral: 'Número romano', separator: 'Separador', hyphen: 'Guion', underscore: 'Guion bajo', invalid: 'Introduce una entrada válida.' },
+
   baseN: { title: 'Conversor de bases numéricas', subtitle: 'Convierte valores entre binario, octal, decimal y hexadecimal localmente.', input: 'Número', source: 'Base de entrada', base: 'Base', invalid: 'Introduce un entero no negativo válido para la base seleccionada.' },
+  dedupe: { title: 'Eliminador de duplicados y ordenador de texto', subtitle: 'Elimina líneas duplicadas y ordena texto localmente.', input: 'Texto de entrada', output: 'Líneas únicas', sort: 'Orden alfabético', ignoreCase: 'Ignorar mayúsculas al buscar duplicados', faq: { q1: '¿Se sube mi texto?', a1: 'No. El procesamiento se realiza localmente en el navegador.' } },
+  csvJson: { title: 'Conversor CSV a JSON', subtitle: 'Convierte datos CSV a JSON localmente.', input: 'Entrada CSV', output: 'Salida JSON', invalid: 'Introduce CSV válido con una fila de encabezados única.' },
+  jsonCsv: { title: 'Conversor JSON a CSV', subtitle: 'Convierte una lista de objetos JSON a CSV localmente.', input: 'Entrada JSON', output: 'Salida CSV', invalid: 'Introduce una lista válida de objetos JSON.' },
 };
 
 export default es;

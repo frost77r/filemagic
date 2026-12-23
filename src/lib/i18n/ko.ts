@@ -142,6 +142,13 @@ const ko = {
       romanNumeralConverter: '로마 숫자 변환기', romanNumeralConverterDesc: '숫자와 로마 숫자 변환',
       morseCodeConverter: '모스 부호 변환기', morseCodeConverterDesc: '모스 부호 인코딩 및 디코딩',
       baseConverter: '진법 변환기', baseConverterDesc: '2진수, 8진수, 10진수, 16진수 간 숫자 변환',
+      textDeduplicator: '텍스트 중복 제거', textDeduplicatorDesc: '중복 줄을 제거하고 텍스트 정렬',
+      csvToJson: 'CSV를 JSON으로', csvToJsonDesc: 'CSV 데이터를 로컬에서 JSON으로 변환', jsonToCsv: 'JSON을 CSV로', jsonToCsvDesc: 'JSON 객체를 로컬에서 CSV로 변환',
+      paletteGenerator: '팔레트 생성기', paletteGeneratorDesc: 'HEX 색상으로 색상 팔레트 생성', chmodCalculator: 'chmod 계산기', chmodCalculatorDesc: 'Unix 권한을 8진수와 기호 표기로 변환',
+      macAddressGenerator: 'MAC 주소 생성기', macAddressGeneratorDesc: '무작위 MAC 주소 표시값 생성', randomPortGenerator: '임의 포트 생성기', randomPortGeneratorDesc: 'TCP 또는 UDP 후보 포트 생성',
+      temperatureConverter: '온도 변환기', temperatureConverterDesc: '섭씨, 화씨, 켈빈 변환', percentageCalculator: '백분율 계산기', percentageCalculatorDesc: '백분율과 변화율 계산',
+      jsonToToml: 'JSON을 TOML로', jsonToTomlDesc: 'JSON 객체를 로컬에서 TOML로 변환', jsonToXml: 'JSON을 XML로', jsonToXmlDesc: 'JSON 데이터를 로컬에서 XML로 변환',
+      tomlToJson: 'TOML을 JSON으로', tomlToJsonDesc: 'TOML을 로컬에서 JSON으로 변환', xmlFormatter: 'XML 포맷터', xmlFormatterDesc: 'XML을 로컬에서 정리', sqlFormatter: 'SQL 포맷터', sqlFormatterDesc: 'SQL을 실행하지 않고 정리',
     },
       textDiff: '텍스트 Diff 비교',
       textDiffDesc: '텍스트를 줄 단위로 비교',
@@ -1038,7 +1045,9 @@ const ko = {
   lorem: { title: 'Lorem Ipsum 생성기', subtitle: '더미 텍스트 생성', mode: '模式', encode: '编码', decode: '解码', input: '输入', output: '输出', result: '结果', paragraphs: '段落数', generate: '生成', number: '数字', numeral: '罗马数字', separator: '分隔符', hyphen: '连字符', underscore: '下划线', invalid: '请输入有效内容。' },
   roman: { title: '로마 숫자 변환기', subtitle: '숫자와 로마 숫자 변환', mode: '模式', encode: '编码', decode: '解码', input: '输入', output: '输出', result: '结果', paragraphs: '段落数', generate: '生成', number: '数字', numeral: '罗马数字', separator: '分隔符', hyphen: '连字符', underscore: '下划线', invalid: '请输入有效内容。' },
   baseN: { title: '진법 변환기', subtitle: '2진수, 8진수, 10진수, 16진수를 브라우저에서 변환합니다.', input: '숫자', source: '입력 진법', base: '진법', invalid: '선택한 진법에 맞는 0 이상의 정수를 입력하세요.' },
+  dedupe: { title: '텍스트 중복 제거 및 정렬', subtitle: '중복 줄을 제거하고 브라우저에서 정렬합니다.', input: '입력 텍스트', output: '중복 제거 결과', sort: '알파벳순 정렬', ignoreCase: '중복 확인 시 대소문자 무시', faq: { q1: '텍스트가 업로드되나요?', a1: '아니요. 처리는 브라우저에서 이루어집니다.' } },
+  csvJson: { title: 'CSV를 JSON으로 변환', subtitle: 'CSV 데이터를 브라우저에서 JSON으로 변환합니다.', input: 'CSV 입력', output: 'JSON 출력', invalid: '고유한 헤더 행이 있는 올바른 CSV를 입력하세요.' },
+  jsonCsv: { title: 'JSON을 CSV로 변환', subtitle: 'JSON 객체 배열을 브라우저에서 CSV로 변환합니다.', input: 'JSON 입력', output: 'CSV 출력', invalid: '올바른 JSON 객체 배열을 입력하세요.' },
 };
-
 export default ko;
 export type KoTranslations = typeof ko;

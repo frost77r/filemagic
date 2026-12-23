@@ -143,6 +143,13 @@ const ja = {
       romanNumeralConverter: 'ローマ数字変換', romanNumeralConverterDesc: '数値とローマ数字を変換',
       morseCodeConverter: 'モールス信号変換', morseCodeConverterDesc: 'モールス信号を変換',
       baseConverter: '基数変換', baseConverterDesc: '2進数、8進数、10進数、16進数の間で数値を変換',
+      textDeduplicator: 'テキスト重複削除', textDeduplicatorDesc: '重複行を削除してテキストを並べ替え',
+      csvToJson: 'CSVからJSONへ', csvToJsonDesc: 'CSVをローカルでJSONに変換', jsonToCsv: 'JSONからCSVへ', jsonToCsvDesc: 'JSONオブジェクトをローカルでCSVに変換',
+      paletteGenerator: 'パレット生成', paletteGeneratorDesc: 'HEXカラーからカラーパレットを生成', chmodCalculator: 'chmod計算機', chmodCalculatorDesc: 'Unix権限を8進数と記号表記で変換',
+      macAddressGenerator: 'MACアドレス生成', macAddressGeneratorDesc: 'ランダムなMACアドレス表示値を生成', randomPortGenerator: 'ランダムポート生成', randomPortGeneratorDesc: 'TCPまたはUDPの候補ポートを生成',
+      temperatureConverter: '温度変換', temperatureConverterDesc: '摂氏、華氏、ケルビンを変換', percentageCalculator: 'パーセント計算機', percentageCalculatorDesc: '割合と変化率を計算',
+      jsonToToml: 'JSONからTOMLへ', jsonToTomlDesc: 'JSONオブジェクトをローカルでTOMLに変換', jsonToXml: 'JSONからXMLへ', jsonToXmlDesc: 'JSONデータをローカルでXMLに変換',
+      tomlToJson: 'TOMLからJSONへ', tomlToJsonDesc: 'TOMLをローカルでJSONに変換', xmlFormatter: 'XMLフォーマッター', xmlFormatterDesc: 'XMLをローカルで整形', sqlFormatter: 'SQLフォーマッター', sqlFormatterDesc: 'SQLを実行せずに整形',
     },
       textDiff: 'テキスト差分比較',
       textDiffDesc: 'テキストを行単位で比較',
@@ -1034,6 +1041,9 @@ const ja = {
   lorem: { title: 'Lorem Ipsum生成', subtitle: 'ダミーテキストを生成', mode: '模式', encode: '编码', decode: '解码', input: '输入', output: '输出', result: '结果', paragraphs: '段落数', generate: '生成', number: '数字', numeral: '罗马数字', separator: '分隔符', hyphen: '连字符', underscore: '下划线', invalid: '请输入有效内容。' },
   roman: { title: 'ローマ数字変換', subtitle: '数値とローマ数字を変換', mode: '模式', encode: '编码', decode: '解码', input: '输入', output: '输出', result: '结果', paragraphs: '段落数', generate: '生成', number: '数字', numeral: '罗马数字', separator: '分隔符', hyphen: '连字符', underscore: '下划线', invalid: '请输入有效内容。' },
   baseN: { title: '基数変換', subtitle: '2進数、8進数、10進数、16進数をブラウザー内で変換します。', input: '数値', source: '入力基数', base: '基数', invalid: '選択した基数の有効な0以上の整数を入力してください。' },
+  dedupe: { title: 'テキスト重複削除・並べ替え', subtitle: '重複行を削除してブラウザー内で並べ替えます。', input: '入力テキスト', output: '重複削除後', sort: 'アルファベット順に並べ替え', ignoreCase: '重複判定で大文字小文字を無視', faq: { q1: 'テキストはアップロードされますか？', a1: 'いいえ。処理はブラウザー内で行われます。' } },
+  csvJson: { title: 'CSVからJSONへ', subtitle: 'CSVデータをブラウザー内でJSONに変換します。', input: 'CSV入力', output: 'JSON出力', invalid: '一意のヘッダー行を持つ正しいCSVを入力してください。' },
+  jsonCsv: { title: 'JSONからCSVへ', subtitle: 'JSONオブジェクト配列をブラウザー内でCSVに変換します。', input: 'JSON入力', output: 'CSV出力', invalid: '有効なJSONオブジェクト配列を入力してください。' },
 };
 
 

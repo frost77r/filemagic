@@ -3,7 +3,9 @@ import {
   FileStack, Scissors, Image as ImageIcon, Zap, Maximize, Code, Table,
   FileSpreadsheet, FileJson, Type, Palette, Binary, Globe, Clock,
   Fingerprint, CaseSensitive, RotateCw, Trash2, Images, ArrowRightLeft, ShieldOff, FileImage, Layers,
-  QrCode, Hash, KeyRound, Braces, CalendarClock, Code2, Link, FileText, BookType, Radio, Calculator
+  QrCode, Hash, KeyRound, Braces, CalendarClock, Code2, Link, FileText, BookType, Radio, Calculator, ListChecks,
+  FileCode2, FileInput, FileOutput, Palette as PaletteIcon, ShieldCheck, Network, Thermometer, Percent,
+  Binary as BinaryIcon, CodeXml, FileCode, AlignLeft
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
 
@@ -69,6 +71,20 @@ export function useToolsConfig() {
         { name: t("home.tools.romanNumeralConverter"), desc: t("home.tools.romanNumeralConverterDesc"), href: "/roman-numeral-converter", icon: <BookType className="w-6 h-6 text-violet-500" />, color: "bg-violet-50" },
         { name: t("home.tools.morseCodeConverter"), desc: t("home.tools.morseCodeConverterDesc"), href: "/morse-code-converter", icon: <Radio className="w-6 h-6 text-emerald-500" />, color: "bg-emerald-50" },
         { name: t("home.tools.baseConverter"), desc: t("home.tools.baseConverterDesc"), href: "/base-converter", icon: <Calculator className="w-6 h-6 text-indigo-500" />, color: "bg-indigo-50" },
+        { name: t("home.tools.textDeduplicator"), desc: t("home.tools.textDeduplicatorDesc"), href: "/text-deduplicator", icon: <ListChecks className="w-6 h-6 text-teal-500" />, color: "bg-teal-50" },
+        { name: t("home.tools.csvToJson"), desc: t("home.tools.csvToJsonDesc"), href: "/csv-to-json", icon: <FileInput className="w-6 h-6 text-green-600" />, color: "bg-green-50" },
+        { name: t("home.tools.jsonToCsv"), desc: t("home.tools.jsonToCsvDesc"), href: "/json-to-csv", icon: <FileOutput className="w-6 h-6 text-emerald-600" />, color: "bg-emerald-50" },
+        { name: t("home.tools.jsonToToml"), desc: t("home.tools.jsonToTomlDesc"), href: "/json-to-toml", icon: <FileCode2 className="w-6 h-6 text-amber-600" />, color: "bg-amber-50" },
+        { name: t("home.tools.jsonToXml"), desc: t("home.tools.jsonToXmlDesc"), href: "/json-to-xml", icon: <CodeXml className="w-6 h-6 text-blue-600" />, color: "bg-blue-50" },
+        { name: t("home.tools.tomlToJson"), desc: t("home.tools.tomlToJsonDesc"), href: "/toml-to-json", icon: <FileCode className="w-6 h-6 text-orange-600" />, color: "bg-orange-50" },
+        { name: t("home.tools.xmlFormatter"), desc: t("home.tools.xmlFormatterDesc"), href: "/xml-formatter", icon: <CodeXml className="w-6 h-6 text-cyan-600" />, color: "bg-cyan-50" },
+        { name: t("home.tools.sqlFormatter"), desc: t("home.tools.sqlFormatterDesc"), href: "/sql-formatter", icon: <AlignLeft className="w-6 h-6 text-indigo-600" />, color: "bg-indigo-50" },
+        { name: t("home.tools.chmodCalculator"), desc: t("home.tools.chmodCalculatorDesc"), href: "/chmod-calculator", icon: <ShieldCheck className="w-6 h-6 text-violet-600" />, color: "bg-violet-50" },
+        { name: t("home.tools.macAddressGenerator"), desc: t("home.tools.macAddressGeneratorDesc"), href: "/mac-address-generator", icon: <Network className="w-6 h-6 text-rose-600" />, color: "bg-rose-50" },
+        { name: t("home.tools.randomPortGenerator"), desc: t("home.tools.randomPortGeneratorDesc"), href: "/random-port-generator", icon: <BinaryIcon className="w-6 h-6 text-sky-600" />, color: "bg-sky-50" },
+        { name: t("home.tools.temperatureConverter"), desc: t("home.tools.temperatureConverterDesc"), href: "/temperature-converter", icon: <Thermometer className="w-6 h-6 text-red-500" />, color: "bg-red-50" },
+        { name: t("home.tools.percentageCalculator"), desc: t("home.tools.percentageCalculatorDesc"), href: "/percentage-calculator", icon: <Percent className="w-6 h-6 text-lime-600" />, color: "bg-lime-50" },
+        { name: t("home.tools.paletteGenerator"), desc: t("home.tools.paletteGeneratorDesc"), href: "/palette-generator", icon: <PaletteIcon className="w-6 h-6 text-pink-500" />, color: "bg-pink-50" },
 
       ]
     },

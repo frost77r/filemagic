@@ -177,7 +177,13 @@ const zh = {
       loremIpsumGenerator: 'Lorem Ipsum 生成器', loremIpsumGeneratorDesc: '生成占位文本',
       romanNumeralConverter: '罗马数字转换器', romanNumeralConverterDesc: '转换数字和罗马数字',
       morseCodeConverter: '摩斯电码转换器', morseCodeConverterDesc: '编码和解码摩斯电码',
-      baseConverter: '进制转换器', baseConverterDesc: '在二进制、八进制、十进制和十六进制之间转换数字',
+      textDeduplicator: '文本去重排序', textDeduplicatorDesc: '删除重复行并排序文本',
+      csvToJson: 'CSV 转 JSON', csvToJsonDesc: '在浏览器本地将 CSV 转为 JSON', jsonToCsv: 'JSON 转 CSV', jsonToCsvDesc: '在浏览器本地将 JSON 对象转为 CSV',
+      paletteGenerator: '调色板生成器', paletteGeneratorDesc: '根据 HEX 颜色生成调色板', chmodCalculator: 'chmod 权限计算器', chmodCalculatorDesc: '转换 Unix 权限的八进制和符号表示',
+      macAddressGenerator: 'MAC 地址生成器', macAddressGeneratorDesc: '生成随机 MAC 地址显示值', randomPortGenerator: '随机端口生成器', randomPortGeneratorDesc: '生成候选 TCP 或 UDP 端口',
+      temperatureConverter: '温度转换器', temperatureConverterDesc: '转换摄氏度、华氏度和开尔文', percentageCalculator: '百分比计算器', percentageCalculatorDesc: '计算百分比和百分比变化',
+      jsonToToml: 'JSON 转 TOML', jsonToTomlDesc: '在浏览器本地将 JSON 对象转为 TOML', jsonToXml: 'JSON 转 XML', jsonToXmlDesc: '在浏览器本地将 JSON 数据转为 XML',
+      tomlToJson: 'TOML 转 JSON', tomlToJsonDesc: '在浏览器本地将 TOML 转为 JSON', xmlFormatter: 'XML 格式化', xmlFormatterDesc: '在浏览器本地格式化 XML', sqlFormatter: 'SQL 格式化', sqlFormatterDesc: '格式化 SQL 但不执行',
     },
       textDiff: '文本 Diff 对比',
       textDiffDesc: '逐行比较文本',
@@ -1482,7 +1488,9 @@ const zh = {
   slug: { title: 'URL Slug 生成器', subtitle: '生成简洁、适合 SEO 的 URL Slug', mode: '模式', encode: '编码', decode: '解码', input: '输入', output: '输出', result: '结果', paragraphs: '段落数', generate: '生成', number: '数字', numeral: '罗马数字', separator: '分隔符', hyphen: '连字符', underscore: '下划线', invalid: '请输入有效内容。' },
   lorem: { title: 'Lorem Ipsum 生成器', subtitle: '生成占位文本', mode: '模式', encode: '编码', decode: '解码', input: '输入', output: '输出', result: '结果', paragraphs: '段落数', generate: '生成', number: '数字', numeral: '罗马数字', separator: '分隔符', hyphen: '连字符', underscore: '下划线', invalid: '请输入有效内容。' },
   roman: { title: '罗马数字转换器', subtitle: '转换数字和罗马数字', mode: '模式', encode: '编码', decode: '解码', input: '输入', output: '输出', result: '结果', paragraphs: '段落数', generate: '生成', number: '数字', numeral: '罗马数字', separator: '分隔符', hyphen: '连字符', underscore: '下划线', invalid: '请输入有效内容。' },
-  baseN: { title: '进制转换器', subtitle: '在二进制、八进制、十进制和十六进制之间本地转换数字。', input: '数字', source: '输入进制', base: '进制', invalid: '请输入符合所选进制的非负整数。' },
+  csvJson: { title: 'CSV 转 JSON', subtitle: '在浏览器本地将逗号分隔数据转换为 JSON。', input: 'CSV 输入', output: 'JSON 输出', invalid: '请输入包含唯一标题行且引号格式正确的 CSV。', faq: { q1: 'CSV 会上传吗？', a1: '不会，转换完全在浏览器本地执行。' } },
+  jsonCsv: { title: 'JSON 转 CSV', subtitle: '在浏览器本地将 JSON 对象数组转换为 CSV。', input: 'JSON 输入', output: 'CSV 输出', invalid: '请输入有效的 JSON 对象数组。', faq: { q1: 'JSON 会上传吗？', a1: '不会，转换完全在浏览器本地执行。' } },
+  dedupe: { title: '文本去重排序', subtitle: '在浏览器本地删除重复行并排序文本。', input: '输入文本', output: '去重结果', sort: '按字母顺序排序', ignoreCase: '去重时忽略大小写', faq: { q1: '文本会上传吗？', a1: '不会，去重和排序完全在浏览器本地执行。' } },
 };
 
 
