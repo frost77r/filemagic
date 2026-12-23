@@ -1395,6 +1395,20 @@ const zh = {
       lastUpdated: "最后更新：2024 年 5 月 10 日",
     },
   },
+  jwt: {
+    title: "JWT 解析器 - 仅解码，不验证签名",
+    subtitle: "在本地解码紧凑格式 JWT 的头部和载荷。本工具不验证签名，也不信任声明。",
+    input: "粘贴紧凑格式 JWT", header: "解码后的头部", payload: "解码后的载荷", signature: "签名段", warning: "仅解码：不会验证签名、签发者、受众、权限或真实性。不支持 JWE。",
+    tooLarge: "Token 过大（最大 1 MiB）。", parts: "需要恰好包含三个段的紧凑格式 Token。", invalid: "无法解码 Token：Base64URL 或 UTF-8 数据无效。",
+    faq: { q1: "此工具会验证 JWT 签名吗？", a1: "不会。它只在本地解码紧凑格式的头部和载荷。解码后的声明不可信，不能用于授权。" },
+  },
+  cron: {
+    title: "Crontab 生成与解析",
+    subtitle: "在本地创建并解释标准五字段 Cron 表达式，不会执行命令。",
+    generateMode: "生成", parseMode: "解析", expression: "五字段 Cron 表达式", result: "表达式", minute: "分钟", hour: "小时", day: "日", month: "月", weekday: "星期", invalid: "请输入五个有效字段。支持 *、整数、范围、步长和逗号分隔列表。",
+    warning: "仅支持受限的 POSIX 风格五字段语法，不支持 Quartz 扩展或预测下次运行。日和星期同时指定时，不同实现的行为可能不同。",
+    faq: { q1: "此工具会执行 Cron 命令吗？", a1: "不会。它只在浏览器中验证和解释表达式，不会执行命令或写入 crontab。" },
+  },
   password: {
     title: "密码和 Token 生成器",
     subtitle: "使用浏览器的加密安全随机源在本地生成随机密码和不透明 Token。",

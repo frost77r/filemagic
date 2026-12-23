@@ -1570,6 +1570,20 @@ pdfMerge: {
       lastUpdated: "Last updated: May 10, 2024",
     },
   },
+  jwt: {
+    title: "JWT Decoder - Decode Only, Signature Not Verified",
+    subtitle: "Decode the header and payload of a compact JWT locally. This tool does not verify signatures or trust claims.",
+    input: "Paste a compact JWT", header: "Decoded header", payload: "Decoded payload", signature: "Signature segment", warning: "Decode only: the signature, issuer, audience, permissions, and authenticity are not verified. JWE is not supported.",
+    tooLarge: "The token is too large (maximum 1 MiB).", parts: "Expected a compact token with exactly three segments.", invalid: "Could not decode token: invalid Base64URL or UTF-8 data.",
+    faq: { q1: "Does this tool verify JWT signatures?", a1: "No. It only decodes the compact header and payload locally. Decoded claims are untrusted and must not be used for authorization." },
+  },
+  cron: {
+    title: "Crontab Generator and Parser",
+    subtitle: "Create and explain standard five-field cron expressions locally. Commands are never executed.",
+    generateMode: "Generate", parseMode: "Parse", expression: "Five-field cron expression", result: "Expression", minute: "Minute", hour: "Hour", day: "Day of month", month: "Month", weekday: "Day of week", invalid: "Enter five valid fields. Supported: *, integers, ranges, steps, and comma-separated lists.",
+    warning: "Supports a restricted POSIX-style five-field syntax only; no Quartz extensions or next-run prediction. Day-of-month and day-of-week behavior varies by implementation.",
+    faq: { q1: "Does this tool run cron commands?", a1: "No. It only validates and explains an expression in your browser; it never executes commands or writes a crontab." },
+  },
   password: {
     title: "Password & Token Generator",
     subtitle: "Generate random passwords and opaque tokens locally using your browser's cryptographic random source.",
