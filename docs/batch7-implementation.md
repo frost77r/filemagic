@@ -1,5 +1,14 @@
 # Batch 7 实施记录
 
+## 第 14 轮 loop 复核（累计记录第 28 轮，2026-12-24）
+
+先查看最近提交、计划和第 13 轮记录，确认上一轮新增了旧版 Edge（EdgeHTML）识别。本轮重点验证其示例是否能命中刚加入的 `Edge/` 规则：发现示例 UA 将 Edge 版本错误拼成了 `Chrome/Edge/...`，因此不能被旧版 Edge 识别规则匹配。现修正为包含独立 `Chrome/42...` 与 `Edge/12...` token 的常见 EdgeHTML 格式；确保示例可以验证 Edge 品牌优先级及 EdgeHTML 引擎线索。没有改共享注册/i18n 文件或其它工具。
+
+- `npx tsc --noEmit`：通过。
+- `git diff --check`：通过。
+- 未启动常驻服务；未运行构建或部署。
+- 本轮修改限于 User-Agent 工具目录及本实施记录。
+
 ## 第 13 轮 loop 复核（累计记录第 27 轮，2026-12-24）
 
 查看最近提交、计划和第 12 轮记录，确认上一轮修正了旧版 Opera 的 `Version/` 版本优先级。本轮复核 UA 兼容性线索，发现旧版桌面 Microsoft Edge（EdgeHTML）使用 `Edge/` 品牌 token，不带 Chromium 的 `Edg/` token；原规则会将其显示为 Unknown。现加入旧版 Edge 品牌识别，并在该 token 且无现代 `Edg*` 标记时显示 EdgeHTML 引擎线索；增加对应示例。没有改动其余工具或共享注册/i18n。
