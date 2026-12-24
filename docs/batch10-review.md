@@ -61,3 +61,11 @@
 - 审查提出 ETA 开始时间与手动输入的已用时长可能矛盾。两者目前分别表示用户输入的任务起点和用于速率估算的已用时长；强行校验相等会误伤暂停/恢复任务场景，本轮没有引入不合理约束。后续若调整，宜重设计输入语义为自动计算已用时长，或明确开始时间是参考字段。
 - `npx tsc --noEmit` 运行失败，仅报告仓库既有的五个其他页面非法导出问题（ascii-art-generator、emoji-picker、nato-phonetic-alphabet、text-to-binary、text-to-unicode）；没有 batch10 诊断。`git diff --check` 通过。仅改密码工具和本文档；不启动服务、不改共享注册、不部署、不 push。
 - 按要求在本轮结束前 stage 并提交。
+
+
+# Batch 10 第 5 轮 loop 复核
+
+- 先查看 `git log` 与前轮记录：第 4 轮已为顺序模式限制密码熵估值，本轮不重复该修复。工作树起始干净。
+- 复查 ETA 时发现“已完成量 / 总量”模式的平均速率被错误显示为进度比例/小时（例如完成 1/10、耗时 1 小时显示 0.1），而非实际完成量/小时。已修正为完成量/已用小时；百分比模式则显示百分点/小时，原估算剩余时间公式不变。
+- `npx tsc --noEmit` 仍失败于仓库其他页面的既有非法 Page 导出（ascii-art-generator、emoji-picker、nato-phonetic-alphabet、text-to-binary、text-to-unicode），未发现 batch10 诊断。`git diff --check` 通过。复核未发现本批新的高置信度功能问题；本轮未运行常驻服务或构建，未修改共享注册文件。
+- 本轮变更仅为 ETA 工具与本复核文档；按要求在结束前 stage 并提交，不 push、不部署。
