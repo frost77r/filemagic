@@ -113,7 +113,7 @@ export default function Base64Converter() {
             value={input}
             onChange={(e) => handleInputChange(e.target.value)}
             placeholder={mode === "encode" ? t("tools.base64Converter.encodePlaceholder") : t("tools.base64Converter.decodePlaceholder")}
-            className="w-full h-40 p-4 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 font-mono text-sm focus:ring-2 focus:ring-emerald-500 outline-none transition-all shadow-inner"
+            className="min-w-0 w-full h-40 p-4 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 font-mono text-sm focus:ring-2 focus:ring-emerald-500 outline-none transition-all shadow-inner"
           />
         </div>
 
@@ -165,7 +165,7 @@ export default function Base64Converter() {
               id="base64-output"
               readOnly
               value={output}
-              className="w-full h-40 p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 font-mono text-sm"
+              className="min-w-0 w-full h-40 p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 font-mono text-sm"
             />
           </div>
         )}
