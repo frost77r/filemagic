@@ -14,14 +14,28 @@ const example = '{\n  "name": "FileMagic",\n  "items": [1, 2, 3],\n  "active": t
 function inspectJson(value: unknown) {
   const seen = new Set<object>();
   let nodes = 0;
+  let estimatedLength = 0;
+  const addLength = (length: number) => {
+    estimatedLength += length;
+    if (estimatedLength > 1_000_000) throw new Error("LIMIT");
+  };
   const walk = (item: unknown, depth: number) => {
     nodes += 1;
     if (nodes > 100000 || depth > 100) throw new Error("LIMIT");
-    if (!item || typeof item !== "object") return;
+    // Estimate the pretty-printed output before JSON.stringify allocates it.
+    addLength(4 + depth * 2);
+    if (item === null) { addLength(4); return; }
+    if (typeof item === "boolean") { addLength(item ? 4 : 5); return; }
+    if (typeof item === "number") { addLength(String(item).length); return; }
+    if (typeof item === "string") { addLength(JSON.stringify(item).length); return; }
+    if (typeof item !== "object") throw new Error("LIMIT");
     if (seen.has(item)) throw new Error("LIMIT");
     seen.add(item);
     if (Array.isArray(item) && item.length > 10000) throw new Error("LIMIT");
     if (!Array.isArray(item) && Object.keys(item).length > 10000) throw new Error("LIMIT");
+    if (!Array.isArray(item)) {
+      for (const key of Object.keys(item)) addLength(JSON.stringify(key).length + 1);
+    }
     Object.values(item).forEach((child) => walk(child, depth + 1));
     seen.delete(item);
   };

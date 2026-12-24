@@ -222,12 +222,12 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 
 Co-Authored-By: Claude Code <noreply@anthropic.com>
 
-## 第 3 轮 loop 复核（本轮）
+## 第 4 轮 loop 复核（本轮）
 
-- 先核对近期 `git log`、批次计划及第 2 轮记录，确认 YAML 查看器的别名展开保护、JSON Diff 的路径/对象键边界、列表转换器的换行与分隔符校验均已完成；本轮没有重复这些修复。
-- 发现 JSON 压缩器此前只限制输入文本长度，格式化超大且结构合法的 JSON 仍可能产生过大的输出并阻塞页面。现增加递归深度、节点数、单容器规模及最终输出长度限制，并为五语补齐输出过大错误文案；压缩、格式化和校验共用解析保护。
-- `npx tsc --noEmit` 已运行但未通过，输出仍仅来自既有 `.next/types` 对 `ascii-art-generator`、`emoji-picker`、`nato-phonetic-alphabet`、`text-to-binary`、`text-to-unicode` 页面非法导出字段的检查；本批页面没有类型错误，按范围约束未修改其它目录。
-- 五个工具目录的网络请求、XHR、storage、危险 HTML 注入、伪随机及 TODO/FIXME 扫描无命中；`git diff --check` 通过。未启动常驻服务、未部署、未 push。
-- 本轮修改仅限 JSON 压缩器及本批复核文档，现按要求暂存并提交。
+- 先核对近期 `git log`、批次计划和最近复核记录，确认此前已为 YAML 查看器防护 YAML 别名展开，并已为 JSON 压缩器补充深度、节点、单容器规模与结果长度限制；本轮不重复这些已完成项。
+- 复查 JSON 压缩器发现最终字符串长度检查发生在 `JSON.stringify` 之后，不能避免合法大结构在生成字符串时产生的峰值内存/主线程开销。现增加序列化前输出长度估算（覆盖 pretty-print 缩进、字符串转义和对象键），估算超过 1,000,000 字符即拒绝；已有最终长度检查仍作为兜底。压缩、格式化和校验共用结构检查。
+- `npx tsc --noEmit` 未通过，输出仍仅涉及既有 `.next/types` 对 `ascii-art-generator`、`emoji-picker`、`nato-phonetic-alphabet`、`text-to-binary`、`text-to-unicode` 页面非法导出字段检查；本批页面未报告类型错误，按范围约束未修改相关目录。
+- `git diff --check` 通过；五个工具目录的网络请求、XHR、storage、危险 HTML 注入、伪随机及 TODO/FIXME 扫描无命中。未启动常驻服务、未部署、未 push。
+- 本轮改动仅限 JSON 压缩器及本批复核文档，按要求暂存并提交。
 
 Co-Authored-By: Claude Code <noreply@anthropic.com>
