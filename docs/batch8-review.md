@@ -186,4 +186,14 @@
 - 本次实现变更仅限 `src/app/text-to-unicode/page.tsx`，另更新本文档；未改共享注册文件。
 - 未执行完整 Next 构建或真实浏览器、剪贴板及辅助技术端到端验收；未部署、未启动常驻服务。
 
+## 第 2 轮 loop（本次追加）
+
+先检查最近提交 `dead52c`、`b4d6c01`、`113b309` 和本文此前的复核记录，确认最近完成 Unicode 空白显示可读性调整，前序已处理 Emoji 搜索长度/多词搜索、NATO 控制字符展示及其它记录边界；本轮没有重复实现这些内容。继续对照 `docs/batch8-plan.md` 与五个页面源码检查输入长度、UTF-8 严格解码、Unicode 码点及孤立 surrogate、NATO 映射/换行、ASCII 横幅行数和空输入、Emoji 搜索分组与选择上限。未发现新的明确缺陷，因此本轮不改工具实现。
+
+- `npx tsc --noEmit`：通过。
+- `git diff --check`：通过。
+- 检查五个工具目录中的 `fetch(`、`XMLHttpRequest`、`localStorage`、`sessionStorage`、`dangerouslySetInnerHTML`、`TODO` 和 `FIXME`：无命中。
+- 未执行完整 Next 构建或真实浏览器、剪贴板及辅助技术端到端验收。
+- 本轮只更新本文档；未改共享注册文件，未部署、未启动常驻服务。
+
 共享注册与上线仍不在本批范围内。
