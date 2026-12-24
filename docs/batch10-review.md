@@ -131,8 +131,6 @@
 - `npx tsc --noEmit` 仍失败，仅报告仓库既有五个其他页面的非法 Page 导出问题（ascii-art-generator、emoji-picker、nato-phonetic-alphabet、text-to-binary、text-to-unicode）；没有 batch10 文件诊断。`git diff --check` 通过；批内源码未发现网络请求、持久化、动态代码执行、随机数或危险 HTML 注入。
 - 本轮仅修改密码强度分析、数学表达式计算器及本文档；未改共享注册文件，未启动常驻服务、未部署、未 push。结束前按要求执行 `git add -A` 并提交。
 
-## 本轮提交前状态
-
 ## Batch 10 第 14 轮 loop 复核
 
 - 开始先查看 `git log`、工作树和前轮文档：第 13 轮已覆盖短周期重复密码的两次完整周期边界及数学计算器剪贴板能力检测；本轮不重复这些修复。
