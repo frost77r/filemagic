@@ -19,24 +19,44 @@ export default function TimestampConverter() {
     return () => clearInterval(interval);
   }, []);
 
-  const copyValue = (text: string, label: string) => {
-    navigator.clipboard.writeText(text);
-    setCopied(label);
-    setTimeout(() => setCopied(null), 2000);
+  const copyValue = async (text: string, label: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(label);
+      window.setTimeout(() => setCopied(null), 2000);
+    } catch {
+      setCopied(null);
+    }
   };
 
   const tsToDate = () => {
-    const ts = parseInt(timestamp);
-    if (isNaN(ts)) return;
-    const ms = ts > 1e12 ? ts : ts * 1000;
+    const value = timestamp.trim();
+    if (!/^[+-]?\d+$/.test(value)) {
+      setDateStr("");
+      return;
+    }
+    const ts = Number(value);
+    if (!Number.isFinite(ts)) {
+      setDateStr("");
+      return;
+    }
+    const ms = Math.abs(ts) >= 1e12 ? ts : ts * 1000;
     const d = new Date(ms);
-    if (isNaN(d.getTime())) return;
-    setDateStr(d.toISOString().slice(0, 19).replace("T", " "));
+    if (isNaN(d.getTime())) {
+      setDateStr("");
+      return;
+    }
+    const pad = (part: number) => String(part).padStart(2, "0");
+    setDateStr(`${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`);
   };
 
   const dateToTs = () => {
-    const d = new Date(dateStr);
-    if (isNaN(d.getTime())) return;
+    const match = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})(?::(\d{2}))?$/.exec(dateStr);
+    if (!match) { setTimestamp(""); return; }
+    const [, year, month, day, hour, minute, secondText = "0"] = match;
+    const second = Number(secondText);
+    const d = new Date(Number(year), Number(month) - 1, Number(day), Number(hour), Number(minute), second);
+    if (d.getFullYear() !== Number(year) || d.getMonth() !== Number(month) - 1 || d.getDate() !== Number(day) || d.getHours() !== Number(hour) || d.getMinutes() !== Number(minute) || d.getSeconds() !== second) { setTimestamp(""); return; }
     setTimestamp(Math.floor(d.getTime() / 1000).toString());
   };
 

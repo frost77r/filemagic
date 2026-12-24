@@ -3,10 +3,20 @@ import { useState } from "react";
 import { useI18n } from "@/lib/i18n/context";
 import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
-function decodePart(part: string) { const normalized = part.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(part.length / 4) * 4, "="); const bytes = Uint8Array.from(atob(normalized), c => c.charCodeAt(0)); return new TextDecoder("utf-8", { fatal: true }).decode(bytes); }
-function parsePart(part: string) { const text = decodePart(part); try { return { value: JSON.stringify(JSON.parse(text), null, 2), object: JSON.parse(text) as Record<string, unknown> }; } catch { return { value: text, object: null }; } }
+function decodePart(part: string) {
+  if (!/^[A-Za-z0-9_-]*$/.test(part) || part.length % 4 === 1) throw new Error("Invalid base64url segment");
+  const normalized = part.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(part.length / 4) * 4, "=");
+  const bytes = Uint8Array.from(atob(normalized), c => c.charCodeAt(0));
+  return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+}
+function parsePart(part: string) {
+  const text = decodePart(part);
+  const parsed: unknown = JSON.parse(text);
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("JWT JSON segment must be an object");
+  return { value: JSON.stringify(parsed, null, 2), object: parsed as Record<string, unknown> };
+}
 export default function JwtDecoder() { const { t } = useI18n(); const [token,setToken]=useState(""); const [header,setHeader]=useState(""); const [payload,setPayload]=useState(""); const [signature,setSignature]=useState(""); const [error,setError]=useState(""); const [claims,setClaims]=useState<Record<string,unknown> | null>(null);
- function decode(raw=token){setError("");setHeader("");setPayload("");setSignature("");setClaims(null);const value=raw.trim();if(!value)return;if(value.length>1024*1024){setError(t("jwt.tooLarge"));return;}const parts=value.split(".");if(parts.length!==3){setError(t("jwt.parts"));return;}try{const h=parsePart(parts[0]);const p=parsePart(parts[1]);setHeader(h.value);setPayload(p.value);setSignature(parts[2]);setClaims(p.object);}catch{setError(t("jwt.invalid"));}}
+ function decode(raw=token){setError("");setHeader("");setPayload("");setSignature("");setClaims(null);const value=raw.trim();if(!value)return;if(value.length>1024*1024){setError(t("jwt.tooLarge"));return;}const parts=value.split(".");if(parts.length!==3){setError(t("jwt.parts"));return;}if(!/^[A-Za-z0-9_-]*$/.test(parts[2])||parts[2].length%4===1){setError(t("jwt.invalid"));return;}try{const h=parsePart(parts[0]);const p=parsePart(parts[1]);setHeader(h.value);setPayload(p.value);setSignature(parts[2]);setClaims(p.object);}catch{setError(t("jwt.invalid"));}}
  const claimDate=(key:string)=>typeof claims?.[key]==="number"?new Date(Number(claims[key])*(Number(claims[key])>1e12?0.001:1000)).toLocaleString():null;
  return <main className="container mx-auto max-w-4xl px-4 py-12"><header className="text-center mb-10"><h1 className="text-4xl font-extrabold mb-3">{t("jwt.title")}</h1><p className="text-gray-600 dark:text-gray-400">{t("jwt.subtitle")}</p><PrivacyBadge localProcessing /></header><section className="space-y-5 rounded-2xl border bg-white dark:bg-gray-900 p-6"><label className="block font-medium">{t("jwt.input")}<textarea value={token} onChange={e=>{setToken(e.target.value);decode(e.target.value)}} rows={6} spellCheck={false} className="mt-2 block w-full rounded-lg border bg-gray-50 dark:bg-gray-800 p-3 font-mono text-sm"/></label>{error&&<p role="alert" className="text-red-600">{error}</p>}{header&&<><div className="grid gap-4 md:grid-cols-2"><label className="font-medium">{t("jwt.header")}<textarea readOnly value={header} rows={8} className="mt-2 block w-full rounded-lg border bg-gray-50 dark:bg-gray-800 p-3 font-mono text-sm"/></label><label className="font-medium">{t("jwt.payload")}<textarea readOnly value={payload} rows={8} className="mt-2 block w-full rounded-lg border bg-gray-50 dark:bg-gray-800 p-3 font-mono text-sm"/></label></div><div><p className="font-medium">{t("jwt.signature")}</p><code className="mt-2 block break-all rounded bg-gray-100 dark:bg-gray-800 p-3">{signature}</code></div>{["iat","nbf","exp"].map(key=>claimDate(key)&&<p key={key} className={key==="exp"&&new Date(claimDate(key)!).getTime()<Date.now()?"text-red-600":"text-gray-600 dark:text-gray-400"}>{key}: {claimDate(key)}</p>)}</>}<p className="text-sm text-amber-700 dark:text-amber-400">{t("jwt.warning")}</p></section><div className="mt-10"><RelatedTools currentPath="/jwt-decoder"/></div></main>; }
 
