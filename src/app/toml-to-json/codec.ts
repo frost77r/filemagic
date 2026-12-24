@@ -198,8 +198,10 @@ function parseValue(text: string, line: number): TomlValue {
     return values;
   }
   if (value.startsWith("{") && value.endsWith("}")) {
+    const inside = value.slice(1, -1);
+    if (inside.trimEnd().endsWith(",")) fail("trailing comma is not allowed in an inline table", line);
     const object: ObjectValue = Object.create(null) as ObjectValue;
-    const parts = splitList(value.slice(1, -1), line);
+    const parts = splitList(inside, line);
     for (const part of parts) {
       const assignment = splitTop(part, "=", line);
       if (assignment.length !== 2) fail("invalid inline table", line);
