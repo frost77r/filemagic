@@ -97,9 +97,9 @@ export default function Page() {
         <output aria-label={status} className="block text-center font-mono text-5xl font-bold tabular-nums sm:text-6xl">{formatDuration(elapsed)}</output>
         <p role="status" aria-live="polite" className="text-center text-sm text-gray-500">{status}</p>
         <div className="flex flex-wrap justify-center gap-3">
-          <button type="button" onClick={toggle} className="rounded-full bg-violet-600 px-5 py-2 text-white">{running ? copy.pause : started ? copy.resume : copy.start}</button>
-          <button type="button" disabled={!running || laps.length >= 1000} onClick={recordLap} className="rounded-full bg-gray-100 px-5 py-2 disabled:opacity-50 dark:bg-gray-800">{copy.lap}</button>
-          <button type="button" onClick={reset} className="rounded-full bg-gray-100 px-5 py-2 dark:bg-gray-800">{copy.reset}</button>
+          <button type="button" onClick={toggle} className="min-h-11 rounded-full bg-violet-600 px-5 py-2 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2">{running ? copy.pause : started ? copy.resume : copy.start}</button>
+          <button type="button" disabled={!running || laps.length >= 1000} onClick={recordLap} className="min-h-11 rounded-full bg-gray-100 px-5 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 disabled:opacity-50 dark:bg-gray-800">{copy.lap}</button>
+          <button type="button" onClick={reset} className="min-h-11 rounded-full bg-gray-100 px-5 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:bg-gray-800">{copy.reset}</button>
         </div>
         <h2 className="font-semibold">{copy.laps} ({laps.length})</h2>
         <ol className="max-h-72 space-y-2 overflow-auto">
