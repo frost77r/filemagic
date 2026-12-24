@@ -228,6 +228,17 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 - 复查 JSON 压缩器发现最终字符串长度检查发生在 `JSON.stringify` 之后，不能避免合法大结构在生成字符串时产生的峰值内存/主线程开销。现增加序列化前输出长度估算（覆盖 pretty-print 缩进、字符串转义和对象键），估算超过 1,000,000 字符即拒绝；已有最终长度检查仍作为兜底。压缩、格式化和校验共用结构检查。
 - `npx tsc --noEmit` 未通过，输出仍仅涉及既有 `.next/types` 对 `ascii-art-generator`、`emoji-picker`、`nato-phonetic-alphabet`、`text-to-binary`、`text-to-unicode` 页面非法导出字段检查；本批页面未报告类型错误，按范围约束未修改相关目录。
 - `git diff --check` 通过；五个工具目录的网络请求、XHR、storage、危险 HTML 注入、伪随机及 TODO/FIXME 扫描无命中。未启动常驻服务、未部署、未 push。
-- 本轮改动仅限 JSON 压缩器及本批复核文档，按要求暂存并提交。
+- 本轮仅修改 JSON 压缩器与本复核文档，按要求暂存并提交。
 
 Co-Authored-By: Claude Code <noreply@anthropic.com>
+
+## 第 1 轮 loop 复核（当前轮）
+
+- 先核对 `git log`、本批计划及最近复核记录，确认此前完成了 JSON 压缩输出预估与 YAML 别名展开保护；本轮未重复这些边界修复。
+- 继续审查 JSON 压缩解析边界时发现，合法 JSON 数字字面量 `1e400` 会被 JavaScript `JSON.parse` 转成 `Infinity`，随后 `JSON.stringify` 静默输出 `null`，导致工具声称保持数据却实际失真。现于压缩、格式化和校验共用的预检中拒绝非有限数值，并提供五语明确提示。
+- `npx tsc --noEmit` 未通过，错误仍仅为既有 `.next/types` 对 `ascii-art-generator`、`emoji-picker`、`nato-phonetic-alphabet`、`text-to-binary`、`text-to-unicode` 页面非法导出字段的检查；本批页面无类型错误，按范围要求未修改这些目录。
+- `git diff --check` 通过；五个工具源码网络请求、XHR、storage、危险 HTML 注入、伪随机和 TODO/FIXME 扫描无命中。未启动常驻服务、未部署、未 push。
+- 本轮只修改 JSON 压缩器与本复核文档，已暂存并提交。
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
+
