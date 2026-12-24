@@ -8,29 +8,33 @@ type Info = { label: string; value: string }[];
 function readInfo(): Info {
   const nav = navigator as Navigator & { userAgentData?: { brands?: { brand: string; version: string }[]; mobile?: boolean; platform?: string } };
   const value = (v: unknown) => v === undefined || v === null || v === "" ? "Not available" : String(v);
+  const read = (getter: () => unknown) => {
+    try { return value(getter()); } catch { return "Not available"; }
+  };
   let timeZone = "Not available";
   try { timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "Not available"; } catch { /* Intl may be restricted or unavailable in an embedded browser. */ }
-  const display = typeof globalThis.screen === "undefined" ? undefined : globalThis.screen;
+  let display: Screen | undefined;
+  try { display = typeof globalThis.screen === "undefined" ? undefined : globalThis.screen; } catch { /* Screen access can be restricted by embedded browser contexts. */ }
   return [
-    { label: "User agent", value: value(nav.userAgent) },
-    { label: "UA Client Hints brands", value: nav.userAgentData?.brands?.map(b => `${b.brand} ${b.version}`).join(", ") || "Not available" },
-    { label: "UA Client Hints platform", value: value(nav.userAgentData?.platform) },
-    { label: "UA Client Hints mobile", value: nav.userAgentData?.mobile === undefined ? "Not available" : String(nav.userAgentData.mobile) },
-    { label: "Language", value: value(nav.language) },
-    { label: "Languages", value: nav.languages?.length ? nav.languages.join(", ") : "Not available" },
-    { label: "Platform", value: value(nav.platform) },
+    { label: "User agent", value: read(() => nav.userAgent) },
+    { label: "UA Client Hints brands", value: read(() => nav.userAgentData?.brands?.map(b => `${b.brand} ${b.version}`).join(", ")) },
+    { label: "UA Client Hints platform", value: read(() => nav.userAgentData?.platform) },
+    { label: "UA Client Hints mobile", value: read(() => nav.userAgentData?.mobile) },
+    { label: "Language", value: read(() => nav.language) },
+    { label: "Languages", value: read(() => nav.languages?.length ? nav.languages.join(", ") : undefined) },
+    { label: "Platform", value: read(() => nav.platform) },
     { label: "Time zone", value: timeZone },
-    { label: "Screen", value: display ? `${value(display.width)} × ${value(display.height)} CSS pixels` : "Not available" },
-    { label: "Screen color depth", value: display ? `${value(display.colorDepth)} bits` : "Not available" },
-    { label: "Viewport", value: `${window.innerWidth} × ${window.innerHeight} CSS pixels` },
-    { label: "Logical CPU cores", value: value(nav.hardwareConcurrency) },
-    { label: "Maximum touch points", value: value(nav.maxTouchPoints) },
-    { label: "Online status", value: String(nav.onLine) },
-    { label: "Cookies enabled", value: String(nav.cookieEnabled) },
-    { label: "Web Crypto", value: String(!!globalThis.crypto?.getRandomValues) },
-    { label: "Clipboard API exposed", value: String(!!nav.clipboard?.writeText) },
-    { label: "Share API exposed", value: String(!!nav.share) },
-    { label: "Service Worker API exposed", value: String("serviceWorker" in nav) },
+    { label: "Screen", value: read(() => display ? `${value(display.width)} × ${value(display.height)} CSS pixels` : undefined) },
+    { label: "Screen color depth", value: read(() => display ? `${value(display.colorDepth)} bits` : undefined) },
+    { label: "Viewport", value: read(() => `${window.innerWidth} × ${window.innerHeight} CSS pixels`) },
+    { label: "Logical CPU cores", value: read(() => nav.hardwareConcurrency) },
+    { label: "Maximum touch points", value: read(() => nav.maxTouchPoints) },
+    { label: "Online status", value: read(() => nav.onLine) },
+    { label: "Cookies enabled", value: read(() => nav.cookieEnabled) },
+    { label: "Web Crypto", value: read(() => !!globalThis.crypto?.getRandomValues) },
+    { label: "Clipboard API exposed", value: read(() => !!nav.clipboard?.writeText) },
+    { label: "Share API exposed", value: read(() => !!nav.share) },
+    { label: "Service Worker API exposed", value: read(() => "serviceWorker" in nav) },
   ];
 }
 export default function DeviceInfo() {

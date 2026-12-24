@@ -68,3 +68,9 @@
 - 按计划重新对照 ULID、Meta、SVG、邮箱标准化及设备信息页面，并核对近期提交，确认本轮前已完成项未重复改写；未发现需要再修复的确定性边界问题。
 - 验证：`npx tsc --noEmit` 通过；`npm run build` 通过，五条 batch9 路由均静态生成；`git diff --check` 通过。源码扫描未发现 TODO/FIXME、`Math.random()`、网络请求、持久化或危险 HTML 注入 API。
 - 本轮仅更新本文档，不改共享注册/i18n 文件，不启动常驻服务；未进行浏览器交互测试。
+
+## 第 6 轮 loop 复核
+
+- **设备信息查看：** 扩大浏览器字段读取的异常隔离范围。此前可选的 UA Client Hints、Navigator、Screen 或视口 getter 即使存在也可能抛错，导致一次读取中断；现在各字段独立回退为 `Not available`，Screen 对象本身的读取也受保护，不影响其余信息显示。
+- 本轮只修改 `src/app/device-info/page.tsx` 和本文档；共享注册/i18n 文件未改，未启动常驻服务。
+- 验证：`npx tsc --noEmit` 通过；`git diff --check` 通过。batch9 源码扫描未发现 TODO/FIXME、伪随机、网络请求、持久化、危险 HTML 注入、权限查询或高熵 Client Hints 调用。未运行浏览器交互测试。
