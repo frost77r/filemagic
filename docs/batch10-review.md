@@ -101,3 +101,10 @@
 - ETA 模式切换清除结构化结果状态；键盘按键码结果状态采用明确字段类型。
 - 验证：batch10 无 TypeScript 诊断；全仓检查仍受既有五个其他页面错误影响。差异格式检查通过。
 - 按用户要求 `git add -A` 并提交，不 push。
+
+## Batch 10 第 10 轮 loop 复核
+
+- 先查看 `git log` 与前轮记录：第 9 轮已经修复 ETA 模式切换和键盘结构化结果类型；本轮只处理密码强度分析遗留改动，不重复前轮修复。
+- 检查工作区发现密码强度分析变更尚未提交，内容是将重复模式文案扩展至短周期重复，但实现仅在输入长度能被周期长度整除时识别。已移除整除限制，使如 `abababa` 这样的重复周期前缀也受熵上限约束，并更新五语提示。
+- `npx tsc --noEmit` 运行失败，输出仍仅为仓库既有五个其他页面非法 Page 导出错误（ascii-art-generator、emoji-picker、nato-phonetic-alphabet、text-to-binary、text-to-unicode）；没有 batch10 文件诊断。`git diff --check` 通过，差异仅涉及密码强度页面。
+- 本轮未启动常驻服务、未改共享注册文件、未部署、未 push。按要求在结束前执行 `git add -A` 并提交。
