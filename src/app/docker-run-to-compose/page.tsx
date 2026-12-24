@@ -125,6 +125,8 @@ export function convertDockerRun(input: string): string {
     else throw Error("unsupported");
   }
   if (!image) throw Error("image");
+  if (restart && !/^(?:no|always|unless-stopped|on-failure(?::\d+)?)$/.test(restart)) throw Error("unsupported");
+  if (network.startsWith("container:") && !network.slice("container:".length)) throw Error("unsupported");
   const lines = ["services:", `  ${yaml("app")}:`, `    image: ${yaml(image)}`];
   if (name) lines.push(`    container_name: ${yaml(name)}`);
   if (entrypoint) lines.push(`    entrypoint: ${entrypointYaml(entrypoint)}`);

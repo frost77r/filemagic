@@ -136,4 +136,10 @@
 
 ## 后续关注
 
-- 在拥有本地 TypeScript compiler 的环境运行类型检查；若将来扩展电话覆盖或 IBAN 国家表，应同步验证数据来源与边界，不扩大当前有限支持的声明。
+## 第十二轮（本轮）
+
+- 回看 `git log` 与上一轮记录；第十一轮已拒绝 Docker 必需参数空值，本轮不重复该修复。
+- 继续审查 Docker Compose 字段语义，发现任意 `--restart` 值此前会原样输出，可能生成无效 Compose；现在只接受 Docker 支持的 `no`、`always`、`unless-stopped`、`on-failure` 及可选次数形式。另拒绝缺少目标容器的 `--network container:`。
+- 其余工具未发现本轮可确认且需改动的高置信问题；保持既有限制声明，不扩大工具支持范围。
+- `git diff --check`：待提交前验证。`npx tsc --noEmit`：执行失败，环境没有 TypeScript compiler，提示需安装 TypeScript；未新增依赖。
+- 本轮限制为 Docker 工具目录和 `docs/batch11-*.md`；未改共享注册文件、未启动服务、未部署或 push。
