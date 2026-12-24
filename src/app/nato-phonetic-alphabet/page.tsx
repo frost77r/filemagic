@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 const MAX = 2000;
 const LETTERS = ["Alpha", "Bravo", "Charlie", "Delta", "Echo", "Foxtrot", "Golf", "Hotel", "India", "Juliett", "Kilo", "Lima", "Mike", "November", "Oscar", "Papa", "Quebec", "Romeo", "Sierra", "Tango", "Uniform", "Victor", "Whiskey", "X-ray", "Yankee", "Zulu"];
 const DIGITS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"];
-export function spellNato(text: string) { return Array.from(text, char => { if (/^[A-Za-z]$/.test(char)) { const upper = char.toUpperCase(); return { char, word: LETTERS[upper.charCodeAt(0) - 65], mapped: true }; } if (/^[0-9]$/.test(char)) return { char, word: DIGITS[Number(char)], mapped: true }; return { char, word: char === " " ? "[space]" : char === "\n" ? "[line break]" : char === "\t" ? "[tab]" : `[unmapped: ${char}]`, mapped: false }; }); }
+export function spellNato(text: string) { return Array.from(text.replace(/\r\n|\r/g, "\n"), char => { if (/^[A-Za-z]$/.test(char)) { const upper = char.toUpperCase(); return { char, word: LETTERS[upper.charCodeAt(0) - 65], mapped: true }; } if (/^[0-9]$/.test(char)) return { char, word: DIGITS[Number(char)], mapped: true }; return { char, word: char === " " ? "[space]" : char === "\n" ? "[line break]" : char === "\t" ? "[tab]" : `[unmapped: ${char}]`, mapped: false }; }); }
 export default function Page() {
   const [text, setText] = useState(""); const [lines, setLines] = useState(false); const [notice, setNotice] = useState("");
   const items = useMemo(() => spellNato(text), [text]); const output = items.map(item => item.word).join(lines ? "\n" : " ");
