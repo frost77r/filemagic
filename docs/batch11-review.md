@@ -158,3 +158,10 @@
 - 其余工具未发现本轮可确认且需改动的高置信问题；保持既有限制声明，不扩大工具支持范围。
 - `git diff --check`：待提交前验证。`npx tsc --noEmit`：执行失败，环境没有 TypeScript compiler，提示需安装 TypeScript；未新增依赖。
 - 本轮限制为 Docker 工具目录和 `docs/batch11-*.md`；未改共享注册文件、未启动服务、未部署或 push。
+
+## 第十五轮（本轮）
+
+- 先检查最近提交与本批文档，确认 Basic Auth 独立复制、Docker restart 校验、Docker 空参数和电话分机反馈均已提交；未重复已完成修改。
+- 检查 ULA 生成页的交互状态：修改 subnet/interface ID 后旧生成结果仍可显示并复制，容易造成结果与当前输入不一致。本轮在任一 ID 输入变化时清除旧结果；重新生成时也清除旧剪贴板状态。安全随机数失败仍清除结果并显示错误。
+- `git diff --check`：通过。`npx tsc --noEmit`：尝试失败，环境没有 TypeScript compiler，npx 提示需安装 TypeScript；未安装依赖。
+- 本轮只改 `src/app/ipv6-ula-generator/page.tsx` 与本批审查记录；未改共享注册文件，未启动常驻服务、未部署或 push。
