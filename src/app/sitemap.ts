@@ -22,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/http-status-code', '/mime-type-lookup', '/user-agent-parser', '/url-parser', '/ipv4-converter',
     '/text-to-binary', '/text-to-unicode', '/nato-phonetic-alphabet', '/ascii-art-generator', '/emoji-picker',
     '/ulid-generator', '/meta-tag-generator', '/svg-placeholder-generator', '/email-normalizer', '/device-info',
+    '/eta-calculator', '/keyboard-key-code', '/math-expression-calculator', '/password-strength', '/stopwatch', '/basic-auth-generator', '/docker-run-to-compose', '/iban-validator', '/ipv6-ula-generator', '/phone-number-parser', '/json-compress', '/json-diff', '/list-converter', '/string-obfuscator', '/yaml-viewer',
   ];
   const baseRoutes = routes.map((route) => ({ url: `${baseUrl}${route}` }));
   const blogRoutes = getAllBlogPosts().map((post) => ({ url: `${baseUrl}/blog/${post.slug}`, lastModified: post.date }));

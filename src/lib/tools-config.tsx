@@ -95,6 +95,13 @@ export function useToolsConfig() {
         { name: t("home.tools.svgPlaceholderGenerator"), desc: t("home.tools.svgPlaceholderGeneratorDesc"), href: "/svg-placeholder-generator", icon: <FileImage className="w-6 h-6 text-purple-500" />, color: "bg-purple-50" },
         { name: t("home.tools.emailNormalizer"), desc: t("home.tools.emailNormalizerDesc"), href: "/email-normalizer", icon: <FileText className="w-6 h-6 text-rose-500" />, color: "bg-rose-50" },
         { name: t("home.tools.deviceInfo"), desc: t("home.tools.deviceInfoDesc"), href: "/device-info", icon: <FileText className="w-6 h-6 text-teal-600" />, color: "bg-teal-50" },
+        { name: t("home.tools.keyboardKeyCode"), desc: t("home.tools.keyboardKeyCodeDesc"), href: "/keyboard-key-code", icon: <Code2 className="w-6 h-6 text-slate-600" />, color: "bg-slate-50" },
+        { name: t("home.tools.basicAuthGenerator"), desc: t("home.tools.basicAuthGeneratorDesc"), href: "/basic-auth-generator", icon: <KeyRound className="w-6 h-6 text-violet-600" />, color: "bg-violet-50" },
+        { name: t("home.tools.dockerRunToCompose"), desc: t("home.tools.dockerRunToComposeDesc"), href: "/docker-run-to-compose", icon: <Code2 className="w-6 h-6 text-blue-600" />, color: "bg-blue-50" },
+        { name: t("home.tools.ipv6UlaGenerator"), desc: t("home.tools.ipv6UlaGeneratorDesc"), href: "/ipv6-ula-generator", icon: <Network className="w-6 h-6 text-cyan-600" />, color: "bg-cyan-50" },
+        { name: t("home.tools.jsonCompress"), desc: t("home.tools.jsonCompressDesc"), href: "/json-compress", icon: <Braces className="w-6 h-6 text-amber-600" />, color: "bg-amber-50" },
+        { name: t("home.tools.jsonDiff"), desc: t("home.tools.jsonDiffDesc"), href: "/json-diff", icon: <Braces className="w-6 h-6 text-pink-600" />, color: "bg-pink-50" },
+        { name: t("home.tools.yamlViewer"), desc: t("home.tools.yamlViewerDesc"), href: "/yaml-viewer", icon: <FileJson className="w-6 h-6 text-orange-600" />, color: "bg-orange-50" },
 
       ]
     },
@@ -116,6 +123,14 @@ export function useToolsConfig() {
         { name: t("home.tools.natoPhoneticAlphabet"), desc: t("home.tools.natoPhoneticAlphabetDesc"), href: "/nato-phonetic-alphabet", icon: <Radio className="w-6 h-6 text-cyan-600" />, color: "bg-cyan-50" },
         { name: t("home.tools.asciiArtGenerator"), desc: t("home.tools.asciiArtGeneratorDesc"), href: "/ascii-art-generator", icon: <Type className="w-6 h-6 text-gray-600" />, color: "bg-gray-50" },
         { name: t("home.tools.emojiPicker"), desc: t("home.tools.emojiPickerDesc"), href: "/emoji-picker", icon: <Smile className="w-6 h-6 text-yellow-500" />, color: "bg-yellow-50" },
+        { name: t("home.tools.etaCalculator"), desc: t("home.tools.etaCalculatorDesc"), href: "/eta-calculator", icon: <Clock className="w-6 h-6 text-sky-600" />, color: "bg-sky-50" },
+        { name: t("home.tools.mathExpressionCalculator"), desc: t("home.tools.mathExpressionCalculatorDesc"), href: "/math-expression-calculator", icon: <Calculator className="w-6 h-6 text-indigo-600" />, color: "bg-indigo-50" },
+        { name: t("home.tools.passwordStrength"), desc: t("home.tools.passwordStrengthDesc"), href: "/password-strength", icon: <ShieldCheck className="w-6 h-6 text-emerald-600" />, color: "bg-emerald-50" },
+        { name: t("home.tools.stopwatch"), desc: t("home.tools.stopwatchDesc"), href: "/stopwatch", icon: <Clock className="w-6 h-6 text-rose-600" />, color: "bg-rose-50" },
+        { name: t("home.tools.ibanValidator"), desc: t("home.tools.ibanValidatorDesc"), href: "/iban-validator", icon: <Hash className="w-6 h-6 text-teal-600" />, color: "bg-teal-50" },
+        { name: t("home.tools.phoneNumberParser"), desc: t("home.tools.phoneNumberParserDesc"), href: "/phone-number-parser", icon: <Globe className="w-6 h-6 text-green-600" />, color: "bg-green-50" },
+        { name: t("home.tools.listConverter"), desc: t("home.tools.listConverterDesc"), href: "/list-converter", icon: <ListChecks className="w-6 h-6 text-lime-600" />, color: "bg-lime-50" },
+        { name: t("home.tools.stringObfuscator"), desc: t("home.tools.stringObfuscatorDesc"), href: "/string-obfuscator", icon: <AlignLeft className="w-6 h-6 text-gray-600" />, color: "bg-gray-50" },
       ]
     }
   ], [locale, t]);

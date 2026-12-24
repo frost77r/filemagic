@@ -10,7 +10,7 @@ const T = {
 } as const;
 
 type Ula = { globalId: string; subnet: string; interfaceId: string; prefix: string; address: string };
-export function makeUla(subnet = "", interfaceId = ""): Ula {
+function makeUla(subnet = "", interfaceId = ""): Ula {
   if (!/^[0-9a-fA-F]{0,4}$/.test(subnet) || !/^[0-9a-fA-F]{0,16}$/.test(interfaceId)) throw Error("id");
   if (typeof crypto === "undefined" || typeof crypto.getRandomValues !== "function") throw Error("crypto");
   const bytes = new Uint8Array(5);

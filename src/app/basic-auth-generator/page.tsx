@@ -9,7 +9,7 @@ const T = {
   es: { title: "Generador Basic Auth", username: "Usuario", password: "Contraseña", header: "Cabecera Authorization", credentials: "Credenciales codificadas", generate: "Generar", copyHeader: "Copiar cabecera", copyCredentials: "Copiar credenciales", clear: "Borrar", copied: "Copiado.", copyFail: "El portapapeles no está disponible; selecciona el valor manualmente.", invalid: "Credenciales no válidas: el usuario no puede contener dos puntos ni caracteres de control.", empty: "Introduce un usuario o una contraseña.", note: "Basic Auth solo codifica credenciales en Base64; no las cifra. Usa HTTPS. Las credenciales permanecen en este navegador.", language: "Idioma" },
 } as const;
 
-export function basicHeader(username: string, password: string): string {
+function basicHeader(username: string, password: string): string {
   if (/[\u0000-\u001F\u007F-\u009F]/.test(username + password) || username.includes(":")) throw Error("invalid");
   if (!username && !password) throw Error("empty");
   const bytes = new TextEncoder().encode(`${username}:${password}`);

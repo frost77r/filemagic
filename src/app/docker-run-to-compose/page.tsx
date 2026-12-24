@@ -66,7 +66,7 @@ function optionValue(token: string, long: string, short?: string): { key: string
   return null;
 }
 
-export function convertDockerRun(input: string): string {
+function convertDockerRun(input: string): string {
   const args = tokens(input);
   if (args[0] !== "docker" || args[1] !== "run") throw Error("command");
   let index = 2;
