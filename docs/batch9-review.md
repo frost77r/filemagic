@@ -252,3 +252,10 @@
 - 本轮仅更新本文档；未修改工具目录或共享注册/i18n 文件，未启动常驻服务或进行浏览器交互测试。
 - 验证：`npx tsc --noEmit` 通过。未运行完整构建；本轮没有实现代码差异。
 - 按要求提交本轮记录，不 push。
+
+## 第 26 轮 loop 复核
+
+- 先核对近期 `git log`、`docs/batch9-plan.md` 与第 25 轮记录，确认上一轮只进行了五个工具的整体复核；本轮重新对照计划检查五个页面及其 layout/metadata，覆盖 ULID 安全随机/编码、Meta 标签字段转义与 URL 校验、SVG XML 输入约束及预览/下载同源内容、邮箱标准化及错误行、设备信息客户端读取与可选 API 容错。没有发现新的确定性实现问题，未重复改写工具代码。
+- 本轮仅更新本文档；未修改工具目录或共享注册/i18n 文件，未启动常驻服务或进行浏览器交互测试。
+- 验证：`npx tsc --noEmit` 通过；`npm run build` 通过，五条 Batch 9 路由静态生成；`git diff --check` 通过。源码扫描未发现批次代码调用 `fetch`、XHR、持久化 API、`Math.random()`、`dangerouslySetInnerHTML`、权限查询或高熵 Client Hints。
+- 按要求提交本轮记录，不 push。
