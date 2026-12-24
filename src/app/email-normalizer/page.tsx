@@ -10,6 +10,7 @@ function normalizeEmails(input: string, deduplicate: boolean, trimWhitespace = t
   if (lines.length > 500) throw new Error("Enter no more than 500 lines.");
   const seen = new Set<string>();
   return lines.map((raw, index) => {
+    if (/[\u0000-\u001f\u007f]/.test(raw)) return { line: index + 1, original: raw, error: "Control characters are not supported." };
     const value = trimWhitespace ? raw.trim() : raw;
     if (!value) {
       return ignoreBlankLines

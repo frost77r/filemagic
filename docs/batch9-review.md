@@ -51,8 +51,8 @@
 
 
 
-## 第 7 轮补充
+## 第 3 轮 loop 补充
 
-- **Next.js 页面导出约束：** 构建检查发现 App Router 的 `page.tsx` 不允许导出任意辅助函数；将 ULID 编码、Meta/SVG 生成和邮箱标准化辅助函数改为模块内私有函数，避免 build 阶段报 `invalid Page export field`。页面组件和合法的类型定义保留。
-- 本轮只修改四个 batch9 工具页面和本文档；没有修改共享注册/i18n 文件，也没有启动常驻服务。
-- 验证：修复后 `npx tsc --noEmit && npm run build` 通过，五个路由均静态生成；`git diff --check` 通过。`npm run lint` 因仓库尚未配置 ESLint 而启动交互式配置提示，未完成 lint。
+- **邮箱标准化：** 复核边界时发现行首尾控制字符会被 `trim()` 静默移除（例如带制表符的输入），与计划中明确拒绝控制字符的规则不一致。现在先对每行原始内容检查控制字符，再按选项处理空白，确保非法输入不会被静默修复；错误仍保留对应行号。
+- 本轮只修改 `src/app/email-normalizer/page.tsx` 和本文档；未修改共享注册/i18n 文件，也未启动常驻服务。
+- 验证：`npx tsc --noEmit` 通过；`git diff --check` 通过；batch9 源码扫描未发现网络请求、持久化、伪随机、危险 HTML 注入、权限查询或高熵 Client Hints 调用。
