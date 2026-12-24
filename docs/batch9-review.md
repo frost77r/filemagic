@@ -62,3 +62,9 @@
 - **设备信息查看：** 为时区读取增加异常保护，并在 `screen` 不可用时将屏幕尺寸/色深显示为 `Not available`，避免受限嵌入式浏览器环境因可选浏览器信息 API 不可用而整页读取失败。
 - 本轮仅修改 `src/app/device-info/page.tsx` 和本文档；未修改共享注册/i18n 文件，未启动常驻服务。
 - 验证：修改前 `npx tsc --noEmit` 通过；最终代码将再次检查 TypeScript 和差异。未运行浏览器交互测试。
+
+## 第 5 轮 loop 复核
+
+- 按计划重新对照 ULID、Meta、SVG、邮箱标准化及设备信息页面，并核对近期提交，确认本轮前已完成项未重复改写；未发现需要再修复的确定性边界问题。
+- 验证：`npx tsc --noEmit` 通过；`npm run build` 通过，五条 batch9 路由均静态生成；`git diff --check` 通过。源码扫描未发现 TODO/FIXME、`Math.random()`、网络请求、持久化或危险 HTML 注入 API。
+- 本轮仅更新本文档，不改共享注册/i18n 文件，不启动常驻服务；未进行浏览器交互测试。
