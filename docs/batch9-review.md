@@ -122,3 +122,10 @@
 - **设备信息查看：** 发现 `navigator` 全局对象本身仍在逐字段异常隔离之外。现在对 `globalThis.navigator` 的读取也做保护；其不可用时各 navigator 项分别显示 `Not available`，其余可读取字段仍可展示。
 - 本轮仅修改 `src/app/device-info/page.tsx` 和本文档；未改共享注册/i18n 文件，未启动常驻服务，未 push。
 - 验证：`npx tsc --noEmit` 通过；`git diff --check` 通过。batch9 源码扫描未发现 TODO/FIXME、伪随机、网络请求、持久化、危险 HTML 注入、权限查询或高熵 Client Hints 调用。未运行浏览器交互测试或完整构建。
+
+## 第 6 轮 loop 复核
+
+- 先核对最近提交与本计划/历史记录，确认最近实现处理了 SVG 下载失败回退及设备信息 navigator、screen、viewport 等可选字段的异常隔离；复核 ULID 安全随机与编码、Meta 输出转义/URL 校验、SVG XML 字符限制与下载、邮箱控制字符和空行/去重规则，没有重复既有修复。
+- 按计划重新检查五个工具目录，本轮未发现新的确定性缺陷；未改工具实现或共享注册/i18n 文件。
+- 验证：`npx tsc --noEmit` 通过；`npm run build` 通过，五条 batch9 路由均静态生成；`git diff --check` 通过。源码扫描未发现 TODO/FIXME、网络请求、持久化、`Math.random()`、危险 HTML 注入、权限查询或高熵 Client Hints 调用。
+- 未启动常驻服务或进行浏览器交互测试；按要求提交本轮记录，不 push。
