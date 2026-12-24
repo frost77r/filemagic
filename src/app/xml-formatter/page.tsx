@@ -46,6 +46,11 @@ export default function XmlFormatter() {
   const [error, setError] = useState("");
   const [spaces, setSpaces] = useState(2);
   const [notice, setNotice] = useState("");
+  const invalidate = () => {
+    setOutput("");
+    setError("");
+    setNotice("");
+  };
   const format = () => {
     try { setOutput(formatXml(input, spaces)); setError(""); setNotice(""); }
     catch (e) { setOutput(""); setError(e instanceof Error ? e.message : "Unable to format XML."); }
@@ -58,10 +63,10 @@ export default function XmlFormatter() {
   return <main className="container mx-auto max-w-5xl px-4 py-12">
     <header className="mb-8 text-center"><h1 className="mb-3 text-4xl font-extrabold">XML Formatter</h1><p className="text-gray-600 dark:text-gray-400">Pretty-print XML safely and locally in your browser.</p><PrivacyBadge localProcessing /></header>
     <section className="rounded-2xl border bg-white p-5 dark:bg-gray-900">
-      <label className="font-medium">Indentation<select value={spaces} onChange={e => setSpaces(Number(e.target.value))} className="ml-3 rounded-lg border bg-gray-50 p-2 dark:bg-gray-800"><option value={2}>2 spaces</option><option value={4}>4 spaces</option></select></label>
-      <div className="mt-4 grid gap-4 md:grid-cols-2"><label className="font-medium">XML input<textarea aria-label="XML input" value={input} onChange={e => setInput(e.target.value)} rows={16} spellCheck={false} className="mt-2 block w-full rounded-lg border bg-gray-50 p-3 font-mono text-sm dark:bg-gray-800" /></label><label className="font-medium">Formatted XML<textarea aria-label="Formatted XML" readOnly value={output} rows={16} className="mt-2 block w-full rounded-lg border bg-gray-50 p-3 font-mono text-sm dark:bg-gray-800" /></label></div>
+      <label className="font-medium">Indentation<select value={spaces} onChange={e => { setSpaces(Number(e.target.value)); invalidate(); }} className="ml-3 rounded-lg border bg-gray-50 p-2 dark:bg-gray-800"><option value={2}>2 spaces</option><option value={4}>4 spaces</option></select></label>
+      <div className="mt-4 grid gap-4 md:grid-cols-2"><label className="font-medium">XML input<textarea aria-label="XML input" value={input} onChange={e => { setInput(e.target.value); invalidate(); }} rows={16} spellCheck={false} className="mt-2 block w-full rounded-lg border bg-gray-50 p-3 font-mono text-sm dark:bg-gray-800" /></label><label className="font-medium">Formatted XML<textarea aria-label="Formatted XML" readOnly value={output} rows={16} spellCheck={false} className="mt-2 block w-full rounded-lg border bg-gray-50 p-3 font-mono text-sm dark:bg-gray-800" /></label></div>
       {error && <p role="alert" className="mt-3 text-red-600">{error}</p>}{notice && <p className="mt-3 text-green-600" role="status">{notice}</p>}
-      <div className="mt-4 flex flex-wrap gap-3"><button type="button" onClick={format} className="rounded-lg bg-primary-600 px-5 py-2 font-semibold text-white">Format XML</button><button type="button" onClick={copy} disabled={!output} className="rounded-lg border px-5 py-2 disabled:opacity-50">Copy output</button><button type="button" onClick={() => { setInput(""); setOutput(""); setError(""); setNotice(""); }} className="rounded-lg border px-5 py-2">Clear</button></div>
+      <div className="mt-4 flex flex-wrap gap-3"><button type="button" onClick={format} className="rounded-lg bg-primary-600 px-5 py-2 font-semibold text-white">Format XML</button><button type="button" onClick={copy} disabled={!output} className="rounded-lg border px-5 py-2 disabled:opacity-50">Copy output</button><button type="button" onClick={invalidate} className="rounded-lg border px-5 py-2">Clear</button></div>
       <p className="mt-4 text-sm text-gray-500">The browser XML parser is used locally. DOCTYPE and external entities are rejected. Mixed text content stays on one line to avoid changing its meaning; the XML declaration, comments, CDATA and processing instructions are preserved.</p>
     </section>
     <div className="mt-10"><RelatedTools currentPath="/xml-formatter" /></div>
