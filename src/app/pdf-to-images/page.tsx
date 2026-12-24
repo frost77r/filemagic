@@ -80,9 +80,11 @@ export default function PdfToImages() {
         <div className="flex gap-2">
           {(["png", "jpeg"] as const).map((f) => (
             <button
+              type="button"
               key={f}
               onClick={() => setFormat(f)}
-              className={`px-4 py-2 rounded-full text-sm font-bold uppercase transition-all ${
+              aria-pressed={format === f}
+              className={`px-4 py-2 rounded-full text-sm font-bold uppercase transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 ${
                 format === f
                   ? "bg-emerald-600 text-white shadow-md shadow-emerald-500/20"
                   : "bg-gray-100 dark:bg-gray-900 text-gray-500 hover:bg-gray-200 dark:hover:bg-gray-800"
