@@ -29,6 +29,7 @@ export default function TimestampConverter() {
       setError("");
       setTimeout(() => setCopied(null), 2000);
     } catch {
+      setCopied(null);
       setError("Clipboard unavailable. Select and copy the value manually.");
     }
   };
