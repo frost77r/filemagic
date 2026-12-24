@@ -20,8 +20,8 @@ export function parsePhone(input: string, region: string) {
   if (!value || (value.startsWith("+") && value.length === 1)) throw Error("invalid");
   let country = region;
   let national: string;
-  if (value.startsWith("+")) {
-    const digits = value.slice(1);
+  if (value.startsWith("+") || value.startsWith("00")) {
+    const digits = value.startsWith("+") ? value.slice(1) : value.slice(2);
     const match = Object.entries(COUNTRIES).sort((a, b) => b[1].code.length - a[1].code.length).find(([, config]) => digits.startsWith(config.code));
     if (!match) throw Error("invalid");
     country = match[0];

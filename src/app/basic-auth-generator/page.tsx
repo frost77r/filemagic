@@ -10,7 +10,7 @@ const T = {
 } as const;
 
 export function basicHeader(username: string, password: string): string {
-  if (/[\r\n\0]/.test(username + password) || username.includes(":")) throw Error("invalid");
+  if (/[\u0000-\u001F\u007F-\u009F]/.test(username + password) || username.includes(":")) throw Error("invalid");
   if (!username && !password) throw Error("empty");
   const bytes = new TextEncoder().encode(`${username}:${password}`);
   let binary = "";
