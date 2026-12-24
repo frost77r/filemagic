@@ -29,14 +29,24 @@ export default function YamlViewer() {
   const toJson = (value: unknown) => {
     const ancestors = new Set<object>();
     let nodes = 0;
+    let estimatedLength = 0;
+    const addOutputLength = (length: number) => {
+      estimatedLength += length;
+      if (estimatedLength > 1_000_000) throw new Error(t.tooLarge);
+    };
     const inspect = (item: unknown, depth = 0) => {
       nodes += 1;
       if (nodes > 100000) throw new Error(t.tooLarge);
-      if (item === null || typeof item === "string" || typeof item === "boolean") return;
-      if (typeof item === "number") { if (!Number.isFinite(item)) throw new Error(t.nonJson); return; }
+      // Bound serialization before JSON.stringify: YAML aliases can expand a small
+      // parsed graph into a vastly larger JSON string when repeated by reference.
+      addOutputLength(4 + depth * 2); // punctuation plus pretty-print indentation allowance per value
+      if (item === null || typeof item === "boolean") { addOutputLength(item === null ? 4 : 5); return; }
+      if (typeof item === "string") { addOutputLength(JSON.stringify(item).length); return; }
+      if (typeof item === "number") { if (!Number.isFinite(item)) throw new Error(t.nonJson); addOutputLength(String(item).length); return; }
       if (typeof item !== "object" || depth > 100 || ancestors.has(item)) throw new Error(t.nonJson);
       if (item instanceof Date) {
         if (!Number.isFinite(item.getTime())) throw new Error(t.nonJson);
+        addOutputLength(JSON.stringify(item.toJSON()).length);
         return;
       }
       if (!Array.isArray(item)) {
@@ -46,6 +56,9 @@ export default function YamlViewer() {
       ancestors.add(item);
       const values = Array.isArray(item) ? item : Object.values(item);
       if (values.length > 10000) throw new Error(t.nonJson);
+      if (!Array.isArray(item)) {
+        for (const key of Object.keys(item)) addOutputLength(JSON.stringify(key).length + 1);
+      }
       for (const child of values) inspect(child, depth + 1);
       ancestors.delete(item);
     };

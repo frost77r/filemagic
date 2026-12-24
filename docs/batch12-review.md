@@ -207,3 +207,13 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 
 Co-Authored-By: Claude Code <noreply@anthropic.com>
 
+
+## 第 22 轮 loop 复核
+
+- 先查看近期 `git log`、本批计划和第 21 轮记录，确认 YAML 查看器已有 JSON 可表示性、递归节点和结果长度限制；本轮重点检查 YAML 别名导致序列化展开放大的边界，并复查其余四个工具，不重复既有修复。
+- 发现 YAML 别名可让解析图中的同一对象被多次序列化，节点总数虽有限但仍可能在 `JSON.stringify` 前触发超大展开。现于序列化前估算输出长度，计入值、字符串转义、对象键和 pretty-print 缩进；估算超过 1,000,000 字符即拒绝，查看和校验共用该保护。
+- `npx tsc --noEmit` 未通过，错误仍仅来自既有 `.next/types` 对 `ascii-art-generator`、`emoji-picker`、`nato-phonetic-alphabet`、`text-to-binary`、`text-to-unicode` 页面非法导出字段的检查；本批页面没有类型错误，按范围约束未修改其它目录。
+- 五个工具目录的网络请求、XHR、storage、危险 HTML 注入、伪随机及 TODO/FIXME 扫描无命中；`git diff --check` 通过。未启动常驻服务、未部署、未 push。
+- 本轮仅修改 YAML 查看器和本复核文档，按要求暂存并提交。
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
