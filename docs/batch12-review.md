@@ -90,3 +90,12 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 - 未启动常驻服务、未部署、未 push。本轮只更新本复核文档，已按要求暂存并提交。
 
 Co-Authored-By: Claude Code <noreply@anthropic.com>
+
+## 第 10 轮 loop 复核
+
+- 先核对近期 `git log`、计划和第 9 轮记录，确认 JSON 压缩器统计、JSON Diff 根路径以及列表换行/分隔符边界均已处理；本轮未重复修改已完成项。
+- 重新检查五个工具的边界行为、错误/成功状态、输入修改后的结果失效、复制提示和五语字典；没有发现可确认的新缺陷，因此未改动工具源码。
+- `npx tsc --noEmit` 已运行，失败仍仅为既有 `.next/types` 对 `ascii-art-generator`、`emoji-picker`、`nato-phonetic-alphabet`、`text-to-binary`、`text-to-unicode` 页面非法导出字段检查；本批页面未报告类型错误，按范围约束未改其它目录。
+- 仅更新本批复核文档；未启动常驻服务、未部署、未 push。完成差异检查后按要求暂存并提交。
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
