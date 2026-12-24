@@ -26,26 +26,28 @@ export default function ImagesToPdf() {
           image = await pdfDoc.embedPng(arrayBuffer);
         } else if (file.type === "image/webp") {
           const url = URL.createObjectURL(file);
-          const img = new Image();
-          await new Promise((resolve, reject) => {
-            img.onload = resolve;
-            img.onerror = () => reject(new Error("Image load failed"));
-            img.src = url;
-          });
-          
-          const canvas = document.createElement("canvas");
-          canvas.width = img.width;
-          canvas.height = img.height;
-          const ctx = canvas.getContext("2d");
-          if (!ctx) throw new Error("Canvas context null");
-          ctx.drawImage(img, 0, 0);
-          
-          const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
-          URL.revokeObjectURL(url);
-          
-          if (!blob) throw new Error("Canvas toBlob failed");
-          const arrayBuffer = await blob.arrayBuffer();
-          image = await pdfDoc.embedPng(arrayBuffer);
+          try {
+            const img = new Image();
+            await new Promise((resolve, reject) => {
+              img.onload = resolve;
+              img.onerror = () => reject(new Error("Image load failed"));
+              img.src = url;
+            });
+
+            const canvas = document.createElement("canvas");
+            canvas.width = img.width;
+            canvas.height = img.height;
+            const ctx = canvas.getContext("2d");
+            if (!ctx) throw new Error("Canvas context null");
+            ctx.drawImage(img, 0, 0);
+
+            const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
+            if (!blob) throw new Error("Canvas toBlob failed");
+            const arrayBuffer = await blob.arrayBuffer();
+            image = await pdfDoc.embedPng(arrayBuffer);
+          } finally {
+            URL.revokeObjectURL(url);
+          }
         } else {
           // Fallback to attempting JPG if type is unknown
           const arrayBuffer = await file.arrayBuffer();

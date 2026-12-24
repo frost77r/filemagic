@@ -68,6 +68,7 @@ export default function ImageCompressor() {
       <div className="mb-16">
         <FileUpload
           onProcess={handleProcess}
+          onFileSelect={() => setCompressionInfo(null)}
           acceptedTypes="image/jpeg,image/png,image/webp"
           label={t("tools.compressImage.uploadLabel")}
           multiple={false}
