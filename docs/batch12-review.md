@@ -175,13 +175,13 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 
 Co-Authored-By: Claude Code <noreply@anthropic.com>
 
-## 第 18 轮 loop 复核
+## 第 19 轮 loop 复核
 
-- 先核对近期 `git log`、批次计划及第 17 轮记录，确认上一轮已为 YAML 查看器增加累计节点数与序列化输出长度上限；本轮未重复该修复。
-- 重新审查五个工具的边界和状态流程：JSON Diff 的递归比较及路径转义、JSON 压缩器解析/统计、YAML 转 JSON 的可表示性与输出上限、列表换行/自定义分隔符处理、字符串 Unicode/Base64 编码及 surrogate 检查；未发现新的可确认缺陷，因此未修改工具源码。
-- `npx tsc --noEmit` 未通过，错误仍仅来自既有 `.next/types` 对 `ascii-art-generator`、`emoji-picker`、`nato-phonetic-alphabet`、`text-to-binary`、`text-to-unicode` 页面非法导出字段检查；五个本批页面未报告类型错误，按范围约束未修改其它目录。
-- 五个工具目录的网络请求、XHR、storage、危险 HTML 注入、伪随机和 TODO/FIXME 扫描无命中；`git diff --check` 通过。未启动常驻服务、未部署、未 push。
-- 本轮仅更新本批复核文档，按要求暂存并提交。
+- 先核对近期 `git log`、本批计划及第 18 轮记录，确认 YAML 查看器节点/输出上限、JSON Diff、JSON 压缩统计及列表换行/分隔符边界均已完成；本轮继续做独立边界检查，没有重复已完成修复。
+- 发现 YAML 解析器可产生 `Date`、`Buffer`、`Set`、`Map` 等非普通对象；此前仅检查 `JSON.stringify` 结果，可能把 Set/Map 静默变成 `{}`，造成 YAML 内容丢失。现允许有限且可忠实 JSON 表示的有限日期，拒绝其它自定义原型对象，避免静默失真。
+- `npx tsc --noEmit` 未通过，错误仍仅来自既有 `.next/types` 对 `ascii-art-generator`、`emoji-picker`、`nato-phonetic-alphabet`、`text-to-binary`、`text-to-unicode` 页面非法导出字段检查；本批页面没有类型错误，按范围约束未修改其它目录。
+- 五个工具目录的网络请求、XHR、storage、危险 HTML 注入、伪随机及 TODO/FIXME 扫描无命中；`git diff --check` 通过。未启动常驻服务、未部署、未 push。
+- 本轮仅修改 YAML 查看器及本批复核文档，按要求暂存并提交。
 
 Co-Authored-By: Claude Code <noreply@anthropic.com>
 

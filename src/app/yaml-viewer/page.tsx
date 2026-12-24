@@ -35,6 +35,14 @@ export default function YamlViewer() {
       if (item === null || typeof item === "string" || typeof item === "boolean") return;
       if (typeof item === "number") { if (!Number.isFinite(item)) throw new Error(t.nonJson); return; }
       if (typeof item !== "object" || depth > 100 || ancestors.has(item)) throw new Error(t.nonJson);
+      if (item instanceof Date) {
+        if (!Number.isFinite(item.getTime())) throw new Error(t.nonJson);
+        return;
+      }
+      if (!Array.isArray(item)) {
+        const prototype = Object.getPrototypeOf(item);
+        if (prototype !== Object.prototype && prototype !== null) throw new Error(t.nonJson);
+      }
       ancestors.add(item);
       const values = Array.isArray(item) ? item : Object.values(item);
       if (values.length > 10000) throw new Error(t.nonJson);
