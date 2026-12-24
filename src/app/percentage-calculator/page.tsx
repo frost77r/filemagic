@@ -56,7 +56,7 @@ function CalculatorCard({
               inputMode="decimal"
               value={inputs[index]}
               onChange={(event) => setInputs((old) => old.map((value, i) => i === index ? event.target.value : value))}
-              className="mt-2 block w-full rounded border bg-gray-50 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:bg-gray-800 dark:focus-visible:ring-offset-gray-900"
+              className="mt-2 block min-h-11 min-w-0 w-full rounded border bg-gray-50 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:bg-gray-800 dark:focus-visible:ring-offset-gray-900"
             />
           </label>
         ))}
@@ -64,13 +64,13 @@ function CalculatorCard({
       <p className="text-sm text-gray-500">Formula: {formula}</p>
       {inputs.some((value) => value !== "") && (
         !validPrecision ? (
-          <p role="alert" className="text-red-600">Choose a whole number of decimal places from 0 to 6.</p>
+          <p role="alert" className="text-red-600 dark:text-red-400">Choose a whole number of decimal places from 0 to 6.</p>
         ) : !values.every((value) => value !== null) ? (
-          <p role="alert" className="text-red-600">Enter a finite decimal in each field.</p>
+          <p role="alert" className="text-red-600 dark:text-red-400">Enter a finite decimal in each field.</p>
         ) : result === null ? (
-          <p role="alert" className="text-red-600">This result is undefined when the denominator or starting value is zero.</p>
+          <p role="alert" className="text-red-600 dark:text-red-400">This result is undefined when the denominator or starting value is zero.</p>
         ) : typeof result === "string" ? (
-          <p role="alert" className="text-red-600">The calculation overflowed; use smaller values.</p>
+          <p role="alert" className="text-red-600 dark:text-red-400">The calculation overflowed; use smaller values.</p>
         ) : (
           <div className="flex items-center justify-between gap-3 rounded bg-gray-50 p-3 dark:bg-gray-800">
             <output aria-live="polite" className="break-all font-mono font-semibold">{text}{suffix}</output>
@@ -116,7 +116,7 @@ export default function PercentageCalculator() {
       </header>
       <section className="space-y-5 rounded-2xl border bg-white p-6 dark:bg-gray-900">
         <label className="block">Decimal places (0–6)
-          <input type="number" min="0" max="6" value={precision} onChange={(event) => setPrecision(event.target.value)} className="mt-2 block w-full rounded border bg-gray-50 p-3 dark:bg-gray-800" />
+          <input type="number" min="0" max="6" value={precision} onChange={(event) => setPrecision(event.target.value)} className="mt-2 block min-h-11 min-w-0 w-full rounded border bg-gray-50 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:bg-gray-800 dark:focus-visible:ring-offset-gray-900" />
         </label>
         {!validPrecision && <p role="alert" className="text-red-600">Choose a whole number of decimal places from 0 to 6.</p>}
         <CalculatorCard title="X percent of Y" labels={["Value Y", "Percent X"]} formula="Y × (X / 100)" compute={safe(([y, x]) => percentOf(y, x))} digits={digits} onCopy={copy} validPrecision={validPrecision} />
