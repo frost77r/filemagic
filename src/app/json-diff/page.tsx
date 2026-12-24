@@ -54,8 +54,8 @@ function compare(a: unknown, b: unknown, path = ""): Diff[] {
     const keys = Array.from(new Set([...Object.keys(a), ...Object.keys(b)])).sort();
     for (const key of keys) {
       const p = pointer(path, key);
-      if (!(key in a)) out.push({ kind: "added", path: p, after: (b as Record<string, unknown>)[key] });
-      else if (!(key in b)) out.push({ kind: "removed", path: p, before: (a as Record<string, unknown>)[key] });
+      if (!Object.prototype.hasOwnProperty.call(a, key)) out.push({ kind: "added", path: p, after: (b as Record<string, unknown>)[key] });
+      else if (!Object.prototype.hasOwnProperty.call(b, key)) out.push({ kind: "removed", path: p, before: (a as Record<string, unknown>)[key] });
       else out.push(...compare((a as Record<string, unknown>)[key], (b as Record<string, unknown>)[key], p));
     }
     return out;

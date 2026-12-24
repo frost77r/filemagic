@@ -36,3 +36,14 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 - 按要求提交本轮记录。
 
 Co-Authored-By: Claude Code <noreply@anthropic.com>
+
+## 第 2 轮 loop 复核
+
+- 先核对 `git log`、计划和上一轮复核，确认上一轮已实现五个工具及核心行为；本轮未重复建设已完成功能。
+- 复核 JSON Diff 的对象属性存在性判断：改为显式 `hasOwnProperty`，避免对象原型属性干扰 key 的新增/删除判断。
+- 复核列表转换器自定义分隔符边界：明确拒绝 CR 和 LF，避免把回车换行作为单字符分隔符。
+- 批次源码扫描未发现网络请求、XHR、storage、危险 HTML 注入、伪随机或 TODO/FIXME；`git diff --check` 通过。
+- 本轮 `npx tsc --noEmit` 未通过，但报错均来自既有 `.next/types` 对非本批页面导出字段的检查（`ascii-art-generator`、`emoji-picker`、`nato-phonetic-alphabet`、`text-to-binary`、`text-to-unicode`），与本批文件无关；按范围约束未修改这些目录。
+- 未启动常驻服务、未部署、未 push。完成本批范围内改动和记录后提交。
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
