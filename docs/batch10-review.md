@@ -46,3 +46,10 @@
 
 - 变更范围仅为 `src/app/math-expression-calculator/`、`src/app/eta-calculator/`、`src/app/stopwatch/`、`src/app/keyboard-key-code/`、`src/app/password-strength/` 和 `docs/batch10-review.md`。
 - 本轮按要求在结束前 stage 并提交，不 push。
+
+## Batch 10 第 3 轮 loop 复核
+
+- 开始先检查近期提交和本文：第 2 轮已实现五个工具及核心边界处理，不重复新增功能或重做已有修复。
+- 发现 ETA 的剩余时长由已用时长与进度推算，但原完成时间从用户输入的开始时间再加已用/剩余时长。当输入的“开始时间”与“已用时长”不完全吻合时，会产生脱离点击计算时刻的完成时间。现改为以计算时刻 `now` 加剩余时长；已用时长仍作为平均速率的输入。
+- 本轮 `npx tsc --noEmit` 仍仅被已知的五个其他页面非法导出错误拦截；未报告本批文件诊断。`git diff --check` 通过；五个工具未发现网络、持久化、动态执行或危险 HTML API。前一轮 agent 审查请求被 API 403 拒绝，故本轮按本地代码与计划直接复核。
+- 未启动服务、未改共享注册文件、未部署或 push；本轮将更新文档并按要求提交。
