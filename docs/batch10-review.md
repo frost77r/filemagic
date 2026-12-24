@@ -108,3 +108,10 @@
 - 检查工作区发现密码强度分析变更尚未提交，内容是将重复模式文案扩展至短周期重复，但实现仅在输入长度能被周期长度整除时识别。已移除整除限制，使如 `abababa` 这样的重复周期前缀也受熵上限约束，并更新五语提示。
 - `npx tsc --noEmit` 运行失败，输出仍仅为仓库既有五个其他页面非法 Page 导出错误（ascii-art-generator、emoji-picker、nato-phonetic-alphabet、text-to-binary、text-to-unicode）；没有 batch10 文件诊断。`git diff --check` 通过，差异仅涉及密码强度页面。
 - 本轮未启动常驻服务、未改共享注册文件、未部署、未 push。按要求在结束前执行 `git add -A` 并提交。
+
+## Batch 10 第 11 轮 loop 复核
+
+- 开始先检查 `git log`、工作区状态和前轮文档：第 10 轮已将非整除的短周期重复密码纳入熵上限。本轮工作区干净，未重做此前修复。
+- 重新逐页审查五个工具的解析/估算边界、时钟与状态转换、聚焦监听生命周期、输入隐私以及五语文案。未发现新的高置信度缺陷，也未找到需要改动的本批代码；未为凑提交而做无效改动。
+- `git diff --check` 通过；静态扫描未发现网络请求、持久化、动态代码执行、随机数、危险 HTML 注入或控制台输出。`npx tsc --noEmit` 仍失败于既有五个其他页面的非法 Page 导出错误（ascii-art-generator、emoji-picker、nato-phonetic-alphabet、text-to-binary、text-to-unicode），没有 batch10 文件诊断。
+- 本轮范围仅追加本文档；未改共享注册文件、未启动常驻服务、未部署、未 push。结束前按要求 stage 并提交。
