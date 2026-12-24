@@ -13,6 +13,7 @@ export default function TimestampConverter() {
   const [dateStr, setDateStr] = useState("");
   const [now, setNow] = useState(Math.floor(Date.now() / 1000));
   const [copied, setCopied] = useState<string | null>(null);
+  const [copyError, setCopyError] = useState(false);
 
   useEffect(() => {
     const interval = setInterval(() => setNow(Math.floor(Date.now() / 1000)), 1000);
@@ -23,9 +24,11 @@ export default function TimestampConverter() {
     try {
       await navigator.clipboard.writeText(text);
       setCopied(label);
+      setCopyError(false);
       window.setTimeout(() => setCopied(null), 2000);
     } catch {
       setCopied(null);
+      setCopyError(true);
     }
   };
 
@@ -118,7 +121,7 @@ export default function TimestampConverter() {
               <input
                 type="text"
                 value={timestamp}
-                onChange={(e) => setTimestamp(e.target.value)}
+                onChange={(e) => { setTimestamp(e.target.value); setDateStr(""); }}
                 placeholder={t("tools.timestampConverter.timestampPlaceholder")}
                 className="flex-1 px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-mono focus:ring-2 focus:ring-amber-500 outline-none"
               />
@@ -129,6 +132,7 @@ export default function TimestampConverter() {
                 {t("tools.timestampConverter.convert")}
               </button>
             </div>
+            {copyError && <p role="alert" className="mt-3 text-sm text-red-600">Clipboard unavailable. Select and copy manually.</p>}
             {dateStr && (
               <div className="mt-3 p-3 bg-amber-50 dark:bg-amber-900/20 rounded-xl font-mono text-sm flex items-center justify-between">
                 <span>{dateStr}</span>
