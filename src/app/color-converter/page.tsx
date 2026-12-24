@@ -122,7 +122,7 @@ export default function ColorConverter() {
                 onClick={() => copyValue(f.value, f.label)}
                 aria-label={`Copy ${f.label} value ${f.value}`}
                 disabled={!colorValid}
-                className="group relative min-w-0 rounded-xl border border-gray-200 bg-white p-3 text-left transition-colors hover:border-pink-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500 disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-800 dark:bg-gray-900"
+                className="group relative min-w-0 min-h-11 rounded-xl border border-gray-200 bg-white p-3 text-left transition-colors hover:border-pink-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-800 dark:bg-gray-900"
               >
                 <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400">{f.label}</span>
                 <p className="text-sm font-mono font-medium mt-1 truncate">{f.value}</p>
@@ -160,7 +160,7 @@ export default function ColorConverter() {
               aria-invalid={!hexToRgb(hex)}
               aria-describedby="hex-help"
               onChange={(e) => { setCopyError(false); syncFromHex(e.target.value); }}
-              className="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-mono text-lg focus:ring-2 focus:ring-pink-500 outline-none"
+              className="min-w-0 w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-mono text-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500 focus-visible:ring-offset-2"
             />
             <p id="hex-help" role={!hexToRgb(hex) ? "alert" : undefined} className={`mt-1 text-sm ${hexToRgb(hex) ? "text-gray-500" : "text-red-600"}`}>
               {hexToRgb(hex) ? "Enter a 6-digit HEX color, with or without #." : "Enter exactly 6 hexadecimal digits, with or without #."}
