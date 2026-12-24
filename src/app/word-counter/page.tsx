@@ -61,7 +61,7 @@ export default function WordCounter() {
 
       <div className="grid lg:grid-cols-3 gap-8 mb-16">
         <div className="lg:col-span-2 flex flex-col gap-4">
-          <div className="flex items-center justify-between mb-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
             <h2 className="text-xl font-bold flex items-center gap-2">
               <Type className="w-5 h-5 text-blue-500" />
               Writing Editor
@@ -70,7 +70,7 @@ export default function WordCounter() {
               type="button"
               onClick={() => setTextInput("")}
               aria-label="Clear all text"
-              className="text-red-500 hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 rounded flex items-center gap-1 text-sm font-medium transition-colors"
+              className="min-h-11 min-w-0 text-red-500 hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 rounded flex items-center gap-1 text-sm font-medium transition-colors"
             >
               <Trash2 className="w-4 h-4" /> Clear All
             </button>
