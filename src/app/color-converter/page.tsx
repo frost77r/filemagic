@@ -104,14 +104,16 @@ export default function ColorConverter() {
 
       <div className="max-w-3xl mx-auto mb-16 space-y-8">
         {/* Color Preview */}
-        <div className="flex items-center gap-6">
-          <div className="w-24 h-24 rounded-2xl border-2 border-gray-200 dark:border-gray-700 shadow-inner" style={{ backgroundColor: hex }} />
-          <div className="flex-1 grid grid-cols-3 gap-3">
+        <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
+          <div role="img" aria-label={`Color preview: ${hex}`} className="h-20 w-20 shrink-0 rounded-2xl border-2 border-gray-200 shadow-inner sm:h-24 sm:w-24 dark:border-gray-700" style={{ backgroundColor: hex }} />
+          <div className="grid w-full min-w-0 grid-cols-1 gap-3 sm:grid-cols-3">
             {formats.map((f) => (
               <button
+                type="button"
                 key={f.label}
                 onClick={() => copyValue(f.value, f.label)}
-                className="p-3 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl text-left hover:border-pink-400 transition-colors group"
+                aria-label={`Copy ${f.label} value ${f.value}`}
+                className="relative min-w-0 rounded-xl border border-gray-200 bg-white p-3 text-left transition-colors hover:border-pink-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500 dark:border-gray-800 dark:bg-gray-900"
               >
                 <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400">{f.label}</span>
                 <p className="text-sm font-mono font-medium mt-1 truncate">{f.value}</p>
@@ -127,19 +129,22 @@ export default function ColorConverter() {
         <div className="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 space-y-6">
           <div className="flex items-center gap-3">
             <Pipette className="w-5 h-5 text-pink-500" />
-            <span className="font-bold">{t("tools.colorConverter.pickColor")}</span>
-            <input
-              type="color"
-              value={hex}
-              onChange={(e) => syncFromHex(e.target.value)}
-              className="w-12 h-10 rounded-lg cursor-pointer border-0"
-            />
+              <label htmlFor="color-picker" className="font-bold">{t("tools.colorConverter.pickColor")}</label>
+              <input
+                id="color-picker"
+                aria-label={t("tools.colorConverter.pickColor")}
+                type="color"
+                value={hex}
+                onChange={(e) => syncFromHex(e.target.value)}
+                className="h-10 w-12 cursor-pointer rounded-lg border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500"
+              />
           </div>
 
           {/* HEX Input */}
           <div>
-            <label className="text-sm font-medium text-gray-500 mb-2 block">HEX</label>
+            <label htmlFor="hex-input" className="text-sm font-medium text-gray-600 dark:text-gray-300 mb-2 block">HEX</label>
             <input
+              id="hex-input"
               type="text"
               value={hex}
               onChange={(e) => syncFromHex(e.target.value)}
@@ -155,20 +160,22 @@ export default function ColorConverter() {
                 <div key={ch} className="flex items-center gap-3">
                   <span className="w-6 text-sm font-bold text-red-500 uppercase">{ch}</span>
                   <input
+                    aria-label={`${ch.toUpperCase()} channel`}
                     type="range"
                     min={0}
                     max={255}
                     value={rgb[ch]}
                     onChange={(e) => syncFromRgb(ch === "r" ? +e.target.value : rgb.r, ch === "g" ? +e.target.value : rgb.g, ch === "b" ? +e.target.value : rgb.b)}
-                    className="flex-1 accent-red-500"
+                    className="flex-1 accent-red-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500"
                   />
                   <input
+                    aria-label={`${ch.toUpperCase()} value`}
                     type="number"
                     min={0}
                     max={255}
                     value={rgb[ch]}
                     onChange={(e) => syncFromRgb(ch === "r" ? +e.target.value : rgb.r, ch === "g" ? +e.target.value : rgb.g, ch === "b" ? +e.target.value : rgb.b)}
-                    className="w-16 px-2 py-1 text-center rounded-lg bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-mono text-sm"
+                    className="w-16 px-2 py-1 text-center rounded-lg bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500"
                   />
                 </div>
               ))}
@@ -187,20 +194,22 @@ export default function ColorConverter() {
                 <div key={key} className="flex items-center gap-3">
                   <span className={`w-6 text-sm font-bold uppercase ${color}`}>{key}</span>
                   <input
+                    aria-label={`${key.toUpperCase()} channel`}
                     type="range"
                     min={0}
                     max={max}
                     value={hsl[key]}
                     onChange={(e) => syncFromHsl(key === "h" ? +e.target.value : hsl.h, key === "s" ? +e.target.value : hsl.s, key === "l" ? +e.target.value : hsl.l)}
-                    className="flex-1 accent-purple-500"
+                    className="flex-1 accent-purple-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500"
                   />
                   <input
+                    aria-label={`${key.toUpperCase()} value`}
                     type="number"
                     min={0}
                     max={max}
                     value={hsl[key]}
                     onChange={(e) => syncFromHsl(key === "h" ? +e.target.value : hsl.h, key === "s" ? +e.target.value : hsl.s, key === "l" ? +e.target.value : hsl.l)}
-                    className="w-16 px-2 py-1 text-center rounded-lg bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-mono text-sm"
+                    className="w-16 px-2 py-1 text-center rounded-lg bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500"
                   />
                 </div>
               ))}
