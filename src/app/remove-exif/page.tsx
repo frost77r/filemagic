@@ -91,7 +91,7 @@ export default function RemoveExif() {
           multiple={true}
           maxSizeMB={20}
         />
-        <div className="mt-4 flex items-center justify-center gap-2 text-sm text-gray-500 text-center">
+        <div className="mt-4 flex items-center justify-center gap-2 text-sm text-gray-600 dark:text-gray-400 text-center">
           <CameraOff className="w-4 h-4 text-rose-500" />
           <p>This tool strips GPS, camera model, and other sensitive metadata.</p>
         </div>

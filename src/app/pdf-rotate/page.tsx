@@ -108,7 +108,7 @@ export default function PdfRotate() {
 
       <div className="max-w-2xl mx-auto mb-8 bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm">
         {totalPages !== null && (
-          <div className="mb-6 p-4 bg-green-50 dark:bg-green-900/20 border border-green-100 dark:border-green-900/30 text-green-800 dark:text-green-400 rounded-xl font-medium flex items-center gap-2 justify-center">
+          <div role="status" aria-live="polite" className="mb-6 p-4 bg-green-50 dark:bg-green-900/20 border border-green-100 dark:border-green-900/30 text-green-800 dark:text-green-400 rounded-xl font-medium flex items-center gap-2 justify-center">
             <CheckCircle2 className="w-5 h-5" />
             Total pages: {totalPages}
           </div>
@@ -147,7 +147,7 @@ export default function PdfRotate() {
             placeholder="All pages or 1,3,5-7"
             value={pageRange}
             onChange={(e) => setPageRange(e.target.value)}
-            className="w-full p-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-900 focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2 focus-visible:border-green-500 focus-visible:outline-none transition-all text-gray-900 dark:text-white"
+            className="min-h-11 w-full p-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-900 focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2 focus-visible:border-green-500 focus-visible:outline-none transition-all text-gray-900 dark:text-white"
           />
           <p className="text-sm text-gray-500 mt-2">
             Leave blank or type "all" to rotate every page.
