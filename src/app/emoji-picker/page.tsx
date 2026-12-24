@@ -7,7 +7,7 @@ const ENTRIES: Entry[] = [
 const CATEGORIES = ["All", ...Array.from(new Set(ENTRIES.map(entry => entry.category)))];
 export default function Page() {
  const [query,setQuery]=useState(""); const [category,setCategory]=useState("All"); const [selected,setSelected]=useState<Entry[]>([]); const [notice,setNotice]=useState("");
- const filtered=useMemo(()=>{const q=query.trim().toLocaleLowerCase();return ENTRIES.filter(entry=>(category==="All"||entry.category===category)&&(!q||`${entry.name} ${entry.keywords.join(" ")}`.toLocaleLowerCase().includes(q)))},[query,category]);
+ const filtered=useMemo(()=>{const q=query.trim().toLowerCase();return ENTRIES.filter(entry=>(category==="All"||entry.category===category)&&(!q||`${entry.name} ${entry.keywords.join(" ")}`.toLowerCase().includes(q)))},[query,category]);
  async function copy(value:string){try{await navigator.clipboard.writeText(value);setNotice("Copied to clipboard.")}catch{setNotice("Clipboard unavailable. You can select and copy the text manually.")}}
  function add(entry:Entry){if(selected.length>=1000){setNotice("Selection limit reached (1,000 emoji). Clear the selection to add more.");return}setSelected(current=>[...current,entry]);setNotice(`${entry.name} added to selection.`)}
  const combined=selected.map(item=>item.emoji).join("");

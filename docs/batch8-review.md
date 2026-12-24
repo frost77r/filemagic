@@ -40,3 +40,26 @@
 - `git diff --check`：通过。
 
 本轮未做完整构建或浏览器端到端验证；共享注册仍留待后续批次。本轮文件限于 `src/app/ascii-art-generator/page.tsx` 与本文档。
+
+## 第 1 轮 loop 复核
+
+本轮从最近提交和既有复核记录继续：ASCII 数字 `1` 的字形宽度、孤立 surrogate 拒绝以及此前的 ASCII/NATO 映射修正均已完成，未重复处理。检查计划后确认五个工具页面和 layout 已存在；本轮只修复二进制解码的空文本反馈：之前成功解码空输入时，结果变量虽然正确为空字符串，但 UI 以 truthy 条件隐藏结果，用户无法区分“成功解码为空”与“尚未解码”。现在用独立成功状态显示 `(empty text)`，且重新编辑输入或清空时重置状态。
+
+- `npx tsc --noEmit`：通过（修改前后分别验证）。
+- `git diff --check`：通过（修改前后分别验证）。
+- 未执行完整构建或真实浏览器/剪贴板/辅助技术端到端测试；未改共享注册文件。
+
+本轮涉及文件：`src/app/text-to-binary/page.tsx`、本文档。
+
+## 第 1 轮 loop 追加复核
+
+从最近提交与上一段复核记录继续，未重复处理已完成的 ASCII `1` 字形、孤立 surrogate 校验、ASCII/NATO 映射及空解码状态修复。本次补充发现并处理两处小边界：
+
+- 二进制解码器实际接受一个或多个 ASCII 空格作为字节组分隔符，但错误提示曾称只能使用单空格，已调整为准确说明“groups 间使用空格”。其他空白字符仍按计划拒绝。
+- Emoji 搜索将 `toLocaleLowerCase()` 换成不依赖用户当前语言环境的 `toLowerCase()`，避免特定 locale（例如土耳其语）让英文本地关键词匹配出现不一致。
+
+- `npx tsc --noEmit`：通过。
+- `git diff --check`：通过。
+- 未执行完整构建或浏览器端到端测试；未修改共享注册文件。
+
+本轮 loop 累计改动仍限于 `src/app/text-to-binary/page.tsx`、`src/app/emoji-picker/page.tsx` 和本文档。
