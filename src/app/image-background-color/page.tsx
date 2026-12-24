@@ -168,9 +168,11 @@ export default function ImageBackgroundColor() {
               {/* Preview Area */}
               <div className="flex flex-col items-center">
                 <h3 className="text-xl font-bold mb-4">Preview</h3>
-                <div className="w-full bg-gray-50 dark:bg-gray-900 rounded-xl overflow-hidden flex items-center justify-center border border-gray-200 dark:border-gray-700 min-h-[300px]">
-                  <canvas 
-                    ref={canvasRef} 
+                <div className="w-full bg-gray-50 dark:bg-gray-900 rounded-xl overflow-hidden flex items-center justify-center border border-gray-200 dark:border-gray-700 min-h-[200px] sm:min-h-[300px]">
+                  <canvas
+                    ref={canvasRef}
+                    aria-label="Processed image preview"
+                    role="img"
                     className="max-w-full max-h-[400px] object-contain"
                   />
                 </div>
@@ -209,8 +211,9 @@ export default function ImageBackgroundColor() {
                         type="color" 
                         value={originalColor} 
                         onChange={(e) => setOriginalColor(e.target.value)}
-                        className="w-10 h-10 rounded cursor-pointer border-0 bg-transparent p-0"
-                      />
+                    className="w-10 h-10 rounded cursor-pointer border-0 bg-transparent p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+                    aria-label={t("tools.imageBackgroundColor.originalColorLabel")}
+                  />
                       <span className="text-sm font-mono uppercase text-gray-700 dark:text-gray-300">{originalColor}</span>
                     </div>
                   </div>
@@ -243,8 +246,11 @@ export default function ImageBackgroundColor() {
                     {COLORS.map((c) => (
                       <button
                         key={c.hex}
+                        type="button"
+                        aria-label={`Set background color to ${c.name}`}
+                        aria-pressed={newColor === c.hex}
                         onClick={() => setNewColor(c.hex)}
-                        className={`w-8 h-8 rounded-full border-2 ${newColor === c.hex ? 'border-blue-500 scale-110' : 'border-gray-300 dark:border-gray-600'} transition-all`}
+                        className={`w-8 h-8 rounded-full border-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${newColor === c.hex ? 'border-blue-500 scale-110' : 'border-gray-300 dark:border-gray-600'} transition-all`}
                         style={{ backgroundColor: c.hex }}
                         title={c.name}
                       />
@@ -253,8 +259,9 @@ export default function ImageBackgroundColor() {
                       type="color" 
                       value={newColor} 
                       onChange={(e) => setNewColor(e.target.value)}
-                      className="w-8 h-8 rounded cursor-pointer border-0 bg-transparent p-0"
+                      className="w-8 h-8 rounded cursor-pointer border-0 bg-transparent p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
                       title="Custom Color"
+                      aria-label={t("tools.imageBackgroundColor.newColorLabel")}
                     />
                   </div>
                 </div>
