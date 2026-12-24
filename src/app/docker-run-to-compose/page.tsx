@@ -1,6 +1,127 @@
 "use client";
 import { useState } from "react";
-const T={en:{title:"Docker run to Compose",desc:"Convert a supported docker run command locally. Commands are parsed, never executed.",input:"docker run command",convert:"Convert",clear:"Clear",example:"Example",copy:"Copy YAML",error:"Could not convert this command.",hint:"Unsupported or ambiguous flags are rejected. Review Compose compatibility and secrets before use."},"zh-CN":{title:"Docker run 转 Compose",desc:"在本地转换支持的 docker run 命令；不会执行命令。",input:"docker run 命令",convert:"转换",clear:"清空",example:"示例",copy:"复制 YAML",error:"无法转换此命令。",hint:"不支持或有歧义的选项会被拒绝。使用前请检查 Compose 兼容性与机密信息。"},"zh-TW":{title:"Docker run 轉 Compose",desc:"在本機轉換支援的 docker run 命令；不會執行命令。",input:"docker run 命令",convert:"轉換",clear:"清除",example:"範例",copy:"複製 YAML",error:"無法轉換此命令。",hint:"不支援或有歧義的選項會遭拒。使用前請檢查 Compose 相容性與機密資訊。"},ja:{title:"Docker run から Compose",desc:"対応する docker run コマンドをローカルで変換します。実行はしません。",input:"docker run コマンド",convert:"変換",clear:"クリア",example:"例",copy:"YAML をコピー",error:"コマンドを変換できません。",hint:"未対応または曖昧なオプションは拒否されます。互換性と秘密情報を確認してください。"},es:{title:"Docker run a Compose",desc:"Convierte localmente comandos docker run compatibles. No se ejecutan.",input:"Comando docker run",convert:"Convertir",clear:"Borrar",example:"Ejemplo",copy:"Copiar YAML",error:"No se pudo convertir el comando.",hint:"Se rechazan opciones no compatibles o ambiguas. Revisa compatibilidad y secretos."}} as const;
-function tokens(s:string){const out:string[]=[];let x="",q="",esc=false;for(const c of s){if(esc){x+=c;esc=false}else if(c==="\\"){esc=true}else if(q){if(c===q)q="";else x+=c}else if(c==='"'||c==="'")q=c;else if(/\s/.test(c)){if(x){out.push(x);x=""}}else x+=c}if(esc||q)throw Error("quote");if(x)out.push(x);return out}
-export function convertDockerRun(s:string){const a=tokens(s);if(a[0]!=="docker"||a[1]!=="run")throw Error();let i=2,name="",restart="",workdir="",user="",image="",cmd:string[]=[],ports:string[]=[],vols:string[]=[],env:string[]=[],net="",readonly=false;while(i<a.length){let t=a[i++];if(t==="--") {cmd=a.slice(i);break}if(!t.startsWith("-")){image=t;cmd=a.slice(i);break}let k=t,v="";if(t.startsWith("--")&&t.includes("=")){[k,v]=t.split(/=(.*)/s,2)}const take=()=>v||a[i++]||(()=>{throw Error()})();if(k==="--name"||k==="-name")name=take();else if(k==="--restart")restart=take();else if(k==="-p"||k==="--publish")ports.push(take());else if(k==="-v"||k==="--volume")vols.push(take());else if(k==="-e"||k==="--env")env.push(take());else if(k==="--network")net=take();else if(k==="-w"||k==="--workdir")workdir=take();else if(k==="-u"||k==="--user")user=take();else if(k==="--read-only")readonly=true;else if(k==="-d"||k==="--detach"||k==="-i"||k==="-t"||k==="-it"||k==="-ti"){}else if(k.startsWith("-"))throw Error();else throw Error()}if(!image)throw Error();const lines=["services:",`  ${name||"app"}:`,`    image: ${JSON.stringify(image)}`];if(ports.length)lines.push("    ports:",...ports.map(x=>`      - ${JSON.stringify(x)}`));if(vols.length)lines.push("    volumes:",...vols.map(x=>`      - ${JSON.stringify(x)}`));if(env.length)lines.push("    environment:",...env.map(x=>`      - ${JSON.stringify(x)}`));if(restart)lines.push(`    restart: ${JSON.stringify(restart)}`);if(net)lines.push(`    networks: [${JSON.stringify(net)}]`);if(workdir)lines.push(`    working_dir: ${JSON.stringify(workdir)}`);if(user)lines.push(`    user: ${JSON.stringify(user)}`);if(readonly)lines.push("    read_only: true");if(cmd.length)lines.push(`    command: [${cmd.map(x=>JSON.stringify(x)).join(", ")}]`);return lines.join("\n")}
-export default function Page(){const [lang,setLang]=useState<keyof typeof T>("en"),[input,S]=useState(""),[out,O]=useState(""),[err,E]=useState(""),[msg,M]=useState("");const t=T[lang];return <main className="mx-auto max-w-4xl px-4 py-10"><div className="flex justify-between"><h1 className="text-3xl font-bold">{t.title}</h1><select aria-label="Language" value={lang} onChange={e=>setLang(e.target.value as keyof typeof T)} className="rounded border bg-transparent"><option value="en">English</option><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="ja">日本語</option><option value="es">Español</option></select></div><p className="mt-2 text-gray-600 dark:text-gray-300">{t.desc}</p><section className="mt-6 space-y-4 rounded-xl border p-5"><label className="block font-medium">{t.input}<textarea value={input} onChange={e=>S(e.target.value)} rows={5} className="mt-2 block w-full rounded border bg-transparent p-3 font-mono" /></label><div className="flex flex-wrap gap-2"><button className="rounded border px-4 py-2" onClick={()=>{try{O(convertDockerRun(input));E("")}catch{O("");E(t.error)}}}>{t.convert}</button><button className="rounded border px-4 py-2" onClick={()=>S("docker run -d --name web -p 8080:80 -e MODE=prod nginx:alpine")}>{t.example}</button><button className="rounded border px-4 py-2" onClick={()=>{S("");O("");E("")}}>{t.clear}</button><button disabled={!out} className="rounded border px-4 py-2 disabled:opacity-50" onClick={()=>void navigator.clipboard.writeText(out).then(()=>M("Copied")).catch(()=>M("Clipboard unavailable; select text manually."))}>{t.copy}</button></div>{err&&<p role="alert">{err}</p>}<label className="block font-medium">Compose YAML<textarea readOnly value={out} rows={10} className="mt-2 block w-full rounded border bg-gray-50 p-3 font-mono dark:bg-gray-800" /></label>{msg&&<p role="status">{msg}</p>}<p className="text-sm text-gray-500">{t.hint}</p></section></main>}
+
+const T = {
+  en: { title: "Docker run to Compose", desc: "Convert a supported docker run command locally. Commands are parsed, never executed.", input: "docker run command", convert: "Convert", clear: "Clear", example: "Example", copy: "Copy YAML", compose: "Compose YAML", error: "Could not convert this command.", copyOk: "Copied.", copyFail: "Clipboard unavailable; select the YAML manually.", sensitive: "This command contains environment variable names that may be sensitive; review the output before sharing.", hint: "Unsupported or ambiguous flags are rejected. Review Compose compatibility and secrets before use.", language: "Language" },
+  "zh-CN": { title: "Docker run 转 Compose", desc: "在本地转换支持的 docker run 命令；不会执行命令。", input: "docker run 命令", convert: "转换", clear: "清空", example: "示例", copy: "复制 YAML", compose: "Compose YAML", error: "无法转换此命令。", copyOk: "已复制。", copyFail: "剪贴板不可用，请手动选择 YAML。", sensitive: "此命令包含可能敏感的环境变量名；分享前请检查输出。", hint: "不支持或有歧义的选项会被拒绝。使用前请检查 Compose 兼容性与机密信息。", language: "语言" },
+  "zh-TW": { title: "Docker run 轉 Compose", desc: "在本機轉換支援的 docker run 命令；不會執行命令。", input: "docker run 命令", convert: "轉換", clear: "清除", example: "範例", copy: "複製 YAML", compose: "Compose YAML", error: "無法轉換此命令。", copyOk: "已複製。", copyFail: "剪貼簿不可用，請手動選取 YAML。", sensitive: "此命令包含可能敏感的環境變數名稱；分享前請檢查輸出。", hint: "不支援或有歧義的選項會遭拒。使用前請檢查 Compose 相容性與機密資訊。", language: "語言" },
+  ja: { title: "Docker run から Compose", desc: "対応する docker run コマンドをローカルで変換します。実行はしません。", input: "docker run コマンド", convert: "変換", clear: "クリア", example: "例", copy: "YAML をコピー", compose: "Compose YAML", error: "コマンドを変換できません。", copyOk: "コピーしました。", copyFail: "クリップボードを利用できません。YAML を手動で選択してください。", sensitive: "機密の可能性がある環境変数名が含まれます。共有前に出力を確認してください。", hint: "未対応または曖昧なオプションは拒否されます。互換性と秘密情報を確認してください。", language: "言語" },
+  es: { title: "Docker run a Compose", desc: "Convierte localmente comandos docker run compatibles. No se ejecutan.", input: "Comando docker run", convert: "Convertir", clear: "Borrar", example: "Ejemplo", copy: "Copiar YAML", compose: "YAML de Compose", error: "No se pudo convertir el comando.", copyOk: "Copiado.", copyFail: "El portapapeles no está disponible; selecciona el YAML manualmente.", sensitive: "El comando contiene nombres de variables de entorno potencialmente sensibles; revisa la salida antes de compartirla.", hint: "Se rechazan opciones no compatibles o ambiguas. Revisa compatibilidad y secretos.", language: "Idioma" },
+} as const;
+
+type Parsed = { value: string; quoted: boolean };
+function tokens(input: string): string[] {
+  const out: string[] = [];
+  let value = "";
+  let quote = "";
+  let escaped = false;
+  let started = false;
+  for (const char of input) {
+    if (escaped) { value += char; escaped = false; started = true; continue; }
+    if (char === "\\") { escaped = true; started = true; continue; }
+    if (quote) { if (char === quote) quote = ""; else value += char; started = true; continue; }
+    if (char === "'" || char === '"') { quote = char; started = true; continue; }
+    if (/\s/.test(char)) { if (started) { out.push(value); value = ""; started = false; } continue; }
+    value += char;
+    started = true;
+  }
+  if (escaped || quote) throw Error("quote");
+  if (started) out.push(value);
+  return out;
+}
+
+function yaml(value: string): string { return JSON.stringify(value); }
+function entrypointYaml(value: string): string {
+  if (!value.trim().startsWith("[")) return yaml(value);
+  try {
+    const parsed: unknown = JSON.parse(value);
+    if (Array.isArray(parsed) && parsed.every(item => typeof item === "string")) return `[${parsed.map(item => yaml(item)).join(", ")}]`;
+  } catch { /* Keep malformed JSON as a scalar so the user can review it. */ }
+  return yaml(value);
+}
+function optionValue(token: string, long: string, short?: string): { key: string; value?: string } | null {
+  if (token === long || (short && token === short)) return { key: long };
+  if (token.startsWith(`${long}=`)) return { key: long, value: token.slice(long.length + 1) };
+  return null;
+}
+
+export function convertDockerRun(input: string): string {
+  const args = tokens(input);
+  if (args[0] !== "docker" || args[1] !== "run") throw Error("command");
+  let index = 2;
+  let name = "", restart = "", workdir = "", user = "", image = "", entrypoint = "", network = "";
+  let command: string[] = [];
+  const ports: string[] = [], volumes: string[] = [], env: string[] = [], capAdd: string[] = [], capDrop: string[] = [];
+  let readOnly = false, privileged = false;
+  const take = (inline: string | undefined): string => {
+    if (inline !== undefined) return inline;
+    if (index >= args.length || args[index] === "--") throw Error("missing");
+    return args[index++];
+  };
+  while (index < args.length) {
+    const token = args[index++];
+    if (!token.startsWith("-")) { image = token; command = args.slice(index); break; }
+    if (token === "--") throw Error("separator");
+    const eq = token.indexOf("=");
+    let key = eq >= 0 ? token.slice(0, eq) : token;
+    let inline = eq >= 0 ? token.slice(eq + 1) : undefined;
+    const shortAttached = (prefix: string): string | undefined => token.startsWith(prefix) && token.length > prefix.length ? token.slice(prefix.length) : undefined;
+    if (inline === undefined) {
+      for (const short of ["-p", "-v", "-e", "-w", "-u"]) {
+        const attached = shortAttached(short);
+        if (attached !== undefined) { key = short; inline = attached; break; }
+      }
+    }
+    const valueOption = (long: string, short?: string): string | null => {
+      const match = optionValue(token, long, short);
+      if (!match) return null;
+      return take(match.value);
+    };
+    const value = valueOption("--name", "-name");
+    if (value !== null) name = value;
+    else if (key === "--restart") restart = take(inline);
+    else if (key === "-p" || key === "--publish") ports.push(key === "-p" && inline === undefined ? take(shortAttached("-p")) : take(inline));
+    else if (key === "-v" || key === "--volume") volumes.push(key === "-v" && inline === undefined ? take(shortAttached("-v")) : take(inline));
+    else if (key === "-e" || key === "--env") env.push(key === "-e" && inline === undefined ? take(shortAttached("-e")) : take(inline));
+    else if (key === "--network") network = take(inline);
+    else if (key === "-w" || key === "--workdir") workdir = key === "-w" && inline === undefined ? take(shortAttached("-w")) : take(inline);
+    else if (key === "-u" || key === "--user") user = key === "-u" && inline === undefined ? take(shortAttached("-u")) : take(inline);
+    else if (key === "--entrypoint") entrypoint = take(inline);
+    else if (key === "--cap-add") capAdd.push(take(inline));
+    else if (key === "--cap-drop") capDrop.push(take(inline));
+    else if (key === "--read-only") readOnly = true;
+    else if (key === "--privileged") privileged = true;
+    else if (["-d", "--detach", "-i", "--interactive", "-t", "--tty", "-it", "-ti", "--init"].includes(token)) { /* Compose has no direct equivalent needed here. */ }
+    else throw Error("unsupported");
+  }
+  if (!image) throw Error("image");
+  const lines = ["services:", `  ${yaml(name || "app")}:`, `    image: ${yaml(image)}`];
+  if (entrypoint) lines.push(`    entrypoint: ${entrypointYaml(entrypoint)}`);
+  if (ports.length) lines.push("    ports:", ...ports.map(item => `      - ${yaml(item)}`));
+  if (volumes.length) lines.push("    volumes:", ...volumes.map(item => `      - ${yaml(item)}`));
+  if (env.length) lines.push("    environment:", ...env.map(item => `      - ${yaml(item)}`));
+  if (restart) lines.push(`    restart: ${yaml(restart)}`);
+  if (network) lines.push(`    networks: [${yaml(network)}]`);
+  if (workdir) lines.push(`    working_dir: ${yaml(workdir)}`);
+  if (user) lines.push(`    user: ${yaml(user)}`);
+  if (readOnly) lines.push("    read_only: true");
+  if (privileged) lines.push("    privileged: true");
+  if (capAdd.length) lines.push("    cap_add:", ...capAdd.map(item => `      - ${yaml(item)}`));
+  if (capDrop.length) lines.push("    cap_drop:", ...capDrop.map(item => `      - ${yaml(item)}`));
+  if (command.length) lines.push(`    command: [${command.map(yaml).join(", ")}]`);
+  return lines.join("\n");
+}
+
+export default function Page() {
+  const [lang, setLang] = useState<keyof typeof T>("en");
+  const [input, setInput] = useState("");
+  const [out, setOut] = useState("");
+  const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
+  const t = T[lang];
+  const copy = async () => {
+    if (!out || !navigator.clipboard?.writeText) { setMessage(t.copyFail); return; }
+    try { await navigator.clipboard.writeText(out); setMessage(t.copyOk); } catch { setMessage(t.copyFail); }
+  };
+  return <main className="mx-auto max-w-4xl px-4 py-10"><div className="flex justify-between gap-4"><h1 className="text-3xl font-bold">{t.title}</h1><select aria-label={t.language} value={lang} onChange={e => setLang(e.target.value as keyof typeof T)} className="rounded border bg-transparent"><option value="en">English</option><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="ja">日本語</option><option value="es">Español</option></select></div><p className="mt-2 text-gray-600 dark:text-gray-300">{t.desc}</p><section className="mt-6 space-y-4 rounded-xl border p-5"><label className="block font-medium">{t.input}<textarea value={input} onChange={e => setInput(e.target.value)} rows={5} className="mt-2 block w-full rounded border bg-transparent p-3 font-mono" /></label><div className="flex flex-wrap gap-2"><button className="rounded border px-4 py-2" onClick={() => { try { setOut(convertDockerRun(input)); setError(""); setMessage(/(?:^|\s)(?:-e|--env)(?:=|\s)[^\s=]*(?:PASSWORD|TOKEN|SECRET|KEY)/i.test(input) ? t.sensitive : ""); } catch { setOut(""); setError(t.error); setMessage(""); } }}>{t.convert}</button><button className="rounded border px-4 py-2" onClick={() => setInput("docker run -d --name web -p 8080:80 -e MODE=prod nginx:alpine")}>{t.example}</button><button className="rounded border px-4 py-2" onClick={() => { setInput(""); setOut(""); setError(""); setMessage(""); }}>{t.clear}</button><button disabled={!out} className="rounded border px-4 py-2 disabled:opacity-50" onClick={() => void copy()}>{t.copy}</button></div>{error && <p role="alert">{error}</p>}<label className="block font-medium">{t.compose}<textarea readOnly value={out} rows={12} className="mt-2 block w-full rounded border bg-gray-50 p-3 font-mono dark:bg-gray-800" /></label>{message && <p role="status">{message}</p>}<p className="text-sm text-gray-500">{t.hint}</p></section></main>;
+}
