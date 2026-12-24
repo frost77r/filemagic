@@ -14,7 +14,7 @@ const strings = {
 } as const;
 
 const example = "name: FileMagic\nfeatures:\n  - local\n  - private\nsettings:\n  enabled: true\n  count: 3\n";
-function info(value: unknown, t: typeof strings.en) {
+function info(value: unknown, t: (typeof strings)[keyof typeof strings]) {
   const type = value === null ? "null" : Array.isArray(value) ? "array" : typeof value;
   const keys = value && typeof value === "object" && !Array.isArray(value) ? Object.keys(value).length : 0;
   const items = Array.isArray(value) ? value.length : 0;
