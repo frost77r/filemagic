@@ -57,7 +57,7 @@ export default function UrlEncoderDecoder() {
             type="button"
             aria-pressed={mode === "encode"}
             onClick={() => { setMode("encode"); setOutput(""); setError(null); }}
-            className={`px-5 py-2 rounded-full text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 ${mode === "encode" ? "bg-indigo-600 text-white" : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400"}`}
+            className={`min-h-11 px-5 py-2 rounded-full text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 ${mode === "encode" ? "bg-indigo-600 text-white" : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400"}`}
           >
             {t("tools.urlEncoderDecoder.encode")}
           </button>
@@ -65,7 +65,7 @@ export default function UrlEncoderDecoder() {
             type="button"
             aria-pressed={mode === "decode"}
             onClick={() => { setMode("decode"); setOutput(""); setError(null); }}
-            className={`px-5 py-2 rounded-full text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 ${mode === "decode" ? "bg-indigo-600 text-white" : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400"}`}
+            className={`min-h-11 px-5 py-2 rounded-full text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 ${mode === "decode" ? "bg-indigo-600 text-white" : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400"}`}
           >
             {t("tools.urlEncoderDecoder.decode")}
           </button>
@@ -86,7 +86,7 @@ export default function UrlEncoderDecoder() {
         </div>
 
         {/* Actions */}
-        <div className="flex items-center justify-center gap-3">
+        <div className="flex flex-wrap items-center justify-center gap-3">
           <button
             type="button"
             onClick={handleConvert}

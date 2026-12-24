@@ -232,7 +232,7 @@ export default function ImageBackgroundColor() {
                       max="100" 
                       value={tolerance}
                       onChange={(e) => setTolerance(parseInt(e.target.value))}
-                      className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer dark:bg-gray-700"
+                      className="min-h-11 w-full rounded-lg bg-gray-200 appearance-none cursor-pointer dark:bg-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
                     />
                   </div>
                 )}
