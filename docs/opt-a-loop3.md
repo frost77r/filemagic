@@ -1,14 +1,15 @@
 # 工具站优化复核：第 3 轮
 
-- 开始先核对 `git log`、工作树及上一轮记录，确认 YAML 别名展开保护、JSON 压缩输出预估、JSON 压缩/JSON Diff 的数值精度检查等已完成，不重复已修复项。
-- 重新检查 Batch 12 五个工具与 Batch 10、11 的重点页面交互和边界逻辑。发现 JSON 数值字面量 `-0` 可被 JavaScript 解析为负零，但 `JSON.stringify` 会输出 `0`；JSON 压缩因此会静默改变输入的数值表示。JSON Diff 的精确 token 校验也将 `-0` 与 `0` 归一化，未能报告 JavaScript 中可观察的负零差异。现两处均拒绝负零 token，复用既有“不安全数字”错误类别，避免压缩丢失或比较误判。
-- `npx tsc --noEmit` 已按要求尝试，但未执行编译：本工作树无 TypeScript compiler，npx 显示不是 tsc 命令；未安装/下载依赖。`git diff --check` 待提交前验证。
-- 本轮仅改 `src/app/json-compress/page.tsx`、`src/app/json-diff/page.tsx` 和本文档；未改共享注册/i18n 文件，未启动常驻服务、未部署、未 push。结束前执行 `git add -A` 并提交。
+- 开始先核对 `git log`、工作树及前两轮记录，避免重复已提交的 JSON 负零、精度保护，以及 JSON Formatter/PDF/UUID/TOML 等修复。
+- 复核 Cron Tab Generator 时发现，生成模式直接展示拼接的表达式，不验证五个字段；例如把分钟字段改为 `60` 后，输出仍会看似可用，且先前错误会在继续编辑时被清空。现仅在字段全都通过边界/语法验证时展示表达式，任何字段非法时清空结果并保留错误提示；解析模式遇到非法表达式也不保留旧结果。
+- 其余重点抽查 ETA、秒表、网络/权限转换、CSV/JSON、YAML/XML/SQL、URL/JWT、邮箱及 Unicode 工具。未将未经充分验证的 JSON→CSV 头部键顺序观察作为缺陷修改。
+- `git diff --check`：通过。按要求运行 `npx --no-install tsc --noEmit`，但当前工作树未安装 TypeScript compiler，命令提示 “This is not the tsc command you are looking for”；未安装或下载依赖。
+- 本轮仅修改 `src/app/crontab-generator/page.tsx` 和本文档；未改共享注册/i18n 文件，未启动常驻服务、未部署、未 push。结束前执行 `git add -A` 并提交。
 
 ## 边界与验证说明
 
-- 重点复核 JSON/YAML 序列化忠实性、JSON Diff 数值比较与路径、列表换行/Unicode 分隔符、字符串混淆的 surrogate/Base64；并抽查 ETA、秒表、Docker 参数解析、电话/IBAN校验及 IPv4 子网计算的输入变化和状态失效。当前确认的代码缺陷仅为 JSON 负零往返失真/比较遗漏。
-- 不能在当前环境运行 TypeScript 检查，因为依赖未安装；未通过 npx 安装依赖。没有声称全仓类型验证通过。
+- Cron 生成结果现在要求五字段全部合法，字段修改后不会继续显示无效表达式；解析非法输入清除过期输出。
+- TypeScript 编译器不可用，故未能完成 `tsc` 验证；没有声称编译通过。`git diff --check` 已验证。
 - 遵循范围：不改共享注册/i18n 文件，不启动服务，不部署，不 push。
 
 Co-Authored-By: Claude Code <noreply@anthropic.com>
