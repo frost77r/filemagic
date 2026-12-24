@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/lib/i18n/context";
 import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
@@ -13,9 +13,35 @@ export default function JsonFormatter() {
   const [jsonInput, setJsonInput] = useState<string>("");
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
+  const successTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => () => {
+    if (successTimeout.current) clearTimeout(successTimeout.current);
+  }, []);
+
+  const clearSuccessTimeout = () => {
+    if (successTimeout.current) {
+      clearTimeout(successTimeout.current);
+      successTimeout.current = null;
+    }
+  };
+
+  const showSuccess = (message: string) => {
+    clearSuccessTimeout();
+    setError(null);
+    setSuccess(message);
+    successTimeout.current = setTimeout(() => {
+      setSuccess(null);
+      successTimeout.current = null;
+    }, 3000);
+  };
 
   const handleProcess = async (files: File[]) => {
     const file = files[0];
+    if (!file) throw new Error("No file selected.");
+    clearSuccessTimeout();
+    setSuccess(null);
+    setError(null);
     const text = await file.text();
     setJsonInput(text);
     setError(null);
@@ -24,12 +50,12 @@ export default function JsonFormatter() {
     try {
       const parsed = JSON.parse(text);
       const formatted = JSON.stringify(parsed, null, 2);
-      const blob = new Blob([formatted], { type: "application/json" });
+      setJsonInput(formatted);
       return {
-        blob,
-        fileName: file.name.endsWith('.json') ? file.name : `${file.name}.json`,
+        blob: new Blob([formatted], { type: "application/json" }),
+        fileName: file.name.endsWith(".json") ? file.name : `${file.name}.json`,
       };
-    } catch (err) {
+    } catch {
       setError("Invalid JSON file content.");
       throw new Error("Invalid JSON file content.");
     }
@@ -40,11 +66,11 @@ export default function JsonFormatter() {
     try {
       const parsed = JSON.parse(jsonInput);
       setJsonInput(JSON.stringify(parsed, null, 2));
-      setError(null);
-      setSuccess("JSON formatted successfully!");
-      setTimeout(() => setSuccess(null), 3000);
-    } catch (err: any) {
-      setError(`Invalid JSON: ${err.message}`);
+      showSuccess("JSON formatted successfully!");
+    } catch (err: unknown) {
+      clearSuccessTimeout();
+      setSuccess(null);
+      setError(`Invalid JSON: ${err instanceof Error ? err.message : "Unknown error"}`);
     }
   };
 
@@ -53,11 +79,11 @@ export default function JsonFormatter() {
     try {
       const parsed = JSON.parse(jsonInput);
       setJsonInput(JSON.stringify(parsed));
-      setError(null);
-      setSuccess("JSON minified successfully!");
-      setTimeout(() => setSuccess(null), 3000);
-    } catch (err: any) {
-      setError(`Invalid JSON: ${err.message}`);
+      showSuccess("JSON minified successfully!");
+    } catch (err: unknown) {
+      clearSuccessTimeout();
+      setSuccess(null);
+      setError(`Invalid JSON: ${err instanceof Error ? err.message : "Unknown error"}`);
     }
   };
 
@@ -65,22 +91,24 @@ export default function JsonFormatter() {
     setSuccess(null);
     try {
       JSON.parse(jsonInput);
-      setError(null);
-      setSuccess("JSON is valid!");
-      setTimeout(() => setSuccess(null), 3000);
-    } catch (err: any) {
-      setError(`Invalid JSON: ${err.message}`);
+      showSuccess("JSON is valid!");
+    } catch (err: unknown) {
+      clearSuccessTimeout();
+      setSuccess(null);
+      setError(`Invalid JSON: ${err instanceof Error ? err.message : "Unknown error"}`);
     }
   };
 
   const handleCopy = async () => {
+    if (!jsonInput) return;
     try {
       await navigator.clipboard.writeText(jsonInput);
-      setSuccess("Copied to clipboard!");
+      showSuccess("Copied to clipboard!");
     } catch {
-      setSuccess("Clipboard unavailable. Select and copy the JSON manually.");
+      clearSuccessTimeout();
+      setSuccess(null);
+      setError("Unable to copy to clipboard. Please copy the text manually.");
     }
-    setTimeout(() => setSuccess(null), 3000);
   };
 
   const handleDownload = () => {
@@ -134,7 +162,12 @@ export default function JsonFormatter() {
           <textarea
             aria-labelledby="json-input-label"
             value={jsonInput}
-            onChange={(e) => { setJsonInput(e.target.value); setError(null); setSuccess(null); }}
+            onChange={(e) => {
+              setJsonInput(e.target.value);
+              clearSuccessTimeout();
+              setError(null);
+              setSuccess(null);
+            }}
             placeholder={t("tools.jsonFormatter.pastePlaceholder")}
             className="min-w-0 w-full h-[400px] p-6 rounded-3xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500 focus-visible:ring-offset-2 transition-all shadow-inner"
           />
