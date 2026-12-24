@@ -83,7 +83,7 @@ export default function ImageConverter() {
 
       <div className="max-w-4xl mx-auto mb-8 bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm flex flex-wrap items-center justify-center gap-4">
         <label className="font-bold text-gray-700 dark:text-gray-300">{t("tools.imageConverter.formatLabel")}:</label>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           {(["webp", "jpeg", "png"] as const).map((format) => (
             <button
               key={format}
@@ -110,7 +110,7 @@ export default function ImageConverter() {
           multiple={true}
           maxSizeMB={20}
         />
-        <div className="mt-4 flex items-center justify-center gap-2 text-sm text-gray-500">
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm text-gray-500">
           <Info className="w-4 h-4 text-indigo-500" />
           <p className="min-w-0 text-gray-600 dark:text-gray-400">Processing a large number of images may take a few moments.</p>
         </div>
