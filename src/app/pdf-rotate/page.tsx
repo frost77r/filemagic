@@ -1,7 +1,7 @@
 "use client";
 
 import { useI18n } from "@/lib/i18n/context";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import FileUpload from "@/components/FileUpload";
 import { RotateCw, CheckCircle2, ShieldCheck, Zap, HelpCircle, FileStack, Scissors, Trash2, ImageIcon, Images } from "lucide-react";
 import Link from "next/link";
@@ -11,18 +11,25 @@ export default function PdfRotate() {
   const [rotation, setRotation] = useState<number>(90);
   const [pageRange, setPageRange] = useState<string>("");
   const [totalPages, setTotalPages] = useState<number | null>(null);
+  const fileReadId = useRef(0);
 
   const handleFileSelect = async (files: File[]) => {
-    if (files.length === 0) return;
+    const readId = ++fileReadId.current;
+    if (files.length === 0) {
+      setTotalPages(null);
+      return;
+    }
+
+    setTotalPages(null);
     try {
       const file = files[0];
       const arrayBuffer = await file.arrayBuffer();
-      const { PDFDocument, degrees } = await import("pdf-lib");
-    const pdfDoc = await PDFDocument.load(arrayBuffer);
-      setTotalPages(pdfDoc.getPageCount());
+      const { PDFDocument } = await import("pdf-lib");
+      const pdfDoc = await PDFDocument.load(arrayBuffer);
+      if (readId === fileReadId.current) setTotalPages(pdfDoc.getPageCount());
     } catch (e) {
       console.error("Error reading PDF pages", e);
-      setTotalPages(null);
+      if (readId === fileReadId.current) setTotalPages(null);
     }
   };
 
@@ -67,6 +74,7 @@ export default function PdfRotate() {
     const { PDFDocument, degrees } = await import("pdf-lib");
     const pdfDoc = await PDFDocument.load(arrayBuffer);
     const maxPages = pdfDoc.getPageCount();
+    if (maxPages === 0) throw new Error("The selected PDF has no pages to rotate.");
 
     const pagesToRotate = parsePageRange(pageRange, maxPages);
     const allPages = pdfDoc.getPages();

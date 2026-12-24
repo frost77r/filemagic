@@ -10,8 +10,8 @@ function escapeXml(value: string): string {
 
 function formatXml(input: string, spaces: number): string {
   if (!input.trim()) throw new Error("Enter XML to format.");
-  if (/<!DOCTYPE/i.test(input)) throw new Error("DOCTYPE and external entities are not supported.");
   const parsed = new DOMParser().parseFromString(input, "application/xml");
+  if (parsed.doctype) throw new Error("DOCTYPE and external entities are not supported.");
   const root = parsed.documentElement;
   if (root.localName === "parsererror" && root.namespaceURI === "http://www.mozilla.org/newlayout/xml/parsererror.xml") {
     throw new Error("Invalid XML: the document could not be parsed.");
