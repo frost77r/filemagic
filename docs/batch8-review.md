@@ -314,3 +314,15 @@
 - 本轮仅更新本文档；未改共享注册文件，未部署、未启动常驻服务。
 
 共享注册与上线仍不在本批范围内。
+
+## 第 17 轮 loop（本次）
+
+先检查最近提交 `a9502aa`、`90d4b47`、`698e0ea` 及前序记录，确认上一轮已复核 Emoji 快速连续点击时的 1,000 项选择上限同步，本轮不重复修改。继续对照 `docs/batch8-plan.md` 和五个页面源码，逐项检查二进制 UTF-8 严格解码与输入上限、Unicode code point/孤立 surrogate/不可打印字符展示、NATO ASCII 映射/换行/未映射字符、ASCII 固定字形/换行/行数限制，以及 Emoji 本地搜索分组/可访问关联/选择和剪贴板反馈。各项实现仍符合计划，未发现新的明确缺陷，因此本轮不改工具实现。
+
+- `npx tsc --noEmit`：通过。
+- `git diff --check`：通过。
+- 检查五个本批目录中的 `fetch(`、`XMLHttpRequest`、`localStorage`、`sessionStorage`、`dangerouslySetInnerHTML`、`TODO` 和 `FIXME`：无命中。
+- 未执行完整 Next 构建或真实浏览器、剪贴板及辅助技术端到端验收；未部署、未启动常驻服务。
+- 本轮仅更新本文档；未改共享注册文件。
+
+共享注册与上线仍不在本批范围内。
