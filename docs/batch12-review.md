@@ -48,12 +48,12 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 
 Co-Authored-By: Claude Code <noreply@anthropic.com>
 
-## 第 3 轮 loop 复核
+## 第 4 轮 loop 复核
 
-- 先检查 `git log`、计划及前两轮复核记录，确认上一轮已修复 JSON Diff 原型属性误判和列表分隔符 CR/LF 边界；本轮未重复实现这些内容。
-- 再次核查五个工具的输入/输出失效、解析失败清理、结构限制、Unicode 路径/编码、复制回退、五语字典及纯文本渲染。未发现新的确定性缺陷，未为制造改动而改写已完成实现。
-- 验证：`git diff --check` 通过；本批源码扫描未发现 `fetch`、XHR、storage、`dangerouslySetInnerHTML`、`Math.random()`、TODO/FIXME。
-- `npx tsc --noEmit` 未通过；错误仍仅来自既有 `.next/types` 对 `ascii-art-generator`、`emoji-picker`、`nato-phonetic-alphabet`、`text-to-binary`、`text-to-unicode` 页面非法导出字段的检查，不涉及本批文件。因范围约束未修改这些目录。
-- 未启动常驻服务、未部署、未 push。本轮仅更新复核文档并提交。
+- 先核对近期 `git log`、批次计划及前三轮记录，确认五个工具与先前的 JSON Diff 属性存在性、分隔符 CR/LF 校验已完成；本轮只继续检查尚未覆盖的输入边界。
+- 修复列表转换器逐行模式仅按 LF 分割的问题：现在兼容 LF、CRLF 和单独 CR，避免 Windows/旧式换行输入被错误保留在同一项目中。原有输出仍统一按换行符连接。
+- 再次扫描五个工具，未发现网络请求、XHR、storage、危险 HTML 注入、伪随机或 TODO/FIXME；`git diff --check` 通过。
+- `npx tsc --noEmit` 未通过，错误仍仅来自既有 `.next/types` 对 `ascii-art-generator`、`emoji-picker`、`nato-phonetic-alphabet`、`text-to-binary`、`text-to-unicode` 页面非法导出字段的检查；与本批改动无关，按范围约束未修改这些目录。
+- 未启动常驻服务、未部署、未 push。本轮变更限于列表转换器及本复核文档，按要求提交。
 
 Co-Authored-By: Claude Code <noreply@anthropic.com>
