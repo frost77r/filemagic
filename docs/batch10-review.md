@@ -69,3 +69,11 @@
 - 复查 ETA 时发现“已完成量 / 总量”模式的平均速率被错误显示为进度比例/小时（例如完成 1/10、耗时 1 小时显示 0.1），而非实际完成量/小时。已修正为完成量/已用小时；百分比模式则显示百分点/小时，原估算剩余时间公式不变。
 - `npx tsc --noEmit` 仍失败于仓库其他页面的既有非法 Page 导出（ascii-art-generator、emoji-picker、nato-phonetic-alphabet、text-to-binary、text-to-unicode），未发现 batch10 诊断。`git diff --check` 通过。复核未发现本批新的高置信度功能问题；本轮未运行常驻服务或构建，未修改共享注册文件。
 - 本轮变更仅为 ETA 工具与本复核文档；按要求在结束前 stage 并提交，不 push、不部署。
+
+# Batch 10 第 6 轮 loop 复核
+
+- 先检查 `git log` 和前轮记录：第 5 轮已修正 ETA 完成量模式的速率单位，本轮不重复该修复；工作树起始干净。
+- 复查五个工具的输入边界、状态同步与本地隐私约束。数学表达式输入不再由 HTML `maxLength` 静默截断，超出 256 字符时交由解析器明确报错，符合拒绝越界而不丢失输入的约束。
+- 键盘按键码工具的监听现在随聚焦状态安装/清理，并在事件处理时再次确认捕获区域仍是活动元素；失焦后不继续处理按键，仍不监听 `window`/`document`，不阻止默认行为。
+- `npx tsc --noEmit` 仍仅报告仓库既有的五个其他页面非法 Page 导出问题（ascii-art-generator、emoji-picker、nato-phonetic-alphabet、text-to-binary、text-to-unicode），没有 batch10 文件诊断。`git diff --check` 通过；五个工具未发现网络请求、持久化、动态执行或危险 HTML API。未启动常驻服务、未部署、未修改共享注册文件。
+- 本轮结束前仅 stage 并提交本批工具与 `docs/batch10-review.md`，不 push。

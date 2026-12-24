@@ -174,7 +174,6 @@ export default function Page() {
           {text("expression")}
           <input
             value={input}
-            maxLength={256}
             onChange={(event) => { setInput(event.target.value); setOutput(""); setHasError(false); setStatus(""); }}
             onKeyDown={(event) => { if (event.key === "Enter") calculate(); }}
             className="mt-2 block w-full rounded border bg-gray-50 p-3 font-mono dark:bg-gray-800"

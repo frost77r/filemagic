@@ -24,8 +24,9 @@ export default function Page() {
 
   useEffect(() => {
     const element = captureRef.current;
-    if (!element) return undefined;
+    if (!element || !focused) return undefined;
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (document.activeElement !== element) return;
       setInfo({
         [copy.key]: event.key,
         [copy.code]: event.code,
@@ -37,7 +38,7 @@ export default function Page() {
     };
     element.addEventListener("keydown", handleKeyDown);
     return () => element.removeEventListener("keydown", handleKeyDown);
-  }, [copy]);
+  }, [copy, focused]);
 
   async function copySummary() {
     if (!info) return;
