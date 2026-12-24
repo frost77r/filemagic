@@ -10,7 +10,7 @@ export function unicodePoints(text: string) {
   }
   for (const char of text) {
     const point = char.codePointAt(0)!; const code = `U+${point.toString(16).toUpperCase().padStart(4, "0")}`;
-    const display = /[\p{Cc}\p{Cf}]/u.test(char) ? `[non-printing character ${code}]` : char;
+    const display = /[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u.test(char) ? `[non-printing character ${code}]` : char;
     items.push({ char, code, display });
   }
   return items;

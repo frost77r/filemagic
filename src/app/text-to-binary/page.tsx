@@ -15,19 +15,16 @@ function encode(text: string, joined: boolean) {
   return Array.from(new TextEncoder().encode(text), b => b.toString(2).padStart(8, "0")).join(joined ? "" : " ");
 }
 export function decodeBinary(value: string) {
-  if (!value.trim()) {
-    if (/[^ ]/.test(value)) throw new Error("Use only binary digits and spaces between 8-bit groups.");
-    return "";
-  }
-  const trimmed = value.trim();
-  if (/[^01 ]/.test(trimmed)) throw new Error("Use only binary digits and spaces between 8-bit groups.");
+  if (value === "") return "";
+  if (/[^01 ]/.test(value)) throw new Error("Use only binary digits and spaces between 8-bit groups.");
+  if (value.startsWith(" ") || value.endsWith(" ")) throw new Error("Use spaces only between binary groups.");
   let groups: string[];
-  if (/ /.test(trimmed)) {
-    if (!/^[01]+(?: +[01]+)*$/.test(trimmed)) throw new Error("Use binary digits with spaces between 8-bit groups.");
-    groups = trimmed.split(/ +/);
+  if (/ /.test(value)) {
+    if (!/^[01]+(?: +[01]+)*$/.test(value)) throw new Error("Use binary digits with spaces between 8-bit groups.");
+    groups = value.split(/ +/);
   } else {
-    if (trimmed.length % 8 !== 0) throw new Error("Continuous binary input must contain a multiple of 8 bits.");
-    groups = trimmed.match(/.{8}/g) ?? [];
+    if (value.length % 8 !== 0) throw new Error("Continuous binary input must contain a multiple of 8 bits.");
+    groups = value.match(/.{8}/g) ?? [];
   }
   if (groups.some(group => !/^[01]{8}$/.test(group))) throw new Error("Every binary group must contain exactly 8 bits.");
   return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(Uint8Array.from(groups, group => parseInt(group, 2)));
