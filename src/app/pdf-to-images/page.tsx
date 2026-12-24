@@ -28,6 +28,7 @@ export default function PdfToImages() {
       
       const canvas = document.createElement("canvas");
       const context = canvas.getContext("2d");
+      if (!context) throw new Error("Canvas rendering is unavailable in this browser.");
 
       for (let i = 1; i <= pdf.numPages; i++) {
         const page = await pdf.getPage(i);
@@ -47,9 +48,8 @@ export default function PdfToImages() {
             canvas.toBlob(resolve, `image/${format}`, 0.9)
           );
 
-          if (blob) {
-            zip.file(`page_${i}.${format}`, blob);
-          }
+          if (!blob) throw new Error(`Could not encode page ${i} as ${format.toUpperCase()}.`);
+          zip.file(`page_${i}.${format}`, blob);
         }
       }
 

@@ -29,6 +29,7 @@ export default function PdfReorder() {
       const pageThumbnails = [];
       const canvas = document.createElement("canvas");
       const context = canvas.getContext("2d");
+      if (!context) throw new Error("Canvas rendering is unavailable in this browser.");
 
       for (let i = 1; i <= pdf.numPages; i++) {
         const page = await pdf.getPage(i);
@@ -90,9 +91,11 @@ export default function PdfReorder() {
       const pdfBytes = await newDoc.save();
       const blob = new Blob([pdfBytes as any], { type: "application/pdf" });
       const link = document.createElement("a");
-      link.href = URL.createObjectURL(blob);
+      const downloadUrl = URL.createObjectURL(blob);
+      link.href = downloadUrl;
       link.download = `reordered_${file.name}`;
       link.click();
+      window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
     } catch (err) {
       console.error("Error saving reordered PDF:", err);
       alert("Failed to save reordered PDF.");
