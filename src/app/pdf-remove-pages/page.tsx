@@ -14,23 +14,23 @@ export default function PdfRemovePages() {
 
   const parsePageRange = (input: string, maxPages: number): Set<number> => {
     const pages = new Set<number>();
-    const parts = input.split(",").map((p) => p.trim());
+    const parts = input.split(",");
 
-    parts.forEach((part) => {
-      if (part.includes("-")) {
-        const [start, end] = part.split("-").map((p) => parseInt(p.trim()));
-        if (!isNaN(start) && !isNaN(end)) {
-          for (let i = Math.min(start, end); i <= Math.max(start, end); i++) {
-            if (i > 0 && i <= maxPages) pages.add(i);
-          }
-        }
-      } else {
-        const page = parseInt(part);
-        if (!isNaN(page) && page > 0 && page <= maxPages) {
-          pages.add(page);
-        }
+    for (const rawPart of parts) {
+      const part = rawPart.trim();
+      const rangeMatch = /^(\d+)-(\d+)$/.exec(part);
+      const pageMatch = /^(\d+)$/.exec(part);
+      if (!rangeMatch && !pageMatch) {
+        throw new Error("Use positive page numbers or ascending ranges separated by commas (e.g., 1, 3, 5-7).");
       }
-    });
+
+      const start = Number(rangeMatch?.[1] ?? pageMatch?.[1]);
+      const end = Number(rangeMatch?.[2] ?? pageMatch?.[1]);
+      if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start < 1 || end < start || end > maxPages) {
+        throw new Error(`Page numbers must be between 1 and ${maxPages}, and ranges must ascend.`);
+      }
+      for (let page = start; page <= end; page++) pages.add(page);
+    }
 
     return pages;
   };

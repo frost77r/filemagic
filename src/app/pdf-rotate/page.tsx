@@ -33,43 +33,32 @@ export default function PdfRotate() {
     }
 
     const pages = new Set<number>();
-    const parts = rangeStr.split(",");
-    
+    const parts = trimmedRange.split(",");
+
     for (const part of parts) {
       const trimmed = part.trim();
-      if (!trimmed) continue;
-      
-      if (trimmed.includes("-")) {
-        const [startStr, endStr] = trimmed.split("-");
-        const start = parseInt(startStr, 10);
-        const end = parseInt(endStr, 10);
-        
-        if (!isNaN(start) && !isNaN(end) && start <= end) {
-          for (let i = start; i <= end; i++) {
-            if (i >= 1 && i <= maxPages) {
-              pages.add(i - 1);
-            } else {
-              throw new Error(`Page number ${i} is out of bounds (1-${maxPages}).`);
-            }
-          }
-        }
-      } else {
-        const pageNum = parseInt(trimmed, 10);
-        if (!isNaN(pageNum)) {
-          if (pageNum >= 1 && pageNum <= maxPages) {
-            pages.add(pageNum - 1);
-          } else {
-            throw new Error(`Page number ${pageNum} is out of bounds (1-${maxPages}).`);
-          }
-        }
+      if (!trimmed) {
+        throw new Error(`Please enter valid page numbers between 1 and ${maxPages}.`);
       }
+
+      const match = /^(\d+)(?:\s*-\s*(\d+))?$/.exec(trimmed);
+      if (!match) {
+        throw new Error(`Invalid page selection "${trimmed}". Use page numbers like 1,3,5-7.`);
+      }
+
+      const start = Number(match[1]);
+      const end = match[2] === undefined ? start : Number(match[2]);
+      if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start < 1 || end > maxPages) {
+        throw new Error(`Page numbers must be between 1 and ${maxPages}.`);
+      }
+      if (start > end) {
+        throw new Error("Page ranges must start with the smaller page number.");
+      }
+
+      for (let page = start; page <= end; page++) pages.add(page - 1);
     }
-    
-    const parsedPages = Array.from(pages);
-    if (parsedPages.length === 0) {
-      throw new Error(`Please enter valid page numbers between 1 and ${maxPages}.`);
-    }
-    return parsedPages.sort((a, b) => a - b);
+
+    return Array.from(pages).sort((a, b) => a - b);
   };
 
   const handleProcess = async (files: File[]) => {

@@ -9,7 +9,12 @@ export default function BaseConverter() {
   const [value, setValue] = useState("255");
   const [source, setSource] = useState(10);
   const results = useMemo(() => {
-    const normalized = value.trim().replace(/^0[xob]/i, "");
+    const trimmed = value.trim();
+    if (!trimmed) return null;
+    const prefix = /^0([xob])/i.exec(trimmed)?.[1]?.toLowerCase();
+    const prefixBase = prefix === "b" ? 2 : prefix === "o" ? 8 : prefix === "x" ? 16 : undefined;
+    if (prefixBase !== undefined && prefixBase !== source) return null;
+    const normalized = prefixBase === source ? trimmed.slice(2) : trimmed;
     if (!normalized) return null;
     let decimal = 0;
     for (const char of normalized.toLowerCase()) {

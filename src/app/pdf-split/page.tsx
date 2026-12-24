@@ -31,31 +31,23 @@ export default function PdfSplit() {
   const parsePageRange = (rangeStr: string, maxPages: number): number[] => {
     const pages = new Set<number>();
     const parts = rangeStr.split(",");
-    
+
     for (const part of parts) {
       const trimmed = part.trim();
-      if (!trimmed) continue;
-      
-      if (trimmed.includes("-")) {
-        const [startStr, endStr] = trimmed.split("-");
-        const start = parseInt(startStr, 10);
-        const end = parseInt(endStr, 10);
-        
-        if (!isNaN(start) && !isNaN(end) && start <= end) {
-          for (let i = start; i <= end; i++) {
-            if (i >= 1 && i <= maxPages) {
-              pages.add(i - 1);
-            }
-          }
-        }
-      } else {
-        const pageNum = parseInt(trimmed, 10);
-        if (!isNaN(pageNum) && pageNum >= 1 && pageNum <= maxPages) {
-          pages.add(pageNum - 1);
-        }
+      const rangeMatch = /^(\d+)-(\d+)$/.exec(trimmed);
+      const pageMatch = /^(\d+)$/.exec(trimmed);
+      if (!rangeMatch && !pageMatch) {
+        throw new Error("Use positive page numbers or ascending ranges separated by commas (e.g., 1,3,5-7).");
       }
+
+      const start = Number(rangeMatch?.[1] ?? pageMatch?.[1]);
+      const end = Number(rangeMatch?.[2] ?? pageMatch?.[1]);
+      if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start < 1 || end < start || end > maxPages) {
+        throw new Error(`Page numbers must be between 1 and ${maxPages}, and ranges must ascend.`);
+      }
+      for (let page = start; page <= end; page++) pages.add(page - 1);
     }
-    
+
     return Array.from(pages).sort((a, b) => a - b);
   };
 
