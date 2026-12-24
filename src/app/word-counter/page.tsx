@@ -66,9 +66,11 @@ export default function WordCounter() {
               <Type className="w-5 h-5 text-blue-500" />
               Writing Editor
             </h2>
-            <button 
+            <button
+              type="button"
               onClick={() => setTextInput("")}
-              className="text-red-500 hover:text-red-600 flex items-center gap-1 text-sm font-medium transition-colors"
+              aria-label="Clear all text"
+              className="text-red-500 hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 rounded flex items-center gap-1 text-sm font-medium transition-colors"
             >
               <Trash2 className="w-4 h-4" /> Clear All
             </button>

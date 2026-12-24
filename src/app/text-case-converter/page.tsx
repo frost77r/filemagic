@@ -75,7 +75,7 @@ export default function TextCaseConverter() {
         {/* Input */}
         <div>
           <div className="flex items-center justify-between mb-2">
-            <label className="text-sm font-medium text-gray-500">{t("tools.textCaseConverter.inputLabel")}</label>
+            <label htmlFor="text-case-input" className="text-sm font-medium text-gray-500">{t("tools.textCaseConverter.inputLabel")}</label>
             {input && (
               <button onClick={() => setInput("")} className="text-sm text-red-500 hover:text-red-600 font-medium">
                 {t("tools.textCaseConverter.clear")}
@@ -83,6 +83,7 @@ export default function TextCaseConverter() {
             )}
           </div>
           <textarea
+            id="text-case-input"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder={t("tools.textCaseConverter.placeholder")}
@@ -108,7 +109,7 @@ export default function TextCaseConverter() {
                 <p className="flex-1 text-sm font-mono break-all whitespace-pre-wrap">{c.value}</p>
                 <button
                   onClick={() => copyValue(c.value, c.key)}
-                  className="flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity text-cyan-600 hover:text-cyan-700"
+                  className="flex-shrink-0 rounded p-1 text-cyan-600 opacity-0 transition-opacity hover:text-cyan-700 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 group-hover:opacity-100"
                 >
                   {copied === c.key ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 </button>
