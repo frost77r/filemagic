@@ -147,14 +147,20 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 - `npx tsc --noEmit` 已运行但未通过，输出仍只涉及既有 `.next/types` 对 `ascii-art-generator`、`emoji-picker`、`nato-phonetic-alphabet`、`text-to-binary`、`text-to-unicode` 页面非法导出字段的检查；本批页面没有类型错误，按范围约束未修改相关目录。
 - 五个工具目录的网络请求、XHR、storage、危险 HTML 注入、伪随机及 TODO/FIXME 扫描无命中；`git diff --check` 通过。
 - 未启动常驻服务、未部署、未 push。本轮仅更新本复核文档，并按要求提交。
+- 先核对 `git log`、计划及最近复核记录，确认前序轮次已完成五工具实现与已知 JSON Diff/压缩器/列表边界修复；本轮没有重复这些工作。
+- 发现 YAML 查看器对 `JSON.stringify` 的能力假设过宽：YAML 中的非有限数字会被静默改写成 `null`，深层或超大结构也可能造成不安全的输出工作量。现增加五语错误文案，并在查看和校验前递归限制深度/对象数组规模、拒绝非有限数及非 JSON 值，避免静默失真。
+- `npx tsc --noEmit` 运行失败，输出仅为既有 `.next/types` 对 `ascii-art-generator`、`emoji-picker`、`nato-phonetic-alphabet`、`text-to-binary`、`text-to-unicode` 页面非法导出字段检查；本批文件没有类型错误。
+- 五个工具源码扫描未发现网络请求、XHR、storage、危险 HTML 注入、伪随机或 TODO/FIXME；`git diff --check` 通过。未启动常驻服务、未部署、未 push。
+- 本轮仅修改 YAML 查看器及本复核文档，按要求暂存并提交。
 
 Co-Authored-By: Claude Code <noreply@anthropic.com>
 
 ## 第 16 轮 loop 复核
 
 - 先核对最近 `git log`、本批计划和第 15 轮记录，确认已有五工具实现及历轮 JSON Diff、列表换行/分隔符、JSON 压缩统计等边界修复；本轮不重复已完成项。
-- 再审查五个工具的输入限制、解析/比较/编码逻辑、结果状态失效、五语字典、复制反馈和本地处理约束；手工逐页复核未确认新的工具源码缺陷，因此本轮不改页面实现。
+- 验证工作区中待提交的 YAML 查看器边界修复：将非有限数和非 JSON 值拒绝为不可忠实表示的输入，并在 JSON 化前限制递归深度及每个对象/数组的规模；补齐五语错误文案，查看与校验共用该验证路径。
 - `npx tsc --noEmit` 未通过，仍只报告既有 `.next/types` 对 `ascii-art-generator`、`emoji-picker`、`nato-phonetic-alphabet`、`text-to-binary`、`text-to-unicode` 页面非法导出字段检查；本批页面没有类型错误，按范围约束未改相关目录。
 - 本批源码禁用 API/TODO 扫描无命中，`git diff --check` 通过。未启动常驻服务、未部署、未 push。
+- 本轮保留并提交 YAML 查看器修复，同时整理复核文档中的轮次记录，按要求暂存并提交。
 
 Co-Authored-By: Claude Code <noreply@anthropic.com>
