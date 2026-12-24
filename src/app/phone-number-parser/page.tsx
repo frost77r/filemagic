@@ -20,7 +20,9 @@ export function parsePhone(input: string, region: string) {
   if (!value || (value.startsWith("+") && value.length === 1)) throw Error("invalid");
   let country = region;
   let national: string;
+  let isInternational = false;
   if (value.startsWith("+") || value.startsWith("00")) {
+    isInternational = true;
     const digits = value.startsWith("+") ? value.slice(1) : value.slice(2);
     const match = Object.entries(COUNTRIES).sort((a, b) => b[1].code.length - a[1].code.length).find(([, config]) => digits.startsWith(config.code));
     if (!match) throw Error("invalid");
@@ -32,9 +34,15 @@ export function parsePhone(input: string, region: string) {
     national = value;
     if (config.trunk && national.startsWith("0")) national = national.slice(1);
   }
-  const config = COUNTRIES[country];
-  if (!config || !/^\d+$/.test(national) || national.length < config.min || national.length > config.max || (config.prefixes && !config.prefixes.some(prefix => prefix.test(national)))) throw Error("invalid");
-  return { region: country, callingCode: config.code, national, international: `+${config.code}${national}`, nationalDisplay: `+${config.code} ${national}` };
+  const code = COUNTRIES[country]?.code;
+  const candidates = Object.entries(COUNTRIES).filter(([, item]) => item.code === code);
+  const validCountries = candidates.filter(([, item]) => {
+    const candidateNational = item.trunk && !isInternational && national.startsWith("0") ? national.slice(1) : national;
+    return /^\d+$/.test(candidateNational) && candidateNational.length >= item.min && candidateNational.length <= item.max && (!item.prefixes || item.prefixes.some(prefix => prefix.test(candidateNational)));
+  });
+  if (!code || !validCountries.length) throw Error("invalid");
+  const normalizedNational = isInternational ? national : (COUNTRIES[country].trunk && national.startsWith("0") ? national.slice(1) : national);
+  return { region: isInternational && validCountries.length > 1 ? validCountries.map(([key]) => key).join("/") : (isInternational ? validCountries[0][0] : country), callingCode: code, national: normalizedNational, international: `+${code}${normalizedNational}`, nationalDisplay: `+${code} ${normalizedNational}` };
 }
 
 type ParsedPhone = ReturnType<typeof parsePhone>;
