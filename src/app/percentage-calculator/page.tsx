@@ -30,6 +30,7 @@ function CalculatorCard({
   digits,
   onCopy,
   validPrecision,
+  onInputChange,
 }: {
   title: string;
   labels: string[];
@@ -38,6 +39,7 @@ function CalculatorCard({
   digits: number;
   onCopy: (value: string) => void;
   validPrecision: boolean;
+  onInputChange: () => void;
 }) {
   const [inputs, setInputs] = useState(labels.map(() => ""));
   const values = inputs.map(decimal);
@@ -55,7 +57,7 @@ function CalculatorCard({
             <input
               inputMode="decimal"
               value={inputs[index]}
-              onChange={(event) => setInputs((old) => old.map((value, i) => i === index ? event.target.value : value))}
+              onChange={(event) => { onInputChange(); setInputs((old) => old.map((value, i) => i === index ? event.target.value : value)); }}
               className="mt-2 block w-full rounded border bg-gray-50 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:bg-gray-800 dark:focus-visible:ring-offset-gray-900"
             />
           </label>
@@ -116,12 +118,12 @@ export default function PercentageCalculator() {
       </header>
       <section className="space-y-5 rounded-2xl border bg-white p-6 dark:bg-gray-900">
         <label className="block">Decimal places (0–6)
-          <input type="number" min="0" max="6" value={precision} onChange={(event) => setPrecision(event.target.value)} className="mt-2 block w-full rounded border bg-gray-50 p-3 dark:bg-gray-800" />
+          <input type="number" min="0" max="6" value={precision} onChange={(event) => { setPrecision(event.target.value); setStatus(""); }} className="mt-2 block w-full rounded border bg-gray-50 p-3 dark:bg-gray-800" />
         </label>
         {!validPrecision && <p role="alert" className="text-red-600">Choose a whole number of decimal places from 0 to 6.</p>}
-        <CalculatorCard title="X percent of Y" labels={["Value Y", "Percent X"]} formula="Y × (X / 100)" compute={safe(([y, x]) => percentOf(y, x))} digits={digits} onCopy={copy} validPrecision={validPrecision} />
-        <CalculatorCard title="A is what percent of B?" labels={["Value A", "Value B"]} formula="(A / B) × 100" compute={([a, b]) => b === 0 ? null : safe(([x, y]) => x / y * 100)([a, b])} digits={digits} onCopy={copy} validPrecision={validPrecision} />
-        <CalculatorCard title="Percentage change" labels={["Starting value X", "Final value Y"]} formula="((Y − X) / X) × 100" compute={change} digits={digits} onCopy={copy} validPrecision={validPrecision} />
+        <CalculatorCard title="X percent of Y" labels={["Value Y", "Percent X"]} formula="Y × (X / 100)" compute={safe(([y, x]) => percentOf(y, x))} digits={digits} onCopy={copy} onInputChange={() => setStatus("")} validPrecision={validPrecision} />
+        <CalculatorCard title="A is what percent of B?" labels={["Value A", "Value B"]} formula="(A / B) × 100" compute={([a, b]) => b === 0 ? null : safe(([x, y]) => x / y * 100)([a, b])} digits={digits} onCopy={copy} onInputChange={() => setStatus("")} validPrecision={validPrecision} />
+        <CalculatorCard title="Percentage change" labels={["Starting value X", "Final value Y"]} formula="((Y − X) / X) × 100" compute={change} digits={digits} onCopy={copy} onInputChange={() => setStatus("")} validPrecision={validPrecision} />
         <p className="text-sm text-gray-500">Percentage change measures relative change from a starting value. Percentage points are the direct difference between percentages. Inputs may be negative or exceed 100%; no currency or unit is assumed.</p>
         {status && <p role="status" aria-live="polite" className="text-sm text-violet-600">{status}</p>}
       </section>
