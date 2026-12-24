@@ -52,11 +52,11 @@ export default function Page() {
       </header>
       <section className="space-y-4 rounded-2xl border bg-white p-6 dark:bg-gray-900">
         <label className="block font-medium">{copy.label}
-          <input type={visible ? "text" : "password"} autoComplete="new-password" value={password} onChange={(event) => { const value = event.target.value; setPassword(value); setTooLong(Array.from(value).length > 1024); }} className="mt-2 block w-full rounded border bg-gray-50 p-3 dark:bg-gray-800" />
+          <input type={visible ? "text" : "password"} autoComplete="new-password" value={password} onChange={(event) => { const value = event.target.value; setPassword(value); setTooLong(Array.from(value).length > 1024); }} className="mt-2 block w-full rounded border bg-gray-50 p-3 dark:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2" />
         </label>
         <div className="flex flex-wrap gap-3">
-          <button type="button" onClick={() => setVisible((current) => !current)} className="text-violet-600">{visible ? copy.hide : copy.show}</button>
-          <button type="button" onClick={() => { setPassword(""); setTooLong(false); setVisible(false); }} className="text-violet-600">{copy.clear}</button>
+          <button type="button" onClick={() => setVisible((current) => !current)} className="text-violet-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 rounded-sm">{visible ? copy.hide : copy.show}</button>
+          <button type="button" onClick={() => { setPassword(""); setTooLong(false); setVisible(false); }} className="text-violet-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 rounded-sm">{copy.clear}</button>
         </div>
         {tooLong && <p role="alert" className="text-red-600">{copy.limit}</p>}
         {!password && <p className="text-sm text-gray-500">{copy.empty}</p>}
