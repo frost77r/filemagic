@@ -185,3 +185,14 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 
 Co-Authored-By: Claude Code <noreply@anthropic.com>
 
+## 第 20 轮 loop 复核
+
+- 先检查近期 `git log`、批次计划及上一轮复核记录，确认 YAML 查看器已拒绝非有限值、非 JSON 对象与过量输出；本轮对五个工具做独立边界检查，没有重复已完成的修复。
+- 复核 JSON Diff 的路径转义、对象键存在性及深度/节点限制；JSON 压缩的严格解析与统计失效；列表转换器的换行、Unicode 分隔符、保序去重和选项失效；字符串混淆的 surrogate 校验、码点处理和 UTF-8 Base64；未发现新的确定性源码缺陷。
+- YAML 查看器继续以解析结果类型和 JSON 可表示性为准，拒绝非有限数字、非普通对象及超出节点/输出上限的值；未见绕过本批转换边界的确定问题。
+- `npx tsc --noEmit` 未通过，错误仍仅来自既有 `.next/types` 对 `ascii-art-generator`、`emoji-picker`、`nato-phonetic-alphabet`、`text-to-binary`、`text-to-unicode` 页面非法导出字段的检查；本批页面没有类型错误，按范围约束未修改这些目录。
+- 五个工具目录的网络请求、XHR、storage、危险 HTML 注入、伪随机及 TODO/FIXME 扫描无命中；`git diff --check` 通过。未启动常驻服务、未部署、未 push。
+- 本轮仅更新本批复核文档，按要求暂存并提交。
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
+
