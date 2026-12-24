@@ -19,4 +19,11 @@
 - 按要求执行 `npx --no-install tsc --noEmit`，但未能运行：当前工作树没有 TypeScript compiler，npx 提示此 shim 不是 tsc 命令；未安装或下载依赖。`git diff --check` 通过。
 - 本轮仅更新本文档；未修改共享注册/i18n 文件，未启动常驻服务、未部署、未 push。结束前执行 `git add -A` 并提交。
 
+## 第 4 轮 loop 复核（本轮）
+
+- 开始先核对 `git log`、工作树和前三轮记录；JSON/YAML/列表等已记录的边界修复不重复处理。本轮继续逐项检查其它工具页面，发现 URL 编码/解码器在输入变化后保留旧输出，且解码失败时也保留之前成功结果，容易让用户误用已过期转换值；现输入编辑时清空输出、错误和复制状态，转换失败时清空旧输出，并在每次转换时重置复制状态。切换编码/解码模式也会清除旧复制提示。
+- URL 编码器复制操作此前未等待剪贴板 Promise，可能在写入失败时仍显示“已复制”；现等待成功后再提示，失败时显示手动复制指引。
+- `npx tsc --noEmit` 已按要求尝试但未能执行：当前工作树没有可用 TypeScript compiler，npx 提示该 shim 不是 tsc 命令；未安装或下载依赖。`git diff --check` 通过。
+- 本轮修改限于 `src/app` 工具页面和本文档；未改共享注册/i18n 文件，未启动常驻服务、未部署、未 push。结束前执行 `git add -A` 并提交。
+
 Co-Authored-By: Claude Code <noreply@anthropic.com>
