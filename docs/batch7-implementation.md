@@ -1,5 +1,14 @@
 # Batch 7 实施记录
 
+## 第 13 轮 loop 复核（累计记录第 27 轮，2026-12-24）
+
+查看最近提交、计划和第 12 轮记录，确认上一轮修正了旧版 Opera 的 `Version/` 版本优先级。本轮复核 UA 兼容性线索，发现旧版桌面 Microsoft Edge（EdgeHTML）使用 `Edge/` 品牌 token，不带 Chromium 的 `Edg/` token；原规则会将其显示为 Unknown。现加入旧版 Edge 品牌识别，并在该 token 且无现代 `Edg*` 标记时显示 EdgeHTML 引擎线索；增加对应示例。没有改动其余工具或共享注册/i18n。
+
+- `npx tsc --noEmit`：通过。
+- `git diff --check`：通过。
+- 未启动常驻服务；未运行构建或部署。
+- 本轮修改限于 User-Agent 工具目录及本实施记录。
+
 ## 第 12 轮 loop 复核（累计记录第 26 轮，2026-12-24）
 
 查看最近提交、计划和上一轮记录，确认第 11 轮仅完成 URL 凭据/query 复制路径复核。本轮检查 UA 规则的品牌版本优先级时发现旧版 Opera 桌面 UA 常见 `Opera/9.80 ... Version/12.16` 形式，原规则会把兼容 token `9.80` 当作 Opera 版本。现优先从含 `Opera/` 的 UA 中提取 `Version/` 版本；现代 `OPR/`、`OPiOS/` 等仍使用品牌 token。未更改共享注册或 i18n。
