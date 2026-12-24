@@ -84,7 +84,7 @@ export default function PdfToImages() {
               key={f}
               onClick={() => setFormat(f)}
               aria-pressed={format === f}
-              className={`px-4 py-2 rounded-full text-sm font-bold uppercase transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 ${
+              className={`min-h-11 min-w-16 rounded-full px-4 py-2 text-sm font-bold uppercase transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 ${
                 format === f
                   ? "bg-emerald-600 text-white shadow-md shadow-emerald-500/20"
                   : "bg-gray-100 dark:bg-gray-900 text-gray-500 hover:bg-gray-200 dark:hover:bg-gray-800"
@@ -106,7 +106,7 @@ export default function PdfToImages() {
         />
         <div className="mt-4 flex items-center justify-center gap-2 text-sm text-gray-500 text-center">
           <Info className="w-4 h-4 text-emerald-500" />
-          <p>Processing long PDFs may take some time as each page is rendered locally.</p>
+          <p className="min-w-0">Processing long PDFs may take some time as each page is rendered locally.</p>
         </div>
       </div>
 

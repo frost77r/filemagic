@@ -129,13 +129,13 @@ export default function PdfReorder() {
              <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
                 <div className="min-w-0">
                    <h3 className="break-all text-xl font-bold text-gray-900 dark:text-white">{file.name}</h3>
-                   <p className="text-sm text-gray-500">{pages.length} pages</p>
+                   <p className="text-sm text-gray-500" role="status" aria-live="polite">{pages.length} pages</p>
                 </div>
                 <div className="flex gap-3">
                    <button
                      type="button"
                      onClick={() => setFile(null)}
-                     className="rounded-sm px-6 py-2 text-gray-600 font-bold hover:text-red-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2"
+                     className="min-h-11 rounded-sm px-6 py-2 text-gray-600 font-bold hover:text-red-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2"
                    >
                      Reset
                    </button>
@@ -143,7 +143,7 @@ export default function PdfReorder() {
                      type="button"
                      onClick={handleDownload}
                      disabled={isProcessing}
-                     className="rounded-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-8 shadow-lg shadow-blue-500/30 transition-all flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+                     className="min-h-11 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-8 shadow-lg shadow-blue-500/30 transition-all flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
                    >
                      {isProcessing ? "Processing..." : "Save & Download"} <Download className="w-4 h-4" />
                    </button>

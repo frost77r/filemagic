@@ -177,21 +177,21 @@ export default function Page() {
             value={input}
             onChange={(event) => { setInput(event.target.value); setOutput(""); setHasError(false); setStatus(""); }}
             onKeyDown={(event) => { if (event.key === "Enter") calculate(); }}
-            className="mt-2 block w-full rounded border bg-gray-50 p-3 font-mono dark:bg-gray-800"
+            className="mt-2 block min-h-11 w-full rounded border bg-gray-50 p-3 font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:bg-gray-800"
             placeholder="sqrt(9) + 2^3"
           />
         </label>
         <p className="text-sm text-gray-500">{text("hint")}</p>
         <div className="flex flex-wrap gap-3">
-          <button type="button" onClick={() => calculate()} className="rounded-full bg-violet-600 px-5 py-2 text-white">{text("calculate")}</button>
-          <button type="button" onClick={() => { setInput(""); setOutput(""); setHasError(false); setStatus(""); }} className="rounded-full bg-gray-100 px-5 py-2 dark:bg-gray-800">{text("clear")}</button>
-          <button type="button" onClick={() => { setInput("sqrt(9) + 2^3"); setOutput(""); setHasError(false); setStatus(""); }} className="rounded-full bg-gray-100 px-5 py-2 dark:bg-gray-800">{text("example")}</button>
+          <button type="button" onClick={() => calculate()} className="min-h-11 rounded-full bg-violet-600 px-5 py-2 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2">{text("calculate")}</button>
+          <button type="button" onClick={() => { setInput(""); setOutput(""); setHasError(false); setStatus(""); }} className="min-h-11 rounded-full bg-gray-100 px-5 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:bg-gray-800">{text("clear")}</button>
+          <button type="button" onClick={() => { setInput("sqrt(9) + 2^3"); setOutput(""); setHasError(false); setStatus(""); }} className="min-h-11 rounded-full bg-gray-100 px-5 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:bg-gray-800">{text("example")}</button>
         </div>
         {hasError && <p role="alert" className="text-red-600">{text("error")}</p>}
         {output && <div className="rounded-lg bg-gray-50 p-4 dark:bg-gray-800">
           <p className="text-sm text-gray-500">{text("result")}</p>
           <output className="break-all font-mono text-xl">{output}</output>
-          <button type="button" onClick={() => void copyResult()} className="ml-4 text-violet-600">{text("copy")}</button>
+          <button type="button" onClick={() => void copyResult()} className="ml-4 min-h-11 px-2 text-violet-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2">{text("copy")}</button>
         </div>}
         {status && <p role="status" aria-live="polite" className="text-violet-600">{status}</p>}
       </section>
