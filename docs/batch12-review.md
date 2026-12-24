@@ -175,3 +175,13 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 
 Co-Authored-By: Claude Code <noreply@anthropic.com>
 
+## 第 18 轮 loop 复核
+
+- 先核对近期 `git log`、批次计划及第 17 轮记录，确认上一轮已为 YAML 查看器增加累计节点数与序列化输出长度上限；本轮未重复该修复。
+- 重新审查五个工具的边界和状态流程：JSON Diff 的递归比较及路径转义、JSON 压缩器解析/统计、YAML 转 JSON 的可表示性与输出上限、列表换行/自定义分隔符处理、字符串 Unicode/Base64 编码及 surrogate 检查；未发现新的可确认缺陷，因此未修改工具源码。
+- `npx tsc --noEmit` 未通过，错误仍仅来自既有 `.next/types` 对 `ascii-art-generator`、`emoji-picker`、`nato-phonetic-alphabet`、`text-to-binary`、`text-to-unicode` 页面非法导出字段检查；五个本批页面未报告类型错误，按范围约束未修改其它目录。
+- 五个工具目录的网络请求、XHR、storage、危险 HTML 注入、伪随机和 TODO/FIXME 扫描无命中；`git diff --check` 通过。未启动常驻服务、未部署、未 push。
+- 本轮仅更新本批复核文档，按要求暂存并提交。
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
+
