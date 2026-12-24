@@ -158,3 +158,10 @@
 - 再检查数学表达式解析器的幂运算/一元符号和输入拒绝、ETA 的正数/进度/时间上限、秒表的单调计时/圈次上限、键盘监听的聚焦范围与密码分析的码点上限/本地处理。未发现新的高置信度功能缺陷，因此不作无依据的工具代码改动。
 - `npx tsc --noEmit` 失败，输出仍仅涉及仓库既有五个其他页面的非法 Page 导出（`ascii-art-generator`、`emoji-picker`、`nato-phonetic-alphabet`、`text-to-binary`、`text-to-unicode`）；无 batch10 文件诊断。`git diff --check` 通过；本批源码风险 API 扫描无匹配项。
 - 本轮仅追加本文档；未改共享注册文件，未启动常驻服务、未部署、未 push。结束前按要求执行 `git add -A` 并提交。
+
+## Batch 10 第 18 轮 loop 复核
+
+- 先核对 `git log` 与第 17 轮记录：上一轮未发现缺陷且只提交复核文档；本轮沿用该结论，未重复已修复边界。
+- 检查秒表圈次展示时发现“圈次时间”实际显示从开始以来的累计时间，“分段”显示圈间差值，标签语义与计划的“每圈时间及与前圈差值”相反。现将圈间差值列为圈次时间、累计时间列为分段，去掉累计时长前容易误解的加号。
+- `npx tsc --noEmit` 仍失败，只有既有五个其他页面非法 Page 导出诊断（`ascii-art-generator`、`emoji-picker`、`nato-phonetic-alphabet`、`text-to-binary`、`text-to-unicode`），无 batch10 文件诊断。`git diff --check` 通过；批内源码扫描未发现网络请求、持久化、危险 HTML、动态执行、随机数或控制台输出。
+- 本轮范围仅为秒表工具和本文档；未修改共享注册文件、未启动常驻服务、未部署、未 push。按要求结束前执行 `git add -A` 并提交。

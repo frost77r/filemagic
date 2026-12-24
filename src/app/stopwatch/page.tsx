@@ -105,7 +105,7 @@ export default function Page() {
         <ol className="max-h-72 space-y-2 overflow-auto">
           {laps.map((lapTime, index) => {
             const previous = index + 1 < laps.length ? laps[index + 1] : 0;
-            return <li key={`${index}-${lapTime}`} className="flex flex-wrap justify-between gap-2 rounded bg-gray-50 p-3 dark:bg-gray-800"><span>#{laps.length - index}</span><span>{copy.lapTime}: <code>{formatDuration(lapTime)}</code></span><span>{copy.split}: <code>+{formatDuration(lapTime - previous)}</code></span></li>;
+            return <li key={`${index}-${lapTime}`} className="flex flex-wrap justify-between gap-2 rounded bg-gray-50 p-3 dark:bg-gray-800"><span>#{laps.length - index}</span><span>{copy.lapTime}: <code>{formatDuration(lapTime - previous)}</code></span><span>{copy.split}: <code>{formatDuration(lapTime)}</code></span></li>;
           })}
         </ol>
         {laps.length >= 1000 && <p role="status" className="text-sm text-amber-700">{copy.lapLimit}</p>}
