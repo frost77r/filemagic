@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useI18n } from "@/lib/i18n/context";
 import FileUpload from "@/components/FileUpload";
 import { FileText, ShieldCheck, Zap, HelpCircle, FileStack, Scissors, Download, Code, Globe, Info, AlertTriangle, FileSpreadsheet, Table, FileJson } from "lucide-react";
@@ -9,22 +9,29 @@ import Link from "next/link";
 export default function DocxToHtml() {
   const { t } = useI18n();
   const [htmlContent, setHtmlContent] = useState<string>("");
+  const conversionId = useRef(0);
 
   const handleProcess = async (files: File[]) => {
     const file = files[0];
-    const arrayBuffer = await file.arrayBuffer();
-    
+    const requestId = ++conversionId.current;
+
     try {
+      if (!file) throw new Error("Please select a DOCX file.");
+      const arrayBuffer = await file.arrayBuffer();
       const mammoth = (await import("mammoth")).default;
       const result = await mammoth.convertToHtml({ arrayBuffer });
+      if (requestId !== conversionId.current) {
+        throw new Error("A newer file was selected. Please process it again.");
+      }
       setHtmlContent(result.value);
-      
-      const blob = new Blob([result.value], { type: "text/html" });
+
+      const blob = new Blob([result.value], { type: "text/html;charset=utf-8" });
       return {
         blob,
-        fileName: `${file.name.replace(".docx", "")}.html`,
+        fileName: `${file.name.replace(/\.docx$/i, "")}.html`,
       };
     } catch (error) {
+      if (requestId === conversionId.current) setHtmlContent("");
       console.error("Conversion error:", error);
       throw new Error("Failed to convert DOCX to HTML. Please ensure it is a valid Word document.");
     }
@@ -44,6 +51,7 @@ export default function DocxToHtml() {
       <div className="mb-16">
         <FileUpload 
           onProcess={handleProcess}
+          onFileSelect={() => { conversionId.current += 1; setHtmlContent(""); }}
           acceptedTypes=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" 
           label={t("tools.docxToHtml.uploadLabel")}
           multiple={false}
