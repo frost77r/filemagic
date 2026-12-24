@@ -24,7 +24,7 @@ function analyze(password: string) {
   if (/[^\x00-\x7F]/.test(password)) pool = Math.max(pool, 100);
   pool = Math.max(pool, 1);
   let entropy = characters.length * Math.log2(pool);
-  const repeated = /^(.)\1+$/u.test(password) || [1, 2, 3].some((size) => characters.length > size * 2 && characters.every((character, index) => character === characters[index % size]));
+  const repeated = /^(.)\1+$/u.test(password) || [1, 2, 3].some((size) => characters.length >= size * 2 && characters.every((character, index) => character === characters[index % size]));
   const sequence = /(?:0123|1234|abcd|qwer|asdf|9876)/iu.test(password);
   const common = /(?:password|passw0rd|qwerty|admin|letmein|welcome|123456)/iu.test(password);
   if (repeated) entropy = Math.min(entropy, Math.log2(pool) * 2);

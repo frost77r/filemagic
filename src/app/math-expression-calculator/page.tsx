@@ -155,6 +155,7 @@ export default function Page() {
 
   async function copyResult() {
     try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(output);
       setStatus(text("copied"));
     } catch {

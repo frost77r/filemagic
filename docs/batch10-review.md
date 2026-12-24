@@ -123,3 +123,15 @@
 - 重新逐页审查五个工具的解析/估算边界、时钟与状态转换、聚焦监听生命周期、输入隐私以及五语文案。未发现新的高置信度缺陷，也未找到需要改动的本批代码；未为凑提交而做无效改动。
 - `git diff --check` 通过；静态扫描未发现网络请求、持久化、动态代码执行、随机数、危险 HTML 注入或控制台输出。`npx tsc --noEmit` 仍失败于既有五个其他页面的非法 Page 导出错误（ascii-art-generator、emoji-picker、nato-phonetic-alphabet、text-to-binary、text-to-unicode），没有 batch10 文件诊断。
 - 本轮范围仅追加本文档；未改共享注册文件、未启动常驻服务、未部署、未 push。结束前按要求 stage 并提交。
+
+# Batch 10 第 13 轮 loop 复核
+
+- 开始先查看 `git log`、工作树和前轮文档：第 12 轮已修正秒表在零时长暂停时的状态语义；本轮不重复该修复。
+- 复查密码重复模式发现两字符及三字符周期恰好重复两次时（例如 `abab`、`abcabc`）不应被遗漏；放宽检测边界后，这类可预测输入会纳入熵上限。复查数学计算器的剪贴板 API 也补充了 `navigator.clipboard.writeText` 能力检测，避免 API 缺失时在调用前异常。
+- `npx tsc --noEmit` 仍失败，仅报告仓库既有五个其他页面的非法 Page 导出问题（ascii-art-generator、emoji-picker、nato-phonetic-alphabet、text-to-binary、text-to-unicode）；没有 batch10 文件诊断。`git diff --check` 通过；批内源码未发现网络请求、持久化、动态代码执行、随机数或危险 HTML 注入。
+- 本轮仅修改密码强度分析、数学表达式计算器及本文档；未改共享注册文件，未启动常驻服务、未部署、未 push。结束前按要求执行 `git add -A` 并提交。
+
+## 本轮提交前状态
+
+- 数学表达式复制在剪贴板能力缺失时统一显示本地化失败提示，并保留可选中的结果文本。
+- 短周期重复密码的检测覆盖恰好两次及以上的完整周期，同时继续支持非整除的重复前缀。
