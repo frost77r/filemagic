@@ -17,9 +17,16 @@ function tokens(input: string): string[] {
   let escaped = false;
   let started = false;
   for (const char of input) {
+    // Backslashes are literal inside single quotes, as in a POSIX shell.
+    if (quote === "'") {
+      if (char === "'") quote = "";
+      else value += char;
+      started = true;
+      continue;
+    }
     if (escaped) { value += char; escaped = false; started = true; continue; }
     if (char === "\\") { escaped = true; started = true; continue; }
-    if (quote) { if (char === quote) quote = ""; else value += char; started = true; continue; }
+    if (quote === '"') { if (char === '"') quote = ""; else value += char; started = true; continue; }
     if (char === "'" || char === '"') { quote = char; started = true; continue; }
     if (/\s/.test(char)) { if (started) { out.push(value); value = ""; started = false; } continue; }
     value += char;
@@ -61,7 +68,12 @@ export function convertDockerRun(input: string): string {
   while (index < args.length) {
     const token = args[index++];
     if (!token.startsWith("-")) { image = token; command = args.slice(index); break; }
-    if (token === "--") throw Error("separator");
+    if (token === "--") {
+      if (index >= args.length || args[index].startsWith("-")) throw Error("image");
+      image = args[index++];
+      command = args.slice(index);
+      break;
+    }
     const eq = token.indexOf("=");
     let key = eq >= 0 ? token.slice(0, eq) : token;
     let inline = eq >= 0 ? token.slice(eq + 1) : undefined;
@@ -95,7 +107,8 @@ export function convertDockerRun(input: string): string {
     else throw Error("unsupported");
   }
   if (!image) throw Error("image");
-  const lines = ["services:", `  ${yaml(name || "app")}:`, `    image: ${yaml(image)}`];
+  const lines = ["services:", `  ${yaml("app")}:`, `    image: ${yaml(image)}`];
+  if (name) lines.push(`    container_name: ${yaml(name)}`);
   if (entrypoint) lines.push(`    entrypoint: ${entrypointYaml(entrypoint)}`);
   if (ports.length) lines.push("    ports:", ...ports.map(item => `      - ${yaml(item)}`));
   if (volumes.length) lines.push("    volumes:", ...volumes.map(item => `      - ${yaml(item)}`));
@@ -109,6 +122,7 @@ export function convertDockerRun(input: string): string {
   if (capAdd.length) lines.push("    cap_add:", ...capAdd.map(item => `      - ${yaml(item)}`));
   if (capDrop.length) lines.push("    cap_drop:", ...capDrop.map(item => `      - ${yaml(item)}`));
   if (command.length) lines.push(`    command: [${command.map(yaml).join(", ")}]`);
+  if (network) lines.push("networks:", `  ${yaml(network)}: {}`);
   return lines.join("\n");
 }
 
