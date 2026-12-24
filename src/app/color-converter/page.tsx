@@ -145,7 +145,7 @@ export default function ColorConverter() {
                 type="color"
                 value={hex}
                 onChange={(e) => syncFromHex(e.target.value)}
-                className="h-10 w-12 cursor-pointer rounded-lg border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500"
+                className="min-h-11 min-w-11 cursor-pointer rounded-lg border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500"
               />
           </div>
 
@@ -181,7 +181,7 @@ export default function ColorConverter() {
                     max={255}
                     value={rgb[ch]}
                     onChange={(e) => syncFromRgb(ch === "r" ? +e.target.value : rgb.r, ch === "g" ? +e.target.value : rgb.g, ch === "b" ? +e.target.value : rgb.b)}
-                    className="flex-1 accent-red-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500"
+                    className="min-h-11 w-full flex-1 accent-red-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500"
                   />
                   <input
                     aria-label={`${ch.toUpperCase()} value`}
@@ -190,7 +190,7 @@ export default function ColorConverter() {
                     max={255}
                     value={rgb[ch]}
                     onChange={(e) => syncFromRgb(ch === "r" ? +e.target.value : rgb.r, ch === "g" ? +e.target.value : rgb.g, ch === "b" ? +e.target.value : rgb.b)}
-                    className="w-16 px-2 py-1 text-center rounded-lg bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500"
+                    className="min-h-11 w-16 px-2 py-1 text-center rounded-lg bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500"
                   />
                 </div>
               ))}
@@ -215,7 +215,7 @@ export default function ColorConverter() {
                     max={max}
                     value={hsl[key]}
                     onChange={(e) => syncFromHsl(key === "h" ? +e.target.value : hsl.h, key === "s" ? +e.target.value : hsl.s, key === "l" ? +e.target.value : hsl.l)}
-                    className="flex-1 accent-purple-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500"
+                    className="min-h-11 w-full flex-1 accent-purple-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500"
                   />
                   <input
                     aria-label={`${key.toUpperCase()} value`}
@@ -224,7 +224,7 @@ export default function ColorConverter() {
                     max={max}
                     value={hsl[key]}
                     onChange={(e) => syncFromHsl(key === "h" ? +e.target.value : hsl.h, key === "s" ? +e.target.value : hsl.s, key === "l" ? +e.target.value : hsl.l)}
-                    className="w-16 px-2 py-1 text-center rounded-lg bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500"
+                    className="min-h-11 w-16 px-2 py-1 text-center rounded-lg bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500"
                   />
                 </div>
               ))}
