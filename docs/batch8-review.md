@@ -28,3 +28,15 @@
 第 1 轮修复 ASCII 小写字形查找和 NATO 非 ASCII 大小写折叠造成的错误映射。其余功能源码对照未发现需本轮修改的明确问题。共享注册按计划留待后续统一处理。
 
 本轮涉及文件：`src/app/ascii-art-generator/page.tsx`、`src/app/nato-phonetic-alphabet/page.tsx`、本文档。
+
+## 第 3 轮复核
+
+本轮先检查最近提交：上一轮已修复 ASCII 小写字形查找和 NATO 非 ASCII 字母误映射；最近提交又为文本转二进制补充了孤立 surrogate 拒绝逻辑。本轮未重复修改这些已完成部分。
+
+- **ASCII 数字 1 字形边界：** 复核发现数字 `1` 字形左右边界不一致，原字形行宽 3/4 混杂，容易破坏固定字符宽度约定。现改为 5 行均为 3 列的自有字形。
+- 复核五个工具目录均具备页面与 layout；各 layout 声明独立 canonical metadata。
+- 搜索五个目录中的 `fetch(`、`XMLHttpRequest`、`localStorage`、`sessionStorage`、`dangerouslySetInnerHTML`：无命中。
+- `npx tsc --noEmit`：通过。
+- `git diff --check`：通过。
+
+本轮未做完整构建或浏览器端到端验证；共享注册仍留待后续批次。本轮文件限于 `src/app/ascii-art-generator/page.tsx` 与本文档。
