@@ -34,7 +34,7 @@ const example: Fields = {
 
 const robotOptions = ["index,follow", "index,nofollow", "noindex,follow", "noindex,nofollow"] as const;
 
-export function escapeAttribute(value: string): string {
+function escapeAttribute(value: string): string {
   return value.replace(/&/g, "&amp;").replace(/\"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
@@ -51,7 +51,7 @@ function safeUrl(value: string, label: string): string {
   return parsed.toString();
 }
 
-export function generateMeta(fields: Fields): string {
+function generateMeta(fields: Fields): string {
   const title = fields.title.trim();
   const description = fields.description.trim();
   if (!title) throw new Error("Page title is required.");

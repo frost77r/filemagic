@@ -5,7 +5,7 @@ import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
 
 export type EmailResult = { line: number; original: string; normalized?: string; error?: string; ignored?: boolean };
-export function normalizeEmails(input: string, deduplicate: boolean, trimWhitespace = true, ignoreBlankLines = true): EmailResult[] {
+function normalizeEmails(input: string, deduplicate: boolean, trimWhitespace = true, ignoreBlankLines = true): EmailResult[] {
   const lines = input.split(/\r?\n/);
   if (lines.length > 500) throw new Error("Enter no more than 500 lines.");
   const seen = new Set<string>();

@@ -49,8 +49,10 @@
 - 本轮仅修改三个 batch9 工具页面及本文档；共享注册/i18n 文件未改，未运行常驻服务。
 - 验证：`npx tsc --noEmit` 通过；`git diff --check` 通过；批次源码扫描未发现网络请求、持久化、伪随机、危险 HTML 注入、权限查询或高熵 Client Hints 调用。
 
-## 第 6 轮补充
 
-- **邮箱标准化：** 补上“Restore example”操作，并在恢复时同步恢复示例输入和默认选项、清空旧结果/错误/复制反馈，满足示例恢复与状态一致性要求。
-- 本轮只改动 `src/app/email-normalizer/page.tsx` 和本文档；没有修改共享 i18n/注册文件，也未启动常驻服务。
-- 页面文案继续按批次计划留在工具目录内；五语言字典及全站注册由后续统一注册批次处理。
+
+## 第 7 轮补充
+
+- **Next.js 页面导出约束：** 构建检查发现 App Router 的 `page.tsx` 不允许导出任意辅助函数；将 ULID 编码、Meta/SVG 生成和邮箱标准化辅助函数改为模块内私有函数，避免 build 阶段报 `invalid Page export field`。页面组件和合法的类型定义保留。
+- 本轮只修改四个 batch9 工具页面和本文档；没有修改共享注册/i18n 文件，也没有启动常驻服务。
+- 验证：修复后 `npx tsc --noEmit && npm run build` 通过，五个路由均静态生成；`git diff --check` 通过。`npm run lint` 因仓库尚未配置 ESLint 而启动交互式配置提示，未完成 lint。

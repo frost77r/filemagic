@@ -6,7 +6,7 @@ import RelatedTools from "@/components/RelatedTools";
 
 export type SvgFields = { width: string; height: string; background: string; foreground: string; text: string };
 
-export function generatePlaceholderSvg(fields: SvgFields): string {
+function generatePlaceholderSvg(fields: SvgFields): string {
   const dimension = (value: string, label: string) => {
     if (!/^\d+$/.test(value)) throw new Error(`${label} must be a whole number from 1 to 4096.`);
     const number = Number(value);

@@ -7,7 +7,7 @@ import RelatedTools from "@/components/RelatedTools";
 const ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 
 /** Encode the 128 ULID bits as 26 Crockford Base32 characters without Number precision loss. */
-export function encodeUlid(timestamp: number, randomness: Uint8Array): string {
+function encodeUlid(timestamp: number, randomness: Uint8Array): string {
   if (!Number.isSafeInteger(timestamp) || timestamp < 0 || timestamp > 0xffffffffffff) throw new Error("Timestamp must fit in 48 bits.");
   if (randomness.length !== 10) throw new Error("Randomness must contain 80 bits.");
   const bytes = new Uint8Array(16);
