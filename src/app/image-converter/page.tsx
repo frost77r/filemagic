@@ -15,12 +15,12 @@ export default function ImageConverter() {
     const results: { blob: Blob; fileName: string }[] = [];
 
     for (const file of files) {
+      const url = URL.createObjectURL(file);
       try {
-        const url = URL.createObjectURL(file);
         const img = new Image();
-        
-        await new Promise((resolve, reject) => {
-          img.onload = resolve;
+
+        await new Promise<void>((resolve, reject) => {
+          img.onload = () => resolve();
           img.onerror = () => reject(new Error("Image load failed"));
           img.src = url;
         });
@@ -30,18 +30,16 @@ export default function ImageConverter() {
         canvas.height = img.height;
         const ctx = canvas.getContext("2d");
         if (!ctx) throw new Error("Canvas context null");
-        
+
         ctx.drawImage(img, 0, 0);
-        
+
         const mimeType = `image/${targetFormat}`;
-        const blob = await new Promise<Blob | null>((resolve) => 
+        const blob = await new Promise<Blob | null>((resolve) =>
           canvas.toBlob(resolve, mimeType, 0.9)
         );
-        
-        URL.revokeObjectURL(url);
-        
+
         if (!blob) throw new Error("Canvas toBlob failed");
-        
+
         const baseName = file.name.substring(0, file.name.lastIndexOf(".")) || file.name;
         results.push({
           blob,
@@ -50,6 +48,8 @@ export default function ImageConverter() {
       } catch (err) {
         console.error(`Error processing ${file.name}:`, err);
         throw new Error(`Failed to convert ${file.name}`);
+      } finally {
+        URL.revokeObjectURL(url);
       }
     }
 
