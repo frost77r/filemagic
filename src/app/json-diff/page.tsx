@@ -19,6 +19,38 @@ const copy = {
 } as const;
 
 function pointer(parent: string, key: string) { return `${parent}/${key.replace(/~/g, "~0").replace(/\//g, "~1")}` || "/"; }
+function rejectRoundedNumbers(source: string) {
+  let inString = false;
+  let escaped = false;
+  for (let i = 0; i < source.length; i += 1) {
+    const char = source[i];
+    if (inString) {
+      if (escaped) escaped = false;
+      else if (char === "\\") escaped = true;
+      else if (char === '"') inString = false;
+      continue;
+    }
+    if (char === '"') { inString = true; continue; }
+    if (char === "-" || (char >= "0" && char <= "9")) {
+      const token = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/.exec(source.slice(i))?.[0];
+      if (!token) continue;
+      const value = Number(token);
+      if (!Number.isFinite(value)) throw new Error("NONFINITE");
+      const normalize = (text: string) => {
+        const match = /^(-?)(\d+)(?:\.(\d+))?(?:[eE]([+-]?\d+))?$/.exec(text);
+        if (!match) return null;
+        const fraction = match[3] || "";
+        let digits = `${match[2]}${fraction}`.replace(/^0+/, "");
+        if (!digits) return "0";
+        let exponent = Number(match[4] || 0) - fraction.length;
+        while (digits.endsWith("0")) { digits = digits.slice(0, -1); exponent += 1; }
+        return `${match[1]}${digits}e${exponent}`;
+      };
+      if (normalize(token) !== normalize(String(value))) throw new Error("UNSAFENUMBER");
+      i += token.length - 1;
+    }
+  }
+}
 function inspect(value: unknown, depth = 0, state = { nodes: 0 }) {
   state.nodes += 1;
   if (depth > 100 || state.nodes > 10_000) throw new Error("LIMIT");
@@ -82,7 +114,7 @@ export default function JsonDiff() {
     setNotice(""); setError(""); setDiffs(null);
     if (!left.trim() || !right.trim()) { setError(t.empty); return; }
     if (left.length > MAX_INPUT || right.length > MAX_INPUT) { setError(t.tooLong); return; }
-    try { const a = JSON.parse(left) as unknown; const b = JSON.parse(right) as unknown; inspect(a); inspect(b); setDiffs(compare(a, b)); }
+    try { rejectRoundedNumbers(left); rejectRoundedNumbers(right); const a = JSON.parse(left) as unknown; const b = JSON.parse(right) as unknown; inspect(a); inspect(b); setDiffs(compare(a, b)); }
     catch (e) { setError(e instanceof Error && e.message === "LIMIT" ? t.tooDeep : e instanceof Error && e.message === "NONFINITE" ? t.nonFinite : e instanceof Error && e.message === "UNSAFENUMBER" ? t.unsafeNumber : `${t.invalid}${e instanceof Error ? e.message : ""}`); }
   };
   const copyResult = async () => { if (!diffs) return; try { await navigator.clipboard.writeText(resultText(diffs, t)); setNotice(t.copied); } catch { setNotice(t.copyFailed); } };
