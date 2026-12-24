@@ -41,7 +41,7 @@ function convert(input: string): string {
   if (!rows.length) return "";
   const columns = topLevelKeysInSource(input);
   if (!columns.length) return "";
-  return [columns.map(csvCell).join(","), ...rows.map(row => columns.map(key => csvCell(row[key])).join(","))].join("\r\n");
+  return [columns.map(csvCell).join(","), ...rows.map(row => columns.map(key => csvCell(Object.prototype.hasOwnProperty.call(row, key) ? row[key] : undefined)).join(","))].join("\r\n");
 }
 function download(text: string, filename: string) {
   const url = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" }));
