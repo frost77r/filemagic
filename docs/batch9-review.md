@@ -34,6 +34,10 @@
 - `git diff --check`：通过；`git diff --name-only` 仅包含本文档和两个 batch9 工具页面。
 - 未运行完整 Next 构建或浏览器端交互测试。
 
-## 范围说明
+## 第 4 轮补充
+
+- **Meta 标签生成器：** 增加“Restore example”操作，用户清空表单后可恢复计划要求的默认示例；恢复时同步清除旧输出、错误和复制反馈。
+- 本轮修改范围仅为 `src/app/meta-tag-generator/page.tsx` 和本文档。计划明确要求共享五语言字典留待统一注册批次，因此本批继续使用页面内文案，不修改 `src/lib/i18n/` 或共享注册文件。
+- 验证：`npx tsc --noEmit` 通过；`git diff --check` 通过；batch9 源码扫描未发现网络请求、持久化、伪随机或危险 HTML 注入 API。
 
 本轮提交只包含 batch9 工具目录和 `docs/batch9-review.md`；不修改计划文档、共享注册文件或批次外代码。
