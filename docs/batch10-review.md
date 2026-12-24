@@ -89,4 +89,15 @@
 - 复查五个工具的输入边界、状态同步与本地隐私约束。数学表达式输入不再由 HTML `maxLength` 静默截断，超出 256 字符时交由解析器明确报错，符合拒绝越界而不丢失输入的约束。
 - 键盘按键码工具的监听现在随聚焦状态安装/清理，并在事件处理时再次确认捕获区域仍是活动元素；失焦后不继续处理按键，仍不监听 `window`/`document`，不阻止默认行为。
 - `npx tsc --noEmit` 仍仅报告仓库既有的五个其他页面非法 Page 导出问题（ascii-art-generator、emoji-picker、nato-phonetic-alphabet、text-to-binary、text-to-unicode），没有 batch10 文件诊断。`git diff --check` 通过；五个工具未发现网络请求、持久化、动态执行或危险 HTML API。未启动常驻服务、未部署、未修改共享注册文件。
-- 本轮结束前仅 stage 并提交本批工具与 `docs/batch10-review.md`，不 push。
+## Batch 10 第 9 轮 loop 复核
+
+- 开始先检查 `git log` 和前轮复核：第 8 轮已处理秒表圈次上限与键盘剪贴板 API 检测；本轮不重复已有修复。发现工作树带有未提交的 ETA 与键盘工具改动，先核对其差异并在本轮完成修正。
+- ETA 的模式切换仍调用已移除的 `setOutput`，改为清除新的结构化结果状态。键盘工具新增结构化 `KeyInfo` 后，状态类型仍是字符串字典，导致 number/boolean 字段与类型定义不一致；将状态改为 `KeyInfo`，显示和复制继续通过显式本地化行生成。
+- `npx tsc --noEmit` 重跑后不再报告任何 batch10 文件错误；仍被仓库既有五个其他页面非法 Page 导出阻塞（ascii-art-generator、emoji-picker、nato-phonetic-alphabet、text-to-binary、text-to-unicode）。`git diff --check` 通过。
+- 本轮只改 ETA、键盘按键码及本文档；未改共享注册文件，未启动常驻服务、未部署、未 push。结束前按要求 stage 并提交。
+
+## 本轮提交前状态
+
+- ETA 模式切换清除结构化结果状态；键盘按键码结果状态采用明确字段类型。
+- 验证：batch10 无 TypeScript 诊断；全仓检查仍受既有五个其他页面错误影响。差异格式检查通过。
+- 按用户要求 `git add -A` 并提交，不 push。

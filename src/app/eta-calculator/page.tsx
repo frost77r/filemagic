@@ -6,6 +6,7 @@ import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
 
 type Mode = "amount" | "percent";
+type Result = { complete: boolean; finish: number; remainingHours: number; rate: number };
 
 type Copy = {
   title: string; subtitle: string; start: string; elapsed: string; mode: string; amountMode: string;
@@ -43,7 +44,7 @@ export default function Page() {
   const [completed, setCompleted] = useState("1");
   const [total, setTotal] = useState("10");
   const [percent, setPercent] = useState("10");
-  const [output, setOutput] = useState("");
+  const [result, setResult] = useState<Result | null>(null);
   const [hasError, setHasError] = useState(false);
 
   useEffect(() => {
@@ -52,7 +53,7 @@ export default function Page() {
 
   function update(setter: (value: string) => void, value: string) {
     setter(value);
-    setOutput("");
+    setResult(null);
     setHasError(false);
   }
 
@@ -70,7 +71,7 @@ export default function Page() {
       : Number.isFinite(completionPercent) && completionPercent > 0 && completionPercent <= 100;
 
     if (!validStart || !validElapsed || !validAmount) {
-      setOutput("");
+      setResult(null);
       setHasError(true);
       return;
     }
@@ -80,19 +81,20 @@ export default function Page() {
     const finish = now + remainingHours * 3_600_000;
     const rate = mode === "amount" ? completedAmount / elapsedHours : completionPercent / elapsedHours;
     if (!Number.isFinite(finish) || !Number.isFinite(remainingHours) || !Number.isFinite(rate) || finish > 8.64e15) {
-      setOutput("");
+      setResult(null);
       setHasError(true);
       return;
     }
 
     setHasError(false);
-    if (remainingHours === 0) {
-      setOutput(`${copy.complete} · ${copy.estimateNote}`);
-      return;
-    }
-    const formattedFinish = new Date(finish).toLocaleString(({ en: "en-US", zh: "zh-CN", ja: "ja-JP", ko: "ko-KR", es: "es-ES" } as Record<string, string>)[locale] ?? "en-US");
-    setOutput(`${copy.estimated}: ${formattedFinish} · ${copy.remaining}: ${formatDuration(remainingHours, copy)} · ${copy.rate}: ${rate.toPrecision(5)} · ${copy.estimateNote}`);
+    setResult({ complete: remainingHours === 0, finish, remainingHours, rate });
   }
+
+  const output = result
+    ? result.complete
+      ? `${copy.complete} · ${copy.estimateNote}`
+      : `${copy.estimated}: ${new Date(result.finish).toLocaleString(({ en: "en-US", zh: "zh-CN", ja: "ja-JP", ko: "ko-KR", es: "es-ES" } as Record<string, string>)[locale] ?? "en-US")} · ${copy.remaining}: ${formatDuration(result.remainingHours, copy)} · ${copy.rate}: ${result.rate.toPrecision(5)} · ${copy.estimateNote}`
+    : "";
 
   return (
     <main className="container mx-auto max-w-3xl px-4 py-12">
@@ -109,7 +111,7 @@ export default function Page() {
           <input type="number" min="0" step="any" value={elapsed} onChange={(event) => update(setElapsed, event.target.value)} className="mt-1 block w-full rounded border bg-gray-50 p-3 dark:bg-gray-800" />
         </label>
         <label className="block font-medium">{copy.mode}
-          <select value={mode} onChange={(event) => { setMode(event.target.value as Mode); setOutput(""); setHasError(false); }} className="mt-1 block w-full rounded border bg-gray-50 p-3 dark:bg-gray-800">
+          <select value={mode} onChange={(event) => { setMode(event.target.value as Mode); setResult(null); setHasError(false); }} className="mt-1 block w-full rounded border bg-gray-50 p-3 dark:bg-gray-800">
             <option value="amount">{copy.amountMode}</option>
             <option value="percent">{copy.percentMode}</option>
           </select>
