@@ -49,10 +49,19 @@ export default function SvgPlaceholderGenerator() {
     catch { setStatus("Clipboard is unavailable; select and copy the source manually."); }
   }
   function download() {
-    const url = URL.createObjectURL(new Blob([output], { type: "image/svg+xml;charset=utf-8" }));
-    const link = document.createElement("a");
-    link.href = url; link.download = "placeholder.svg"; link.click();
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    let url = "";
+    try {
+      url = URL.createObjectURL(new Blob([output], { type: "image/svg+xml;charset=utf-8" }));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "placeholder.svg";
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setStatus("SVG download started.");
+    } catch {
+      if (url) URL.revokeObjectURL(url);
+      setStatus("SVG download is unavailable in this browser context; copy the source instead.");
+    }
   }
   return <main className="container mx-auto max-w-3xl px-4 py-12">
     <header className="mb-8 text-center"><h1 className="mb-3 text-4xl font-extrabold">SVG Placeholder Generator</h1><p className="text-gray-600 dark:text-gray-400">Create a self-contained SVG placeholder locally in your browser. Text is trimmed and limited to 200 characters.</p><PrivacyBadge localProcessing /></header>

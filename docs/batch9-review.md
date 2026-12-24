@@ -102,9 +102,9 @@
 - 验证：`npx tsc --noEmit` 通过；`npm run build` 通过，五条 batch9 路由均静态生成；`git diff --check` 通过。源码扫描未发现网络请求、持久化、`Math.random()`、危险 HTML 注入、权限查询、高熵 Client Hints 或 TODO/FIXME。
 - 未启动常驻服务或进行浏览器交互测试；本轮仅更新本记录，不 push。
 
-## 第 2 轮 loop 复核
+## 第 3 轮 loop 复核
 
-- 先核对最近提交及第 1 轮记录，确认此前已完成的实现与修复仍在；重点检查 ULID 编码/安全随机数、Meta URL 与属性转义、SVG XML 字符校验及预览/下载一致性、邮箱行级错误和选项、设备信息 API 字段隔离，未重复改写工具代码。
-- 本轮按计划逐项复核五个工具目录，未发现新的确定性问题；未修改工具代码或共享注册/i18n 文件。
-- 验证：`npx tsc --noEmit` 通过；`npm run build` 通过，五个 batch9 路由均静态生成；`git diff --check` 通过。
-- 未启动常驻服务或进行浏览器交互测试；按要求提交本轮记录，不 push。
+- 先检查最近提交与前两轮 loop 记录，确认此前修复及五个工具的实现边界仍在；复核 ULID 安全随机数/编码、Meta 标签转义和 URL 校验、SVG XML 字符限制及生成状态、邮箱行级标准化与选项、设备信息可选 API 隔离，没有重复已有改动。
+- **SVG 占位图：** 下载操作此前未处理 Blob URL 创建或 DOM 下载触发失败的情况。现在捕获下载异常，释放已创建的临时 URL，并通过状态提示用户复制源码作为替代；成功时也提供下载开始反馈。
+- 本轮仅修改 `src/app/svg-placeholder-generator/page.tsx` 和本文档；未改共享注册/i18n 文件，未启动常驻服务，未 push。
+- 验证：`npx tsc --noEmit` 通过；`git diff --check` 通过。未运行浏览器交互测试或完整构建。
