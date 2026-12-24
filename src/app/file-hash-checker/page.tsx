@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useI18n } from "@/lib/i18n/context";
 import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
@@ -14,19 +14,27 @@ export default function FileHashChecker() {
   const [expected, setExpected] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const requestId = useRef(0);
   async function calculate(nextFile: File | null, nextAlgorithm = algorithm) {
+    const currentRequest = ++requestId.current;
     setFile(nextFile); setDigest(""); setError("");
-    if (!nextFile) return;
-    if (nextFile.size > MAX_BYTES) { setError(t("hash.tooLarge")); return; }
-    if (!globalThis.crypto?.subtle) { setError(t("hash.unsupported")); return; }
+    if (!nextFile) { setBusy(false); return; }
+    if (nextFile.size > MAX_BYTES) { setBusy(false); setError(t("hash.tooLarge")); return; }
+    if (!globalThis.crypto?.subtle) { setBusy(false); setError(t("hash.unsupported")); return; }
     setBusy(true);
     try {
       const bytes = await nextFile.arrayBuffer();
       const result = await crypto.subtle.digest(nextAlgorithm, bytes);
+      if (currentRequest !== requestId.current) return;
       setDigest(Array.from(new Uint8Array(result), b => b.toString(16).padStart(2, "0")).join(""));
-    } catch { setError(t("hash.failed")); } finally { setBusy(false); }
+    } catch {
+      if (currentRequest === requestId.current) setError(t("hash.failed"));
+    } finally {
+      if (currentRequest === requestId.current) setBusy(false);
+    }
   }
-  const expectedValid = !expected.trim() || /^[a-f\d]+$/i.test(expected.trim());
+  const expectedLength = algorithm === "SHA-256" ? 64 : algorithm === "SHA-384" ? 96 : 128;
+  const expectedValid = !expected.trim() || new RegExp(`^[a-f\\d]{${expectedLength}}$`, "i").test(expected.trim());
   const match = !!digest && !!expected.trim() && expectedValid && digest === expected.trim().toLowerCase();
   return <main className="container mx-auto max-w-3xl px-4 py-12"><header className="text-center mb-10"><h1 className="text-4xl font-extrabold mb-3">{t("hash.title")}</h1><p className="text-gray-600 dark:text-gray-400">{t("hash.subtitle")}</p><PrivacyBadge localProcessing /></header>
     <section className="space-y-5 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6">
