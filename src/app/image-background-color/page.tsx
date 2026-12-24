@@ -44,19 +44,13 @@ export default function ImageBackgroundColor() {
     if (files.length === 0) {
       setFile(null);
       setPreviewSrc("");
+      imgRef.current = null;
       return;
     }
     const selectedFile = files[0];
     setFile(selectedFile);
-    
-    // Revoke old URL if exists
-    if (previewSrc) {
-      URL.revokeObjectURL(previewSrc);
-    }
-    
-    const url = URL.createObjectURL(selectedFile);
-    setPreviewSrc(url);
-    
+    setPreviewSrc(URL.createObjectURL(selectedFile));
+
     if (selectedFile.type === "image/jpeg" && mode === "replace") {
       setOutputFormat("image/jpeg");
     } else {
@@ -72,11 +66,17 @@ export default function ImageBackgroundColor() {
       imgRef.current = img;
       processPreview();
     };
+    img.onerror = () => {
+      imgRef.current = null;
+    };
     img.src = previewSrc;
 
     return () => {
-      // Don't revoke here because it might unmount/remount in React 18 strict mode
-    }
+      img.onload = null;
+      img.onerror = null;
+      URL.revokeObjectURL(previewSrc);
+      if (imgRef.current === img) imgRef.current = null;
+    };
   }, [previewSrc]);
 
   useEffect(() => {
@@ -84,6 +84,13 @@ export default function ImageBackgroundColor() {
       processPreview();
     }
   }, [mode, newColor, originalColor, tolerance]);
+
+  useEffect(() => () => {
+    if (previewUrlRef.current) {
+      URL.revokeObjectURL(previewUrlRef.current);
+      previewUrlRef.current = "";
+    }
+  }, []);
 
   const processPreview = () => {
     if (!imgRef.current || !canvasRef.current) return;
