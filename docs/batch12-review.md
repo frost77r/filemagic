@@ -109,3 +109,13 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 - 未启动常驻服务、未部署、未 push。本轮仅更新本复核文档，按要求暂存并提交。
 
 Co-Authored-By: Claude Code <noreply@anthropic.com>
+
+## 第 12 轮 loop 复核
+
+- 先检查近期 `git log`、批次计划及第 11 轮记录，确认此前已经覆盖 JSON Diff 根路径/对象键、JSON 压缩统计、列表换行与分隔符等边界；本轮未重复改写这些实现。
+- 重新检查五个工具的核心解析/转换逻辑、错误和结果失效状态、复制反馈、五语字典与本地处理限制；未发现新的可确认缺陷，因此未修改工具源码。
+- 五个目录的 disallowed API/TODO 扫描无命中；`git diff --check` 通过。
+- `npx tsc --noEmit` 仍失败，错误仅为既有 `.next/types` 对 `ascii-art-generator`、`emoji-picker`、`nato-phonetic-alphabet`、`text-to-binary`、`text-to-unicode` 页面导出字段的检查；本批页面未报告类型错误。按范围约束未修改其它目录。
+- 未启动常驻服务、未部署、未 push。本轮仅更新本复核文档，按要求暂存并提交。
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
