@@ -25,6 +25,7 @@ export default function UuidGenerator() {
   const [count, setCount] = useState(1);
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
   const [copiedAll, setCopiedAll] = useState(false);
+  const [copyError, setCopyError] = useState(false);
   const [uppercase, setUppercase] = useState(false);
   const [noDashes, setNoDashes] = useState(false);
 
@@ -39,17 +40,30 @@ export default function UuidGenerator() {
     setUuids(newUuids);
     setCopiedIdx(null);
     setCopiedAll(false);
+    setCopyError(false);
   }, [count]);
 
-  const copyOne = (uuid: string, idx: number) => {
-    navigator.clipboard.writeText(format(uuid));
-    setCopiedIdx(idx);
+  const copyOne = async (uuid: string, idx: number) => {
+    try {
+      await navigator.clipboard.writeText(format(uuid));
+      setCopiedIdx(idx);
+      setCopyError(false);
+    } catch {
+      setCopiedIdx(null);
+      setCopyError(true);
+    }
     setTimeout(() => setCopiedIdx(null), 2000);
   };
 
-  const copyAll = () => {
-    navigator.clipboard.writeText(uuids.map(format).join("\n"));
-    setCopiedAll(true);
+  const copyAll = async () => {
+    try {
+      await navigator.clipboard.writeText(uuids.map(format).join("\n"));
+      setCopiedAll(true);
+      setCopyError(false);
+    } catch {
+      setCopiedAll(false);
+      setCopyError(true);
+    }
     setTimeout(() => setCopiedAll(false), 2000);
   };
 
@@ -109,6 +123,7 @@ export default function UuidGenerator() {
               </button>
             </div>
           )}
+          {copyError && <p role="alert" className="text-sm text-red-600">Clipboard unavailable. Select and copy manually.</p>}
           {uuids.map((uuid, i) => (
             <div
               key={i}
