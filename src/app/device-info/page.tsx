@@ -6,7 +6,8 @@ import RelatedTools from "@/components/RelatedTools";
 
 type Info = { label: string; value: string }[];
 function readInfo(): Info {
-  const nav = navigator as Navigator & { userAgentData?: { brands?: { brand: string; version: string }[]; mobile?: boolean; platform?: string } };
+  let nav: (Navigator & { userAgentData?: { brands?: { brand: string; version: string }[]; mobile?: boolean; platform?: string } }) | undefined;
+  try { nav = globalThis.navigator; } catch { /* Navigator access can be restricted by embedded browser contexts. */ }
   const value = (v: unknown) => v === undefined || v === null || v === "" ? "Not available" : String(v);
   const read = (getter: () => unknown) => {
     try { return value(getter()); } catch { return "Not available"; }
@@ -16,25 +17,25 @@ function readInfo(): Info {
   let display: Screen | undefined;
   try { display = typeof globalThis.screen === "undefined" ? undefined : globalThis.screen; } catch { /* Screen access can be restricted by embedded browser contexts. */ }
   return [
-    { label: "User agent", value: read(() => nav.userAgent) },
-    { label: "UA Client Hints brands", value: read(() => nav.userAgentData?.brands?.map(b => `${b.brand} ${b.version}`).join(", ")) },
-    { label: "UA Client Hints platform", value: read(() => nav.userAgentData?.platform) },
-    { label: "UA Client Hints mobile", value: read(() => nav.userAgentData?.mobile) },
-    { label: "Language", value: read(() => nav.language) },
-    { label: "Languages", value: read(() => nav.languages?.length ? nav.languages.join(", ") : undefined) },
-    { label: "Platform", value: read(() => nav.platform) },
+    { label: "User agent", value: read(() => nav?.userAgent) },
+    { label: "UA Client Hints brands", value: read(() => nav?.userAgentData?.brands?.map(b => `${b.brand} ${b.version}`).join(", ")) },
+    { label: "UA Client Hints platform", value: read(() => nav?.userAgentData?.platform) },
+    { label: "UA Client Hints mobile", value: read(() => nav?.userAgentData?.mobile) },
+    { label: "Language", value: read(() => nav?.language) },
+    { label: "Languages", value: read(() => nav?.languages?.length ? nav.languages.join(", ") : undefined) },
+    { label: "Platform", value: read(() => nav?.platform) },
     { label: "Time zone", value: timeZone },
     { label: "Screen", value: read(() => display ? `${value(display.width)} × ${value(display.height)} CSS pixels` : undefined) },
     { label: "Screen color depth", value: read(() => display ? `${value(display.colorDepth)} bits` : undefined) },
     { label: "Viewport", value: read(() => `${window.innerWidth} × ${window.innerHeight} CSS pixels`) },
-    { label: "Logical CPU cores", value: read(() => nav.hardwareConcurrency) },
-    { label: "Maximum touch points", value: read(() => nav.maxTouchPoints) },
-    { label: "Online status", value: read(() => nav.onLine) },
-    { label: "Cookies enabled", value: read(() => nav.cookieEnabled) },
+    { label: "Logical CPU cores", value: read(() => nav?.hardwareConcurrency) },
+    { label: "Maximum touch points", value: read(() => nav?.maxTouchPoints) },
+    { label: "Online status", value: read(() => nav?.onLine) },
+    { label: "Cookies enabled", value: read(() => nav?.cookieEnabled) },
     { label: "Web Crypto", value: read(() => !!globalThis.crypto?.getRandomValues) },
-    { label: "Clipboard API exposed", value: read(() => !!nav.clipboard?.writeText) },
-    { label: "Share API exposed", value: read(() => !!nav.share) },
-    { label: "Service Worker API exposed", value: read(() => "serviceWorker" in nav) },
+    { label: "Clipboard API exposed", value: read(() => !!nav?.clipboard?.writeText) },
+    { label: "Share API exposed", value: read(() => !!nav?.share) },
+    { label: "Service Worker API exposed", value: read(() => !!nav && "serviceWorker" in nav) },
   ];
 }
 export default function DeviceInfo() {

@@ -115,3 +115,10 @@
 - 本轮未发现新的确定性缺陷，因此未改动工具实现；源码扫描未发现网络请求、持久化、伪随机、危险 HTML 注入或权限/高熵查询调用。
 - 验证：`npx tsc --noEmit` 通过；`git diff --check` 通过。未运行完整构建或浏览器交互测试。
 - 未修改共享注册/i18n 文件，未启动常驻服务，未 push。
+
+## 第 5 轮 loop 复核
+
+- 先检查最近提交和前几轮记录，确认 ULID、Meta、SVG 下载错误处理及邮箱标准化边界修复均已完成；按计划复核五个工具页面，未重复此前工作。
+- **设备信息查看：** 发现 `navigator` 全局对象本身仍在逐字段异常隔离之外。现在对 `globalThis.navigator` 的读取也做保护；其不可用时各 navigator 项分别显示 `Not available`，其余可读取字段仍可展示。
+- 本轮仅修改 `src/app/device-info/page.tsx` 和本文档；未改共享注册/i18n 文件，未启动常驻服务，未 push。
+- 验证：`npx tsc --noEmit` 通过；`git diff --check` 通过。batch9 源码扫描未发现 TODO/FIXME、伪随机、网络请求、持久化、危险 HTML 注入、权限查询或高熵 Client Hints 调用。未运行浏览器交互测试或完整构建。
