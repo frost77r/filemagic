@@ -31,3 +31,18 @@
 ## 结束
 
 - Batch 10 第 1 轮 loop 复核与实现完成；等待提交，不 push。
+
+# Batch 10 第 2 轮 loop 复核
+
+- 先查看 `git log`：上一轮实现已提交为 `12badb3`，计划为 `707e849`；本轮没有重复已完成的目录创建或共享注册工作。
+- 复审并优化五个页面：数学计算器改为显式逐字符 tokenizer，保留递归下降运算优先级、右结合幂和 `-2^2` 约定，拒绝非法字符、未知函数、除零、无效对数/平方根、tan 奇点及非有限结果；补齐日语文案并统一错误、复制失败和状态提示。
+- ETA 增加“完成量/总量”与“完成百分比”二选一模式，严格校验过去开始时间、有限正数、范围和计算溢出；结果包含本地化的完成时间、剩余时长、速率及估算免责声明；输入变更会清空旧结果。
+- 秒表补齐五语状态/说明、暂停和圈次的单调时钟取样、显示刷新清理、圈次 1,000 上限及可访问状态；不依赖 interval 回调累加，显示可超过 24 小时。
+- 键盘工具只在显式聚焦的 div 上安装/清理 `keydown` 监听，不阻止默认行为；新增 `event.which`、复制摘要、复制失败提示、空状态及五语完整文案。未监听 window/document，也未捕获输入控件内容。
+- 密码工具改进 Unicode 码点计数、字符集估算、重复/顺序/常见弱模式提示和五级启发式分级；超长输入只报错不分析，不显示密码、不复制密码、不访问网络或持久化存储。
+- `npx tsc --noEmit` 仍被仓库既有 `.next/types` Page 非法导出错误阻塞（`ascii-art-generator`、`emoji-picker`、`nato-phonetic-alphabet`、`text-to-binary`、`text-to-unicode`）；输出中没有 batch10 文件诊断，且未越界修复。`git diff --check` 通过；源码扫描未发现网络、持久化、随机数、动态执行或危险 HTML API。未启动服务、未构建部署、未修改共享注册文件。
+
+## 本轮结束
+
+- 变更范围仅为 `src/app/math-expression-calculator/`、`src/app/eta-calculator/`、`src/app/stopwatch/`、`src/app/keyboard-key-code/`、`src/app/password-strength/` 和 `docs/batch10-review.md`。
+- 本轮按要求在结束前 stage 并提交，不 push。

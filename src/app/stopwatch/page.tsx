@@ -1,6 +1,109 @@
 "use client";
-import{useEffect,useRef,useState}from"react";import{useI18n}from"@/lib/i18n/context";import PrivacyBadge from"@/components/PrivacyBadge";import RelatedTools from"@/components/RelatedTools";
-const D=[{title:"Stopwatch",start:"Start",pause:"Pause",resume:"Resume",reset:"Reset",lap:"Lap",laps:"Laps",idle:"Ready"},{title:"秒表计时器",start:"开始",pause:"暂停",resume:"继续",reset:"重置",lap:"计圈",laps:"圈次",idle:"准备就绪"},{title:"스톱워치",start:"시작",pause:"일시정지",resume:"계속",reset:"초기화",lap:"랩",laps:"랩 기록",idle:"대기"},{title:"스톱워치",start:"시작",pause:"일시정지",resume:"계속",reset:"초기화",lap:"랩",laps:"랩 기록",idle:"대기"},{title:"Cronómetro",start:"Iniciar",pause:"Pausar",resume:"Continuar",reset:"Reiniciar",lap:"Vuelta",laps:"Vueltas",idle:"Listo"}];
-function fmt(ms:number){const cs=Math.floor(ms/10),sec=Math.floor(cs/100),m=Math.floor(sec/60),h=Math.floor(m/60);return`${String(h).padStart(2,"0")}:${String(m%60).padStart(2,"0")}:${String(sec%60).padStart(2,"0")}.${String(cs%100).padStart(2,"0")}`}
-export default function Page(){const{locale}=useI18n();const d=D[({en:0,zh:1,ja:2,ko:3,es:4}as Record<string,number>)[locale]??0];const[running,setRunning]=useState(false),[elapsed,setElapsed]=useState(0),[laps,setLaps]=useState<number[]>([]);const base=useRef(0),origin=useRef(0);useEffect(()=>{if(!running)return;let id=0;const tick=()=>{setElapsed(base.current+performance.now()-origin.current);id=window.setTimeout(tick,40)};tick();return()=>clearTimeout(id)},[running]);function toggle(){if(running){const now=base.current+performance.now()-origin.current;base.current=now;setElapsed(now);setRunning(false)}else{origin.current=performance.now();setRunning(true)}}function reset(){setRunning(false);base.current=0;origin.current=0;setElapsed(0);setLaps([])}function lap(){if(!running||laps.length>=1000)return;const now=base.current+performance.now()-origin.current;setElapsed(now);setLaps(x=>[now,...x])}const previous=laps.length?laps[0]:0;return <main className="container mx-auto max-w-3xl px-4 py-12"><header className="mb-8 text-center"><h1 className="mb-3 text-4xl font-extrabold">{d.title}</h1><PrivacyBadge localProcessing/></header><section className="space-y-5 rounded-2xl border bg-white p-6 dark:bg-gray-900"><output aria-live="off" className="block text-center font-mono text-5xl font-bold tabular-nums sm:text-6xl">{fmt(elapsed)}</output><div className="flex flex-wrap justify-center gap-3"><button type="button" onClick={toggle} className="rounded-full bg-violet-600 px-5 py-2 text-white">{running?d.pause:elapsed?d.resume:d.start}</button><button type="button" disabled={!running||laps.length>=1000} onClick={lap} className="rounded-full bg-gray-100 px-5 py-2 disabled:opacity-50 dark:bg-gray-800">{d.lap}</button><button type="button" onClick={reset} className="rounded-full bg-gray-100 px-5 py-2 dark:bg-gray-800">{d.reset}</button></div><h2 className="font-semibold">{d.laps} ({laps.length})</h2><ol className="max-h-72 space-y-2 overflow-auto">{laps.map((x,i)=><li key={`${i}-${x}`} className="flex justify-between rounded bg-gray-50 p-3 dark:bg-gray-800"><span>#{laps.length-i}</span><code>{fmt(x)}</code><span>+{fmt(x-(i+1<laps.length?laps[i+1]:0))}</span></li>)}</ol>{!elapsed&&!running&&<p className="text-sm text-gray-500">{d.idle}</p>}</section><div className="mt-10"><RelatedTools currentPath="/stopwatch"/></div></main>}
-export{};
+
+import { useEffect, useRef, useState } from "react";
+import { useI18n } from "@/lib/i18n/context";
+import PrivacyBadge from "@/components/PrivacyBadge";
+import RelatedTools from "@/components/RelatedTools";
+
+type Copy = { title: string; subtitle: string; start: string; pause: string; resume: string; reset: string; lap: string; laps: string; idle: string; running: string; paused: string; lapLimit: string; lapTime: string; split: string; };
+const copies: Copy[] = [
+  { title: "Stopwatch", subtitle: "A monotonic local stopwatch. The display may refresh less often when this tab is in the background.", start: "Start", pause: "Pause", resume: "Resume", reset: "Reset", lap: "Lap", laps: "Laps", idle: "Ready", running: "Running", paused: "Paused", lapLimit: "Lap limit reached (1,000).", lapTime: "Lap time", split: "Split" },
+  { title: "秒表计时器", subtitle: "使用单调时钟的本地秒表。标签页在后台时，显示刷新可能变慢。", start: "开始", pause: "暂停", resume: "继续", reset: "重置", lap: "计圈", laps: "圈次", idle: "准备就绪", running: "运行中", paused: "已暂停", lapLimit: "已达到圈次上限（1,000）。", lapTime: "圈次时间", split: "分段" },
+  { title: "ストップウォッチ", subtitle: "単調時計を使うローカルストップウォッチです。タブがバックグラウンドでは表示更新が遅くなることがあります。", start: "開始", pause: "一時停止", resume: "再開", reset: "リセット", lap: "ラップ", laps: "ラップ記録", idle: "準備完了", running: "計測中", paused: "一時停止中", lapLimit: "ラップ上限（1,000）に達しました。", lapTime: "ラップ時間", split: "スプリット" },
+  { title: "스톱워치", subtitle: "단조 시계를 사용하는 로컬 스톱워치입니다. 탭이 백그라운드에 있으면 화면 갱신이 느려질 수 있습니다.", start: "시작", pause: "일시정지", resume: "계속", reset: "초기화", lap: "랩", laps: "랩 기록", idle: "준비됨", running: "실행 중", paused: "일시정지됨", lapLimit: "랩 제한(1,000)에 도달했습니다.", lapTime: "랩 시간", split: "구간" },
+  { title: "Cronómetro", subtitle: "Cronómetro local con reloj monotónico. La pantalla puede actualizarse menos cuando la pestaña está en segundo plano.", start: "Iniciar", pause: "Pausar", resume: "Continuar", reset: "Reiniciar", lap: "Vuelta", laps: "Vueltas", idle: "Listo", running: "En marcha", paused: "Pausado", lapLimit: "Se alcanzó el límite de vueltas (1.000).", lapTime: "Tiempo de vuelta", split: "Parcial" },
+];
+
+function formatDuration(milliseconds: number) {
+  const centiseconds = Math.floor(Math.max(0, milliseconds) / 10);
+  const seconds = Math.floor(centiseconds / 100);
+  const minutes = Math.floor(seconds / 60);
+  const hours = Math.floor(minutes / 60);
+  return `${String(hours).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}.${String(centiseconds % 100).padStart(2, "0")}`;
+}
+
+export default function Page() {
+  const { locale } = useI18n();
+  const copy = copies[({ en: 0, zh: 1, ja: 2, ko: 3, es: 4 } as Record<string, number>)[locale] ?? 0];
+  const [running, setRunning] = useState(false);
+  const [elapsed, setElapsed] = useState(0);
+  const [laps, setLaps] = useState<number[]>([]);
+  const accumulated = useRef(0);
+  const startedAt = useRef(0);
+  const displayTimer = useRef<number | undefined>(undefined);
+
+  function currentElapsed() {
+    return accumulated.current + (running ? performance.now() - startedAt.current : 0);
+  }
+
+  useEffect(() => {
+    if (!running) return undefined;
+    const tick = () => {
+      setElapsed(currentElapsed());
+      displayTimer.current = window.setTimeout(tick, 40);
+    };
+    tick();
+    return () => {
+      if (displayTimer.current !== undefined) window.clearTimeout(displayTimer.current);
+      displayTimer.current = undefined;
+    };
+  }, [running]);
+
+  function toggle() {
+    if (running) {
+      const now = currentElapsed();
+      accumulated.current = now;
+      setElapsed(now);
+      setRunning(false);
+    } else {
+      startedAt.current = performance.now();
+      setRunning(true);
+    }
+  }
+
+  function reset() {
+    setRunning(false);
+    accumulated.current = 0;
+    startedAt.current = 0;
+    setElapsed(0);
+    setLaps([]);
+  }
+
+  function recordLap() {
+    if (!running || laps.length >= 1000) return;
+    const now = currentElapsed();
+    setElapsed(now);
+    setLaps((previous) => [now, ...previous]);
+  }
+
+  const status = running ? copy.running : elapsed ? copy.paused : copy.idle;
+  return (
+    <main className="container mx-auto max-w-3xl px-4 py-12">
+      <header className="mb-8 text-center">
+        <h1 className="mb-3 text-4xl font-extrabold">{copy.title}</h1>
+        <p className="text-gray-600 dark:text-gray-400">{copy.subtitle}</p>
+        <PrivacyBadge localProcessing />
+      </header>
+      <section className="space-y-5 rounded-2xl border bg-white p-6 dark:bg-gray-900">
+        <output aria-label={status} className="block text-center font-mono text-5xl font-bold tabular-nums sm:text-6xl">{formatDuration(elapsed)}</output>
+        <p role="status" aria-live="polite" className="text-center text-sm text-gray-500">{status}</p>
+        <div className="flex flex-wrap justify-center gap-3">
+          <button type="button" onClick={toggle} className="rounded-full bg-violet-600 px-5 py-2 text-white">{running ? copy.pause : elapsed ? copy.resume : copy.start}</button>
+          <button type="button" disabled={!running || laps.length >= 1000} onClick={recordLap} className="rounded-full bg-gray-100 px-5 py-2 disabled:opacity-50 dark:bg-gray-800">{copy.lap}</button>
+          <button type="button" onClick={reset} className="rounded-full bg-gray-100 px-5 py-2 dark:bg-gray-800">{copy.reset}</button>
+        </div>
+        <h2 className="font-semibold">{copy.laps} ({laps.length})</h2>
+        <ol className="max-h-72 space-y-2 overflow-auto">
+          {laps.map((lapTime, index) => {
+            const previous = index + 1 < laps.length ? laps[index + 1] : 0;
+            return <li key={`${index}-${lapTime}`} className="flex flex-wrap justify-between gap-2 rounded bg-gray-50 p-3 dark:bg-gray-800"><span>#{laps.length - index}</span><span>{copy.lapTime}: <code>{formatDuration(lapTime)}</code></span><span>{copy.split}: <code>+{formatDuration(lapTime - previous)}</code></span></li>;
+          })}
+        </ol>
+        {laps.length >= 1000 && <p role="status" className="text-sm text-amber-700">{copy.lapLimit}</p>}
+      </section>
+      <div className="mt-10"><RelatedTools currentPath="/stopwatch" /></div>
+    </main>
+  );
+}
+
+export {};
