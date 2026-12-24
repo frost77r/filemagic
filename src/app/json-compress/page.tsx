@@ -11,6 +11,40 @@ const strings = {
   es: { title:"Compresor JSON", sub:"Minifica o formatea JSON localmente sin cambiar sus datos.", input:"Entrada JSON", output:"Salida", compress:"Comprimir", pretty:"Formatear", validate:"Validar", example:"Cargar ejemplo", clear:"Borrar", copy:"Copiar salida", empty:"Introduce JSON primero.", invalid:"JSON no válido: ", tooLong:"La entrada está limitada a 200.000 caracteres.", tooLarge:"La salida JSON formateada es demasiado grande para mostrarla de forma segura.", nonFinite:"El número supera el rango finito de JavaScript y no puede conservarse con seguridad.", unsafeNumber:"El número supera el rango de enteros seguros de JavaScript y no puede conservarse con seguridad.", valid:"El JSON es válido.", copied:"Salida copiada.", copyFail:"El portapapeles no está disponible; selecciona y copia la salida manualmente.", chars:"caracteres", saved:"cambio de tamaño", ratio:"tasa de cambio", hint:"JSON no permite comentarios, comas finales, NaN ni Infinity." },
 } as const;
 const example = '{\n  "name": "FileMagic",\n  "items": [1, 2, 3],\n  "active": true\n}';
+function canonicalDecimal(value: string) {
+  const match = /^(-?)(\d+)(?:\.(\d+))?(?:[eE]([+-]?\d+))?$/.exec(value);
+  if (!match) return null;
+  const sign = match[1];
+  const fraction = match[3] || "";
+  let digits = `${match[2]}${fraction}`.replace(/^0+/, "");
+  if (!digits) return "0";
+  let exponent = Number(match[4] || 0) - fraction.length;
+  while (digits.endsWith("0")) { digits = digits.slice(0, -1); exponent += 1; }
+  return `${sign}${digits}e${exponent}`;
+}
+function rejectRoundedNumbers(source: string) {
+  let inString = false;
+  let escaped = false;
+  for (let i = 0; i < source.length; i += 1) {
+    const char = source[i];
+    if (inString) {
+      if (escaped) escaped = false;
+      else if (char === "\\") escaped = true;
+      else if (char === '"') inString = false;
+      continue;
+    }
+    if (char === '"') { inString = true; continue; }
+    if (char === "-" || (char >= "0" && char <= "9")) {
+      const token = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/.exec(source.slice(i))?.[0];
+      if (token) {
+        const parsed = Number(token);
+        if (!Number.isFinite(parsed)) throw new Error("NONFINITE");
+        if (canonicalDecimal(token) !== canonicalDecimal(String(parsed))) throw new Error("UNSAFENUMBER");
+        i += token.length - 1;
+      }
+    }
+  }
+}
 function inspectJson(value: unknown) {
   const seen = new Set<object>();
   let nodes = 0;
@@ -45,7 +79,7 @@ export default function JsonCompress() {
   const { locale } = useI18n(); const t = strings[locale] || strings.en;
   const [input, setInput] = useState(""); const [output, setOutput] = useState(""); const [error, setError] = useState(""); const [notice, setNotice] = useState(""); const [originalLength, setOriginalLength] = useState<number | null>(null);
   const invalidate = () => { setOutput(""); setError(""); setNotice(""); setOriginalLength(null); };
-  const parseInput = () => { if (!input.trim()) throw new Error(t.empty); if (input.length > 200000) throw new Error(t.tooLong); try { const value = JSON.parse(input) as unknown; inspectJson(value); return value; } catch (e) { if (e instanceof Error && e.message === "LIMIT") throw new Error(t.tooLarge); if (e instanceof Error && e.message.startsWith(t.invalid)) throw e; if (e instanceof SyntaxError) throw new Error(`${t.invalid}${e.message}`); throw e; } };
+  const parseInput = () => { if (!input.trim()) throw new Error(t.empty); if (input.length > 200000) throw new Error(t.tooLong); try { rejectRoundedNumbers(input); const value = JSON.parse(input) as unknown; inspectJson(value); return value; } catch (e) { if (e instanceof Error && e.message === "LIMIT") throw new Error(t.tooLarge); if (e instanceof Error && e.message.startsWith(t.invalid)) throw e; if (e instanceof SyntaxError) throw new Error(`${t.invalid}${e.message}`); throw e; } };
   const process = (pretty: boolean) => { setError(""); setNotice(""); setOutput(""); setOriginalLength(null); try { const value = parseInput(); const text = JSON.stringify(value, null, pretty ? 2 : undefined); if (text.length > 1000000) throw new Error(t.tooLarge); setOutput(text); setOriginalLength(input.length); } catch (e) { setError(e instanceof Error ? e.message === "NONFINITE" ? t.nonFinite : e.message === "UNSAFENUMBER" ? t.unsafeNumber : e.message : t.invalid); } };
   const validate = () => { setError(""); setNotice(""); try { const value = parseInput(); const text = JSON.stringify(value, null, 2); if (text.length > 1000000) throw new Error(t.tooLarge); setNotice(t.valid); } catch (e) { setError(e instanceof Error ? e.message === "NONFINITE" ? t.nonFinite : e.message === "UNSAFENUMBER" ? t.unsafeNumber : e.message : t.invalid); } };
   const copy = async () => { if (!output) return; try { await navigator.clipboard.writeText(output); setNotice(t.copied); } catch { setNotice(t.copyFail); } };
