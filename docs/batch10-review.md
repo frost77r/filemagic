@@ -172,3 +172,10 @@
 - 复审五个页面的说明与实现时发现，键盘工具虽然只保存最新一次按键且不发送数据，但文案笼统声称“不保存按键”，可能让用户误以为页面内存状态也不存在。现将五语隐私说明改为准确说明“仅显示本页最近一次按键，不保存或发送”，其余捕获范围、监听生命周期和不拦截默认行为不变。
 - `npx tsc --noEmit` 失败，仍仅报告仓库既有五个其他页面非法 Page 导出错误（`ascii-art-generator`、`emoji-picker`、`nato-phonetic-alphabet`、`text-to-binary`、`text-to-unicode`）；没有 batch10 文件诊断。`git diff --check` 通过；本批源码未发现网络请求、持久化、危险 HTML、动态执行、随机数或控制台输出。
 - 本轮仅改键盘按键码页面和本文档；未改共享注册文件，未启动常驻服务、未部署、未 push。结束前按要求执行 `git add -A` 并提交。
+
+## Batch 10 第 20 轮 loop 复核
+
+- 先核对 `git log` 与上一轮记录：第 19 轮已修正键盘工具隐私文案；本轮开始时密码工具与本文档已有未提交改动，先检查其具体差异，再继续复核。
+- 复核密码分析器隐私说明时发现，页面明确使用 `autoComplete="new-password"`，浏览器仍可能依据自身策略处理/保存密码，原文“仅在页面内存中处理”容易被理解成浏览器不会介入。五语说明现明确限定为本页面不保存或发送，并指出密码管理器行为由浏览器控制；分析算法及输入流不变。
+- `npx tsc --noEmit` 失败，仍仅报告仓库既有五个其他页面的非法 Page 导出错误（`ascii-art-generator`、`emoji-picker`、`nato-phonetic-alphabet`、`text-to-binary`、`text-to-unicode`）；没有 batch10 文件诊断。`git diff --check` 通过；本轮只修改密码强度页面与本文档。
+- 未改共享注册文件、未启动常驻服务、未部署、未 push。按要求结束前执行 `git add -A` 并提交。
