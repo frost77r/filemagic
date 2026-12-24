@@ -149,6 +149,8 @@ const ko = {
       temperatureConverter: '온도 변환기', temperatureConverterDesc: '섭씨, 화씨, 켈빈 변환', percentageCalculator: '백분율 계산기', percentageCalculatorDesc: '백분율과 변화율 계산',
       jsonToToml: 'JSON을 TOML로', jsonToTomlDesc: 'JSON 객체를 로컬에서 TOML로 변환', jsonToXml: 'JSON을 XML로', jsonToXmlDesc: 'JSON 데이터를 로컬에서 XML로 변환',
       tomlToJson: 'TOML을 JSON으로', tomlToJsonDesc: 'TOML을 로컬에서 JSON으로 변환', xmlFormatter: 'XML 포맷터', xmlFormatterDesc: 'XML을 로컬에서 정리', sqlFormatter: 'SQL 포맷터', sqlFormatterDesc: 'SQL을 실행하지 않고 정리',
+      httpStatusCode: 'HTTP 상태 코드', httpStatusCodeDesc: '일반적인 HTTP 상태 코드를 로컬에서 검색', mimeTypeLookup: 'MIME 유형 조회', mimeTypeLookupDesc: '일반적인 MIME 유형과 확장자 조회', userAgentParser: 'User-Agent 파서', userAgentParserDesc: 'UA 문자열의 브라우저 및 플랫폼 정보 확인', urlParser: 'URL 파서', urlParserDesc: '절대 URL 구성 요소 분해', ipv4Converter: 'IPv4 변환기', ipv4ConverterDesc: 'IPv4 주소를 10진수, 2진수, 16진수로 변환',
+      textToBinary: '텍스트를 2진수로', textToBinaryDesc: '텍스트를 UTF-8 2진 바이트로 인코딩', textToUnicode: '텍스트를 유니코드로', textToUnicodeDesc: '텍스트의 유니코드 코드 포인트 확인', natoPhoneticAlphabet: 'NATO 음성 문자', natoPhoneticAlphabetDesc: 'NATO 단어로 문자와 숫자를 읽기', asciiArtGenerator: 'ASCII 아트 생성기', asciiArtGeneratorDesc: '지원 문자로 텍스트 배너 생성', emojiPicker: '이모지 선택기', emojiPickerDesc: '일반 이모지를 검색하고 복사', ulidGenerator: 'ULID 생성기', ulidGeneratorDesc: '암호학적으로 안전한 무작위 ULID 생성', metaTagGenerator: '메타 태그 생성기', metaTagGeneratorDesc: '복사 가능한 HTML 메타 태그 생성', svgPlaceholderGenerator: 'SVG 자리표시자 생성기', svgPlaceholderGeneratorDesc: '사용자 지정 가능한 간단한 SVG 자리표시자 생성', emailNormalizer: '이메일 정규화', emailNormalizerDesc: '이메일 목록을 로컬에서 정규화', deviceInfo: '기기 정보', deviceInfoDesc: '브라우저가 보고하는 기기 기능 보기',
     },
       textDiff: '텍스트 Diff 비교',
       textDiffDesc: '텍스트를 줄 단위로 비교',

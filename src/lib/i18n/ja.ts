@@ -150,6 +150,8 @@ const ja = {
       temperatureConverter: '温度変換', temperatureConverterDesc: '摂氏、華氏、ケルビンを変換', percentageCalculator: 'パーセント計算機', percentageCalculatorDesc: '割合と変化率を計算',
       jsonToToml: 'JSONからTOMLへ', jsonToTomlDesc: 'JSONオブジェクトをローカルでTOMLに変換', jsonToXml: 'JSONからXMLへ', jsonToXmlDesc: 'JSONデータをローカルでXMLに変換',
       tomlToJson: 'TOMLからJSONへ', tomlToJsonDesc: 'TOMLをローカルでJSONに変換', xmlFormatter: 'XMLフォーマッター', xmlFormatterDesc: 'XMLをローカルで整形', sqlFormatter: 'SQLフォーマッター', sqlFormatterDesc: 'SQLを実行せずに整形',
+      httpStatusCode: 'HTTP ステータスコード', httpStatusCodeDesc: '一般的な HTTP ステータスコードをローカル検索', mimeTypeLookup: 'MIME タイプ検索', mimeTypeLookupDesc: '一般的な MIME タイプと拡張子を検索', userAgentParser: 'User-Agent 解析', userAgentParserDesc: 'UA 文字列からブラウザーとプラットフォームの情報を確認', urlParser: 'URL 解析', urlParserDesc: '絶対 URL の構成要素を表示', ipv4Converter: 'IPv4 変換', ipv4ConverterDesc: 'IPv4 アドレスを 10 進・2 進・16 進で変換',
+      textToBinary: 'テキストからバイナリ', textToBinaryDesc: 'テキストを UTF-8 バイナリバイトに変換', textToUnicode: 'テキストから Unicode', textToUnicodeDesc: 'テキストの Unicode コードポイントを確認', natoPhoneticAlphabet: 'NATO フォネティックコード', natoPhoneticAlphabetDesc: 'NATO の単語で文字と数字を読み上げ', asciiArtGenerator: 'ASCII アート生成', asciiArtGeneratorDesc: '対応文字からテキストバナーを作成', emojiPicker: '絵文字ピッカー', emojiPickerDesc: '一般的な絵文字を検索してコピー', ulidGenerator: 'ULID 生成', ulidGeneratorDesc: '暗号学的に安全なランダム ULID を生成', metaTagGenerator: 'Meta タグ生成', metaTagGeneratorDesc: 'コピー可能な HTML メタタグを作成', svgPlaceholderGenerator: 'SVG プレースホルダー生成', svgPlaceholderGeneratorDesc: 'カスタマイズ可能な簡易 SVG を作成', emailNormalizer: 'メールアドレス正規化', emailNormalizerDesc: 'メールアドレス一覧をローカルで正規化', deviceInfo: 'デバイス情報', deviceInfoDesc: 'ブラウザーが報告するデバイス機能を表示',
     },
       textDiff: 'テキスト差分比較',
       textDiffDesc: 'テキストを行単位で比較',

@@ -1,24 +1,49 @@
 "use client";
 import { useMemo, useState } from "react";
+
 const MAX = 10_000;
-export function unicodePoints(text: string) {
+function unicodePoints(text: string) {
   const items: { char: string; code: string; display: string }[] = [];
   for (let i = 0; i < text.length; i++) {
     const value = text.charCodeAt(i);
-    if (value >= 0xd800 && value <= 0xdbff) { const next = text.charCodeAt(i + 1); if (!(next >= 0xdc00 && next <= 0xdfff)) throw new Error("Input contains an unpaired high surrogate. Replace it with a valid Unicode character."); i++; }
-    else if (value >= 0xdc00 && value <= 0xdfff) throw new Error("Input contains an unpaired low surrogate. Replace it with a valid Unicode character.");
+    if (value >= 0xd800 && value <= 0xdbff) {
+      const next = text.charCodeAt(i + 1);
+      if (!(next >= 0xdc00 && next <= 0xdfff)) throw new Error("Input contains an unpaired high surrogate.");
+      i++;
+    } else if (value >= 0xdc00 && value <= 0xdfff) throw new Error("Input contains an unpaired low surrogate.");
   }
   for (const char of text) {
-    const point = char.codePointAt(0)!; const code = `U+${point.toString(16).toUpperCase().padStart(4, "0")}`;
+    const point = char.codePointAt(0)!;
+    const code = `U+${point.toString(16).toUpperCase().padStart(4, "0")}`;
     const display = char === " " ? "[space]" : /[\p{Cc}\p{Cf}\p{Zs}\p{Zl}\p{Zp}]/u.test(char) ? `[non-printing character ${code}]` : char;
     items.push({ char, code, display });
   }
   return items;
 }
+
 export default function Page() {
-  const [text, setText] = useState(""); const [showChars, setShowChars] = useState(true); const [notice, setNotice] = useState("");
-  const result = useMemo(() => { try { return { items: unicodePoints(text), error: "" }; } catch (cause) { return { items: [], error: cause instanceof Error ? cause.message : "Invalid Unicode input." }; } }, [text]);
+  const [text, setText] = useState("");
+  const [showChars, setShowChars] = useState(true);
+  const [notice, setNotice] = useState("");
+  const result = useMemo(() => {
+    try { return { items: unicodePoints(text), error: "" }; }
+    catch (cause) { return { items: [], error: cause instanceof Error ? cause.message : "Invalid Unicode input." }; }
+  }, [text]);
   const output = result.items.map(item => item.code).join(" ");
-  async function copy() { try { await navigator.clipboard.writeText(output); setNotice("Copied code points to clipboard."); } catch { setNotice("Clipboard unavailable. Select and copy the result manually."); } }
-  return <main className="mx-auto max-w-4xl px-4 py-10"><h1 className="text-3xl font-bold">Text to Unicode</h1><p className="mt-2 text-gray-600 dark:text-gray-300">List each Unicode code point without normalization. Combining marks and joined emoji appear as separate code points.</p><section className="mt-6 space-y-4 rounded-xl border p-5"><label className="block font-medium">Text (maximum {MAX} UTF-16 units)<textarea maxLength={MAX} rows={5} value={text} onChange={e => { setText(e.target.value); setNotice(""); }} className="mt-2 block w-full rounded border bg-transparent p-3" /></label><label className="flex items-center gap-2"><input type="checkbox" checked={showChars} onChange={e => setShowChars(e.target.checked)} />Show each character beside its code point</label>{result.error ? <p role="alert" className="text-red-600">{result.error}</p> : <><label className="block font-medium">Code points<textarea readOnly rows={4} value={output} className="mt-2 block w-full rounded border bg-gray-50 p-3 font-mono dark:bg-gray-800" /></label>{showChars && <ol aria-label="Characters and code points" className="max-h-64 overflow-auto rounded border p-3">{result.items.map((item, index) => <li key={`${item.code}-${index}`} className="font-mono">{item.code} — {item.display}</li>)}</ol>}</>}<div className="flex flex-wrap gap-2"><button className="rounded border px-4 py-2 disabled:opacity-50" disabled={!output} onClick={() => void copy()}>Copy code points</button><button className="rounded border px-4 py-2" onClick={() => { setText(""); setNotice(""); }}>Clear</button><button className="rounded border px-4 py-2" onClick={() => setText("A 中 😀 é é")}>Load example</button></div>{notice && <p role="status" aria-live="polite">{notice}</p>}<p className="text-sm text-gray-500">No normalization is performed. A displayed character may contain multiple code points; lone UTF-16 surrogates are rejected.</p></section></main>;
+  async function copy() {
+    try { await navigator.clipboard.writeText(output); setNotice("Copied code points to clipboard."); }
+    catch { setNotice("Clipboard unavailable. Select and copy the result manually."); }
+  }
+  return <main className="mx-auto max-w-4xl px-4 py-10">
+    <h1 className="text-3xl font-bold">Text to Unicode</h1>
+    <p className="mt-2 text-gray-600 dark:text-gray-300">List each Unicode code point without normalization. Combining marks and joined emoji appear as separate code points.</p>
+    <section className="mt-6 space-y-4 rounded-xl border p-5">
+      <label className="block font-medium">Text (maximum {MAX} UTF-16 units)<textarea maxLength={MAX} rows={5} value={text} onChange={event => { setText(event.target.value); setNotice(""); }} className="mt-2 block w-full rounded border bg-transparent p-3" /></label>
+      <label className="flex items-center gap-2"><input type="checkbox" checked={showChars} onChange={event => setShowChars(event.target.checked)} />Show each character beside its code point</label>
+      {result.error ? <p role="alert" className="text-red-600">{result.error}</p> : <><label className="block font-medium">Code points<textarea readOnly rows={4} value={output} className="mt-2 block w-full rounded border bg-gray-50 p-3 font-mono dark:bg-gray-800" /></label>{showChars && <ol aria-label="Characters and code points" className="max-h-64 overflow-auto rounded border p-3">{result.items.map((item, index) => <li key={`${item.code}-${index}`} className="font-mono">{item.code} — {item.display}</li>)}</ol>}</>}
+      <div className="flex flex-wrap gap-2"><button className="rounded border px-4 py-2 disabled:opacity-50" disabled={!output} onClick={() => void copy()}>Copy code points</button><button className="rounded border px-4 py-2" onClick={() => { setText(""); setNotice(""); }}>Clear</button><button className="rounded border px-4 py-2" onClick={() => setText("A 中 😀 é é")}>Load example</button></div>
+      {notice && <p role="status" aria-live="polite">{notice}</p>}
+      <p className="text-sm text-gray-500">No normalization is performed. A displayed character may contain multiple code points; lone UTF-16 surrogates are rejected.</p>
+    </section>
+  </main>;
 }
