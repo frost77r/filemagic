@@ -13,7 +13,7 @@ const LEN: Record<string, number> = { AL: 28, AD: 24, AT: 20, AZ: 28, BH: 22, BE
 
 type IbanResult = { ok: boolean; empty?: boolean; unknown?: boolean; iban: string; country?: string; check?: string; bban?: string };
 function validateIban(input: string): IbanResult {
-  const iban = input.replace(/ /g, "").toUpperCase();
+  const iban = input.replace(/\s/g, "").toUpperCase();
   if (!iban) return { ok: false, empty: true, iban };
   const country = iban.slice(0, 2);
   const expectedLength = LEN[country];
