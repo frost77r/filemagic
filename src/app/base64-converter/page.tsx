@@ -34,6 +34,7 @@ export default function Base64Converter() {
 
   const handleCopy = async () => {
     try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(output);
       setCopied(true);
       setCopyError(false);
