@@ -15,6 +15,7 @@ export default function UrlEncoderDecoder() {
 
   const handleConvert = () => {
     setError(null);
+    setCopied(false);
     try {
       if (mode === "encode") {
         setOutput(encodeURIComponent(input));
@@ -22,14 +23,20 @@ export default function UrlEncoderDecoder() {
         setOutput(decodeURIComponent(input));
       }
     } catch {
+      setOutput("");
       setError(t("tools.urlEncoderDecoder.invalidInput"));
     }
   };
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(output);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(output);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+      setError("Clipboard unavailable. Select and copy the output manually.");
+    }
   };
 
   const handleSwap = () => {
@@ -54,13 +61,13 @@ export default function UrlEncoderDecoder() {
         {/* Mode Toggle */}
         <div className="flex items-center justify-center gap-2">
           <button
-            onClick={() => { setMode("encode"); setOutput(""); setError(null); }}
+            onClick={() => { setMode("encode"); setOutput(""); setError(null); setCopied(false); }}
             className={`px-5 py-2 rounded-full text-sm font-semibold transition-colors ${mode === "encode" ? "bg-indigo-600 text-white" : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400"}`}
           >
             {t("tools.urlEncoderDecoder.encode")}
           </button>
           <button
-            onClick={() => { setMode("decode"); setOutput(""); setError(null); }}
+            onClick={() => { setMode("decode"); setOutput(""); setError(null); setCopied(false); }}
             className={`px-5 py-2 rounded-full text-sm font-semibold transition-colors ${mode === "decode" ? "bg-indigo-600 text-white" : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400"}`}
           >
             {t("tools.urlEncoderDecoder.decode")}
@@ -75,7 +82,7 @@ export default function UrlEncoderDecoder() {
           <textarea
             id="url-encoder-input"
             value={input}
-            onChange={(e) => setInput(e.target.value)}
+            onChange={(e) => { setInput(e.target.value); setOutput(""); setError(null); setCopied(false); }}
             placeholder={mode === "encode" ? t("tools.urlEncoderDecoder.encodePlaceholder") : t("tools.urlEncoderDecoder.decodePlaceholder")}
             className="w-full h-40 p-4 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 font-mono text-sm focus:ring-2 focus:ring-indigo-500 outline-none transition-all shadow-inner"
           />
