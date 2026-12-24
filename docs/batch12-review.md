@@ -58,12 +58,15 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 
 Co-Authored-By: Claude Code <noreply@anthropic.com>
 
-## 第 5 轮 loop 复核
+Co-Authored-By: Claude Code <noreply@anthropic.com>
 
-- 首先检查 `git log`、计划和上一轮记录：五个页面及核心能力已完成，上一轮已修复列表转换器对 LF、CRLF、CR 的处理，本轮未重复实现这些事项。
-- 复核 JSON Diff 的根值变化路径：根路径原先用 `/` 表示，容易与 JSON Pointer 中真实空键的 `"/"` 混淆；现在根值变化显示 `$`，根对象空键仍使用 `/`，保持路径语义可区分。复制结果与屏幕结果共用同一格式化逻辑。
-- 本轮检查 `git diff --check` 通过；五个工具源码扫描未发现网络请求、XHR、storage、危险 HTML 注入或 TODO/FIXME。
-- `npx tsc --noEmit` 未通过，错误仍来自既有 `.next/types` 对 `ascii-art-generator`、`emoji-picker`、`nato-phonetic-alphabet`、`text-to-binary`、`text-to-unicode` 页面非法导出字段的检查；没有本批工具报错，按范围要求未修改其它工具目录。
-- 未启动常驻服务、未部署、未 push。仅修改 `src/app/json-diff/` 和本批复核文档；按本轮要求暂存并提交。
+## 第 7 轮 loop 复核
+
+- 先检查 `git log`、计划和最近一轮记录，确认 JSON Diff 根值路径显示已在前序提交修复；本轮只针对当前未提交差异及剩余边界复核，没有重做已完成项。
+- JSON Diff 结果区域对根路径显式显示 `$`，与复制文本一致；JSON Pointer 空键仍显示 `/`，不再造成根路径与真实空键混淆。
+- 列表转换器的内置 Tab 选项使用明确的 `tab` 标识，避免 select 的真实制表符 value 与 HTML option 值规范化不一致；自定义分隔符进一步拒绝孤立 UTF-16 surrogate，保持单 code point 校验与 Unicode 处理安全。
+- 五个工具目录扫描未发现网络请求、XHR、storage、危险 HTML 注入、伪随机或 TODO/FIXME；`git diff --check` 通过。
+- `npx tsc --noEmit` 已运行，失败仍仅为既有 `.next/types` 对 `ascii-art-generator`、`emoji-picker`、`nato-phonetic-alphabet`、`text-to-binary`、`text-to-unicode` 页面的非法导出字段检查；本批文件没有报告错误，按范围约束未修改其它目录。
+- 未启动常驻服务、未部署、未 push。本轮变更限于 JSON Diff、列表转换器和本复核文档，按要求暂存并提交。
 
 Co-Authored-By: Claude Code <noreply@anthropic.com>
