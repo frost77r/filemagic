@@ -81,7 +81,7 @@ export default function UrlEncoderDecoder() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder={mode === "encode" ? t("tools.urlEncoderDecoder.encodePlaceholder") : t("tools.urlEncoderDecoder.decodePlaceholder")}
-            className="w-full h-40 p-4 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 font-mono text-sm focus:ring-2 focus:ring-indigo-500 outline-none transition-all shadow-inner"
+            className="min-w-0 w-full h-40 p-4 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 transition-all shadow-inner"
           />
         </div>
 
@@ -99,7 +99,7 @@ export default function UrlEncoderDecoder() {
           <button
             type="button"
             onClick={handleSwap}
-            className="p-3 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+            className="min-h-11 min-w-11 p-3 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
             title="Swap"
           >
             <ArrowRightLeft className="w-5 h-5 text-gray-600 dark:text-gray-400" />
@@ -119,7 +119,7 @@ export default function UrlEncoderDecoder() {
               <label htmlFor="url-encoder-output" className="text-sm font-medium text-gray-500">
                 {mode === "encode" ? t("tools.urlEncoderDecoder.encodedText") : t("tools.urlEncoderDecoder.originalText")}
               </label>
-              <button type="button" onClick={handleCopy} className="flex items-center gap-1 text-sm text-indigo-600 hover:text-indigo-700 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 rounded-sm">
+              <button type="button" onClick={handleCopy} className="min-h-11 flex items-center gap-1 text-sm text-indigo-600 hover:text-indigo-700 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 rounded-sm">
                 {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 {copied ? t("tools.urlEncoderDecoder.copied") : t("tools.urlEncoderDecoder.copy")}
               </button>
@@ -128,7 +128,7 @@ export default function UrlEncoderDecoder() {
               id="url-encoder-output"
               readOnly
               value={output}
-              className="w-full h-40 p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-200 dark:border-indigo-800 font-mono text-sm"
+              className="min-w-0 w-full h-40 p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-200 dark:border-indigo-800 font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
             />
           </div>
         )}

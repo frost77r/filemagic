@@ -190,7 +190,7 @@ export default function ImageBackgroundColor() {
                   <select 
                     value={mode} 
                     onChange={(e) => setMode(e.target.value as ProcessingMode)}
-                    className="w-full p-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-900 focus:ring-2 focus:ring-blue-500 outline-none transition-all text-gray-900 dark:text-white"
+                    className="min-h-11 w-full p-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 transition-all text-gray-900 dark:text-white"
                   >
                     <option value="transparent">{t("tools.imageBackgroundColor.modeTransparent")}</option>
                     <option value="replace">{t("tools.imageBackgroundColor.modeReplace")}</option>
@@ -211,9 +211,9 @@ export default function ImageBackgroundColor() {
                         type="color" 
                         value={originalColor} 
                         onChange={(e) => setOriginalColor(e.target.value)}
-                    className="w-10 h-10 rounded cursor-pointer border-0 bg-transparent p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
-                    aria-label={t("tools.imageBackgroundColor.originalColorLabel")}
-                  />
+                      className="min-h-11 min-w-11 rounded cursor-pointer border-0 bg-transparent p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+                      aria-label={t("tools.imageBackgroundColor.originalColorLabel")}
+                    />
                       <span className="text-sm font-mono uppercase text-gray-700 dark:text-gray-300">{originalColor}</span>
                     </div>
                   </div>
@@ -250,7 +250,7 @@ export default function ImageBackgroundColor() {
                         aria-label={`Set background color to ${c.name}`}
                         aria-pressed={newColor === c.hex}
                         onClick={() => setNewColor(c.hex)}
-                        className={`w-8 h-8 rounded-full border-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${newColor === c.hex ? 'border-blue-500 scale-110' : 'border-gray-300 dark:border-gray-600'} transition-all`}
+                        className={`min-h-11 min-w-11 rounded-full border-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 ${newColor === c.hex ? 'border-blue-500 scale-110' : 'border-gray-300 dark:border-gray-600'} transition-all`}
                         style={{ backgroundColor: c.hex }}
                         title={c.name}
                       />
@@ -259,7 +259,7 @@ export default function ImageBackgroundColor() {
                       type="color" 
                       value={newColor} 
                       onChange={(e) => setNewColor(e.target.value)}
-                      className="w-8 h-8 rounded cursor-pointer border-0 bg-transparent p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+                      className="min-h-11 min-w-11 rounded cursor-pointer border-0 bg-transparent p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
                       title="Custom Color"
                       aria-label={t("tools.imageBackgroundColor.newColorLabel")}
                     />
