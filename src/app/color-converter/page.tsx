@@ -50,6 +50,7 @@ export default function ColorConverter() {
   const [rgb, setRgb] = useState({ r: 59, g: 130, b: 246 });
   const [hsl, setHsl] = useState({ h: 217, s: 91, l: 60 });
   const [copied, setCopied] = useState<string | null>(null);
+  const [copyError, setCopyError] = useState(false);
 
   const syncFromHex = useCallback((val: string) => {
     setHex(val);
@@ -79,16 +80,23 @@ export default function ColorConverter() {
     setHex(rgbToHex(result.r, result.g, result.b));
   }, []);
 
-  const copyValue = (text: string, label: string) => {
-    navigator.clipboard.writeText(text);
-    setCopied(label);
-    setTimeout(() => setCopied(null), 2000);
+  const copyValue = async (text: string, label: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(label);
+      setCopyError(false);
+      setTimeout(() => setCopied(null), 2000);
+    } catch {
+      setCopied(null);
+      setCopyError(true);
+    }
   };
 
+  const colorValid = hexToRgb(hex) !== null;
   const formats = [
     { label: "HEX", value: hex },
-    { label: "RGB", value: `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})` },
-    { label: "HSL", value: `hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)` },
+    { label: "RGB", value: colorValid ? `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})` : "—" },
+    { label: "HSL", value: colorValid ? `hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)` : "—" },
   ];
 
   return (
@@ -105,13 +113,14 @@ export default function ColorConverter() {
       <div className="max-w-3xl mx-auto mb-16 space-y-8">
         {/* Color Preview */}
         <div className="flex items-center gap-6">
-          <div className="w-24 h-24 rounded-2xl border-2 border-gray-200 dark:border-gray-700 shadow-inner" style={{ backgroundColor: hex }} />
+          <div className="w-24 h-24 rounded-2xl border-2 border-gray-200 dark:border-gray-700 shadow-inner" style={{ backgroundColor: hexToRgb(hex) ? hex : "transparent" }} />
           <div className="flex-1 grid grid-cols-3 gap-3">
             {formats.map((f) => (
               <button
                 key={f.label}
                 onClick={() => copyValue(f.value, f.label)}
-                className="p-3 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl text-left hover:border-pink-400 transition-colors group"
+                disabled={!colorValid}
+                className="p-3 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl text-left hover:border-pink-400 transition-colors group disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400">{f.label}</span>
                 <p className="text-sm font-mono font-medium mt-1 truncate">{f.value}</p>
@@ -136,15 +145,21 @@ export default function ColorConverter() {
             />
           </div>
 
+          {copyError && <p role="status" aria-live="polite" className="text-sm text-red-600">Clipboard unavailable. Select and copy the color value manually.</p>}
           {/* HEX Input */}
           <div>
             <label className="text-sm font-medium text-gray-500 mb-2 block">HEX</label>
             <input
               type="text"
               value={hex}
-              onChange={(e) => syncFromHex(e.target.value)}
+              aria-invalid={!hexToRgb(hex)}
+              aria-describedby="hex-help"
+              onChange={(e) => { setCopyError(false); syncFromHex(e.target.value); }}
               className="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-mono text-lg focus:ring-2 focus:ring-pink-500 outline-none"
             />
+            <p id="hex-help" role={!hexToRgb(hex) ? "alert" : undefined} className={`mt-1 text-sm ${hexToRgb(hex) ? "text-gray-500" : "text-red-600"}`}>
+              {hexToRgb(hex) ? "Enter a 6-digit HEX color, with or without #." : "Enter exactly 6 hexadecimal digits, with or without #."}
+            </p>
           </div>
 
           {/* RGB Sliders */}
