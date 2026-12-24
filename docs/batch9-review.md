@@ -95,3 +95,9 @@
 - 重新对照计划检查五个工具目录，本轮未发现其它确定性问题；未改共享注册/i18n 文件。
 - 验证：`npx tsc --noEmit` 通过；`npm run build` 通过，五条 batch9 路由均静态生成；`git diff --check` 通过。源码扫描未发现网络请求、持久化、`Math.random()`、危险 HTML 注入、权限查询或高熵 Client Hints 调用。
 - 未启动常驻服务或进行浏览器交互测试；本轮只更新本文档，不 push。
+
+## 第 1 轮 loop 复核
+
+- 先检查最近提交和前两轮 loop 记录，确认此前修复仍在；重新按计划核对五个工具目录，本轮未发现新的确定性问题，未重复修改实现，也未改共享注册/i18n 文件。
+- 验证：`npx tsc --noEmit` 通过；`npm run build` 通过，五条 batch9 路由均静态生成；`git diff --check` 通过。源码扫描未发现网络请求、持久化、`Math.random()`、危险 HTML 注入、权限查询、高熵 Client Hints 或 TODO/FIXME。
+- 未启动常驻服务或进行浏览器交互测试；本轮仅更新本记录，不 push。
