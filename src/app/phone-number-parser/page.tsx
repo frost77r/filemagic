@@ -16,6 +16,9 @@ const COUNTRIES: Record<string, Country> = {
 
 export function parsePhone(input: string, region: string) {
   if (/(?:;\s*ext(?:ension)?\.?\s*|ext(?:ension)?\.?\s*|x\s*|#\s*)\d+\s*$/i.test(input)) throw Error("extension");
+  const opens = (input.match(/\(/g) || []).length;
+  const closes = (input.match(/\)/g) || []).length;
+  if (opens !== closes || opens > 1 || (opens && (input.indexOf("(") > input.indexOf(")") || /\(\s*\)/.test(input)))) throw Error("invalid");
   if (/[^0-9+()\s.-]/.test(input) || (input.match(/\+/g) || []).length > 1) throw Error("invalid");
   let value = input.trim().replace(/[()\s.-]/g, "");
   if (!value || (value.startsWith("+") && value.length === 1)) throw Error("invalid");
