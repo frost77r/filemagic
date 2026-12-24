@@ -214,12 +214,16 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 - 发现 YAML 别名可让解析图中的同一对象被多次序列化，节点总数虽有限但仍可能在 `JSON.stringify` 前触发超大展开。现于序列化前估算输出长度，计入值、字符串转义、对象键和 pretty-print 缩进；估算超过 1,000,000 字符即拒绝，查看和校验共用该保护。
 - `npx tsc --noEmit` 未通过，错误仍仅来自既有 `.next/types` 对 `ascii-art-generator`、`emoji-picker`、`nato-phonetic-alphabet`、`text-to-binary`、`text-to-unicode` 页面非法导出字段的检查；本批页面没有类型错误，按范围约束未修改其它目录。
 - 五个工具目录的网络请求、XHR、storage、危险 HTML 注入、伪随机及 TODO/FIXME 扫描无命中；`git diff --check` 通过。未启动常驻服务、未部署、未 push。
-## 第 4 轮 loop 复核（本轮）
+- 本轮仅更新本批复核文档，按要求暂存并提交。
 
-- 先查看近期 `git log`、批次计划及上一轮记录，确认最新提交已为 YAML 查看器加入别名展开前的输出长度估算；本轮没有重复实施该保护。
-- 重新检查五个工具的核心实现与最近 YAML 边界修复：JSON Diff 的遍历限制、路径编码和对象键比较；JSON 压缩器的严格解析及统计失效；YAML 的类型/深度/节点/预估输出约束；列表转换器换行和单码点分隔符规则；字符串混淆的 surrogate 校验及 UTF-8 Base64。未发现可确认的新缺陷，因此本轮没有源码改动。
-- `npx tsc --noEmit` 未通过，错误仍仅来自既有 `.next/types` 对 `ascii-art-generator`、`emoji-picker`、`nato-phonetic-alphabet`、`text-to-binary`、`text-to-unicode` 页面非法导出字段的检查；本批页面没有类型错误，按范围约束未改其它目录。
-- 五个工具目录的网络请求、XHR、storage、危险 HTML 注入、伪随机和 TODO/FIXME 扫描无命中；`git diff --check` 通过。未启动常驻服务、未部署、未 push。
+Co-Authored-By: Claude Code <noreply@anthropic.com>
+
+## 第 1 轮 loop 复核（本轮）
+
+- 先检查近期 `git log`、批次计划及上一轮记录，确认五个工具的首轮实现和已完成 YAML 别名输出预估保护；本轮没有重复既有修复。
+- 重新复核 JSON Diff 递归/路径边界、JSON 压缩严格解析与统计、YAML JSON 忠实转换及别名展开估算、列表换行/分隔符处理、字符串混淆 Unicode/Base64；未发现新的可确认源码缺陷，因此本轮未修改工具源码。
+- `npx tsc --noEmit` 未通过，报错仍仅来自既有 `.next/types` 对 `ascii-art-generator`、`emoji-picker`、`nato-phonetic-alphabet`、`text-to-binary`、`text-to-unicode` 页面非法导出字段的检查；本批页面没有类型错误，按范围约束未改相关目录。
+- 五个工具目录的网络请求、XHR、storage、危险 HTML 注入、伪随机及 TODO/FIXME 扫描无命中；`git diff --check` 通过。未启动常驻服务、未部署、未 push。
 - 本轮仅更新本批复核文档，按要求暂存并提交。
 
 Co-Authored-By: Claude Code <noreply@anthropic.com>
