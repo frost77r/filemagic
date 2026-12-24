@@ -28,9 +28,16 @@
 - `git diff --check`：通过；源文件无 NUL 字节。
 - `npx tsc --noEmit`：未能执行；环境未安装 TypeScript compiler，`npx` 提示需先安装 TypeScript，未新增依赖。
 
-## 下一轮关注
+## 第六轮复核（追加）
 
-- 若环境提供 TypeScript compiler，优先运行类型检查；继续仅在本批目录和文档内审查，不扩大 Docker 支持选项范围。
+- 再次查看 `git log`、上一轮文档和 batch11 目录；当前无未提交工具代码变更，最近提交只涉及 Docker 转换器和本批审查记录。
+- 复核 Docker 转换器的单引号/转义、`--` 分隔、服务名、容器名和网络声明；同时回顾其余四个工具的已记录约束。本次未发现新的高置信正确性问题，因此不扩大改动范围。
+- `git diff --check`：通过。工作树检查显示无待处理更改。
+- TypeScript compiler 不在本环境的 `node_modules/.bin/tsc` 中；先前 `npx tsc --noEmit` 已提示未安装，故本次未重复使用 `npx`，避免触发下载或安装依赖。
+
+## 后续关注
+
+- 有 TypeScript compiler 的环境可运行类型检查；如继续复审，重点仍为 Docker shell 语义边界，维持白名单并拒绝不支持选项。
 
 ## 前序轮次摘要
 
