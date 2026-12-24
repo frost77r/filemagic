@@ -7,7 +7,8 @@ import { User,
   ArrowRight, HelpCircle, Table, FileSpreadsheet, FileJson,
   Type, Maximize, Code, RotateCw, Trash2, Images, Search,
   Palette, Binary, Globe, Clock, Fingerprint, CaseSensitive, ArrowRightLeft, Layers,
-  QrCode, Hash, KeyRound, Braces, CalendarClock, Calculator
+  QrCode, Hash, KeyRound, Braces, CalendarClock, Calculator, Link as LinkIcon, Smile,
+  FileCode2, FileText, Radio, Network, FileImage
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
 import SchemaOrg from "@/components/SchemaOrg";
@@ -70,6 +71,16 @@ export default function Home() {
         { name: t("home.tools.regexTester"), desc: t("home.tools.regexTesterDesc"), href: "/regex-tester", icon: <Braces className="w-6 h-6 text-pink-500" />, color: "bg-pink-50" },
         { name: t("home.tools.ipv4SubnetCalculator"), desc: t("home.tools.ipv4SubnetCalculatorDesc"), href: "/ipv4-subnet-calculator", icon: <Globe className="w-6 h-6 text-blue-500" />, color: "bg-blue-50" },
         { name: t("home.tools.baseConverter"), desc: t("home.tools.baseConverterDesc"), href: "/base-converter", icon: <Calculator className="w-6 h-6 text-indigo-500" />, color: "bg-indigo-50" },
+        { name: t("home.tools.httpStatusCode"), desc: t("home.tools.httpStatusCodeDesc"), href: "/http-status-code", icon: <FileCode2 className="w-6 h-6 text-slate-600" />, color: "bg-slate-50" },
+        { name: t("home.tools.mimeTypeLookup"), desc: t("home.tools.mimeTypeLookupDesc"), href: "/mime-type-lookup", icon: <FileCode2 className="w-6 h-6 text-sky-600" />, color: "bg-sky-50" },
+        { name: t("home.tools.userAgentParser"), desc: t("home.tools.userAgentParserDesc"), href: "/user-agent-parser", icon: <Globe className="w-6 h-6 text-blue-500" />, color: "bg-blue-50" },
+        { name: t("home.tools.urlParser"), desc: t("home.tools.urlParserDesc"), href: "/url-parser", icon: <LinkIcon className="w-6 h-6 text-indigo-500" />, color: "bg-indigo-50" },
+        { name: t("home.tools.ipv4Converter"), desc: t("home.tools.ipv4ConverterDesc"), href: "/ipv4-converter", icon: <Network className="w-6 h-6 text-cyan-600" />, color: "bg-cyan-50" },
+        { name: t("home.tools.ulidGenerator"), desc: t("home.tools.ulidGeneratorDesc"), href: "/ulid-generator", icon: <Fingerprint className="w-6 h-6 text-violet-500" />, color: "bg-violet-50" },
+        { name: t("home.tools.metaTagGenerator"), desc: t("home.tools.metaTagGeneratorDesc"), href: "/meta-tag-generator", icon: <Code className="w-6 h-6 text-amber-500" />, color: "bg-amber-50" },
+        { name: t("home.tools.svgPlaceholderGenerator"), desc: t("home.tools.svgPlaceholderGeneratorDesc"), href: "/svg-placeholder-generator", icon: <FileImage className="w-6 h-6 text-purple-500" />, color: "bg-purple-50" },
+        { name: t("home.tools.emailNormalizer"), desc: t("home.tools.emailNormalizerDesc"), href: "/email-normalizer", icon: <FileText className="w-6 h-6 text-rose-500" />, color: "bg-rose-50" },
+        { name: t("home.tools.deviceInfo"), desc: t("home.tools.deviceInfoDesc"), href: "/device-info", icon: <Fingerprint className="w-6 h-6 text-teal-600" />, color: "bg-teal-50" },
       ]
     },
     {
@@ -85,6 +96,11 @@ export default function Home() {
         { name: t("home.tools.timestampConverter"), desc: t("home.tools.timestampConverterDesc"), href: "/timestamp-converter", icon: <Clock className="w-6 h-6 text-amber-500" />, color: "bg-amber-50" },
         { name: t("home.tools.uuidGenerator"), desc: t("home.tools.uuidGeneratorDesc"), href: "/uuid-generator", icon: <Fingerprint className="w-6 h-6 text-violet-500" />, color: "bg-violet-50", popular: true },
         { name: t("home.tools.textCaseConverter"), desc: t("home.tools.textCaseConverterDesc"), href: "/text-case-converter", icon: <CaseSensitive className="w-6 h-6 text-cyan-500" />, color: "bg-cyan-50" },
+        { name: t("home.tools.textToBinary"), desc: t("home.tools.textToBinaryDesc"), href: "/text-to-binary", icon: <Binary className="w-6 h-6 text-emerald-600" />, color: "bg-emerald-50" },
+        { name: t("home.tools.textToUnicode"), desc: t("home.tools.textToUnicodeDesc"), href: "/text-to-unicode", icon: <FileCode2 className="w-6 h-6 text-blue-600" />, color: "bg-blue-50" },
+        { name: t("home.tools.natoPhoneticAlphabet"), desc: t("home.tools.natoPhoneticAlphabetDesc"), href: "/nato-phonetic-alphabet", icon: <Radio className="w-6 h-6 text-cyan-600" />, color: "bg-cyan-50" },
+        { name: t("home.tools.asciiArtGenerator"), desc: t("home.tools.asciiArtGeneratorDesc"), href: "/ascii-art-generator", icon: <Type className="w-6 h-6 text-gray-600" />, color: "bg-gray-50" },
+        { name: t("home.tools.emojiPicker"), desc: t("home.tools.emojiPickerDesc"), href: "/emoji-picker", icon: <Smile className="w-6 h-6 text-yellow-500" />, color: "bg-yellow-50" },
       ]
     }
   ], [locale]); // eslint-disable-line react-hooks/exhaustive-deps
