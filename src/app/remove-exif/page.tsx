@@ -13,12 +13,11 @@ export default function RemoveExif() {
     const results: { blob: Blob; fileName: string }[] = [];
 
     for (const file of files) {
+      const url = URL.createObjectURL(file);
       try {
-        const url = URL.createObjectURL(file);
         const img = new Image();
-        
-        await new Promise((resolve, reject) => {
-          img.onload = resolve;
+        await new Promise<void>((resolve, reject) => {
+          img.onload = () => resolve();
           img.onerror = () => reject(new Error("Image load failed"));
           img.src = url;
         });
@@ -28,47 +27,29 @@ export default function RemoveExif() {
         canvas.height = img.height;
         const ctx = canvas.getContext("2d");
         if (!ctx) throw new Error("Canvas context null");
-        
         ctx.drawImage(img, 0, 0);
-        
-        // Use the same format as the input if possible, default to jpeg
-        let mimeType = file.type || "image/jpeg";
-        if (!["image/jpeg", "image/png", "image/webp"].includes(mimeType)) {
-            mimeType = "image/jpeg";
-        }
 
-        const blob = await new Promise<Blob | null>((resolve) => 
-          canvas.toBlob(resolve, mimeType, 0.95)
-        );
-        
-        URL.revokeObjectURL(url);
-        
+        const mimeType = ["image/jpeg", "image/png", "image/webp"].includes(file.type) ? file.type : "image/jpeg";
+        const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, mimeType, 0.95));
         if (!blob) throw new Error("Canvas toBlob failed");
-        
+
         const baseName = file.name.substring(0, file.name.lastIndexOf(".")) || file.name;
         const ext = mimeType.split("/")[1].replace("jpeg", "jpg");
-        
-        results.push({
-          blob,
-          fileName: `${baseName}_cleaned.${ext}`
-        });
+        results.push({ blob, fileName: `${baseName}_cleaned.${ext}` });
       } catch (err) {
         console.error(`Error processing ${file.name}:`, err);
         throw new Error(`Failed to clean ${file.name}`);
+      } finally {
+        URL.revokeObjectURL(url);
       }
     }
 
-    if (results.length === 1) {
-      return results[0];
-    } else {
-      const JSZip = (await import("jszip")).default;
-      const zip = new JSZip();
-      results.forEach(res => {
-        zip.file(res.fileName, res.blob);
-      });
-      const zipBlob = await zip.generateAsync({ type: "blob" });
-      return { blob: zipBlob, fileName: "cleaned_images.zip" };
-    }
+    if (results.length === 1) return results[0];
+    const JSZip = (await import("jszip")).default;
+    const zip = new JSZip();
+    results.forEach((res) => zip.file(res.fileName, res.blob));
+    const zipBlob = await zip.generateAsync({ type: "blob" });
+    return { blob: zipBlob, fileName: "cleaned_images.zip" };
   };
 
   return (
