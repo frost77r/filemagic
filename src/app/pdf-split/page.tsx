@@ -4,7 +4,7 @@ import { useI18n } from "@/lib/i18n/context";
 import FileUpload from "@/components/FileUpload";
 import { Scissors, CheckCircle2, ShieldCheck, Zap, HelpCircle, ImageIcon, FileStack, Trash2, RotateCw, Images } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 type SplitMode = "extract" | "split_all";
 
@@ -13,18 +13,21 @@ export default function PdfSplit() {
   const [mode, setMode] = useState<SplitMode>("extract");
   const [pageRange, setPageRange] = useState("");
   const [totalPages, setTotalPages] = useState<number | null>(null);
+  const fileSelectionId = useRef(0);
 
   const handleFileSelect = async (files: File[]) => {
+    const selectionId = ++fileSelectionId.current;
+    setTotalPages(null);
     if (files.length === 0) return;
     try {
       const file = files[0];
       const arrayBuffer = await file.arrayBuffer();
       const { PDFDocument } = await import("pdf-lib");
-    const pdfDoc = await PDFDocument.load(arrayBuffer);
-      setTotalPages(pdfDoc.getPageCount());
+      const pdfDoc = await PDFDocument.load(arrayBuffer);
+      if (selectionId === fileSelectionId.current) setTotalPages(pdfDoc.getPageCount());
     } catch (e) {
       console.error("Error reading PDF pages", e);
-      setTotalPages(null);
+      if (selectionId === fileSelectionId.current) setTotalPages(null);
     }
   };
 
@@ -57,6 +60,9 @@ export default function PdfSplit() {
     const { PDFDocument } = await import("pdf-lib");
     const pdfDoc = await PDFDocument.load(arrayBuffer);
     const maxPages = pdfDoc.getPageCount();
+    if (maxPages === 0) {
+      throw new Error("This PDF contains no pages to process.");
+    }
 
     if (mode === "extract") {
       const pagesToExtract = parsePageRange(pageRange, maxPages);
