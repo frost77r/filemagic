@@ -18,7 +18,7 @@
 - 初次 `npx tsc --noEmit` 发现 JSON Diff/YAML 查看器本地多语言字典推断过窄，已将辅助函数参数改为字典联合类型；修复后 `npx tsc --noEmit` 通过。
 - `git diff --check` 通过。
 - 批次源码扫描未发现 `fetch`、XHR、持久化 API、`Math.random()`、`dangerouslySetInnerHTML`、TODO/FIXME。
-- `npm run build` 已启动，等待结果；未启动常驻服务。
+- `npm run build` 编译阶段成功，但最终未通过项目既有 page-export 检查：`src/app/ascii-art-generator/page.tsx` 导出 `renderAscii`，Next.js 报告它不是合法 Page 导出字段。此文件不属于本批范围，因此未修改；本批路由是否静态构建完成需以后续修复该基础问题后再确认。
 - 未进行浏览器交互测试；未 push、未部署。
 
 ## 后续 loop
