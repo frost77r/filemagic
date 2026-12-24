@@ -132,16 +132,18 @@ export default function PdfReorder() {
                    <p className="text-sm text-gray-500">{pages.length} pages</p>
                 </div>
                 <div className="flex gap-3">
-                   <button 
+                   <button
+                     type="button"
                      onClick={() => setFile(null)}
-                     className="px-6 py-2 text-gray-600 font-bold hover:text-red-500 transition-colors"
+                     className="rounded-sm px-6 py-2 text-gray-600 font-bold hover:text-red-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2"
                    >
                      Reset
                    </button>
-                   <button 
+                   <button
+                     type="button"
                      onClick={handleDownload}
                      disabled={isProcessing}
-                     className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-8 rounded-full shadow-lg shadow-blue-500/30 transition-all flex items-center gap-2"
+                     className="rounded-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-8 shadow-lg shadow-blue-500/30 transition-all flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
                    >
                      {isProcessing ? "Processing..." : "Save & Download"} <Download className="w-4 h-4" />
                    </button>
@@ -157,14 +159,14 @@ export default function PdfReorder() {
                       <div className="flex items-center justify-between gap-1">
                          <span className="text-xs font-bold text-gray-400">#{index + 1}</span>
                          <div className="flex gap-1">
-                            <button onClick={() => movePage(index, "left")} disabled={index === 0} className="p-1 hover:bg-gray-200 dark:hover:bg-gray-800 rounded disabled:opacity-30">
-                               <ArrowLeft className="w-3 h-3" />
+                            <button type="button" aria-label={`Move page ${index + 1} left`} onClick={() => movePage(index, "left")} disabled={index === 0} className="rounded p-1 hover:bg-gray-200 dark:hover:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 disabled:opacity-30">
+                               <ArrowLeft className="w-3 h-3" aria-hidden="true" />
                             </button>
-                            <button onClick={() => movePage(index, "right")} disabled={index === pages.length - 1} className="p-1 hover:bg-gray-200 dark:hover:bg-gray-800 rounded disabled:opacity-30">
-                               <ArrowRight className="w-3 h-3" />
+                            <button type="button" aria-label={`Move page ${index + 1} right`} onClick={() => movePage(index, "right")} disabled={index === pages.length - 1} className="rounded p-1 hover:bg-gray-200 dark:hover:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 disabled:opacity-30">
+                               <ArrowRight className="w-3 h-3" aria-hidden="true" />
                             </button>
-                            <button onClick={() => removePage(index)} className="p-1 hover:text-red-500 rounded">
-                               <Trash2 className="w-3 h-3" />
+                            <button type="button" aria-label={`Remove page ${index + 1}`} onClick={() => removePage(index)} className="rounded p-1 hover:text-red-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-1">
+                               <Trash2 className="w-3 h-3" aria-hidden="true" />
                             </button>
                          </div>
                       </div>

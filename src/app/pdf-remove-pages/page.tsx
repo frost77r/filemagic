@@ -94,7 +94,7 @@ export default function PdfRemovePages() {
           value={pagesToRemove}
           onChange={(e) => setPagesToRemove(e.target.value)}
           placeholder={t("tools.pdfRemovePages.pagesInputPlaceholder")}
-          className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 focus:ring-2 focus:ring-red-500 outline-none transition-all"
+          className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:border-red-500 focus-visible:outline-none transition-all"
         />
       </div>
 

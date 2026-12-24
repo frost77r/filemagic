@@ -118,12 +118,14 @@ export default function PdfRotate() {
           <p className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-4">
             {t("tools.pdfRotate.angleLabel")}
           </p>
-          <div className="flex justify-center gap-4">
+          <div className="flex flex-wrap justify-center gap-4">
             {[90, 180, 270].map((deg) => (
               <button
+                type="button"
                 key={deg}
                 onClick={() => setRotation(deg)}
-                className={`px-6 py-3 rounded-xl font-bold transition-all ${
+                aria-pressed={rotation === deg}
+                className={`px-6 py-3 rounded-xl font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2 ${
                   rotation === deg
                   ? "bg-green-600 text-white shadow-lg shadow-green-500/30 scale-105"
                   : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200"
@@ -136,15 +138,16 @@ export default function PdfRotate() {
         </div>
 
         <div className="text-left max-w-md mx-auto">
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+          <label htmlFor="pdf-rotate-pages" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
             Pages to rotate
           </label>
           <input
+            id="pdf-rotate-pages"
             type="text"
             placeholder="All pages or 1,3,5-7"
             value={pageRange}
             onChange={(e) => setPageRange(e.target.value)}
-            className="w-full p-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-900 focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none transition-all text-gray-900 dark:text-white"
+            className="w-full p-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-900 focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2 focus-visible:border-green-500 focus-visible:outline-none transition-all text-gray-900 dark:text-white"
           />
           <p className="text-sm text-gray-500 mt-2">
             Leave blank or type "all" to rotate every page.
