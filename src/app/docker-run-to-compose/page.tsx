@@ -75,9 +75,12 @@ export function convertDockerRun(input: string): string {
   const ports: string[] = [], volumes: string[] = [], env: string[] = [], capAdd: string[] = [], capDrop: string[] = [];
   let readOnly = false, privileged = false;
   const take = (inline: string | undefined): string => {
-    if (inline !== undefined) return inline;
-    if (index >= args.length || args[index] === "--") throw Error("missing");
-    return args[index++];
+    const value = inline !== undefined ? inline : (() => {
+      if (index >= args.length || args[index] === "--") throw Error("missing");
+      return args[index++];
+    })();
+    if (!value) throw Error("missing");
+    return value;
   };
   while (index < args.length) {
     const token = args[index++];

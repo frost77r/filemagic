@@ -125,6 +125,15 @@
 - TypeScript 编译器未安装于项目 `node_modules`；本轮未运行 `npx tsc --noEmit`，避免 npx 提议联网安装依赖。未新增依赖。
 - 只改动 Docker 工具目录和 `docs/batch11-*.md`；未改共享注册文件，未启动服务、部署或 push。
 
+## 第十一轮（本轮）
+
+- 回看最近提交与第十轮记录；上一轮已修正 POSIX 双引号反斜杠语义及布尔参数伪写法，本轮未重复处理。
+- 对 Docker 选项参数边界进行复查，发现取参函数接受空字符串形式的必需参数（如 `--name=`、`--restart=` 或 `--network=`），可能生成缺失语义字段的 Compose 输出。本轮统一拒绝空必需参数，保留环境变量 `KEY=` 这种合法的空值写法（参数整体仍非空）。
+- `git diff --check`：通过。
+- `npx tsc --noEmit`：失败；环境缺少 TypeScript compiler，npx 明确提示需安装 TypeScript；未安装依赖。
+- 复核 Basic Auth UTF-8 编码与控制字符限制、IBAN 国家长度及 MOD-97、电话有限规则/分机错误、ULA Web Crypto 与 ID 范围；未确认其他需要改动的高置信问题。
+- 变更范围仅限 Docker 工具目录及 `docs/batch11-*.md`；未改共享注册文件、未启动服务、未部署或 push。
+
 ## 后续关注
 
-- 若有 Docker CLI/Compose 校验器，在隔离环境验证更多运行参数组合；继续保持未知选项拒绝策略。
+- 在拥有本地 TypeScript compiler 的环境运行类型检查；若将来扩展电话覆盖或 IBAN 国家表，应同步验证数据来源与边界，不扩大当前有限支持的声明。
