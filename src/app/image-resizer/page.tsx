@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useRef } from "react";
 import FileUpload from "@/components/FileUpload";
 import { Maximize, ShieldCheck, Zap, HelpCircle, FileStack, Scissors, Download, Scan, Layout as LayoutIcon, Info, Image as ImageIcon, Images } from "lucide-react";
 import Link from "next/link";
@@ -13,9 +13,13 @@ export default function ImageResizer() {
   const [lockAspectRatio, setLockAspectRatio] = useState<boolean>(true);
   const [originalAspect, setOriginalAspect] = useState<number>(1);
   const [resizingInfo, setResizingInfo] = useState<string>("");
+  const selectionId = useRef(0);
 
   const handleProcess = async (files: File[]) => {
     const file = files[0];
+    if (!file || !Number.isInteger(width) || !Number.isInteger(height) || width < 1 || height < 1) {
+      throw new Error("Width and height must be positive whole numbers.");
+    }
     return new Promise<{ blob: Blob; fileName: string }>((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = (e) => {
@@ -66,19 +70,41 @@ export default function ImageResizer() {
   };
 
   const handleFileSelect = (files: File[]) => {
+    const currentSelection = ++selectionId.current;
+    setResizingInfo("");
     if (files.length > 0) {
       const file = files[0];
       const reader = new FileReader();
       reader.onload = (e) => {
+        if (currentSelection !== selectionId.current) return;
         const img = new Image();
         img.onload = () => {
+          if (currentSelection !== selectionId.current) return;
           setWidth(img.width);
           setHeight(img.height);
           setOriginalAspect(img.width / img.height);
         };
+        img.onerror = () => {
+          if (currentSelection === selectionId.current) {
+            setWidth(0);
+            setHeight(0);
+            setOriginalAspect(1);
+          }
+        };
         img.src = e.target?.result as string;
       };
+      reader.onerror = () => {
+        if (currentSelection === selectionId.current) {
+          setWidth(0);
+          setHeight(0);
+          setOriginalAspect(1);
+        }
+      };
       reader.readAsDataURL(file);
+    } else {
+      setWidth(1080);
+      setHeight(1080);
+      setOriginalAspect(1);
     }
   };
 
