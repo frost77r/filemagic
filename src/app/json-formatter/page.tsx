@@ -127,7 +127,7 @@ export default function JsonFormatter() {
             value={jsonInput}
             onChange={(e) => setJsonInput(e.target.value)}
             placeholder={t("tools.jsonFormatter.pastePlaceholder")}
-            className="w-full h-[400px] p-6 rounded-3xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 font-mono text-sm focus:ring-2 focus:ring-yellow-500 outline-none transition-all shadow-inner"
+            className="min-w-0 w-full h-[400px] p-6 rounded-3xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500 focus-visible:ring-offset-2 transition-all shadow-inner"
           />
           <div className="flex flex-wrap gap-4">
             <button 
