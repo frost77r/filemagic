@@ -59,16 +59,20 @@ export default function UrlEncoderDecoder() {
 
       <div className="max-w-3xl mx-auto mb-16 space-y-6">
         {/* Mode Toggle */}
-        <div className="flex items-center justify-center gap-2">
+        <div className="flex flex-wrap items-center justify-center gap-2">
           <button
+            type="button"
+            aria-pressed={mode === "encode"}
             onClick={() => { setMode("encode"); setOutput(""); setError(null); setCopied(false); }}
-            className={`px-5 py-2 rounded-full text-sm font-semibold transition-colors ${mode === "encode" ? "bg-indigo-600 text-white" : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400"}`}
+            className={`px-5 py-2 rounded-full text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 ${mode === "encode" ? "bg-indigo-600 text-white" : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400"}`}
           >
             {t("tools.urlEncoderDecoder.encode")}
           </button>
           <button
+            type="button"
+            aria-pressed={mode === "decode"}
             onClick={() => { setMode("decode"); setOutput(""); setError(null); setCopied(false); }}
-            className={`px-5 py-2 rounded-full text-sm font-semibold transition-colors ${mode === "decode" ? "bg-indigo-600 text-white" : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400"}`}
+            className={`px-5 py-2 rounded-full text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 ${mode === "decode" ? "bg-indigo-600 text-white" : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400"}`}
           >
             {t("tools.urlEncoderDecoder.decode")}
           </button>
@@ -91,16 +95,18 @@ export default function UrlEncoderDecoder() {
         {/* Actions */}
         <div className="flex items-center justify-center gap-3">
           <button
+            type="button"
             onClick={handleConvert}
             disabled={!input}
-            className="px-8 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-full transition-colors flex items-center gap-2 disabled:opacity-50"
+            className="px-8 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-full transition-colors flex items-center gap-2 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
           >
             <ArrowRightLeft className="w-5 h-5" />
             {t("tools.urlEncoderDecoder.convert")}
           </button>
           <button
+            type="button"
             onClick={handleSwap}
-            className="p-3 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full transition-colors"
+            className="p-3 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
             title="Swap"
           >
             <ArrowRightLeft className="w-5 h-5 text-gray-600 dark:text-gray-400" />
@@ -120,7 +126,7 @@ export default function UrlEncoderDecoder() {
               <label htmlFor="url-encoder-output" className="text-sm font-medium text-gray-500">
                 {mode === "encode" ? t("tools.urlEncoderDecoder.encodedText") : t("tools.urlEncoderDecoder.originalText")}
               </label>
-              <button onClick={handleCopy} className="flex items-center gap-1 text-sm text-indigo-600 hover:text-indigo-700 font-medium">
+              <button type="button" onClick={handleCopy} className="flex items-center gap-1 text-sm text-indigo-600 hover:text-indigo-700 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 rounded-sm">
                 {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 {copied ? t("tools.urlEncoderDecoder.copied") : t("tools.urlEncoderDecoder.copy")}
               </button>
