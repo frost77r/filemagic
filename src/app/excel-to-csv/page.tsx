@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useI18n } from "@/lib/i18n/context";
 import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
@@ -10,29 +10,34 @@ import Link from "next/link";
 
 export default function ExcelToCsv() {
   const { t } = useI18n();
+  const selectionRequest = useRef(0);
   const [sheetNames, setSheetNames] = useState<string[]>([]);
   const [selectedSheet, setSelectedSheet] = useState<string>("");
 
   const handleFileSelect = async (files: File[]) => {
+    const request = ++selectionRequest.current;
     if (files.length === 0) {
       setSheetNames([]);
       setSelectedSheet("");
       return;
     }
-    
+    setSheetNames([]);
+    setSelectedSheet("");
+
     try {
       const file = files[0];
       const arrayBuffer = await file.arrayBuffer();
       const XLSX = await import("xlsx");
       const workbook = XLSX.read(arrayBuffer, { type: "array" });
-      
+
       if (workbook.SheetNames.length === 0) {
         throw new Error("No sheets found in this Excel file.");
       }
-      
+      if (request !== selectionRequest.current) return;
       setSheetNames(workbook.SheetNames);
       setSelectedSheet(workbook.SheetNames[0]);
     } catch (error) {
+      if (request !== selectionRequest.current) return;
       console.error("Error reading Excel sheets", error);
       setSheetNames([]);
       setSelectedSheet("");
@@ -51,7 +56,9 @@ export default function ExcelToCsv() {
         throw new Error("No sheets found in this Excel file.");
       }
 
-      const sheetToProcess = selectedSheet || workbook.SheetNames[0];
+      const sheetToProcess = selectedSheet && workbook.SheetNames.includes(selectedSheet)
+        ? selectedSheet
+        : workbook.SheetNames[0];
       const worksheet = workbook.Sheets[sheetToProcess];
       
       if (!worksheet) {

@@ -17,11 +17,10 @@ export default function PdfToImages() {
     try {
       // Import PDF.js dynamically
       const pdfjs = await import("pdfjs-dist");
-      // Set worker path to CDN for simplicity in build
-      pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.mjs`;
-
+      // Render in the browser's main thread so conversion stays local and does not
+      // depend on a CDN-hosted PDF.js worker.
       const arrayBuffer = await file.arrayBuffer();
-      const pdf = await pdfjs.getDocument({ data: arrayBuffer }).promise;
+      const pdf = await pdfjs.getDocument({ data: arrayBuffer, disableWorker: true }).promise;
       
       const JSZip = (await import("jszip")).default;
       const zip = new JSZip();
