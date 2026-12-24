@@ -1,5 +1,14 @@
 # Batch 7 实施记录
 
+## 第 37 轮 loop 验收（2026-12-24）
+
+先检查最近提交、批次计划与第 36 轮记录，确认上一轮刚处理 URL 显式 `@` 凭据标记及原始 query segment。针对计划中特别要求的 iOS 平台识别做定向检查：iPadOS 的 Safari 桌面模式会伪装成 macOS UA，原有限规则会将其误归为 macOS；现为同时含 `Macintosh`、`Mac OS X` 和 `Mobile/` token 的这类输入标记为 iPadOS，并加入可一键载入的示例。其余 UA 识别仍按有限启发式处理；没有改共享注册/i18n 文件。
+
+- `npx tsc --noEmit`：通过。
+- `git diff --check`：通过。
+- 未启动常驻服务；未运行构建或部署。
+- 本轮修改限于 User-Agent 工具目录及本实施记录；未 push。
+
 ## 第 36 轮 loop 验收（2026-12-24）
 
 先检查最近提交、批次计划和第 35 轮记录，确认上一轮已修复 URL 查询参数原始 segment 的保留。本轮针对 URL 凭据边界做定向复核：`URL.username`/`URL.password` 为空时无法单独表明用户输入了 `@` 凭据分隔符，原判断会让 `https://@example.com/` 这类含显式 authority 凭据标记的地址按普通 URL 展示。现改以输入 authority 中是否存在 `@` 判断是否包含凭据，并继续默认隐藏原文和密码；同时按去除外围空白后的原始 URL 提取 query segment，避免输入两端空白造成原始分段与解析条目错位。未触及共享注册/i18n 或其它批次文件。
