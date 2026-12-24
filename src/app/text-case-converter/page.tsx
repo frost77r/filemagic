@@ -77,7 +77,7 @@ export default function TextCaseConverter() {
           <div className="flex items-center justify-between mb-2">
             <label htmlFor="text-case-input" className="text-sm font-medium text-gray-500">{t("tools.textCaseConverter.inputLabel")}</label>
             {input && (
-              <button onClick={() => setInput("")} className="text-sm text-red-500 hover:text-red-600 font-medium">
+              <button type="button" onClick={() => setInput("")} className="min-h-11 rounded px-2 text-sm text-red-500 hover:text-red-600 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2">
                 {t("tools.textCaseConverter.clear")}
               </button>
             )}
@@ -101,15 +101,17 @@ export default function TextCaseConverter() {
             {cases.map((c) => (
               <div
                 key={c.key}
-                className="flex items-start gap-3 p-4 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl group hover:border-cyan-400 transition-colors"
+                className="flex min-w-0 items-start gap-3 p-4 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl group hover:border-cyan-400 transition-colors"
               >
                 <div className="flex-shrink-0 w-28">
                   <span className="text-xs font-bold uppercase tracking-wider text-cyan-600">{c.label}</span>
                 </div>
-                <p className="flex-1 text-sm font-mono break-all whitespace-pre-wrap">{c.value}</p>
+                <p className="min-w-0 flex-1 text-sm font-mono break-all whitespace-pre-wrap">{c.value}</p>
                 <button
+                  type="button"
+                  aria-label={`Copy ${c.label}`}
                   onClick={() => copyValue(c.value, c.key)}
-                  className="flex-shrink-0 rounded p-1 text-cyan-600 opacity-0 transition-opacity hover:text-cyan-700 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 group-hover:opacity-100"
+                  className="flex min-h-11 min-w-11 flex-shrink-0 items-center justify-center rounded p-1 text-cyan-600 opacity-0 transition-opacity hover:text-cyan-700 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 group-hover:opacity-100"
                 >
                   {copied === c.key ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 </button>
