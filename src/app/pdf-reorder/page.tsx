@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useRef } from "react";
 import FileUpload from "@/components/FileUpload";
 import { Layers, CheckCircle2, ShieldCheck, Zap, HelpCircle, Info, Download, Trash2, ArrowLeft, ArrowRight, GripVertical } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
@@ -12,11 +12,19 @@ export default function PdfReorder() {
   const [file, setFile] = useState<File | null>(null);
   const [pages, setPages] = useState<{ id: number; dataUrl: string; originalIndex: number }[]>([]);
   const [isProcessing, setIsProcessing] = useState(false);
+  const selectionId = useRef(0);
 
   const onFileSelect = async (files: File[]) => {
-    if (files.length === 0) return;
+    const currentSelection = ++selectionId.current;
+    if (files.length === 0) {
+      setFile(null);
+      setPages([]);
+      setIsProcessing(false);
+      return;
+    }
     const selectedFile = files[0];
     setFile(selectedFile);
+    setPages([]);
     setIsProcessing(true);
 
     try {
@@ -25,7 +33,8 @@ export default function PdfReorder() {
 
       const arrayBuffer = await selectedFile.arrayBuffer();
       const pdf = await pdfjs.getDocument({ data: arrayBuffer }).promise;
-      
+      if (currentSelection !== selectionId.current) return;
+
       const pageThumbnails = [];
       const canvas = document.createElement("canvas");
       const context = canvas.getContext("2d");
@@ -39,6 +48,7 @@ export default function PdfReorder() {
 
         if (context) {
           await page.render({ canvasContext: context, viewport, canvas: canvas as any }).promise;
+          if (currentSelection !== selectionId.current) return;
           pageThumbnails.push({
             id: i,
             dataUrl: canvas.toDataURL("image/jpeg", 0.7),
@@ -46,13 +56,15 @@ export default function PdfReorder() {
           });
         }
       }
-      setPages(pageThumbnails);
+      if (currentSelection === selectionId.current) setPages(pageThumbnails);
     } catch (err) {
+      if (currentSelection !== selectionId.current) return;
       console.error("Error loading PDF for reordering:", err);
       alert("Failed to load PDF. Ensure it's not encrypted.");
       setFile(null);
+      setPages([]);
     } finally {
-      setIsProcessing(false);
+      if (currentSelection === selectionId.current) setIsProcessing(false);
     }
   };
 
@@ -136,7 +148,7 @@ export default function PdfReorder() {
                 </div>
                 <div className="flex gap-3">
                    <button 
-                     onClick={() => setFile(null)}
+                     onClick={() => { selectionId.current += 1; setFile(null); setPages([]); setIsProcessing(false); }}
                      className="px-6 py-2 text-gray-600 font-bold hover:text-red-500 transition-colors"
                    >
                      Reset
