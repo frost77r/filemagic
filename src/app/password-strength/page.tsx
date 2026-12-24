@@ -28,6 +28,7 @@ function analyze(password: string) {
   const sequence = /(?:0123|1234|abcd|qwer|asdf|9876)/iu.test(password);
   const common = /(?:password|passw0rd|qwerty|admin|letmein|welcome|123456)/iu.test(password);
   if (repeated) entropy = Math.min(entropy, Math.log2(pool) * 2);
+  if (sequence) entropy = Math.min(entropy, Math.log2(pool) * 4);
   if (common) entropy = Math.min(entropy, 20);
   const level = entropy < 20 ? 0 : entropy < 35 ? 1 : entropy < 55 ? 2 : entropy < 80 ? 3 : 4;
   return { length: characters.length, entropy, level, repeated, sequence, common };
