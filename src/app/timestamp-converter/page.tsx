@@ -65,6 +65,7 @@ export default function TimestampConverter() {
 
   const useNow = () => {
     setTimestamp(now.toString());
+    setDateStr("");
   };
 
   const nowDate = new Date(now * 1000);
