@@ -99,3 +99,13 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 - 仅更新本批复核文档；未启动常驻服务、未部署、未 push。完成差异检查后按要求暂存并提交。
 
 Co-Authored-By: Claude Code <noreply@anthropic.com>
+
+## 第 11 轮 loop 复核
+
+- 先核对近期 `git log`、批次计划和第 10 轮记录，确认 JSON 压缩统计、根路径显示及各工具既有边界修复已完成；本轮重新审查实现，不重复这些工作。
+- 检查五个工具的 JSON 递归比较/解析、YAML JSON 化、列表换行和分隔符处理、Unicode 编码、输入变化后的结果失效、剪贴板反馈和五语字典；未发现新的可确认缺陷，因此未修改工具源码。
+- 批次源码扫描未发现网络请求、XHR、storage、危险 HTML 注入、伪随机或 TODO/FIXME；`git diff --check` 通过。
+- `npx tsc --noEmit` 已运行，失败仍仅来自既有 `.next/types` 对 `ascii-art-generator`、`emoji-picker`、`nato-phonetic-alphabet`、`text-to-binary`、`text-to-unicode` 页面非法导出字段的检查；本批页面未报告类型错误，按范围约束未修改其它目录。
+- 未启动常驻服务、未部署、未 push。本轮仅更新本复核文档，按要求暂存并提交。
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
