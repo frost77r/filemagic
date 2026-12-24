@@ -149,3 +149,9 @@
 - 本轮未发现新的确定性缺陷；未修改工具实现或共享注册/i18n 文件。
 - 验证：`npx tsc --noEmit` 通过；`npm run build` 通过，五条 batch9 路由静态生成；`git diff --check` 通过。源码扫描未发现 TODO/FIXME、网络请求、持久化、`Math.random()`、危险 HTML 注入、权限查询或高熵 Client Hints 调用。
 - 未运行浏览器交互测试或启动常驻服务；按要求提交本轮记录，不 push。
+
+## 第 10 轮 loop 复核
+
+- 先核对最近提交、`docs/batch9-plan.md` 和第 9 轮记录，确认最近一轮仅完成整体复核；重新对照五个工具目录检查计划要求的输入限制、异常处理、结果失效、隐私约束及静态渲染边界。本轮未发现新的确定性缺陷，未重复修改工具实现，也未触及共享注册/i18n 文件。
+- 验证：`npm run build` 通过，五条 batch9 路由均静态生成；首次并行执行的 `npx tsc --noEmit` 与构建同时读写 `.next/types`，出现缺少生成文件的 TS6053；构建结束后单独重跑 `npx tsc --noEmit` 通过。`git diff --check` 通过；源码扫描未发现 TODO/FIXME、网络请求、持久化、`Math.random()`、危险 HTML 注入、权限查询或高熵 Client Hints 调用。
+- 未运行浏览器交互测试或启动常驻服务；本轮只更新本复核文档，按要求提交，不 push。
