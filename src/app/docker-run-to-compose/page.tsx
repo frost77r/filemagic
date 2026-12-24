@@ -114,7 +114,9 @@ export function convertDockerRun(input: string): string {
   if (volumes.length) lines.push("    volumes:", ...volumes.map(item => `      - ${yaml(item)}`));
   if (env.length) lines.push("    environment:", ...env.map(item => `      - ${yaml(item)}`));
   if (restart) lines.push(`    restart: ${yaml(restart)}`);
-  if (network) lines.push(`    networks: [${yaml(network)}]`);
+  if (network && (network === "host" || network === "none" || network.startsWith("container:")) && ports.length) throw Error("unsupported");
+  if (network === "host" || network === "none" || network === "bridge" || network.startsWith("container:")) lines.push(`    network_mode: ${yaml(network)}`);
+  else if (network) lines.push(`    networks: [${yaml(network)}]`);
   if (workdir) lines.push(`    working_dir: ${yaml(workdir)}`);
   if (user) lines.push(`    user: ${yaml(user)}`);
   if (readOnly) lines.push("    read_only: true");
@@ -122,7 +124,7 @@ export function convertDockerRun(input: string): string {
   if (capAdd.length) lines.push("    cap_add:", ...capAdd.map(item => `      - ${yaml(item)}`));
   if (capDrop.length) lines.push("    cap_drop:", ...capDrop.map(item => `      - ${yaml(item)}`));
   if (command.length) lines.push(`    command: [${command.map(yaml).join(", ")}]`);
-  if (network) lines.push("networks:", `  ${yaml(network)}: {}`);
+  if (network && !["host", "none", "bridge"].includes(network) && !network.startsWith("container:")) lines.push("networks:", `  ${yaml(network)}: {}`);
   return lines.join("\n");
 }
 

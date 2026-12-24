@@ -104,8 +104,14 @@
 - `npx tsc --noEmit`：尝试失败；环境未安装 TypeScript compiler，npx 明确提示安装 TypeScript，未安装或联网获取依赖。
 - 当前只修改 `src/app/phone-number-parser/page.tsx` 与 `docs/batch11-*.md`，未碰共享注册文件、未启动服务、未部署或 push。
 
+## 第九轮（本轮）
+
+- 依据要求回看 `git log` 与本批文档；第八轮已明确处理电话分机不支持错误，本轮未重复电话改动。
+- Docker `--network host`、`none`、`bridge` 与自定义网络不是同一种 Compose 表达方式。此前一律输出 `networks:` 会把特殊网络模式误写为网络名；本轮将特殊模式转为 `network_mode`，自定义网络继续生成顶层网络声明。
+- `host`、`none`、`container:` 网络模式与端口映射并存时无法等价转换，现直接拒绝，避免生成语义错误的配置；`bridge` 是 Compose 默认 bridge 网络，端口映射仍可保留。
+- `git diff --check`：通过。`npx tsc --noEmit`：失败，当前环境无 TypeScript compiler，npx 提示需安装；未安装依赖。
+- 变更仅在 `src/app/docker-run-to-compose/` 与本批 docs 范围内；没有启动常驻服务、push 或部署。
+
 ## 后续关注
 
-- 继续检查国际分机写法及号码边界的识别；保持有限覆盖范围说明，避免对未识别号码做猜测。
-- TypeScript 检查需等待已安装 compiler 的环境，或用户授权安装依赖。
-不要对未确认的分机格式宣称支持。
+- 若本地 Docker/Compose 校验器可用，可进一步验证特殊网络模式和用户自定义网络的生成结果；当前不依赖 Docker CLI。
