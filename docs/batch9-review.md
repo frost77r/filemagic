@@ -16,6 +16,12 @@
 - 源码检查确认本批页面不使用 `fetch`、XHR、持久化 API、`Math.random()` 或 `dangerouslySetInnerHTML`；设备信息在客户端 effect 中读取，未调用高熵 Client Hints 或权限 API。
 - 未运行完整 Next 构建或浏览器端交互测试；结论限于源码对照、类型检查及差异检查。
 
+## 第 2 轮补充
+
+- **Meta 标签生成器：** 编辑任一字段时立即清除旧输出、错误和复制状态，避免表单已变化但页面仍展示可复制的旧代码片段。需重新生成后才可复制新字段对应的结果。
+- 复核了本批五个工具目录：未发现其余需在本轮继续改动的问题；未触及共享注册文件。
+- 验证：`npx tsc --noEmit` 通过；`git diff --check` 通过；源码扫描未发现 `fetch`、XHR、持久化 API、`Math.random()`、`dangerouslySetInnerHTML`、权限查询或高熵 Client Hints 调用。
+
 ## 范围说明
 
-本轮提交只包含 batch9 五个工具目录和 `docs/batch9-review.md`；不修改计划文档、共享注册文件或批次外代码。
+本轮提交只包含 batch9 工具目录和 `docs/batch9-review.md`；不修改计划文档、共享注册文件或批次外代码。

@@ -105,6 +105,9 @@ export default function MetaTagGenerator() {
 
   function update(key: keyof Fields, value: string) {
     setFields(current => ({ ...current, [key]: value }));
+    setOutput("");
+    setError("");
+    setStatus("");
   }
   function generate() {
     try {
