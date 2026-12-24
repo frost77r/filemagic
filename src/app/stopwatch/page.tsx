@@ -73,7 +73,13 @@ export default function Page() {
     if (!running || laps.length >= 1000) return;
     const now = currentElapsed();
     setElapsed(now);
-    setLaps((previous) => [now, ...previous]);
+    setLaps((previous) => {
+      // Keep the cap inside the state transition as well as on the button.
+      // This prevents rapid clicks from exceeding the documented limit before
+      // React has rendered the disabled state.
+      if (previous.length >= 1000) return previous;
+      return [now, ...previous];
+    });
   }
 
   const status = running ? copy.running : elapsed ? copy.paused : copy.idle;
