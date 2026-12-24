@@ -70,3 +70,13 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 - 未启动常驻服务、未部署、未 push。本轮变更限于 JSON Diff、列表转换器和本复核文档，按要求暂存并提交。
 
 Co-Authored-By: Claude Code <noreply@anthropic.com>
+
+## 第 8 轮 loop 复核
+
+- 先核对近期 `git log`、批次计划及第 7 轮记录，确认 JSON Diff 根路径和列表转换器分隔符校验已完成；本轮未重复这些修复。
+- 补充 JSON 压缩器的节省比例显示：压缩或格式化结果现在同时展示输入/输出字符数、带符号的大小变化和百分比；格式化导致输出变长时比例会如实显示负值。
+- 重新扫描五个工具目录，未发现网络请求、持久化 API、危险 HTML 注入、伪随机或 TODO/FIXME；`git diff --check` 通过。
+- `npx tsc --noEmit` 已运行，仍仅报告既有 `.next/types` 对 `ascii-art-generator`、`emoji-picker`、`nato-phonetic-alphabet`、`text-to-binary`、`text-to-unicode` 页面非法导出字段的检查；本批文件没有报告类型错误，按范围约束未修改其它目录。
+- 未启动常驻服务、未部署、未 push。本轮改动限于 JSON 压缩器及本复核文档，完成后提交。
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
