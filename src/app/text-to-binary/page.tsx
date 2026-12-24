@@ -1,7 +1,39 @@
 "use client";
 import { useMemo, useState } from "react";
-const MAX=10000;
-function encode(text:string, joined:boolean){return Array.from(new TextEncoder().encode(text), b=>b.toString(2).padStart(8,"0")).join(joined?"":" ");}
-function decode(value:string){if(!value.trim()) return ""; const trimmed=value.trim(); const groups=trimmed.includes(" ")?trimmed.split(/ +/):(trimmed.match(/.{1,8}/g)??[]); if(groups.some(g=>!/^[01]{8}$/.test(g))) throw Error("Enter 8-bit binary groups separated by spaces, or a continuous multiple of 8 bits."); const bytes=Uint8Array.from(groups.map(g=>parseInt(g,2))); return new TextDecoder("utf-8",{fatal:true}).decode(bytes);}
-export default function Page(){const [text,setText]=useState("");const [binary,setBinary]=useState("");const [joined,setJoined]=useState(false);const [notice,setNotice]=useState("");const [decoded,setDecoded]=useState("");const [error,setError]=useState("");const output=useMemo(()=>encode(text,joined),[text,joined]);async function copy(s:string){try{await navigator.clipboard.writeText(s);setNotice("Copied to clipboard.")}catch{setNotice("Clipboard unavailable. Select and copy the result manually.")}}
-return <main className="mx-auto max-w-4xl px-4 py-10"><h1 className="text-3xl font-bold">Text to Binary</h1><p className="mt-2 text-gray-600 dark:text-gray-300">Convert text to UTF-8 bytes represented as 8-bit binary groups. Processing stays in this browser.</p><section className="mt-6 space-y-4 rounded-xl border p-5"><label className="block font-medium">Text (maximum {MAX} characters)<textarea aria-label="Text input" maxLength={MAX} rows={5} value={text} onChange={e=>setText(e.target.value)} className="mt-2 block w-full rounded border bg-transparent p-3 font-mono" /></label><label className="flex items-center gap-2"><input type="checkbox" checked={joined} onChange={e=>setJoined(e.target.checked)}/>Join binary groups without spaces</label><label className="block font-medium">UTF-8 binary output<textarea aria-label="UTF-8 binary output" readOnly rows={5} value={output} className="mt-2 block w-full rounded border bg-gray-50 p-3 font-mono dark:bg-gray-800" /></label><div className="flex flex-wrap gap-2"><button className="rounded bg-blue-600 px-4 py-2 text-white" disabled={!output} onClick={()=>copy(output)}>Copy output</button><button className="rounded border px-4 py-2" onClick={()=>{setText("");setBinary("");setDecoded("");setError("");setNotice("")}}>Clear</button><button className="rounded border px-4 py-2" onClick={()=>setText("Hi 😀")}>Load example</button></div><label className="block font-medium">Binary to decode<textarea aria-label="Binary to decode" rows={3} value={binary} onChange={e=>{setBinary(e.target.value);setError("")}} className="mt-2 block w-full rounded border bg-transparent p-3 font-mono" /></label><button className="rounded border px-4 py-2" onClick={()=>{try{setDecoded(decode(binary));setError("")}catch{setDecoded("");setError("Invalid binary or invalid UTF-8 byte sequence.")}}}>Decode UTF-8</button>{error&&<p role="alert" className="text-red-600">{error}</p>}{decoded&&<p className="break-words"><strong>Decoded text:</strong> {decoded}</p>}{notice&&<p role="status">{notice}</p>}<p className="text-sm text-gray-500">Encoding uses UTF-8 bytes, so one visible character may use multiple groups.</p></section></main>}
+const MAX = 10_000;
+const MAX_BINARY_INPUT = MAX * 27;
+function encode(text: string, joined: boolean) {
+  for (let i = 0; i < text.length; i++) {
+    const value = text.charCodeAt(i);
+    if (value >= 0xd800 && value <= 0xdbff) {
+      const next = text.charCodeAt(i + 1);
+      if (!(next >= 0xdc00 && next <= 0xdfff)) throw new Error("Input contains an unpaired high surrogate. Replace it with a valid Unicode character.");
+      i++;
+    } else if (value >= 0xdc00 && value <= 0xdfff) {
+      throw new Error("Input contains an unpaired low surrogate. Replace it with a valid Unicode character.");
+    }
+  }
+  return Array.from(new TextEncoder().encode(text), b => b.toString(2).padStart(8, "0")).join(joined ? "" : " ");
+}
+export function decodeBinary(value: string) {
+  if (value === "") return "";
+  if (/[^01 ]/.test(value)) throw new Error("Use only binary digits and spaces between 8-bit groups.");
+  if (value.startsWith(" ") || value.endsWith(" ")) throw new Error("Use spaces only between binary groups.");
+  let groups: string[];
+  if (/ /.test(value)) {
+    if (!/^[01]+(?: +[01]+)*$/.test(value)) throw new Error("Use binary digits with spaces between 8-bit groups.");
+    groups = value.split(/ +/);
+  } else {
+    if (value.length % 8 !== 0) throw new Error("Continuous binary input must contain a multiple of 8 bits.");
+    groups = value.match(/.{8}/g) ?? [];
+  }
+  if (groups.some(group => !/^[01]{8}$/.test(group))) throw new Error("Every binary group must contain exactly 8 bits.");
+  return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(Uint8Array.from(groups, group => parseInt(group, 2)));
+}
+export default function Page() {
+  const [text, setText] = useState(""); const [binary, setBinary] = useState(""); const [joined, setJoined] = useState(false); const [decoded, setDecoded] = useState(""); const [didDecode, setDidDecode] = useState(false); const [error, setError] = useState(""); const [notice, setNotice] = useState("");
+  const encoded = useMemo(() => { try { return { output: encode(text, joined), error: "" }; } catch (cause) { return { output: "", error: cause instanceof Error ? cause.message : "Invalid text input." }; } }, [text, joined]);
+  const output = encoded.output;
+  async function copy(value: string) { try { await navigator.clipboard.writeText(value); setNotice("Copied to clipboard."); } catch { setNotice("Clipboard unavailable. Select and copy the result manually."); } }
+  return <main className="mx-auto max-w-4xl px-4 py-10"><h1 className="text-3xl font-bold">Text to Binary</h1><p className="mt-2 text-gray-600 dark:text-gray-300">Convert text to UTF-8 bytes as 8-bit binary groups. Processing stays in this browser.</p><section className="mt-6 space-y-4 rounded-xl border p-5"><label className="block font-medium">Text (maximum {MAX} UTF-16 units)<textarea maxLength={MAX} rows={5} value={text} onChange={e => { setText(e.target.value); setNotice(""); }} className="mt-2 block w-full rounded border bg-transparent p-3 font-mono" /></label>{encoded.error && <p role="alert" className="text-red-600">{encoded.error}</p>}<label className="flex items-center gap-2"><input type="checkbox" checked={joined} onChange={e => setJoined(e.target.checked)} />Join groups without spaces</label><label className="block font-medium">UTF-8 binary output<textarea readOnly rows={5} value={output} className="mt-2 block w-full rounded border bg-gray-50 p-3 font-mono dark:bg-gray-800" /></label><div className="flex flex-wrap gap-2"><button className="rounded bg-blue-600 px-4 py-2 text-white disabled:opacity-50" disabled={!output || !!encoded.error} onClick={() => void copy(output)}>Copy output</button><button className="rounded border px-4 py-2" onClick={() => { setText(""); setBinary(""); setDecoded(""); setDidDecode(false); setError(""); setNotice(""); }}>Clear</button><button className="rounded border px-4 py-2" onClick={() => setText("Hi 😀")}>Load example</button></div><label className="block font-medium">Binary to decode (maximum {MAX_BINARY_INPUT} characters)<textarea maxLength={MAX_BINARY_INPUT} rows={3} value={binary} onChange={e => { setBinary(e.target.value); setError(""); setDecoded(""); setDidDecode(false); }} className="mt-2 block w-full rounded border bg-transparent p-3 font-mono" /></label><button type="button" className="rounded border px-4 py-2" onClick={() => { try { setDecoded(decodeBinary(binary)); setError(""); setDidDecode(true); } catch (cause) { setDecoded(""); setDidDecode(false); setError(cause instanceof Error ? cause.message : "Invalid binary input."); } }}>Decode UTF-8</button>{error && <p role="alert" className="text-red-600">{error}</p>}{didDecode && <div className="space-y-2"><label className="block font-medium">Decoded text<textarea readOnly rows={3} value={decoded} placeholder="(empty text)" className="mt-2 block w-full rounded border bg-gray-50 p-3 dark:bg-gray-800" /></label><button type="button" className="rounded border px-4 py-2 disabled:opacity-50" disabled={!decoded} onClick={() => void copy(decoded)}>Copy decoded text</button></div>}{notice && <p role="status" aria-live="polite">{notice}</p>}<p className="text-sm text-gray-500">UTF-8 uses multiple bytes for some characters; this is not one byte per JavaScript character. Unpaired UTF-16 surrogates are rejected rather than silently replaced. Decoding empty input returns empty text.</p></section></main>;
+}
