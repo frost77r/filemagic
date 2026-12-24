@@ -242,3 +242,13 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 
 Co-Authored-By: Claude Code <noreply@anthropic.com>
 
+## 第 2 轮 loop 复核（当前轮）
+
+- 先核对近期 `git log`、本批计划与上一轮记录，确认 JSON 压缩器的输出预估和 `1e400` 非有限数字拒绝已在上一轮完成；本轮不重复改写这些项。
+- 独立复查 JSON Diff 时发现 `JSON.parse("1e400")` 会得到 `Infinity`，比较结果可能把它表现成 `null`，并掩盖两个不同溢出数字的差别。现为比较输入增加有限数检查并补齐五语错误文案，避免把超出 JavaScript 可表示范围的 JSON 数字伪装成可信差异。
+- `npx tsc --noEmit` 已运行但未通过，报错仍仅来自既有 `.next/types` 对 `ascii-art-generator`、`emoji-picker`、`nato-phonetic-alphabet`、`text-to-binary`、`text-to-unicode` 页面非法导出字段的检查；本批页面没有类型报错，按范围约束未改其它目录。
+- `git diff --check` 通过；五个工具目录的网络请求、XHR、storage、危险 HTML 注入、伪随机和 TODO/FIXME 扫描无命中。未启动常驻服务、未部署、未 push。
+- 本轮改动仅涉及 JSON Diff 与本复核文档，按要求暂存并提交。
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
+
