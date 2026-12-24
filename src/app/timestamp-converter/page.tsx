@@ -10,38 +10,82 @@ import Link from "next/link";
 export default function TimestampConverter() {
   const { t } = useI18n();
   const [timestamp, setTimestamp] = useState("");
-  const [dateStr, setDateStr] = useState("");
+  const [dateInput, setDateInput] = useState("");
+  const [convertedDate, setConvertedDate] = useState("");
   const [now, setNow] = useState(Math.floor(Date.now() / 1000));
   const [copied, setCopied] = useState<string | null>(null);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     const interval = setInterval(() => setNow(Math.floor(Date.now() / 1000)), 1000);
     return () => clearInterval(interval);
   }, []);
 
-  const copyValue = (text: string, label: string) => {
-    navigator.clipboard.writeText(text);
-    setCopied(label);
-    setTimeout(() => setCopied(null), 2000);
+  const copyValue = async (text: string, label: string) => {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(text);
+      setCopied(label);
+      setError("");
+      setTimeout(() => setCopied(null), 2000);
+    } catch {
+      setError("Clipboard unavailable. Select and copy the value manually.");
+    }
   };
 
   const tsToDate = () => {
-    const ts = parseInt(timestamp);
-    if (isNaN(ts)) return;
-    const ms = ts > 1e12 ? ts : ts * 1000;
+    const value = timestamp.trim();
+    if (!/^[+-]?\d+$/.test(value)) {
+      setConvertedDate("");
+      setError("Enter a whole Unix timestamp in seconds or milliseconds.");
+      return;
+    }
+    const numeric = Number(value);
+    if (!Number.isSafeInteger(numeric)) {
+      setConvertedDate("");
+      setError("Timestamp must be a safe integer.");
+      return;
+    }
+    const ms = Math.abs(numeric) >= 1e12 ? numeric : numeric * 1000;
     const d = new Date(ms);
-    if (isNaN(d.getTime())) return;
-    setDateStr(d.toISOString().slice(0, 19).replace("T", " "));
+    if (!Number.isFinite(ms) || isNaN(d.getTime())) {
+      setConvertedDate("");
+      setError("Timestamp is outside the supported date range.");
+      return;
+    }
+    setConvertedDate(d.toISOString().slice(0, 19).replace("T", " "));
+    setError("");
   };
 
   const dateToTs = () => {
-    const d = new Date(dateStr);
-    if (isNaN(d.getTime())) return;
+    if (!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}(?::\d{2})?$/.test(dateInput)) {
+      setTimestamp("");
+      setError("Choose a valid local date and time.");
+      return;
+    }
+    const d = new Date(dateInput.replace(" ", "T"));
+    if (isNaN(d.getTime())) {
+      setTimestamp("");
+      setError("Choose a valid local date and time.");
+      return;
+    }
+    const [datePart, timePart] = dateInput.split(" ");
+    const [year, month, day] = datePart.split("-").map(Number);
+    const [hour, minute, second = 0] = timePart.split(":").map(Number);
+    if (d.getFullYear() !== year || d.getMonth() + 1 !== month || d.getDate() !== day || d.getHours() !== hour || d.getMinutes() !== minute || d.getSeconds() !== second) {
+      setTimestamp("");
+      setError("Choose a valid local date and time.");
+      return;
+    }
     setTimestamp(Math.floor(d.getTime() / 1000).toString());
+    setConvertedDate("");
+    setError("");
   };
 
   const useNow = () => {
     setTimestamp(now.toString());
+    setConvertedDate("");
+    setError("");
   };
 
   const nowDate = new Date(now * 1000);
@@ -98,7 +142,7 @@ export default function TimestampConverter() {
               <input
                 type="text"
                 value={timestamp}
-                onChange={(e) => setTimestamp(e.target.value)}
+                onChange={(e) => { setTimestamp(e.target.value); setConvertedDate(""); setError(""); }}
                 placeholder={t("tools.timestampConverter.timestampPlaceholder")}
                 className="flex-1 px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-mono focus:ring-2 focus:ring-amber-500 outline-none"
               />
@@ -109,14 +153,15 @@ export default function TimestampConverter() {
                 {t("tools.timestampConverter.convert")}
               </button>
             </div>
-            {dateStr && (
+            {convertedDate && (
               <div className="mt-3 p-3 bg-amber-50 dark:bg-amber-900/20 rounded-xl font-mono text-sm flex items-center justify-between">
-                <span>{dateStr}</span>
-                <button onClick={() => copyValue(dateStr, "date")} className="text-amber-600 hover:text-amber-700">
+                <span>{convertedDate}</span>
+                <button onClick={() => void copyValue(convertedDate, "date")} className="text-amber-600 hover:text-amber-700">
                   {copied === "date" ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 </button>
               </div>
             )}
+            {error && <p role="alert" className="mt-3 text-sm text-red-600 dark:text-red-400">{error}</p>}
           </div>
 
           <div className="border-t border-gray-100 dark:border-gray-800" />
@@ -127,8 +172,8 @@ export default function TimestampConverter() {
             <div className="flex gap-3">
               <input
                 type="datetime-local"
-                value={dateStr.replace(" ", "T").slice(0, 19)}
-                onChange={(e) => setDateStr(e.target.value.replace("T", " "))}
+                value={dateInput.replace(" ", "T").slice(0, 19)}
+                onChange={(e) => { setDateInput(e.target.value.replace("T", " ")); setError(""); }}
                 className="flex-1 px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-amber-500 outline-none"
               />
               <button onClick={dateToTs} className="px-6 py-3 bg-amber-600 hover:bg-amber-700 text-white rounded-xl font-semibold transition-colors">
