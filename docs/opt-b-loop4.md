@@ -4,18 +4,17 @@
 
 ## 本轮审查与修改
 
-- 回看近期提交及前序轮次记录，避开已修复页面；继续检查 YAML Viewer、XML Formatter 等尚未覆盖的工具页。
-- YAML Viewer 的输入/输出文本区此前没有明确键盘焦点反馈；为文本区增加可见焦点环，并为查看、校验、示例、清空、复制按钮设置显式 `type="button"` 和 `focus-visible` 焦点样式。复制按钮禁用态保持原样。
-- XML Formatter 的缩进选择器原先与标签横向排列且无显式焦点反馈；调整为块级、受限宽度控件，并增加键盘焦点环，改善窄屏可用空间和焦点识别。
-- 未修改共享注册/i18n文件或工具处理逻辑；改动仅限工具页面与本记录。
+- 回看近期提交及前序轮次记录，避开已修复页面；在继续抽查其他工具页时发现 CSV 转 JSON、文本去重和 JSON Diff 的文本区缺少明确键盘焦点反馈，JSON Diff 按钮也缺少焦点样式与显式按钮类型。
+- 为 CSV 转 JSON、文本去重、JSON Diff 的文本区增加 `focus-visible` 焦点环；JSON Diff 操作按钮增加显式 `type="button"` 和焦点环，避免键盘用户无法辨认当前控件。
+- ASCII Art Generator 的输入、输出文本区增加焦点环，提升键盘导航可辨识度。
+- 未修改共享注册/i18n文件或工具处理逻辑；改动仅限 `src/app` 工具页面与本记录。
 - 未启动常驻服务、未部署、未 push。
 
 ## 验证与限制
 
 - `git diff --check`：通过。
-- `npx --no-install tsc --noEmit`：未能运行，项目未安装 TypeScript compiler；npx 返回“this is not the tsc command”，未下载或新增依赖。
+- `npx --no-install tsc --noEmit`：未能运行，项目未安装 TypeScript compiler；npx 提示 “This is not the tsc command you are looking for”，未下载或新增依赖。
 
 ## 后续
 
-- 继续按真实问题审查其余工具页的对比度、焦点可见性、控件语义和窄屏溢出，避免重复已修复页面。
-- 在具备依赖的环境重跑 `npx tsc --noEmit`。
+- 继续按真实问题审查其余工具页的对比度、焦点可见性、控件语义和窄屏表现，避免重复已修复页面。
