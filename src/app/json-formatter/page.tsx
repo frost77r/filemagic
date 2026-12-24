@@ -18,7 +18,9 @@ export default function JsonFormatter() {
     const file = files[0];
     const text = await file.text();
     setJsonInput(text);
-    
+    setError(null);
+    setSuccess(null);
+
     try {
       const parsed = JSON.parse(text);
       const formatted = JSON.stringify(parsed, null, 2);
@@ -34,6 +36,7 @@ export default function JsonFormatter() {
   };
 
   const handleFormat = () => {
+    setSuccess(null);
     try {
       const parsed = JSON.parse(jsonInput);
       setJsonInput(JSON.stringify(parsed, null, 2));
@@ -46,6 +49,7 @@ export default function JsonFormatter() {
   };
 
   const handleMinify = () => {
+    setSuccess(null);
     try {
       const parsed = JSON.parse(jsonInput);
       setJsonInput(JSON.stringify(parsed));
@@ -58,6 +62,7 @@ export default function JsonFormatter() {
   };
 
   const handleValidate = () => {
+    setSuccess(null);
     try {
       JSON.parse(jsonInput);
       setError(null);
@@ -68,9 +73,13 @@ export default function JsonFormatter() {
     }
   };
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(jsonInput);
-    setSuccess("Copied to clipboard!");
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(jsonInput);
+      setSuccess("Copied to clipboard!");
+    } catch {
+      setSuccess("Clipboard unavailable. Select and copy the JSON manually.");
+    }
     setTimeout(() => setSuccess(null), 3000);
   };
 
@@ -83,7 +92,7 @@ export default function JsonFormatter() {
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   return (
@@ -125,7 +134,7 @@ export default function JsonFormatter() {
           <textarea
             aria-labelledby="json-input-label"
             value={jsonInput}
-            onChange={(e) => setJsonInput(e.target.value)}
+            onChange={(e) => { setJsonInput(e.target.value); setError(null); setSuccess(null); }}
             placeholder={t("tools.jsonFormatter.pastePlaceholder")}
             className="w-full h-[400px] p-6 rounded-3xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 font-mono text-sm focus:ring-2 focus:ring-yellow-500 outline-none transition-all shadow-inner"
           />
