@@ -36,6 +36,7 @@ function rejectRoundedNumbers(source: string) {
       if (!token) continue;
       const value = Number(token);
       if (!Number.isFinite(value)) throw new Error("NONFINITE");
+      if (Object.is(value, -0)) throw new Error("UNSAFENUMBER");
       const normalize = (text: string) => {
         const match = /^(-?)(\d+)(?:\.(\d+))?(?:[eE]([+-]?\d+))?$/.exec(text);
         if (!match) return null;

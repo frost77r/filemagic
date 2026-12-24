@@ -39,6 +39,7 @@ function rejectRoundedNumbers(source: string) {
       if (token) {
         const parsed = Number(token);
         if (!Number.isFinite(parsed)) throw new Error("NONFINITE");
+        if (Object.is(parsed, -0)) throw new Error("UNSAFENUMBER");
         if (canonicalDecimal(token) !== canonicalDecimal(String(parsed))) throw new Error("UNSAFENUMBER");
         i += token.length - 1;
       }
