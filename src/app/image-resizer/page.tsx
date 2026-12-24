@@ -96,21 +96,23 @@ export default function ImageResizer() {
       <div className="max-w-2xl mx-auto mb-8 bg-white dark:bg-gray-900 p-6 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-sm">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-end">
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">{t("tools.resizeImage.widthLabel")}</label>
+            <label htmlFor="resize-width" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">{t("tools.resizeImage.widthLabel")}</label>
             <input
+              id="resize-width"
               type="number"
               value={width}
               onChange={(e) => handleWidthChange(parseInt(e.target.value) || 0)}
-              className="w-full px-4 py-2 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 focus:ring-2 focus:ring-purple-500 outline-none transition-all"
+              className="w-full px-4 py-2 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 focus-visible:ring-offset-2 transition-all"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">{t("tools.resizeImage.heightLabel")}</label>
+            <label htmlFor="resize-height" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">{t("tools.resizeImage.heightLabel")}</label>
             <input
+              id="resize-height"
               type="number"
               value={height}
               onChange={(e) => handleHeightChange(parseInt(e.target.value) || 0)}
-              className="w-full px-4 py-2 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 focus:ring-2 focus:ring-purple-500 outline-none transition-all"
+              className="w-full px-4 py-2 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 focus-visible:ring-offset-2 transition-all"
             />
           </div>
         </div>
@@ -120,7 +122,7 @@ export default function ImageResizer() {
             id="aspectRatio"
             checked={lockAspectRatio}
             onChange={(e) => setLockAspectRatio(e.target.checked)}
-            className="w-4 h-4 rounded text-purple-600 focus:ring-purple-500"
+            className="w-4 h-4 rounded text-purple-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 focus-visible:ring-offset-2"
           />
           <label htmlFor="aspectRatio" className="text-sm text-gray-600 dark:text-gray-400 flex items-center gap-1 cursor-pointer">
             <Scan className="w-4 h-4" /> {t("tools.resizeImage.keepAspectRatio")}
