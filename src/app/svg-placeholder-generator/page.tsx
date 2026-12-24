@@ -20,7 +20,15 @@ export function generatePlaceholderSvg(fields: SvgFields): string {
     return value.toLowerCase();
   };
   const xml = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\"/g, "&quot;").replace(/'/g, "&apos;");
-  const text = Array.from(fields.text.trim()).slice(0, 200).join("") || `${width} × ${height}`;
+  if ([...fields.text].some(character => {
+    const codePoint = character.codePointAt(0)!;
+    return !(codePoint === 0x09 || codePoint === 0x0a || codePoint === 0x0d ||
+      (codePoint >= 0x20 && codePoint <= 0xd7ff) ||
+      (codePoint >= 0xe000 && codePoint <= 0xfffd) ||
+      (codePoint >= 0x10000 && codePoint <= 0x10ffff));
+  })) throw new Error("Placeholder text contains characters that are not allowed in XML.");
+  const trimmedText = fields.text.trim();
+  const text = Array.from(trimmedText).slice(0, 200).join("") || `${width} × ${height}`;
   const fontSize = Math.max(12, Math.min(32, Math.floor(Math.min(width, height) / 8)));
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">\n  <rect width="100%" height="100%" fill="${color(fields.background, "Background color")}"/>\n  <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="${color(fields.foreground, "Text color")}" font-family="sans-serif" font-size="${fontSize}">${xml(text)}</text>\n</svg>`;
 }
@@ -31,7 +39,7 @@ export default function SvgPlaceholderGenerator() {
   const [output, setOutput] = useState("");
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
-  function update(key: keyof SvgFields, value: string) { setFields(current => ({ ...current, [key]: value })); }
+  function update(key: keyof SvgFields, value: string) { setFields(current => ({ ...current, [key]: value })); setOutput(""); setError(""); setStatus(""); }
   function generate() {
     try { setOutput(generatePlaceholderSvg(fields)); setError(""); setStatus(""); }
     catch (cause) { setOutput(""); setError(cause instanceof Error ? cause.message : "Could not generate SVG."); }

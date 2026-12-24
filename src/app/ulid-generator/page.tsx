@@ -16,7 +16,8 @@ export function encodeUlid(timestamp: number, randomness: Uint8Array): string {
   bytes.set(randomness, 6);
   let output = "";
   let buffer = 0;
-  let bits = 0;
+  // ULIDs have 130 encoded bits: two leading zero bits plus the 128-bit value.
+  let bits = 2;
   for (const byte of bytes) {
     buffer = buffer * 256 + byte;
     bits += 8;
@@ -26,13 +27,16 @@ export function encodeUlid(timestamp: number, randomness: Uint8Array): string {
       buffer %= 2 ** bits;
     }
   }
-  if (bits > 0) output += ALPHABET[(buffer * 2 ** (5 - bits)) & 31];
   return output;
 }
 
 function makeUlid(): string {
-  if (globalThis.isSecureContext !== true || !globalThis.crypto?.getRandomValues) throw new Error("Secure Web Crypto is unavailable in this browser context.");
-  return encodeUlid(Date.now(), crypto.getRandomValues(new Uint8Array(10)));
+  const webCrypto = globalThis.crypto;
+  if (!webCrypto || typeof webCrypto.getRandomValues !== "function") {
+    throw new Error("Secure Web Crypto is unavailable in this browser context.");
+  }
+  const randomness = webCrypto.getRandomValues(new Uint8Array(10));
+  return encodeUlid(Date.now(), randomness);
 }
 
 export default function UlidGenerator() {
