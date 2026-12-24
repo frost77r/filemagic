@@ -202,3 +202,10 @@
 - 本轮仅更新本文档，未修改工具页面、共享注册/i18n 文件或其他范围外文件。
 - 验证：`npm run build` 通过，五条 Batch 9 路由均静态生成，构建包含 lint 与 TypeScript 检查；`git diff --check` 通过。未单独重复 `npx tsc --noEmit`，未运行浏览器交互测试。
 - 未启动常驻服务；按要求提交本轮记录，不 push。
+
+## 第 18 轮 loop 复核
+
+- 先核对近期提交、`docs/batch9-plan.md` 及第 17 轮记录，确认上一轮完成五个工具目录及 metadata/layout 的整体复核和构建验证；本轮重新检查 ULID 128-bit 字节编码与 Web Crypto 失败路径、Meta 字段转义/URL 协议校验、SVG XML 字符限制和预览/复制/下载的同源输出、邮箱 ASCII 子集/逐行错误及去重、设备信息 SSR 边界与可选 API 异常隔离。未发现新的确定性缺陷，未重复改动实现。
+- 本轮仅更新本文档，未修改五个工具目录或共享注册/i18n 文件。
+- 验证：`npx tsc --noEmit` 通过；`git diff --check` 通过；batch9 源码扫描未发现 TODO/FIXME、网络请求、持久化、`Math.random()`、危险 HTML 注入、权限查询或高熵 Client Hints 调用。未运行完整构建或浏览器交互测试。
+- 未启动常驻服务；按要求提交本轮记录，不 push。
