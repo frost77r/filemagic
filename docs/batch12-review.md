@@ -47,3 +47,13 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 - 未启动常驻服务、未部署、未 push。完成本批范围内改动和记录后提交。
 
 Co-Authored-By: Claude Code <noreply@anthropic.com>
+
+## 第 3 轮 loop 复核
+
+- 先检查 `git log`、计划及前两轮复核记录，确认上一轮已修复 JSON Diff 原型属性误判和列表分隔符 CR/LF 边界；本轮未重复实现这些内容。
+- 再次核查五个工具的输入/输出失效、解析失败清理、结构限制、Unicode 路径/编码、复制回退、五语字典及纯文本渲染。未发现新的确定性缺陷，未为制造改动而改写已完成实现。
+- 验证：`git diff --check` 通过；本批源码扫描未发现 `fetch`、XHR、storage、`dangerouslySetInnerHTML`、`Math.random()`、TODO/FIXME。
+- `npx tsc --noEmit` 未通过；错误仍仅来自既有 `.next/types` 对 `ascii-art-generator`、`emoji-picker`、`nato-phonetic-alphabet`、`text-to-binary`、`text-to-unicode` 页面非法导出字段的检查，不涉及本批文件。因范围约束未修改这些目录。
+- 未启动常驻服务、未部署、未 push。本轮仅更新复核文档并提交。
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
