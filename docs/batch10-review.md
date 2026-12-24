@@ -41,9 +41,17 @@
 - `npm run build` 的编译阶段成功；全仓构建/类型验证被既有页面非法导出错误拦截，按范围约束未改动。
 - `npx tsc --noEmit` 在未生成 `.next/types` 时曾通过；构建生成的全站类型检查随后报告上述既有页面问题。
 
-## 结束
+# Batch 10 第 12 轮 loop 复核
 
-- Batch 10 第 1 轮 loop 复核与实现完成；等待提交，不 push。
+- 开始先查看 `git log` 与上一轮记录：第 11 轮审查未发现新缺陷；本轮未重复既有 ETA、键盘、数学解析器或密码模式修复。
+- 检查秒表状态转换发现一个边界：计时器在启动后立即暂停（elapsed 仍为 0）时，界面仍显示“准备就绪”，继续按钮也显示“开始”，虽内部已进入暂停状态。新增独立的 `started` 状态来区分未启动与暂停，确保零时长暂停后状态和按钮语义一致；重置会清除此状态。
+- `npx tsc --noEmit` 失败，仍仅报告仓库既有五个其他页面非法 Page 导出错误（ascii-art-generator、emoji-picker、nato-phonetic-alphabet、text-to-binary、text-to-unicode）；没有 batch10 文件诊断。`git diff --check` 通过。
+- 范围仅限秒表工具与本文档；不改共享注册文件，不启动服务、不部署、不 push。按要求在结束前 stage 并提交。
+
+## 本轮提交
+
+- 已执行 `git add -A` 并提交；未 push。
+
 
 # Batch 10 第 2 轮 loop 复核
 

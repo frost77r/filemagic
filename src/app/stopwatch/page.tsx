@@ -26,6 +26,7 @@ export default function Page() {
   const { locale } = useI18n();
   const copy = copies[({ en: 0, zh: 1, ja: 2, ko: 3, es: 4 } as Record<string, number>)[locale] ?? 0];
   const [running, setRunning] = useState(false);
+  const [started, setStarted] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const [laps, setLaps] = useState<number[]>([]);
   const accumulated = useRef(0);
@@ -57,12 +58,14 @@ export default function Page() {
       setRunning(false);
     } else {
       startedAt.current = performance.now();
+      setStarted(true);
       setRunning(true);
     }
   }
 
   function reset() {
     setRunning(false);
+    setStarted(false);
     accumulated.current = 0;
     startedAt.current = 0;
     setElapsed(0);
@@ -82,7 +85,7 @@ export default function Page() {
     });
   }
 
-  const status = running ? copy.running : elapsed ? copy.paused : copy.idle;
+  const status = running ? copy.running : started ? copy.paused : copy.idle;
   return (
     <main className="container mx-auto max-w-3xl px-4 py-12">
       <header className="mb-8 text-center">
@@ -94,7 +97,7 @@ export default function Page() {
         <output aria-label={status} className="block text-center font-mono text-5xl font-bold tabular-nums sm:text-6xl">{formatDuration(elapsed)}</output>
         <p role="status" aria-live="polite" className="text-center text-sm text-gray-500">{status}</p>
         <div className="flex flex-wrap justify-center gap-3">
-          <button type="button" onClick={toggle} className="rounded-full bg-violet-600 px-5 py-2 text-white">{running ? copy.pause : elapsed ? copy.resume : copy.start}</button>
+          <button type="button" onClick={toggle} className="rounded-full bg-violet-600 px-5 py-2 text-white">{running ? copy.pause : started ? copy.resume : copy.start}</button>
           <button type="button" disabled={!running || laps.length >= 1000} onClick={recordLap} className="rounded-full bg-gray-100 px-5 py-2 disabled:opacity-50 dark:bg-gray-800">{copy.lap}</button>
           <button type="button" onClick={reset} className="rounded-full bg-gray-100 px-5 py-2 dark:bg-gray-800">{copy.reset}</button>
         </div>
