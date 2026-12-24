@@ -93,19 +93,20 @@ export default function TimestampConverter() {
         <div className="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 space-y-6">
           {/* Timestamp to Date */}
           <div>
-            <label className="text-sm font-medium text-gray-500 mb-2 block">{t("tools.timestampConverter.timestampToDate")}</label>
-            <div className="flex gap-3">
+            <label htmlFor="timestamp-input" className="text-sm font-medium text-gray-500 mb-2 block">{t("tools.timestampConverter.timestampToDate")}</label>
+            <div className="flex flex-col gap-3 sm:flex-row">
               <input
+                id="timestamp-input"
                 type="text"
                 value={timestamp}
                 onChange={(e) => setTimestamp(e.target.value)}
                 placeholder={t("tools.timestampConverter.timestampPlaceholder")}
                 className="flex-1 px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-mono focus:ring-2 focus:ring-amber-500 outline-none"
               />
-              <button onClick={useNow} className="px-4 py-3 bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400 rounded-xl font-medium text-sm hover:bg-amber-200 transition-colors flex items-center gap-1">
+              <button onClick={useNow} className="w-full shrink-0 px-4 py-3 bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400 rounded-xl font-medium text-sm hover:bg-amber-200 transition-colors flex items-center justify-center gap-1 sm:w-auto">
                 <RefreshCw className="w-4 h-4" /> {t("tools.timestampConverter.useNow")}
               </button>
-              <button onClick={tsToDate} className="px-6 py-3 bg-amber-600 hover:bg-amber-700 text-white rounded-xl font-semibold transition-colors">
+              <button onClick={tsToDate} className="w-full shrink-0 px-6 py-3 bg-amber-600 hover:bg-amber-700 text-white rounded-xl font-semibold transition-colors sm:w-auto">
                 {t("tools.timestampConverter.convert")}
               </button>
             </div>
@@ -123,15 +124,16 @@ export default function TimestampConverter() {
 
           {/* Date to Timestamp */}
           <div>
-            <label className="text-sm font-medium text-gray-500 mb-2 block">{t("tools.timestampConverter.dateToTimestamp")}</label>
-            <div className="flex gap-3">
+            <label htmlFor="date-input" className="text-sm font-medium text-gray-500 mb-2 block">{t("tools.timestampConverter.dateToTimestamp")}</label>
+            <div className="flex flex-col gap-3 sm:flex-row">
               <input
+                id="date-input"
                 type="datetime-local"
                 value={dateStr.replace(" ", "T").slice(0, 19)}
                 onChange={(e) => setDateStr(e.target.value.replace("T", " "))}
                 className="flex-1 px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-amber-500 outline-none"
               />
-              <button onClick={dateToTs} className="px-6 py-3 bg-amber-600 hover:bg-amber-700 text-white rounded-xl font-semibold transition-colors">
+              <button onClick={dateToTs} className="w-full shrink-0 px-6 py-3 bg-amber-600 hover:bg-amber-700 text-white rounded-xl font-semibold transition-colors sm:w-auto">
                 {t("tools.timestampConverter.convert")}
               </button>
             </div>
