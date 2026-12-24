@@ -52,14 +52,6 @@ function tokens(input: string): string[] {
 }
 
 function yaml(value: string): string { return JSON.stringify(value); }
-function entrypointYaml(value: string): string {
-  if (!value.trim().startsWith("[")) return yaml(value);
-  try {
-    const parsed: unknown = JSON.parse(value);
-    if (Array.isArray(parsed) && parsed.every(item => typeof item === "string")) return `[${parsed.map(item => yaml(item)).join(", ")}]`;
-  } catch { /* Keep malformed JSON as a scalar so the user can review it. */ }
-  return yaml(value);
-}
 function optionValue(token: string, long: string, short?: string): { key: string; value?: string } | null {
   if (token === long || (short && token === short)) return { key: long };
   if (token.startsWith(`${long}=`)) return { key: long, value: token.slice(long.length + 1) };
@@ -129,7 +121,7 @@ function convertDockerRun(input: string): string {
   if (network.startsWith("container:") && !network.slice("container:".length)) throw Error("unsupported");
   const lines = ["services:", `  ${yaml("app")}:`, `    image: ${yaml(image)}`];
   if (name) lines.push(`    container_name: ${yaml(name)}`);
-  if (entrypoint) lines.push(`    entrypoint: ${entrypointYaml(entrypoint)}`);
+  if (entrypoint) lines.push(`    entrypoint: ${yaml(entrypoint)}`);
   if (ports.length) lines.push("    ports:", ...ports.map(item => `      - ${yaml(item)}`));
   if (volumes.length) lines.push("    volumes:", ...volumes.map(item => `      - ${yaml(item)}`));
   if (env.length) lines.push("    environment:", ...env.map(item => `      - ${yaml(item)}`));
@@ -159,5 +151,5 @@ export default function Page() {
     if (!out || !navigator.clipboard?.writeText) { setMessage(t.copyFail); return; }
     try { await navigator.clipboard.writeText(out); setMessage(t.copyOk); } catch { setMessage(t.copyFail); }
   };
-  return <main className="mx-auto max-w-4xl px-4 py-10"><div className="flex justify-between gap-4"><h1 className="text-3xl font-bold">{t.title}</h1><select aria-label={t.language} value={lang} onChange={e => setLang(e.target.value as keyof typeof T)} className="rounded border bg-transparent"><option value="en">English</option><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="ja">日本語</option><option value="es">Español</option></select></div><p className="mt-2 text-gray-600 dark:text-gray-300">{t.desc}</p><section className="mt-6 space-y-4 rounded-xl border p-5"><label className="block font-medium">{t.input}<textarea value={input} onChange={e => { setInput(e.target.value); setOut(""); setError(""); setMessage(""); }} rows={5} className="mt-2 block w-full rounded border bg-transparent p-3 font-mono" /></label><div className="flex flex-wrap gap-2"><button className="rounded border px-4 py-2" onClick={() => { try { setOut(convertDockerRun(input)); setError(""); setMessage(/(?:^|\s)(?:-e|--env)(?:=|\s)[^\s=]*(?:PASSWORD|TOKEN|SECRET|KEY)/i.test(input) ? t.sensitive : ""); } catch { setOut(""); setError(t.error); setMessage(""); } }}>{t.convert}</button><button className="rounded border px-4 py-2" onClick={() => setInput("docker run -d --name web -p 8080:80 -e MODE=prod nginx:alpine")}>{t.example}</button><button className="rounded border px-4 py-2" onClick={() => { setInput(""); setOut(""); setError(""); setMessage(""); }}>{t.clear}</button><button disabled={!out} className="rounded border px-4 py-2 disabled:opacity-50" onClick={() => void copy()}>{t.copy}</button></div>{error && <p role="alert">{error}</p>}<label className="block font-medium">{t.compose}<textarea readOnly value={out} rows={12} className="mt-2 block w-full rounded border bg-gray-50 p-3 font-mono dark:bg-gray-800" /></label>{message && <p role="status">{message}</p>}<p className="text-sm text-gray-500">{t.hint}</p></section></main>;
+  return <main className="mx-auto max-w-4xl px-4 py-10"><div className="flex justify-between gap-4"><h1 className="text-3xl font-bold">{t.title}</h1><select aria-label={t.language} value={lang} onChange={e => setLang(e.target.value as keyof typeof T)} className="rounded border bg-transparent"><option value="en">English</option><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="ja">日本語</option><option value="es">Español</option></select></div><p className="mt-2 text-gray-600 dark:text-gray-300">{t.desc}</p><section className="mt-6 space-y-4 rounded-xl border p-5"><label className="block font-medium">{t.input}<textarea value={input} onChange={e => { setInput(e.target.value); setOut(""); setError(""); setMessage(""); }} rows={5} className="mt-2 block w-full rounded border bg-transparent p-3 font-mono" /></label><div className="flex flex-wrap gap-2"><button className="rounded border px-4 py-2" onClick={() => { try { setOut(convertDockerRun(input)); setError(""); setMessage(/(?:^|\s)(?:-e|--env)(?:=|\s)[^\s=]*(?:PASSWORD|TOKEN|SECRET|KEY)/i.test(input) ? t.sensitive : ""); } catch { setOut(""); setError(t.error); setMessage(""); } }}>{t.convert}</button><button className="rounded border px-4 py-2" onClick={() => { setInput("docker run -d --name web -p 8080:80 -e MODE=prod nginx:alpine"); setOut(""); setError(""); setMessage(""); }}>{t.example}</button><button className="rounded border px-4 py-2" onClick={() => { setInput(""); setOut(""); setError(""); setMessage(""); }}>{t.clear}</button><button disabled={!out} className="rounded border px-4 py-2 disabled:opacity-50" onClick={() => void copy()}>{t.copy}</button></div>{error && <p role="alert">{error}</p>}<label className="block font-medium">{t.compose}<textarea readOnly value={out} rows={12} className="mt-2 block w-full rounded border bg-gray-50 p-3 font-mono dark:bg-gray-800" /></label>{message && <p role="status">{message}</p>}<p className="text-sm text-gray-500">{t.hint}</p></section></main>;
 }
