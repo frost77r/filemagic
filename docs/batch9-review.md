@@ -224,9 +224,11 @@
 - 验证：`npx tsc --noEmit` 通过；`npm run build` 通过，五条 Batch 9 路由均静态生成；`git diff --check` 通过。batch9 源码扫描未发现 TODO/FIXME、网络请求、持久化、`Math.random()`、危险 HTML 注入、权限查询或高熵 Client Hints 调用。
 - 未运行浏览器交互测试或启动常驻服务；按要求提交本轮记录，不 push。
 
-## 第 21 轮 loop 复核
+- 按要求提交本轮记录，不 push。
 
-- 先检查近期 `git log`、`docs/batch9-plan.md` 和第 20 轮记录，确认上一轮仅完成五工具整体复核；本轮重新核对五个工具页面与各自目录，重点检查 ULID 编码与安全随机/数量限制、Meta 文本转义及 URL 和 robots 校验、SVG 固定模板/XML 字符验证和输出一致性、邮箱标准化选项/行错误/批量上限、设备信息 SSR 读取/resize 与可选 API 容错。现有实现符合计划边界，未发现需要新增修复的确定性问题，因此未重复修改工具代码。
-- 本轮只更新本文档，未修改共享注册/i18n 文件或其它范围外文件。
-- 验证：`npx tsc --noEmit` 通过；`git diff --check` 通过。未运行完整构建或浏览器交互测试，未启动常驻服务。
+## 第 22 轮 loop 复核
+
+- 先核对近期 `git log`、`docs/batch9-plan.md` 和第 21 轮记录，确认此前已完成的 ULID 编码/安全随机、Meta 标签转义与 URL 校验、SVG XML 字符限制及预览/复制/下载一致性、邮箱逐行标准化与错误报告、设备信息客户端读取与可选 API 容错均仍在；本轮再次逐项检查五个工具页面及 metadata/layout，未发现新的确定性实现问题，也未重复改动工具代码。
+- 本轮只更新本文档，未修改共享注册/i18n 文件或其它范围外文件；未启动常驻服务或进行浏览器交互测试。
+- 验证：`npx tsc --noEmit` 通过；`npm run build` 通过，五条 Batch 9 路由均静态生成；`git diff --check` 通过。源码扫描未发现 TODO/FIXME、网络请求、持久化、`Math.random()`、危险 HTML 注入、权限查询或高熵 Client Hints 调用。
 - 按要求提交本轮记录，不 push。
