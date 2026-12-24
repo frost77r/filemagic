@@ -238,3 +238,10 @@
 - 本轮仅更新本文档，未修改五个工具目录或共享注册/i18n 文件；未启动常驻服务或进行浏览器交互测试。
 - 验证：`npx tsc --noEmit` 通过；`npm run build` 通过，五条 Batch 9 路由均静态生成；`git diff --check` 通过。
 - 按要求提交本轮记录，不 push。
+
+## 第 24 轮 loop 复核
+
+- 先核对近期 `git log`、`docs/batch9-plan.md` 和第 23 轮记录，确认此前已完成的 ULID 字节级编码/安全随机、Meta 字段转义与 URL 协议校验、SVG XML 字符限制及同源预览/复制/下载、邮箱逐行标准化与错误报告、设备信息客户端读取与可选 API 异常隔离均仍在；本轮重新检查页面和各自 layout/metadata，未发现新的确定性实现问题，未重复改动工具代码。
+- 本轮仅更新本文档，未修改五个工具目录或共享注册/i18n 文件；未启动常驻服务或进行浏览器交互测试。
+- 验证：`npx tsc --noEmit` 通过；`npm run build` 通过，五条 Batch 9 路由均静态生成；`git diff --check` 通过。批次源码扫描未发现网络请求、持久化、`Math.random()`、危险 HTML 注入、权限查询或高熵 Client Hints 调用。
+- 按要求提交本轮记录，不 push。
