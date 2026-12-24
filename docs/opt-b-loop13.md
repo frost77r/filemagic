@@ -4,35 +4,38 @@
 
 ## 本轮审查与修改
 
-- 先回看 `git log` 与第 12 轮记录；避开上一轮已经处理的文件哈希、二维码、SVG 占位符、URL 解析、UUID、Meta Tag、Text to Binary 等页面。
-- List Converter 的输入/输出文本区和方向/分隔符选择控件补充清晰键盘焦点环；主要转换按钮补充焦点环。此页原有多个控件只有鼠标交互反馈，键盘导航时焦点不够醒目。
-- IPv4 Address Converter 的方向、地址输入和复制操作补充键盘焦点环，确保结果卡片中的复制入口不依赖鼠标悬停。
-- Random Port Generator 的数字/排除项输入、快捷范围及复制链接补充键盘焦点环。
-- ULID Generator 数量输入补充与页面按钮一致的焦点反馈。
-- 未修改共享注册/i18n文件或工具处理逻辑；仅修改 `src/app` 工具页面与本轮记录。
-- 未启动常驻服务、未部署、未 push。
+- 回看近期 `git log` 与第 12—21 轮记录，避开上一轮已处理的页面；继续抽查图片/PDF、文件处理及尚未覆盖的文本工具页面。
+- Image Converter 与 PDF to Images 的格式切换按钮补充至少 44px 触控高度；说明文本限制最小宽度并适配深色模式，避免窄屏布局拥挤。
+- Image Resizer 的宽高输入补充至少 44px 控件高度，改善移动端触控与键盘操作。
+- PDF Reorder 的页面数量加入 polite status 语义，重置/下载按钮补充至少 44px 触控高度，便于辅助技术获知页面变化并提升移动端操作。
+- JSON to TOML、Morse Code Converter、Lorem Ipsum Generator、Math Expression Calculator 与 String Obfuscator 补充窄屏 `min-w-0` 约束、清晰键盘焦点环和触控尺寸；长文本输出允许换行，避免移动端横向溢出。
+- 未修改共享注册/i18n文件或工具处理逻辑；仅修改 `src/app` 工具页面与本轮记录。未启动常驻服务、未部署、未 push。
 
 ## 验证
 
 - `git diff --check`：通过。
-- `npx --no-install tsc --noEmit`：未能运行；项目环境缺少 TypeScript compiler，npx 返回 “This is not the tsc command you are looking for”，未下载或新增依赖。
+- `npx --no-install tsc --noEmit`：未能运行；环境没有安装 TypeScript compiler，npx 返回 “This is not the tsc command you are looking for”，未下载或新增依赖。
 
 ## 变更文件
 
-- `src/app/ipv4-converter/page.tsx`
-- `src/app/list-converter/page.tsx`
-- `src/app/random-port-generator/page.tsx`
-- `src/app/ulid-generator/page.tsx`
+- `src/app/image-converter/page.tsx`
+- `src/app/image-resizer/page.tsx`
+- `src/app/json-to-toml/page.tsx`
+- `src/app/lorem-ipsum-generator/page.tsx`
+- `src/app/math-expression-calculator/page.tsx`
+- `src/app/morse-code-converter/page.tsx`
+- `src/app/pdf-reorder/page.tsx`
+- `src/app/pdf-to-images/page.tsx`
+- `src/app/string-obfuscator/page.tsx`
 - `docs/opt-b-loop13.md`
 
 ## Git
 
-- 本轮结束前提交；未 push、未部署。
-- 未启动常驻服务。
+- 本轮结束前提交；不 push、不部署、不启动常驻服务。
 
 ## 后续
 
-- 继续审查尚未覆盖工具页的窄屏内容、控件名称、键盘焦点与状态反馈；若编译器依赖仍不可用，如实记录 `tsc` 验证结果。
+- 继续抽查剩余工具页面的文件上传语义、复杂结果状态、长内容换行和深色模式对比度；依赖可用时再次验证 `tsc`。
 
 Co-Authored-By: Claude Code <noreply@anthropic.com>
 
