@@ -51,13 +51,13 @@ export default function DocxToHtml() {
         >
           {htmlContent && (
             <div className="mt-8 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-3xl overflow-hidden shadow-lg">
-              <div className="bg-gray-50 dark:bg-gray-800 px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
+              <div className="min-w-0 bg-gray-50 dark:bg-gray-800 px-4 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 <div className="flex items-center gap-2 font-semibold">
-                  <Code className="w-5 h-5 text-red-500" />
+                  <Code className="w-5 h-5 text-red-500 shrink-0" />
                   <span>{t("tools.docxToHtml.htmlPreview")}</span>
                 </div>
-                <div className="flex items-center gap-2 text-xs text-yellow-600 bg-yellow-50 dark:bg-yellow-900/20 px-3 py-1 rounded-full border border-yellow-100 dark:border-yellow-800">
-                  <AlertTriangle className="w-3 h-3" />
+                <div className="self-start sm:self-auto flex items-center gap-2 text-xs text-yellow-700 dark:text-yellow-200 bg-yellow-50 dark:bg-yellow-900/20 px-3 py-1.5 rounded-full border border-yellow-200 dark:border-yellow-800">
+                  <AlertTriangle className="w-3 h-3 shrink-0" />
                   <span>{t("tools.docxToHtml.formattingNote")}</span>
                 </div>
               </div>
