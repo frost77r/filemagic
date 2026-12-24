@@ -112,9 +112,24 @@
 - `git diff --check`：通过。`npx tsc --noEmit`：失败，当前环境无 TypeScript compiler，npx 提示需安装；未安装依赖。
 - 变更仅在 `src/app/docker-run-to-compose/` 与本批 docs 范围内；没有启动常驻服务、push 或部署。
 
+## 第十三轮（本轮）
+
+- 复核最新提交与第十二轮记录：Docker restart 策略校验及 `container:` 空目标拒绝均已完成，本轮不重复处理；后台独立审阅代理因模型访问 403 提前失败，改由本会话检查。
+- 回看 Basic Auth 页面验收范围，原页面只生成并复制完整 Authorization header，缺少计划中要求的“仅凭据”复制能力。本轮补全五语的独立复制标签和 Base64 凭据结果框，同时保留完整 header 复制；输入仍只在本地处理。
+- `git diff --check`：通过。TypeScript compiler 不在 `node_modules/.bin/tsc`，未通过 npx 下载依赖。
+- 仅触及 Basic Auth 工具目录及 `docs/batch11-*.md`；未启动服务、未部署或 push。
+
+## 第十四轮（本轮）
+
+- 回看最新提交与第十三轮记录；本轮未重复 Basic Auth 的凭据单独复制及显示能力。
+- 检查生成结果状态和两种复制路径：header 始终以 `Basic ` 开头，凭据复制只移除该前缀，均从同一成功生成结果派生；清空和生成失败会清除旧结果，避免继续复制陈旧凭据。五种语言均具备对应标签与剪贴板成功/失败提示。
+- 未发现新的高置信边界错误，未扩大代码变更范围。
+- `git diff --check`：通过。`node_modules/.bin/tsc` 不存在；未运行会尝试下载依赖的 `npx tsc --noEmit`。
+- 只涉及本批 Basic Auth 工具和 `docs/batch11-*.md`；未改共享注册文件、未启动服务、未部署或 push。
+
 ## 后续关注
 
-- 若本地 Docker/Compose 校验器可用，可进一步验证特殊网络模式和用户自定义网络的生成结果；当前不依赖 Docker CLI。
+- 五工具核心功能和前序边界已多轮复核；后续只修复可确认的问题，并继续遵守本批路径范围。
 
 ## 第十轮（本轮）
 
