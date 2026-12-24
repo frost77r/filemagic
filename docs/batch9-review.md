@@ -74,3 +74,10 @@
 - **设备信息查看：** 扩大浏览器字段读取的异常隔离范围。此前可选的 UA Client Hints、Navigator、Screen 或视口 getter 即使存在也可能抛错，导致一次读取中断；现在各字段独立回退为 `Not available`，Screen 对象本身的读取也受保护，不影响其余信息显示。
 - 本轮只修改 `src/app/device-info/page.tsx` 和本文档；共享注册/i18n 文件未改，未启动常驻服务。
 - 验证：`npx tsc --noEmit` 通过；`git diff --check` 通过。batch9 源码扫描未发现 TODO/FIXME、伪随机、网络请求、持久化、危险 HTML 注入、权限查询或高熵 Client Hints 调用。未运行浏览器交互测试。
+
+## 第 1 轮 loop 复核
+
+- 先核对最近提交和此前各轮记录，确认 ULID 编码、Meta/SVG 输出失效、邮箱控制字符处理，以及设备信息可选 API 异常隔离等工作已完成，未重复修改实现。
+- 逐项按计划复核五个工具目录；本轮未发现新的确定性问题，因此只记录验证结果。
+- 验证：`npx tsc --noEmit` 通过；`npm run build` 通过，五条 batch9 路由静态生成；`git diff --check` 通过。源码扫描未发现网络请求、持久化、`Math.random()`、危险 HTML 注入、权限查询或高熵 Client Hints 调用。
+- 未启动常驻服务，未做浏览器交互测试；未修改共享注册/i18n 文件。
