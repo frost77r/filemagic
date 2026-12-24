@@ -54,10 +54,11 @@ export default function UlidGenerator() {
 
   function generate() {
     const quantity = Number(count);
+    setStatus("");
     if (!/^[0-9]+$/.test(count) || !Number.isInteger(quantity) || quantity < 1 || quantity > 20) {
-      setError("Enter a whole number from 1 to 20."); setResults([]); setStatus(""); return;
+      setError("Enter a whole number from 1 to 20."); setResults([]); return;
     }
-    try { setError(""); setStatus(""); setResults(Array.from({ length: quantity }, makeUlid)); }
+    try { setError(""); setResults(Array.from({ length: quantity }, makeUlid)); }
     catch (cause) { setError(cause instanceof Error ? cause.message : "Secure random generation failed."); setResults([]); }
   }
 
