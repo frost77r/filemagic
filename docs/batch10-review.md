@@ -144,3 +144,10 @@
 - 重新核对数学解析器的运算优先级/结合性与非有限结果拒绝、ETA 的进度和时间溢出校验、秒表的单调时钟与圈次上限、键盘监听的聚焦生命周期，以及密码分析的码点限制和本地内存处理。未发现新的高置信度功能缺陷，因此不为凑提交修改工具代码。
 - `npx tsc --noEmit` 仍失败，仅报告仓库既有五个其他页面的非法 Page 导出问题（`ascii-art-generator`、`emoji-picker`、`nato-phonetic-alphabet`、`text-to-binary`、`text-to-unicode`）；没有 batch10 文件诊断。`git diff --check` 通过；批内源码扫描未发现网络请求、持久化、动态执行、随机数、危险 HTML 注入或控制台输出。
 - 本轮仅追加本文档；未改共享注册文件，未启动常驻服务、未部署、未 push。按要求结束前执行 `git add -A` 并提交。
+
+# Batch 10 第 16 轮 loop 复核
+
+- 开始先检查近期 `git log`、工作树和上一轮记录：第 15 轮已复核五个工具核心边界且仅提交文档；本轮从干净工作树继续，没有重复既有修复。
+- 逐页检查表达式 tokenizer/递归优先级、ETA 输入及时间范围、秒表单调时钟/圈次上限、键盘监听聚焦边界、密码 Unicode 长度与模式估算。未发现新的高置信度缺陷；保留已有语义（ETA 的开始时间是独立校验字段、速率基于手动已用时长；密码评分明确是启发式），不作无依据改动。
+- `npx tsc --noEmit` 失败，仍仅报告仓库既有五个其他页面的非法 Page 导出错误（`ascii-art-generator`、`emoji-picker`、`nato-phonetic-alphabet`、`text-to-binary`、`text-to-unicode`）；没有 batch10 文件诊断。`git diff --check` 通过；批内源码扫描未发现网络请求、持久化、动态执行、随机数、危险 HTML 注入或控制台输出。
+- 本轮仅追加本文档；未改共享注册文件，未启动常驻服务、未部署、未 push。结束前按要求执行 `git add -A` 并提交。
