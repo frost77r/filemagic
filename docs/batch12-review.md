@@ -57,3 +57,13 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 - 未启动常驻服务、未部署、未 push。本轮变更限于列表转换器及本复核文档，按要求提交。
 
 Co-Authored-By: Claude Code <noreply@anthropic.com>
+
+## 第 5 轮 loop 复核
+
+- 首先检查 `git log`、计划和上一轮记录：五个页面及核心能力已完成，上一轮已修复列表转换器对 LF、CRLF、CR 的处理，本轮未重复实现这些事项。
+- 复核 JSON Diff 的根值变化路径：根路径原先用 `/` 表示，容易与 JSON Pointer 中真实空键的 `"/"` 混淆；现在根值变化显示 `$`，根对象空键仍使用 `/`，保持路径语义可区分。复制结果与屏幕结果共用同一格式化逻辑。
+- 本轮检查 `git diff --check` 通过；五个工具源码扫描未发现网络请求、XHR、storage、危险 HTML 注入或 TODO/FIXME。
+- `npx tsc --noEmit` 未通过，错误仍来自既有 `.next/types` 对 `ascii-art-generator`、`emoji-picker`、`nato-phonetic-alphabet`、`text-to-binary`、`text-to-unicode` 页面非法导出字段的检查；没有本批工具报错，按范围要求未修改其它工具目录。
+- 未启动常驻服务、未部署、未 push。仅修改 `src/app/json-diff/` 和本批复核文档；按本轮要求暂存并提交。
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>

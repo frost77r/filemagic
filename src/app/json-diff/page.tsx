@@ -60,12 +60,12 @@ function compare(a: unknown, b: unknown, path = ""): Diff[] {
     }
     return out;
   }
-  return [{ kind: "changed", path: path || "/", before: a, after: b }];
+  return [{ kind: "changed", path, before: a, after: b }];
 }
 function format(value: unknown) { return JSON.stringify(value); }
 function resultText(diffs: Diff[], t: (typeof copy)[keyof typeof copy]) {
   if (!diffs.length) return t.same;
-  return diffs.map((d) => `${d.kind === "added" ? "+" : d.kind === "removed" ? "-" : "~"} ${d.path} ${d.kind === "added" ? format(d.after) : d.kind === "removed" ? format(d.before) : `${format(d.before)} → ${format(d.after)}`}`).join("\n");
+  return diffs.map((d) => `${d.kind === "added" ? "+" : d.kind === "removed" ? "-" : "~"} ${d.path || "$"} ${d.kind === "added" ? format(d.after) : d.kind === "removed" ? format(d.before) : `${format(d.before)} → ${format(d.after)}`}`).join("\n");
 }
 
 export default function JsonDiff() {
