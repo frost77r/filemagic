@@ -252,3 +252,13 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 
 Co-Authored-By: Claude Code <noreply@anthropic.com>
 
+## 第 1 轮 loop 复核（当前轮）
+
+- 先核对 `git log`、计划和最近复核记录，确认 YAML 别名展开防护、JSON 压缩输出预估及 JSON Diff 非有限数拒绝均已完成；本轮只检查未提交的 JSON 压缩器变化和相关数字精度边界。
+- 发现 JSON 压缩器虽拒绝 `1e400` 这类非有限数，但 `9007199254740993` 等超出安全整数范围的合法 JSON 整数字面量会在 `JSON.parse` 时失去精度，随后再序列化会静默改变数值。现增加安全整数拒绝检查，并为韩语、西班牙语补齐与其余三语一致的错误文案；压缩、格式化、校验均共用预检。
+- `npx tsc --noEmit` 未通过，错误仍仅来自既有 `.next/types` 对 `ascii-art-generator`、`emoji-picker`、`nato-phonetic-alphabet`、`text-to-binary`、`text-to-unicode` 页面非法导出字段检查；本批页面没有类型错误，按范围约束未修改其它目录。
+- `git diff --check` 及本批源码安全扫描在提交前复核；未启动常驻服务、未部署、未 push。
+- 本轮改动限于 JSON 压缩器与本复核文档，按要求暂存并提交。
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
+
