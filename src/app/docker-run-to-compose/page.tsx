@@ -24,10 +24,24 @@ function tokens(input: string): string[] {
       started = true;
       continue;
     }
-    if (escaped) { value += char; escaped = false; started = true; continue; }
+    if (escaped) {
+      if (quote === '"' && !/[\\$`"\n]/.test(char)) value += "\\";
+      if (char !== "\n") value += char;
+      escaped = false;
+      started = true;
+      continue;
+    }
+    if (quote === '"') {
+      if (char === '"') { quote = ""; started = true; continue; }
+      // POSIX double quotes only treat these characters as escapable.
+      if (char === "\\") { escaped = true; started = true; continue; }
+      value += char;
+      started = true;
+      continue;
+    }
     if (char === "\\") { escaped = true; started = true; continue; }
-    if (quote === '"') { if (char === '"') quote = ""; else value += char; started = true; continue; }
-    if (char === "'" || char === '"') { quote = char; started = true; continue; }
+    if (char === "'") { quote = char; started = true; continue; }
+    if (char === '"') { quote = char; started = true; continue; }
     if (/\s/.test(char)) { if (started) { out.push(value); value = ""; started = false; } continue; }
     value += char;
     started = true;
@@ -101,8 +115,9 @@ export function convertDockerRun(input: string): string {
     else if (key === "--entrypoint") entrypoint = take(inline);
     else if (key === "--cap-add") capAdd.push(take(inline));
     else if (key === "--cap-drop") capDrop.push(take(inline));
-    else if (key === "--read-only") readOnly = true;
-    else if (key === "--privileged") privileged = true;
+    else if (key === "--read-only" && inline === undefined) readOnly = true;
+    else if (key === "--privileged" && inline === undefined) privileged = true;
+    else if (inline !== undefined && ["--read-only", "--privileged", "-d", "--detach", "-i", "--interactive", "-t", "--tty", "-it", "-ti", "--init"].includes(key)) throw Error("unsupported");
     else if (["-d", "--detach", "-i", "--interactive", "-t", "--tty", "-it", "-ti", "--init"].includes(token)) { /* Compose has no direct equivalent needed here. */ }
     else throw Error("unsupported");
   }

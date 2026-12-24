@@ -115,3 +115,16 @@
 ## 后续关注
 
 - 若本地 Docker/Compose 校验器可用，可进一步验证特殊网络模式和用户自定义网络的生成结果；当前不依赖 Docker CLI。
+
+## 第十轮（本轮）
+
+- 回看最近提交与前序审查记录；网络模式转换及前几轮电话边界修复均已落地，本轮不重复。
+- 复查 Docker 命令 tokenizer 的 shell quoting。此前在双引号中把任意反斜杠都当作转义，会错误改变 `"C:\\work"` 一类参数；按 POSIX 双引号规则调整为仅对 `$`、反引号、双引号、反斜杠和换行处理反斜杠，其余反斜杠保留。双引号转义换行按续行移除。
+- 另外拒绝布尔选项的 `--read-only=value`、`--privileged=value` 伪写法，避免其被静默当作无参数开关。
+- `git diff --check`：通过。
+- TypeScript 编译器未安装于项目 `node_modules`；本轮未运行 `npx tsc --noEmit`，避免 npx 提议联网安装依赖。未新增依赖。
+- 只改动 Docker 工具目录和 `docs/batch11-*.md`；未改共享注册文件，未启动服务、部署或 push。
+
+## 后续关注
+
+- 若有 Docker CLI/Compose 校验器，在隔离环境验证更多运行参数组合；继续保持未知选项拒绝策略。
