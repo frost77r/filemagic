@@ -101,7 +101,7 @@ export default function JsonFormatter() {
       <div className="grid lg:grid-cols-2 gap-8 mb-16">
         <div className="flex flex-col gap-4">
           <div className="flex items-center justify-between mb-2">
-            <h2 className="text-xl font-bold flex items-center gap-2">
+            <h2 id="json-input-label" className="text-xl font-bold flex items-center gap-2">
               <Code className="w-5 h-5 text-yellow-500" />
               {t("tools.jsonFormatter.jsonInput")}
             </h2>
@@ -121,6 +121,7 @@ export default function JsonFormatter() {
             </div>
           </div>
           <textarea
+            aria-labelledby="json-input-label"
             value={jsonInput}
             onChange={(e) => setJsonInput(e.target.value)}
             placeholder={t("tools.jsonFormatter.pastePlaceholder")}
