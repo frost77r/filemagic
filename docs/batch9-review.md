@@ -230,5 +230,11 @@
 
 - 先核对近期 `git log`、`docs/batch9-plan.md` 和第 21 轮记录，确认此前已完成的 ULID 编码/安全随机、Meta 标签转义与 URL 校验、SVG XML 字符限制及预览/复制/下载一致性、邮箱逐行标准化与错误报告、设备信息客户端读取与可选 API 容错均仍在；本轮再次逐项检查五个工具页面及 metadata/layout，未发现新的确定性实现问题，也未重复改动工具代码。
 - 本轮只更新本文档，未修改共享注册/i18n 文件或其它范围外文件；未启动常驻服务或进行浏览器交互测试。
-- 验证：`npx tsc --noEmit` 通过；`npm run build` 通过，五条 Batch 9 路由均静态生成；`git diff --check` 通过。源码扫描未发现 TODO/FIXME、网络请求、持久化、`Math.random()`、危险 HTML 注入、权限查询或高熵 Client Hints 调用。
+- 按要求提交本轮记录，不 push。
+
+## 第 23 轮 loop 复核
+
+- 先检查近期 `git log`、`docs/batch9-plan.md` 和第 22 轮记录，确认上一轮仅做五工具整体复核；本轮重新检查五个工具页面，覆盖 ULID 128-bit 编码/安全随机及数量边界、Meta 属性转义与 URL scheme/字段规则、SVG 固定模板/XML 合法字符及预览/复制/下载一致性、邮箱轻量语法/逐行错误/去重与空行选项、设备信息 SSR/resize 及可选浏览器 API 异常隔离。未发现新的确定性实现缺陷，未重复改动工具实现。
+- 本轮仅更新本文档，未修改五个工具目录或共享注册/i18n 文件；未启动常驻服务或进行浏览器交互测试。
+- 验证：`npx tsc --noEmit` 通过；`npm run build` 通过，五条 Batch 9 路由均静态生成；`git diff --check` 通过。
 - 按要求提交本轮记录，不 push。
