@@ -80,3 +80,13 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 - 未启动常驻服务、未部署、未 push。本轮改动限于 JSON 压缩器及本复核文档，完成后提交。
 
 Co-Authored-By: Claude Code <noreply@anthropic.com>
+
+## 第 9 轮 loop 复核
+
+- 先核对 `git log`、计划及第 8 轮记录，确认上一轮 JSON 压缩器已补充带符号的大小变化与节省比例；本轮不重复修改该功能。
+- 重新逐项审查五个工具的解析/比较逻辑、Unicode 与分隔符边界、状态失效、五语字典、剪贴板反馈和本地处理要求；未发现新的确定性问题，因此未改动工具源码。
+- 批次源码扫描未发现网络请求、持久化 API、危险 HTML 注入、伪随机或 TODO/FIXME；`git diff --check` 通过。
+- `npx tsc --noEmit` 已运行，失败仍仅来自既有 `.next/types` 对 `ascii-art-generator`、`emoji-picker`、`nato-phonetic-alphabet`、`text-to-binary`、`text-to-unicode` 页面非法导出字段的检查；本批文件未报告类型错误，按范围约束未修改其它目录。
+- 未启动常驻服务、未部署、未 push。本轮只更新本复核文档，已按要求暂存并提交。
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
