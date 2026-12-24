@@ -25,7 +25,7 @@ function generatePlaceholderSvg(fields: SvgFields): string {
     return !(codePoint === 0x09 || codePoint === 0x0a || codePoint === 0x0d ||
       (codePoint >= 0x20 && codePoint <= 0xd7ff) ||
       (codePoint >= 0xe000 && codePoint <= 0xfffd) ||
-      (codePoint >= 0x10000 && codePoint <= 0x10ffff));
+      (codePoint >= 0x10000 && codePoint <= 0x10ffff) && (codePoint & 0xffff) < 0xfffe);
   })) throw new Error("Placeholder text contains characters that are not allowed in XML.");
   const trimmedText = fields.text.trim();
   const text = Array.from(trimmedText).slice(0, 200).join("") || `${width} × ${height}`;
