@@ -8,6 +8,9 @@ type Info = { label: string; value: string }[];
 function readInfo(): Info {
   const nav = navigator as Navigator & { userAgentData?: { brands?: { brand: string; version: string }[]; mobile?: boolean; platform?: string } };
   const value = (v: unknown) => v === undefined || v === null || v === "" ? "Not available" : String(v);
+  let timeZone = "Not available";
+  try { timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "Not available"; } catch { /* Intl may be restricted or unavailable in an embedded browser. */ }
+  const display = typeof globalThis.screen === "undefined" ? undefined : globalThis.screen;
   return [
     { label: "User agent", value: value(nav.userAgent) },
     { label: "UA Client Hints brands", value: nav.userAgentData?.brands?.map(b => `${b.brand} ${b.version}`).join(", ") || "Not available" },
@@ -16,9 +19,9 @@ function readInfo(): Info {
     { label: "Language", value: value(nav.language) },
     { label: "Languages", value: nav.languages?.length ? nav.languages.join(", ") : "Not available" },
     { label: "Platform", value: value(nav.platform) },
-    { label: "Time zone", value: Intl.DateTimeFormat().resolvedOptions().timeZone || "Not available" },
-    { label: "Screen", value: `${screen.width} × ${screen.height} CSS pixels` },
-    { label: "Screen color depth", value: `${screen.colorDepth} bits` },
+    { label: "Time zone", value: timeZone },
+    { label: "Screen", value: display ? `${value(display.width)} × ${value(display.height)} CSS pixels` : "Not available" },
+    { label: "Screen color depth", value: display ? `${value(display.colorDepth)} bits` : "Not available" },
     { label: "Viewport", value: `${window.innerWidth} × ${window.innerHeight} CSS pixels` },
     { label: "Logical CPU cores", value: value(nav.hardwareConcurrency) },
     { label: "Maximum touch points", value: value(nav.maxTouchPoints) },
