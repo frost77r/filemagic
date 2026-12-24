@@ -164,3 +164,14 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 - 本轮保留并提交 YAML 查看器修复，同时整理复核文档中的轮次记录，按要求暂存并提交。
 
 Co-Authored-By: Claude Code <noreply@anthropic.com>
+
+## 第 17 轮 loop 复核
+
+- 先核对 `git log`、本批计划及第 16 轮记录，确认 YAML 查看器此前已拒绝非 JSON 值并限制递归深度/单容器规模；本轮继续针对输出工作量边界复核，没有重复已完成的 JSON Diff、压缩器和列表分隔符修复。
+- 发现 YAML 查看器虽然限制了每个容器和输入长度，但多个合法容器仍可累计产生很大的 JSON 输出；现增加节点总数上限与序列化结果长度上限，并为五语补齐“输出过大”错误文案，查看和校验都复用该保护。
+- `npx tsc --noEmit` 已运行但未通过，输出仍仅为既有 `.next/types` 对 `ascii-art-generator`、`emoji-picker`、`nato-phonetic-alphabet`、`text-to-binary`、`text-to-unicode` 页面非法导出字段的检查；本批页面没有类型错误，按范围约束未修改相关目录。
+- 五个工具目录的网络请求、XHR、storage、危险 HTML 注入、伪随机及 TODO/FIXME 扫描无命中；`git diff --check` 通过。未启动常驻服务、未部署、未 push。
+- 本轮仅修改 YAML 查看器及本复核文档，按要求暂存并提交。
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
+
