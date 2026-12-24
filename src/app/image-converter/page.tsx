@@ -87,8 +87,10 @@ export default function ImageConverter() {
           {(["webp", "jpeg", "png"] as const).map((format) => (
             <button
               key={format}
+              type="button"
+              aria-pressed={targetFormat === format}
               onClick={() => setTargetFormat(format)}
-              className={`px-4 py-2 rounded-full text-sm font-bold uppercase transition-all ${
+              className={`rounded-full px-4 py-2 text-sm font-bold uppercase transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2 ${
                 targetFormat === format
                   ? "bg-indigo-600 text-white shadow-md shadow-indigo-500/20"
                   : "bg-gray-100 dark:bg-gray-900 text-gray-500 hover:bg-gray-200 dark:hover:bg-gray-800"
