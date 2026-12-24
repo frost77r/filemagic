@@ -11,3 +11,12 @@
 - 逐页复查 JSON Diff 的对象键/路径/递归限制与错误清理，JSON 压缩器的数字精度和输出预估，YAML 查看器的 JSON 可表示性、别名展开与输出限制，列表转换器的换行/分隔符/选项失效，以及字符串混淆的 Unicode surrogate/Base64/输入长度处理。未确认新的可复现功能缺陷，因此没有为凑提交修改页面源码。
 - 按要求执行 `npx tsc --noEmit`，但未能运行类型检查：环境未安装 TypeScript compiler，npx 提示该命令不是 tsc；未安装或下载依赖。`git diff --check` 通过。
 - 本轮仅更新本文件；未改共享注册/i18n 文件，未启动常驻服务、未部署、未 push。结束前执行 `git add -A` 并提交。
+
+## 第 3 轮 loop 复核（本轮）
+
+- 先查看近期 `git log`、工作树及上一轮记录，确认 JSON 压缩器对 `1e400`、不安全整数、十进制舍入和负零的拒绝，以及 JSON Diff 对应数值边界检查均已提交；同时确认 YAML 查看器的别名展开预估和输出限制已处理，不重复这些修复。
+- 本轮检查 Batch 12 五个工具的 JSON 数字 token 扫描/结构比较、YAML 到 JSON 的可表示性和序列化上限、列表换行与自定义分隔符、字符串 surrogate/Base64 编码、输入或选项变化后的结果失效及复制反馈。并抽查 Batch 10/11 中的秒表、ETA、密码分析、Docker 参数转换、电话解析和 IPv4 子网边界；未确认新的可复现功能缺陷，因此未作无依据的页面代码修改。
+- 按要求执行 `npx --no-install tsc --noEmit`，但未能运行：当前工作树没有 TypeScript compiler，npx 提示此 shim 不是 tsc 命令；未安装或下载依赖。`git diff --check` 通过。
+- 本轮仅更新本文档；未修改共享注册/i18n 文件，未启动常驻服务、未部署、未 push。结束前执行 `git add -A` 并提交。
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
