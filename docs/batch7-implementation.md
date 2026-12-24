@@ -1,5 +1,14 @@
 # Batch 7 实施记录
 
+## 第 15 轮 loop 复核（累计记录第 29 轮，2026-12-24）
+
+先检查最近提交、计划与第 14 轮记录，确认上一轮修正了 EdgeHTML 示例。本轮针对 UA 的旧版 Opera 识别继续复核：页面已正确从旧式 `Opera/... Version/...` 形式提取品牌版本，但仍会因 UA 中携带的兼容 `Chrome/` token 把引擎误报为 Blink。现对旧式 Opera 优先识别 `Presto/` 引擎版本；没有 Presto token 时明确标为旧版 Opera 引擎、版本不可用。现代 `OPR/` 与 `OPiOS/` 仍归入 Chromium/Blink 线索，不影响品牌版本提取。未修改共享注册/i18n 或其它工具。
+
+- `npx tsc --noEmit`：通过。
+- `git diff --check`：通过。
+- 未启动常驻服务；未运行构建或部署。
+- 本轮修改限于 User-Agent 工具目录及本实施记录。
+
 ## 第 14 轮 loop 复核（累计记录第 28 轮，2026-12-24）
 
 先查看最近提交、计划和第 13 轮记录，确认上一轮新增了旧版 Edge（EdgeHTML）识别。本轮重点验证其示例是否能命中刚加入的 `Edge/` 规则：发现示例 UA 将 Edge 版本错误拼成了 `Chrome/Edge/...`，因此不能被旧版 Edge 识别规则匹配。现修正为包含独立 `Chrome/42...` 与 `Edge/12...` token 的常见 EdgeHTML 格式；确保示例可以验证 Edge 品牌优先级及 EdgeHTML 引擎线索。没有改共享注册/i18n 文件或其它工具。
