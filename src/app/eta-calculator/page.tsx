@@ -90,7 +90,8 @@ export default function Page() {
       setOutput(`${copy.complete} · ${copy.estimateNote}`);
       return;
     }
-    setOutput(`${copy.estimated}: ${new Date(finish).toLocaleString()} · ${copy.remaining}: ${formatDuration(remainingHours, copy)} · ${copy.rate}: ${rate.toPrecision(5)} · ${copy.estimateNote}`);
+    const formattedFinish = new Date(finish).toLocaleString(({ en: "en-US", zh: "zh-CN", ja: "ja-JP", ko: "ko-KR", es: "es-ES" } as Record<string, string>)[locale] ?? "en-US");
+    setOutput(`${copy.estimated}: ${formattedFinish} · ${copy.remaining}: ${formatDuration(remainingHours, copy)} · ${copy.rate}: ${rate.toPrecision(5)} · ${copy.estimateNote}`);
   }
 
   return (

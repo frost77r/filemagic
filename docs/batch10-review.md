@@ -1,4 +1,11 @@
-# Batch 10 第 1 轮 loop 复核
+# Batch 10 第 7 轮 loop 复核
+
+- 先查看 `git log` 与本文：第 6 轮已收紧表达式长度边界，并让键盘监听仅在捕获区聚焦时工作；本轮没有重复这些修复。
+- 复查 ETA 本地化时发现，预计完成时间使用浏览器默认语言格式，而不是工具当前选择的界面语言。现按应用 locale 显式映射为 `en-US`、`zh-CN`、`ja-JP`、`ko-KR`、`es-ES`，保持界面语言与日期输出一致。
+- `npx tsc --noEmit` 运行失败，仍仅报告既有五个其他页面的非法 Page 导出（ascii-art-generator、emoji-picker、nato-phonetic-alphabet、text-to-binary、text-to-unicode）；没有 batch10 文件诊断。`git diff --check` 通过，变更范围确认仅含本批 ETA 文件和本文档。
+- 本轮只改 ETA 工具和本复核文档；不启动常驻服务、不改共享注册文件、不部署、不 push。结束前按要求 stage 并提交。
+
+
 
 - 先核对近期提交与 Batch 9 计划/复核记录；本分支起点为 batch9 合并提交 `6331ffa`，没有已完成的 batch10 工具。已先建立并提交本批计划，然后新增数学表达式计算器、ETA 计算器、秒表、键盘按键码查询及密码强度分析五个独立目录与页面布局 metadata。
 - 实现边界：数学表达式使用 tokenizer/递归解析器（无 eval/Function）；ETA 在输入变更时清空旧结果并按已用时间与进度估算；秒表使用 `performance.now()`、timer effect 清理和圈次上限；键盘仅在聚焦区域监听；密码分析为本地启发式且不展示密码结果。页面包含本地多语文案、隐私 badge、错误/状态语义和相关工具组件；没有修改共享注册文件。
