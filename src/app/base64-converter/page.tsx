@@ -14,9 +14,12 @@ export default function Base64Converter() {
   const [mode, setMode] = useState<"encode" | "decode">("encode");
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState(false);
 
   const handleConvert = () => {
     setError(null);
+    setCopied(false);
+    setCopyError(false);
     try {
       if (mode === "encode") {
         setOutput(btoa(unescape(encodeURIComponent(input))));
@@ -24,14 +27,37 @@ export default function Base64Converter() {
         setOutput(decodeURIComponent(escape(atob(input))));
       }
     } catch {
+      setOutput("");
       setError(t("tools.base64Converter.invalidInput"));
     }
   };
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(output);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(output);
+      setCopied(true);
+      setCopyError(false);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+      setCopyError(true);
+    }
+  };
+
+  const handleInputChange = (value: string) => {
+    setInput(value);
+    setOutput("");
+    setError(null);
+    setCopied(false);
+    setCopyError(false);
+  };
+
+  const handleModeChange = (nextMode: "encode" | "decode") => {
+    setMode(nextMode);
+    setOutput("");
+    setError(null);
+    setCopied(false);
+    setCopyError(false);
   };
 
   const handleSwap = () => {
@@ -39,6 +65,8 @@ export default function Base64Converter() {
     setOutput("");
     setMode(mode === "encode" ? "decode" : "encode");
     setError(null);
+    setCopied(false);
+    setCopyError(false);
   };
 
   return (
@@ -57,13 +85,13 @@ export default function Base64Converter() {
         {/* Mode Toggle */}
         <div className="flex items-center justify-center gap-2">
           <button
-            onClick={() => { setMode("encode"); setOutput(""); setError(null); }}
+            onClick={() => handleModeChange("encode")}
             className={`px-5 py-2 rounded-full text-sm font-semibold transition-colors ${mode === "encode" ? "bg-emerald-600 text-white" : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400"}`}
           >
             {t("tools.base64Converter.encode")}
           </button>
           <button
-            onClick={() => { setMode("decode"); setOutput(""); setError(null); }}
+            onClick={() => handleModeChange("decode")}
             className={`px-5 py-2 rounded-full text-sm font-semibold transition-colors ${mode === "decode" ? "bg-emerald-600 text-white" : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400"}`}
           >
             {t("tools.base64Converter.decode")}
@@ -78,7 +106,7 @@ export default function Base64Converter() {
           <textarea
             id="base64-input"
             value={input}
-            onChange={(e) => setInput(e.target.value)}
+            onChange={(e) => handleInputChange(e.target.value)}
             placeholder={mode === "encode" ? t("tools.base64Converter.encodePlaceholder") : t("tools.base64Converter.decodePlaceholder")}
             className="w-full h-40 p-4 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 font-mono text-sm focus:ring-2 focus:ring-emerald-500 outline-none transition-all shadow-inner"
           />
@@ -104,8 +132,13 @@ export default function Base64Converter() {
         </div>
 
         {error && (
-          <div className="p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 rounded-2xl text-sm">
+          <div role="alert" className="p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 rounded-2xl text-sm">
             {error}
+          </div>
+        )}
+        {copyError && (
+          <div role="alert" className="p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 rounded-2xl text-sm">
+            Clipboard unavailable. Select and copy manually.
           </div>
         )}
 

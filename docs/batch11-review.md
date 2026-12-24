@@ -221,4 +221,9 @@
 - 先查看近期提交、Batch 10–12 计划与已有复核文档，确认上一轮 Docker 示例状态修复已完成；继续审查已有工具时发现 JWT 解码器仍允许 Base64url 段包含非法字符，并把非 JSON 或非对象段作为普通文本展示，造成错误输入被呈现为已解析 token。
 - JWT header/payload 现在严格要求无填充 Base64url 字符集、合法长度和有效 UTF-8 JSON 对象；拒绝数组、标量及非法 JSON，异常由页面现有本地化错误提示反馈。保留 signature 段显示行为，不验证签名、不改变安全声明。
 - `npx tsc --noEmit` 与 `git diff --check` 均通过；未修改共享注册/i18n、未启动服务、未部署、未 push。
-- 按要求暂存并提交本轮改动。
+
+## 第 2 轮 loop 复核
+
+- 先检查 `git log` 和第 1 轮记录；JWT Base64url 段字符集、长度及对象 JSON 校验已提交，本轮未重复这些修改。
+- JWT 的 `iat`、`nbf`、`exp` 按规范是秒为单位的 NumericDate。页面此前对大于 `1e12` 的值猜测为毫秒，可能把合法的远期/异常大秒数错误显示成日期；现在统一按秒转换，并在超出 JavaScript Date 有效范围时不显示无效日期。日期仍仅作解码展示，不代表签名可信或令牌有效。
+- `npx tsc --noEmit` 与 `git diff --check` 通过。未改共享注册/i18n、未启动服务、未部署、未 push；本轮结束前提交。
