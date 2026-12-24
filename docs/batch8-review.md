@@ -63,3 +63,14 @@
 - 未执行完整构建或浏览器端到端测试；未修改共享注册文件。
 
 本轮 loop 累计改动仍限于 `src/app/text-to-binary/page.tsx`、`src/app/emoji-picker/page.tsx` 和本文档。
+
+## 第 2 轮 loop 复核
+
+先检查最近提交与本文件记录：上一轮已完成空二进制解码状态、空格分隔错误提示及 Emoji 搜索 locale 一致性修复。本轮未重复修改这些边界。重新对照 `docs/batch8-plan.md` 和五个页面源码，现有实现覆盖各工具的本地处理、输入/选择限制、错误及剪贴板失败提示、空状态和纯文本输出；未发现需要新增代码修改的明确问题。五个工具均有独立 `page.tsx` 与 `layout.tsx`，本轮没有触碰共享注册文件。
+
+- `npx tsc --noEmit`：通过。
+- `git diff --check`：通过。
+- 搜索本批目录中的 `TODO`、`FIXME`、`fetch(`、`XMLHttpRequest`、`localStorage`、`sessionStorage`、`dangerouslySetInnerHTML`：无命中。
+- 未执行完整 Next 构建或真实浏览器、剪贴板及辅助技术端到端验收；本轮复核基于源码对照和静态检查。
+
+本轮仅更新本文档；共享注册仍留待独立批次。
