@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
 import { jsonToXml } from "./codec";
@@ -13,15 +13,18 @@ export default function JsonToXml() {
   const [output, setOutput] = useState("");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const copyRequest = useRef(0);
 
   const invalidRoot = !root.trim() || !/^[A-Za-z_][A-Za-z0-9_.-]*$/.test(root) || /^xml/i.test(root);
   const invalidJson = (() => { try { JSON.parse(input); return false; } catch { return true; } })();
   const invalidate = () => {
+    copyRequest.current++;
     setOutput("");
     setError("");
     setNotice("");
   };
   const convert = () => {
+    copyRequest.current++;
     setOutput("");
     setError("");
     setNotice("");
@@ -30,9 +33,10 @@ export default function JsonToXml() {
   };
   const copy = async () => {
     if (!output) return;
+    const request = ++copyRequest.current;
     setNotice("");
-    try { await navigator.clipboard.writeText(output); setNotice("Copied to clipboard."); }
-    catch { setNotice("Copy was not available in this browser."); }
+    try { if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable"); await navigator.clipboard.writeText(output); if (request === copyRequest.current) setNotice("Copied to clipboard."); }
+    catch { if (request === copyRequest.current) setNotice("Copy was not available in this browser."); }
   };
 
   return <main className="container mx-auto max-w-5xl px-4 py-12">
