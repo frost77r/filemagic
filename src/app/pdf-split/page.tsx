@@ -48,7 +48,15 @@ export default function PdfSplit() {
       if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start < 1 || end < start || end > maxPages) {
         throw new Error(`Page numbers must be between 1 and ${maxPages}, and ranges must ascend.`);
       }
-      for (let page = start; page <= end; page++) pages.add(page - 1);
+      for (let page = start; page <= end; page++) {
+        const pageIndex = page - 1;
+        if (!pages.has(pageIndex)) {
+          if (pages.size >= 500) {
+            throw new Error("Extracting is limited to 500 pages at a time to keep browser memory usage manageable.");
+          }
+          pages.add(pageIndex);
+        }
+      }
     }
 
     return Array.from(pages).sort((a, b) => a - b);
