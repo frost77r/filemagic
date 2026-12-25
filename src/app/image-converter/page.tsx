@@ -34,6 +34,11 @@ export default function ImageConverter() {
         const ctx = canvas.getContext("2d");
         if (!ctx) throw new Error("Canvas context null");
 
+        if (format === "jpeg") {
+          // JPEG does not support transparency; use white instead of the canvas default black.
+          ctx.fillStyle = "#fff";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
         ctx.drawImage(img, 0, 0);
 
         const mimeType = `image/${format}`;
