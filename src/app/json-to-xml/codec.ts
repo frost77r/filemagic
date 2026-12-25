@@ -1,5 +1,39 @@
 type JsonValue = null | boolean | number | string | JsonValue[] | { [key: string]: JsonValue };
 
+function rejectRoundedNumbers(source: string): void {
+  let inString = false;
+  let escaped = false;
+  for (let index = 0; index < source.length; index += 1) {
+    const char = source[index];
+    if (inString) {
+      if (escaped) escaped = false;
+      else if (char === "\\") escaped = true;
+      else if (char === '"') inString = false;
+      continue;
+    }
+    if (char === '"') { inString = true; continue; }
+    if (char !== "-" && (char < "0" || char > "9")) continue;
+    const token = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/.exec(source.slice(index))?.[0];
+    if (!token) continue;
+    const parsed = Number(token);
+    if (!Number.isFinite(parsed)) throw new Error("JSON number is outside JavaScript's finite range.");
+    const canonical = (text: string) => {
+      const match = /^(-?)(\d+)(?:\.(\d+))?(?:[eE]([+-]?\d+))?$/.exec(text);
+      if (!match) return null;
+      const fraction = match[3] || "";
+      let digits = `${match[2]}${fraction}`.replace(/^0+/, "");
+      if (!digits) return "0";
+      let exponent = Number(match[4] || 0) - fraction.length;
+      while (digits.endsWith("0")) { digits = digits.slice(0, -1); exponent += 1; }
+      return `${match[1]}${digits}e${exponent}`;
+    };
+    if (Object.is(parsed, -0) || canonical(token) !== canonical(String(parsed))) {
+      throw new Error("JSON number cannot be represented precisely by JavaScript.");
+    }
+    index += token.length - 1;
+  }
+}
+
 function escapeXml(value: string): string {
   return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\"/g, "&quot;").replace(/'/g, "&apos;");
 }
@@ -46,7 +80,7 @@ function render(value: JsonValue, name: string, level: number): string {
 
 export function jsonToXml(input: string, rootName: string): string {
   let value: JsonValue;
-  try { value = JSON.parse(input) as JsonValue; } catch (error) { throw new Error(`Invalid JSON: ${error instanceof Error ? error.message : "parse error"}`); }
+  try { rejectRoundedNumbers(input); value = JSON.parse(input) as JsonValue; } catch (error) { throw new Error(`Invalid JSON: ${error instanceof Error ? error.message : "parse error"}`); }
   if (!rootName.trim() || !/^[A-Za-z_][A-Za-z0-9_.-]*$/.test(rootName) || /^xml/i.test(rootName)) throw new Error("Root element must be a valid XML name and must not start with 'xml'.");
   return `<?xml version="1.0" encoding="UTF-8"?>\n${render(value, rootName, 0)}\n`;
 }
