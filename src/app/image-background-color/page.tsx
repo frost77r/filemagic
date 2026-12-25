@@ -203,10 +203,10 @@ export default function ImageBackgroundColor() {
 
                 {/* Original Color (Only in Replace mode) */}
                 {mode === "replace" && (
-                  <div className="mb-6">
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  <fieldset className="mb-6 min-w-0 border-0 p-0">
+                    <legend className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
                       {t("tools.imageBackgroundColor.originalColorLabel")}
-                    </label>
+                    </legend>
                     <div className="flex items-center gap-3">
                       <input 
                         type="color" 
@@ -217,7 +217,7 @@ export default function ImageBackgroundColor() {
                     />
                       <span className="text-sm font-mono uppercase text-gray-700 dark:text-gray-300">{originalColor}</span>
                     </div>
-                  </div>
+                  </fieldset>
                 )}
 
                 {/* Tolerance Slider (Only in Replace mode) */}
@@ -241,10 +241,10 @@ export default function ImageBackgroundColor() {
                 )}
 
                 {/* New Color */}
-                <div className="mb-6">
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <fieldset className="mb-6 min-w-0 border-0 p-0">
+                  <legend className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
                     {t("tools.imageBackgroundColor.newColorLabel")}
-                  </label>
+                  </legend>
                   <div className="flex flex-wrap gap-2 mb-3">
                     {COLORS.map((c) => (
                       <button
@@ -267,7 +267,7 @@ export default function ImageBackgroundColor() {
                       aria-label={t("tools.imageBackgroundColor.newColorLabel")}
                     />
                   </div>
-                </div>
+                </fieldset>
 
                 {/* Output Format */}
                 <div>
