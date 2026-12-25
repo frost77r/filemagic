@@ -4,6 +4,8 @@ import { useI18n } from "@/lib/i18n/context";
 import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
 
+const MAX_INPUT_LENGTH = 100_000;
+
 function encodeEntities(value: string) {
   return Array.from(value, (character) => {
     const code = character.codePointAt(0)!;
@@ -22,10 +24,30 @@ function decodeEntities(value: string) {
   return textarea.value;
 }
 export default function HtmlEntityConverter() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [input, setInput] = useState("");
   const [mode, setMode] = useState<"encode" | "decode">("encode");
-  const output = useMemo(() => mode === "encode" ? encodeEntities(input) : decodeEntities(input), [input, mode]);
-  return <main className="container mx-auto max-w-4xl px-4 py-12"><header className="mb-8 text-center"><h1 className="mb-3 text-4xl font-extrabold">{t("entities.title")}</h1><p className="text-gray-600 dark:text-gray-400">{t("entities.subtitle")}</p><PrivacyBadge localProcessing /></header><section className="rounded-2xl border bg-white p-5 dark:bg-gray-900"><label className="font-medium">{t("entities.mode")}<select value={mode} onChange={e=>setMode(e.target.value as "encode"|"decode")} className="mt-2 block w-full rounded-lg border bg-gray-50 p-3 dark:bg-gray-800"><option value="encode">{t("entities.encode")}</option><option value="decode">{t("entities.decode")}</option></select></label><div className="mt-4 grid gap-4 md:grid-cols-2"><label className="font-medium">{t("entities.input")}<textarea value={input} onChange={e=>setInput(e.target.value)} rows={10} className="mt-2 block w-full rounded-lg border bg-gray-50 p-3 font-mono text-sm dark:bg-gray-800" /></label><label className="font-medium">{t("entities.output")}<textarea readOnly value={output} rows={10} className="mt-2 block w-full rounded-lg border bg-gray-50 p-3 font-mono text-sm dark:bg-gray-800" /></label></div><p className="mt-3 text-sm text-gray-500">{t("entities.note")}</p></section><div className="mt-10"><RelatedTools currentPath="/html-entity-converter" /></div></main>;
+  const [status, setStatus] = useState<"" | "copied" | "clipboard">("");
+  const messages = ({
+    en: { limit: "Input is limited to 100,000 characters.", copy: "Copy output", copied: "Copied.", clipboard: "Clipboard unavailable; select the output manually.", clear: "Clear" },
+    zh: { limit: "输入最多为 100,000 个字符。", copy: "复制输出", copied: "已复制。", clipboard: "剪贴板不可用，请手动选择输出。", clear: "清空" },
+    ja: { limit: "入力は100,000文字までです。", copy: "出力をコピー", copied: "コピーしました。", clipboard: "クリップボードを利用できません。出力を手動で選択してください。", clear: "クリア" },
+    ko: { limit: "입력은 최대 100,000자입니다.", copy: "출력 복사", copied: "복사했습니다.", clipboard: "클립보드를 사용할 수 없습니다. 출력을 직접 선택하세요.", clear: "지우기" },
+    es: { limit: "La entrada está limitada a 100.000 caracteres.", copy: "Copiar salida", copied: "Copiado.", clipboard: "Portapapeles no disponible; selecciona la salida manualmente.", clear: "Borrar" },
+  } as const)[locale as "en" | "zh" | "ja" | "ko" | "es"] ?? {
+    limit: "Input is limited to 100,000 characters.", copy: "Copy output", copied: "Copied.", clipboard: "Clipboard unavailable; select the output manually.", clear: "Clear",
+  };
+  const overLimit = input.length > MAX_INPUT_LENGTH;
+  const output = useMemo(() => overLimit ? "" : mode === "encode" ? encodeEntities(input) : decodeEntities(input), [input, mode, overLimit]);
+  async function copyOutput() {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(output);
+      setStatus("copied");
+    } catch {
+      setStatus("clipboard");
+    }
+  }
+  return <main className="container mx-auto max-w-4xl px-4 py-12"><header className="mb-8 text-center"><h1 className="mb-3 text-4xl font-extrabold">{t("entities.title")}</h1><p className="text-gray-600 dark:text-gray-400">{t("entities.subtitle")}</p><PrivacyBadge localProcessing /></header><section className="rounded-2xl border bg-white p-5 dark:bg-gray-900"><label className="font-medium">{t("entities.mode")}<select value={mode} onChange={e=>{setMode(e.target.value as "encode"|"decode");setStatus("");}} className="mt-2 block w-full rounded-lg border bg-gray-50 p-3 dark:bg-gray-800"><option value="encode">{t("entities.encode")}</option><option value="decode">{t("entities.decode")}</option></select></label><div className="mt-4 grid gap-4 md:grid-cols-2"><label className="font-medium">{t("entities.input")}<textarea value={input} maxLength={MAX_INPUT_LENGTH + 1} onChange={e=>{setInput(e.target.value);setStatus("");}} rows={10} className="mt-2 block w-full rounded-lg border bg-gray-50 p-3 font-mono text-sm dark:bg-gray-800" /></label><label className="font-medium">{t("entities.output")}<textarea readOnly value={output} rows={10} className="mt-2 block w-full rounded-lg border bg-gray-50 p-3 font-mono text-sm dark:bg-gray-800" /></label></div>{overLimit && <p role="alert" className="mt-3 text-sm text-red-600">{messages.limit}</p>}<div className="mt-3 flex flex-wrap gap-3"><button type="button" onClick={() => void copyOutput()} disabled={!output || overLimit} className="rounded-lg bg-blue-600 px-4 py-2 text-white disabled:cursor-not-allowed disabled:opacity-50">{messages.copy}</button><button type="button" onClick={() => { setInput(""); setStatus(""); }} className="rounded-lg bg-gray-100 px-4 py-2 dark:bg-gray-800">{messages.clear}</button>{status && <p role="status" aria-live="polite" className="self-center text-sm text-blue-600">{status === "copied" ? messages.copied : messages.clipboard}</p>}</div><p className="mt-3 text-sm text-gray-500">{t("entities.note")}</p></section><div className="mt-10"><RelatedTools currentPath="/html-entity-converter" /></div></main>;
 }
 export {};
