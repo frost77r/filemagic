@@ -68,19 +68,19 @@ export default function CsvToExcel() {
           </p>
         </div>
 
-        <h3 className="text-2xl font-bold mt-10 mb-4 text-green-600 dark:text-green-300">{t("tools.csvToExcel.howTo.title")}</h3>
+        <h3 className="text-2xl font-bold mt-10 mb-4 text-green-700 dark:text-green-300">{t("tools.csvToExcel.howTo.title")}</h3>
         <div className="bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm not-prose">
           <div className="space-y-4">
             <div className="flex gap-4">
-              <div className="w-8 h-8 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
+              <div className="w-8 h-8 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
               <p className="min-w-0 flex-1 text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.csvToExcel.howTo.step1") }} />
             </div>
             <div className="flex gap-4">
-              <div className="w-8 h-8 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
+              <div className="w-8 h-8 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
               <p className="min-w-0 flex-1 text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.csvToExcel.howTo.step2") }} />
             </div>
             <div className="flex gap-4">
-              <div className="w-8 h-8 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
+              <div className="w-8 h-8 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
               <p className="min-w-0 flex-1 text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.csvToExcel.howTo.step3") }} />
             </div>
           </div>
@@ -89,25 +89,25 @@ export default function CsvToExcel() {
         <h3 className="text-2xl font-bold mt-12 mb-4">{t("tools.csvToExcel.features.title")}</h3>
         <div className="grid md:grid-cols-2 gap-6 not-prose">
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-            <div className="flex items-center gap-2 mb-2 font-bold text-green-600 dark:text-green-300">
+            <div className="flex items-center gap-2 mb-2 font-bold text-green-700 dark:text-green-300">
               <FileSpreadsheet className="w-5 h-5" /> <span>{t("tools.csvToExcel.features.item1Title")}</span>
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.csvToExcel.features.item1Desc")}</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-            <div className="flex items-center gap-2 mb-2 font-bold text-green-600 dark:text-green-300">
+            <div className="flex items-center gap-2 mb-2 font-bold text-green-700 dark:text-green-300">
               <Table className="w-5 h-5" /> <span>{t("tools.csvToExcel.features.item2Title")}</span>
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.csvToExcel.features.item2Desc")}</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-            <div className="flex items-center gap-2 mb-2 font-bold text-green-600 dark:text-green-300">
+            <div className="flex items-center gap-2 mb-2 font-bold text-green-700 dark:text-green-300">
               <ShieldCheck className="w-5 h-5" /> <span>{t("tools.csvToExcel.features.item3Title")}</span>
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.csvToExcel.features.item3Desc")}</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-            <div className="flex items-center gap-2 mb-2 font-bold text-green-600 dark:text-green-300">
+            <div className="flex items-center gap-2 mb-2 font-bold text-green-700 dark:text-green-300">
               <Zap className="w-5 h-5" /> <span>{t("tools.csvToExcel.features.item4Title")}</span>
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.csvToExcel.features.item4Desc")}</p>
@@ -128,7 +128,7 @@ export default function CsvToExcel() {
         </p>
 
         <h3 className="text-2xl font-bold mt-12 mb-6 flex items-center gap-2">
-          <HelpCircle className="w-7 h-7 text-green-600 dark:text-green-300" />
+          <HelpCircle className="w-7 h-7 text-green-700 dark:text-green-300" />
           {t("tools.csvToExcel.faq.title")}
         </h3>
         <div className="space-y-6 not-prose">
