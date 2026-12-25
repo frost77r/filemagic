@@ -23,9 +23,15 @@ export default function RemoveExif() {
           img.src = url;
         });
 
+        const width = img.naturalWidth;
+        const height = img.naturalHeight;
+        if (!Number.isSafeInteger(width) || !Number.isSafeInteger(height) || width <= 0 || height <= 0 || width * height > 20_000_000) {
+          throw new Error("Image dimensions are invalid or exceed the 20 megapixel limit.");
+        }
+
         const canvas = document.createElement("canvas");
-        canvas.width = img.width;
-        canvas.height = img.height;
+        canvas.width = width;
+        canvas.height = height;
         const ctx = canvas.getContext("2d");
         if (!ctx) throw new Error("Canvas context null");
         ctx.drawImage(img, 0, 0);
