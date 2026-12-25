@@ -62,6 +62,7 @@ export default function ColorConverter() {
   }, []);
 
   const syncFromRgb = useCallback((r: number, g: number, b: number) => {
+    setCopyError(false);
     r = Math.round(Math.max(0, Math.min(255, r)));
     g = Math.round(Math.max(0, Math.min(255, g)));
     b = Math.round(Math.max(0, Math.min(255, b)));
@@ -71,6 +72,7 @@ export default function ColorConverter() {
   }, []);
 
   const syncFromHsl = useCallback((h: number, s: number, l: number) => {
+    setCopyError(false);
     h = Math.round(Math.max(0, Math.min(360, h)));
     s = Math.round(Math.max(0, Math.min(100, s)));
     l = Math.round(Math.max(0, Math.min(100, l)));
@@ -82,6 +84,7 @@ export default function ColorConverter() {
 
   const copyValue = async (text: string, label: string) => {
     try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(text);
       setCopied(label);
       setCopyError(false);

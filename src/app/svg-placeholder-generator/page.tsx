@@ -4,6 +4,8 @@ import { useState } from "react";
 import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
 
+const MAX_TEXT_LENGTH = 200;
+
 export type SvgFields = { width: string; height: string; background: string; foreground: string; text: string };
 
 function generatePlaceholderSvg(fields: SvgFields): string {
@@ -27,8 +29,9 @@ function generatePlaceholderSvg(fields: SvgFields): string {
       (codePoint >= 0xe000 && codePoint <= 0xfffd) ||
       (codePoint >= 0x10000 && codePoint <= 0x10ffff) && (codePoint & 0xffff) < 0xfffe);
   })) throw new Error("Placeholder text contains characters that are not allowed in XML.");
+  if (Array.from(fields.text).length > MAX_TEXT_LENGTH) throw new Error(`Placeholder text must be ${MAX_TEXT_LENGTH} characters or fewer.`);
   const trimmedText = fields.text.trim();
-  const text = Array.from(trimmedText).slice(0, 200).join("") || `${width} × ${height}`;
+  const text = Array.from(trimmedText).slice(0, MAX_TEXT_LENGTH).join("") || `${width} × ${height}`;
   const fontSize = Math.max(12, Math.min(32, Math.floor(Math.min(width, height) / 8)));
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">\n  <rect width="100%" height="100%" fill="${color(fields.background, "Background color")}"/>\n  <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="${color(fields.foreground, "Text color")}" font-family="sans-serif" font-size="${fontSize}">${xml(text)}</text>\n</svg>`;
 }
@@ -67,7 +70,7 @@ export default function SvgPlaceholderGenerator() {
     <header className="mb-8 text-center"><h1 className="mb-3 text-4xl font-extrabold">SVG Placeholder Generator</h1><p className="text-gray-600 dark:text-gray-400">Create a self-contained SVG placeholder locally in your browser. Text is trimmed and limited to 200 characters.</p><PrivacyBadge localProcessing /></header>
     <section className="space-y-5 rounded-2xl border bg-white p-6 dark:bg-gray-900">
       <div className="grid gap-4 sm:grid-cols-2">
-        {([ ["width", "Width (1–4096 pixels)"], ["height", "Height (1–4096 pixels)"], ["background", "Background color (#RGB or #RRGGBB)"], ["foreground", "Text color (#RGB or #RRGGBB)"], ["text", "Placeholder text (maximum 200 characters)"] ] as const).map(([key, label]) => <label key={key} className="block">{label}<input value={fields[key]} onChange={event => update(key, event.target.value)} className="mt-2 block min-h-11 min-w-0 w-full rounded border bg-gray-50 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 dark:bg-gray-800" /></label>)}
+        {([ ["width", "Width (1–4096 pixels)"], ["height", "Height (1–4096 pixels)"], ["background", "Background color (#RGB or #RRGGBB)"], ["foreground", "Text color (#RGB or #RRGGBB)"], ["text", "Placeholder text (maximum 200 characters)"] ] as const).map(([key, label]) => <label key={key} className="block">{label}<input maxLength={key === "text" ? MAX_TEXT_LENGTH : undefined} value={fields[key]} onChange={event => update(key, event.target.value)} className="mt-2 block min-h-11 min-w-0 w-full rounded border bg-gray-50 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 dark:bg-gray-800" /></label>)}
       </div>
       <div className="flex flex-wrap gap-3"><button type="button" onClick={generate} className="min-h-11 rounded-full bg-violet-600 px-5 py-2 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2">Generate SVG</button><button type="button" onClick={() => { setFields(defaults); setOutput(""); setError(""); setStatus(""); }} className="min-h-11 rounded-full border px-5 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2">Restore example</button></div>
       {error && <p role="alert" className="text-red-600 dark:text-red-400">{error}</p>}
