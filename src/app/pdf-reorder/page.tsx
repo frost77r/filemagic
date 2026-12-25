@@ -135,7 +135,7 @@ export default function PdfReorder() {
                    <button
                      type="button"
                      onClick={() => setFile(null)}
-                     className="min-h-11 rounded-sm px-6 py-2 text-gray-600 font-bold hover:text-red-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2"
+                     className="min-h-11 rounded-sm px-6 py-2 text-gray-600 dark:text-gray-300 font-bold hover:text-red-500 dark:hover:text-red-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950"
                    >
                      Reset
                    </button>
