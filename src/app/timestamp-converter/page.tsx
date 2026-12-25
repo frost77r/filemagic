@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useI18n } from "@/lib/i18n/context";
 import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
@@ -15,19 +15,26 @@ export default function TimestampConverter() {
   const [now, setNow] = useState(Math.floor(Date.now() / 1000));
   const [copied, setCopied] = useState<string | null>(null);
   const [error, setError] = useState("");
+  const copyTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     const interval = setInterval(() => setNow(Math.floor(Date.now() / 1000)), 1000);
-    return () => clearInterval(interval);
+    return () => {
+      clearInterval(interval);
+      if (copyTimeout.current) clearTimeout(copyTimeout.current);
+    };
   }, []);
 
   const copyValue = async (text: string, label: string) => {
+    if (copyTimeout.current) clearTimeout(copyTimeout.current);
+    setCopied(null);
+    setError("");
     try {
       if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(text);
       setCopied(label);
       setError("");
-      setTimeout(() => setCopied(null), 2000);
+      copyTimeout.current = setTimeout(() => { setCopied(null); copyTimeout.current = null; }, 2000);
     } catch {
       setCopied(null);
       setError("Clipboard unavailable. Select and copy the value manually.");
