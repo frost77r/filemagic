@@ -41,7 +41,17 @@ export default function RandomPortGenerator() {
     const parsed = parseExclusions(excluded);
     if (typeof parsed === "string") { setError(parsed); setPorts([]); setStatus(""); return; }
     const available: number[] = [];
-    for (let p = lo; p <= hi; p++) if (!parsed.some(r => p >= r.start && p <= r.end)) available.push(p);
+    const merged: Range[] = [];
+    for (const range of [...parsed].sort((a, b) => a.start - b.start || a.end - b.end)) {
+      const previous = merged[merged.length - 1];
+      if (previous && range.start <= previous.end + 1) previous.end = Math.max(previous.end, range.end);
+      else merged.push({ ...range });
+    }
+    let exclusionIndex = 0;
+    for (let port = lo; port <= hi; port++) {
+      while (exclusionIndex < merged.length && merged[exclusionIndex].end < port) exclusionIndex++;
+      if (exclusionIndex >= merged.length || port < merged[exclusionIndex].start) available.push(port);
+    }
     if (!available.length) { setError("All ports in the selected range are excluded."); setPorts([]); setStatus(""); return; }
     try {
       const amount = Math.min(quantity, available.length);
