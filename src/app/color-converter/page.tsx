@@ -165,7 +165,7 @@ export default function ColorConverter() {
             <div className="space-y-3">
               {(["r", "g", "b"] as const).map((ch) => (
                 <div key={ch} className="flex items-center gap-3">
-                  <span className="w-6 text-sm font-bold text-red-500 uppercase">{ch}</span>
+                  <span className="w-6 text-sm font-bold text-red-700 uppercase">{ch}</span>
                   <input
                     aria-label={`${ch.toUpperCase()} channel`}
                     type="range"
@@ -194,9 +194,9 @@ export default function ColorConverter() {
             <label className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-3 block">HSL</label>
             <div className="space-y-3">
               {([
-                { key: "h" as const, max: 360, color: "text-purple-500" },
-                { key: "s" as const, max: 100, color: "text-blue-500" },
-                { key: "l" as const, max: 100, color: "text-yellow-500" },
+                { key: "h" as const, max: 360, color: "text-purple-700 dark:text-purple-300" },
+                { key: "s" as const, max: 100, color: "text-blue-700 dark:text-blue-300" },
+                { key: "l" as const, max: 100, color: "text-yellow-700 dark:text-yellow-300" },
               ]).map(({ key, max, color }) => (
                 <div key={key} className="flex items-center gap-3">
                   <span className={`w-6 text-sm font-bold uppercase ${color}`}>{key}</span>
