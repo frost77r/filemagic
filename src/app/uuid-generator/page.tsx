@@ -41,16 +41,28 @@ export default function UuidGenerator() {
     setCopiedAll(false);
   }, [count]);
 
-  const copyOne = (uuid: string, idx: number) => {
-    navigator.clipboard.writeText(format(uuid));
-    setCopiedIdx(idx);
-    setTimeout(() => setCopiedIdx(null), 2000);
+  const copyOne = async (uuid: string, idx: number) => {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(format(uuid));
+      setCopiedIdx(idx);
+      setTimeout(() => setCopiedIdx((current) => current === idx ? null : current), 2000);
+    } catch {
+      setCopiedIdx(null);
+      setCopiedAll(false);
+    }
   };
 
-  const copyAll = () => {
-    navigator.clipboard.writeText(uuids.map(format).join("\n"));
-    setCopiedAll(true);
-    setTimeout(() => setCopiedAll(false), 2000);
+  const copyAll = async () => {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(uuids.map(format).join("\n"));
+      setCopiedAll(true);
+      setTimeout(() => setCopiedAll(false), 2000);
+    } catch {
+      setCopiedAll(false);
+      setCopiedIdx(null);
+    }
   };
 
   return (
@@ -76,7 +88,10 @@ export default function UuidGenerator() {
                 min={1}
                 max={100}
                 value={count}
-                onChange={(e) => setCount(parseInt(e.target.value) || 1)}
+                onChange={(e) => {
+                  const parsed = Number(e.target.value);
+                  setCount(e.target.value === "" || !Number.isFinite(parsed) ? 1 : Math.max(1, Math.min(100, Math.trunc(parsed))));
+                }}
                 className="w-20 px-3 py-2 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-mono text-center focus:ring-2 focus:ring-violet-500 outline-none"
               />
             </div>
