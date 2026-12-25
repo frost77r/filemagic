@@ -124,7 +124,7 @@ export default function ColorConverter() {
                 disabled={!colorValid}
                 className="group relative min-w-0 min-h-11 rounded-xl border border-gray-200 bg-white p-3 text-left transition-colors hover:border-pink-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-800 dark:bg-gray-900"
               >
-                <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500">{f.label}</span>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">{f.label}</span>
                 <p className="text-sm font-mono font-medium mt-1 truncate">{f.value}</p>
                 <span className="absolute top-2 right-2 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100">
                   {copied === f.label ? <Check className="w-3 h-3 text-green-500" /> : <Copy className="w-3 h-3 text-gray-400" />}
@@ -149,7 +149,7 @@ export default function ColorConverter() {
               />
           </div>
 
-          {copyError && <p role="status" aria-live="polite" className="text-sm text-red-600">Clipboard unavailable. Select and copy the color value manually.</p>}
+          {copyError && <p role="status" aria-live="polite" className="text-sm text-red-600 dark:text-red-400">Clipboard unavailable. Select and copy the color value manually.</p>}
           {/* HEX Input */}
           <div>
             <label htmlFor="hex-input" className="text-sm font-medium text-gray-600 dark:text-gray-300 mb-2 block">HEX</label>
@@ -169,7 +169,7 @@ export default function ColorConverter() {
 
           {/* RGB Sliders */}
           <div>
-            <label className="text-sm font-medium text-gray-500 mb-3 block">RGB</label>
+            <label className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-3 block">RGB</label>
             <div className="space-y-3">
               {(["r", "g", "b"] as const).map((ch) => (
                 <div key={ch} className="flex items-center gap-3">
@@ -199,7 +199,7 @@ export default function ColorConverter() {
 
           {/* HSL Sliders */}
           <div>
-            <label className="text-sm font-medium text-gray-500 mb-3 block">HSL</label>
+            <label className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-3 block">HSL</label>
             <div className="space-y-3">
               {([
                 { key: "h" as const, max: 360, color: "text-purple-500" },

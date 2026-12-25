@@ -181,7 +181,7 @@ export default function Page() {
             placeholder="sqrt(9) + 2^3"
           />
         </label>
-        <p className="text-sm text-gray-500">{text("hint")}</p>
+        <p className="text-sm text-gray-500 dark:text-gray-400">{text("hint")}</p>
         <div className="flex flex-wrap gap-3">
           <button type="button" onClick={() => calculate()} className="min-h-11 rounded-full bg-violet-600 px-5 py-2 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2">{text("calculate")}</button>
           <button type="button" onClick={() => { setInput(""); setOutput(""); setHasError(false); setStatus(""); }} className="min-h-11 rounded-full bg-gray-100 px-5 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:bg-gray-800">{text("clear")}</button>
@@ -189,7 +189,7 @@ export default function Page() {
         </div>
         {hasError && <p role="alert" className="text-red-600">{text("error")}</p>}
         {output && <div className="rounded-lg bg-gray-50 p-4 dark:bg-gray-800">
-          <p className="text-sm text-gray-500">{text("result")}</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400">{text("result")}</p>
           <output className="break-all font-mono text-xl">{output}</output>
           <button type="button" onClick={() => void copyResult()} className="ml-0 mt-2 inline-flex min-h-11 items-center px-2 text-violet-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 sm:ml-4 sm:mt-0">{text("copy")}</button>
         </div>}

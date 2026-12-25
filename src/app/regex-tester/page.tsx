@@ -82,7 +82,7 @@ export default function RegexTester() {
           />
         </label>
         {error ? (
-          <p role="alert" className="mt-3 text-red-600">{error}</p>
+          <p role="alert" className="mt-3 text-red-600 dark:text-red-400">{error}</p>
         ) : (
           <>
             <p className="mt-4 font-semibold">
