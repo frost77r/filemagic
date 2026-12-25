@@ -179,13 +179,13 @@ export default function PdfReorder() {
                       <div className="flex items-center justify-between gap-1">
                          <span className="text-xs font-bold text-gray-400">#{index + 1}</span>
                          <div className="flex gap-1">
-                            <button onClick={() => movePage(index, "left")} disabled={index === 0} className="p-1 hover:bg-gray-200 dark:hover:bg-gray-800 rounded disabled:opacity-30">
+                            <button onClick={() => movePage(index, "left")} disabled={isProcessing || index === 0} className="p-1 hover:bg-gray-200 dark:hover:bg-gray-800 rounded disabled:opacity-30">
                                <ArrowLeft className="w-3 h-3" />
                             </button>
-                            <button onClick={() => movePage(index, "right")} disabled={index === pages.length - 1} className="p-1 hover:bg-gray-200 dark:hover:bg-gray-800 rounded disabled:opacity-30">
+                            <button onClick={() => movePage(index, "right")} disabled={isProcessing || index === pages.length - 1} className="p-1 hover:bg-gray-200 dark:hover:bg-gray-800 rounded disabled:opacity-30">
                                <ArrowRight className="w-3 h-3" />
                             </button>
-                            <button onClick={() => removePage(index)} className="p-1 hover:text-red-500 rounded">
+                            <button onClick={() => removePage(index)} disabled={isProcessing} className="p-1 hover:text-red-500 rounded disabled:opacity-30">
                                <Trash2 className="w-3 h-3" />
                             </button>
                          </div>

@@ -21,7 +21,10 @@ export default function PdfToImages() {
       // depend on a CDN-hosted PDF.js worker.
       const arrayBuffer = await file.arrayBuffer();
       const pdf = await pdfjs.getDocument({ data: arrayBuffer, disableWorker: true }).promise;
-      
+      if (pdf.numPages === 0) {
+        throw new Error("This PDF contains no pages to convert.");
+      }
+
       const JSZip = (await import("jszip")).default;
       const zip = new JSZip();
       
