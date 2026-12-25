@@ -157,7 +157,7 @@ export default function PdfReorder() {
                          <img src={page.dataUrl} alt={`Page ${index + 1}`} className="w-full h-full object-contain" />
                       </div>
                       <div className="flex items-center justify-between gap-1">
-                         <span className="text-xs font-bold text-gray-400">#{index + 1}</span>
+                         <span className="text-xs font-bold text-gray-500">#{index + 1}</span>
                          <div className="flex gap-1">
                             <button type="button" aria-label={`Move page ${index + 1} left`} onClick={() => movePage(index, "left")} disabled={index === 0} className="min-h-11 min-w-11 rounded p-2 hover:bg-gray-200 dark:hover:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 disabled:opacity-30">
                                <ArrowLeft className="w-3 h-3" aria-hidden="true" />

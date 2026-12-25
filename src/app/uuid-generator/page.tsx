@@ -114,7 +114,7 @@ export default function UuidGenerator() {
               key={i}
               className="flex items-center gap-3 p-4 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl group hover:border-violet-400 transition-colors"
             >
-              <span className="text-xs text-gray-400 w-6 text-right font-mono">{i + 1}</span>
+              <span className="text-xs text-gray-500 w-6 text-right font-mono">{i + 1}</span>
               <code className="flex-1 font-mono text-sm break-all">{format(uuid)}</code>
               <button
                 onClick={() => copyOne(uuid, i)}
