@@ -102,7 +102,7 @@ export default function Page() {
           <button type="button" onClick={reset} className="min-h-11 rounded-full bg-gray-100 px-5 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:bg-gray-800">{copy.reset}</button>
         </div>
         <h2 className="font-semibold">{copy.laps} ({laps.length})</h2>
-        <ol className="max-h-72 space-y-2 overflow-auto">
+        <ol tabIndex={0} aria-label={copy.laps} className="max-h-72 space-y-2 overflow-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900">
           {laps.map((lapTime, index) => {
             const previous = index + 1 < laps.length ? laps[index + 1] : 0;
             return <li key={`${index}-${lapTime}`} className="flex flex-wrap justify-between gap-2 rounded bg-gray-50 p-3 dark:bg-gray-800"><span>#{laps.length - index}</span><span>{copy.lapTime}: <code>{formatDuration(lapTime - previous)}</code></span><span>{copy.split}: <code>{formatDuration(lapTime)}</code></span></li>;
