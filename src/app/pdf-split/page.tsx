@@ -110,16 +110,14 @@ export default function PdfSplit() {
 
       <div className="mb-16">
         <div className="max-w-2xl mx-auto mb-8 bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm">
-          <h3 className="text-xl font-bold mb-4">Split Options</h3>
-          
-          {totalPages !== null && (
-            <div role="status" aria-live="polite" className="mb-6 p-4 bg-green-50 dark:bg-green-900/20 border border-green-100 dark:border-green-900/30 text-green-800 dark:text-green-400 rounded-xl font-medium flex items-center gap-2">
-              <CheckCircle2 className="w-5 h-5" />
-              Total pages: {totalPages}
-            </div>
-          )}
-
-          <div className="space-y-6">
+          <fieldset className="space-y-6">
+            <legend className="mb-4 text-xl font-bold">Split Options</legend>
+            {totalPages !== null && (
+              <div role="status" aria-live="polite" className="mb-6 flex items-center gap-2 rounded-xl border border-green-100 bg-green-50 p-4 font-medium text-green-800 dark:border-green-900/30 dark:bg-green-900/20 dark:text-green-400">
+                <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
+                Total pages: {totalPages}
+              </div>
+            )}
             <div>
               <label className="flex min-h-11 items-center space-x-3 cursor-pointer mb-3 rounded-lg focus-within:ring-2 focus-within:ring-red-500 focus-within:ring-offset-2 dark:focus-within:ring-offset-gray-950">
                 <input 
@@ -139,12 +137,13 @@ export default function PdfSplit() {
                   <input
                     id="pdf-split-pages"
                     type="text"
+                    aria-describedby="pdf-split-pages-help"
                     placeholder="e.g., 1,3,5-7"
                     value={pageRange}
                     onChange={(e) => setPageRange(e.target.value)}
                     className="min-h-11 w-full min-w-0 p-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-900 focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:border-red-500 focus-visible:outline-none transition-all text-gray-900 dark:text-white"
                   />
-                  <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">
+                  <p id="pdf-split-pages-help" className="text-sm text-gray-500 dark:text-gray-400 mt-2">
                     Enter page numbers and/or ranges separated by commas. Max: {totalPages || "?"}
                   </p>
                 </div>
@@ -169,7 +168,7 @@ export default function PdfSplit() {
                 </p>
               )}
             </div>
-          </div>
+          </fieldset>
         </div>
 
         <FileUpload
