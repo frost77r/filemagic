@@ -116,6 +116,7 @@ export default function TimestampConverter() {
     setTimestamp(Math.floor(d.getTime() / 1000).toString());
     setConvertedDate("");
     setError("");
+    setTimestampError(false);
   };
 
   const useNow = () => {
