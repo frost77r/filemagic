@@ -76,7 +76,7 @@ export default function Page() {
           <button type="button" disabled={!info} onClick={() => void copySummary()} className="min-h-11 rounded-full bg-violet-600 px-5 py-2 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 disabled:opacity-50">{copy.copy}</button>
           <button type="button" onClick={() => { setInfo(null); setStatus(""); }} className="min-h-11 rounded-full bg-gray-100 px-5 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:bg-gray-800">{copy.clear}</button>
         </div>
-        {status && <p role="status" aria-live="polite" className="text-violet-600">{status}</p>}
+        {status && <p role="status" aria-live="polite" className="text-violet-600 dark:text-violet-300">{status}</p>}
       </section>
       <div className="mt-10"><RelatedTools currentPath="/keyboard-key-code" /></div>
     </main>
