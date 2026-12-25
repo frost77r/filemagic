@@ -237,8 +237,6 @@ export function tomlToJson(input: string): TomlValue {
     if (clean.startsWith("[[") && clean.endsWith("]]")) {
       const path = splitDotted(clean.slice(2, -2), line);
       if (!path.length) fail("empty array table", line);
-      const pathKey = path.join(".");
-      if (seenTables.has(pathKey)) fail(`array table conflicts with table: ${pathKey}`, line);
       const parent = objectAt(root, path.slice(0, -1), line);
       const name = path[path.length - 1];
       const existing = parent[name];
