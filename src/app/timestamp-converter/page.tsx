@@ -62,10 +62,11 @@ export default function TimestampConverter() {
     const dayNumber = Number(day);
     const hourNumber = Number(hour);
     const minuteNumber = Number(minute);
+    const secondNumber = Number(secondText);
     const d = new Date(0);
     d.setFullYear(yearNumber, monthNumber, dayNumber);
-    d.setHours(hourNumber, minuteNumber, second, 0);
-    if (d.getFullYear() !== yearNumber || d.getMonth() !== monthNumber || d.getDate() !== dayNumber || d.getHours() !== hourNumber || d.getMinutes() !== minuteNumber || d.getSeconds() !== second) { setTimestamp(""); return; }
+    d.setHours(hourNumber, minuteNumber, secondNumber, 0);
+    if (d.getFullYear() !== yearNumber || d.getMonth() !== monthNumber || d.getDate() !== dayNumber || d.getHours() !== hourNumber || d.getMinutes() !== minuteNumber || d.getSeconds() !== secondNumber) { setTimestamp(""); return; }
     setTimestamp(Math.floor(d.getTime() / 1000).toString());
   };
 
