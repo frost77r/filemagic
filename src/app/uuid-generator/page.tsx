@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { useI18n } from "@/lib/i18n/context";
 import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
@@ -8,10 +8,13 @@ import { Fingerprint, Copy, Check, ShieldCheck, Zap, HelpCircle, RefreshCw, Hash
 import Link from "next/link";
 
 function generateUUID(): string {
-  if (typeof crypto !== "undefined" && crypto.randomUUID) {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
     return crypto.randomUUID();
   }
   const bytes = new Uint8Array(16);
+  if (typeof crypto === "undefined" || typeof crypto.getRandomValues !== "function") {
+    throw new Error("Secure random generation is unavailable in this browser.");
+  }
   crypto.getRandomValues(bytes);
   bytes[6] = (bytes[6] & 0x0f) | 0x40;
   bytes[8] = (bytes[8] & 0x3f) | 0x80;
@@ -21,13 +24,24 @@ function generateUUID(): string {
 
 export default function UuidGenerator() {
   const { t } = useI18n();
-  const [uuids, setUuids] = useState<string[]>([generateUUID()]);
+  const [uuids, setUuids] = useState<string[]>([]);
+  const [generationError, setGenerationError] = useState("");
   const [count, setCount] = useState(1);
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
   const [copiedAll, setCopiedAll] = useState(false);
   const [copyError, setCopyError] = useState(false);
   const [uppercase, setUppercase] = useState(false);
   const [noDashes, setNoDashes] = useState(false);
+
+  useEffect(() => {
+    try {
+      const initial = generateUUID();
+      setUuids((current) => current.length === 0 ? [initial] : current);
+      setGenerationError("");
+    } catch {
+      setGenerationError("Secure random generation is unavailable in this browser.");
+    }
+  }, []);
 
   const format = (uuid: string) => {
     let result = uppercase ? uuid.toUpperCase() : uuid;
@@ -36,11 +50,17 @@ export default function UuidGenerator() {
   };
 
   const generate = useCallback(() => {
-    const newUuids = Array.from({ length: Math.max(1, Math.min(100, count)) }, () => generateUUID());
-    setUuids(newUuids);
-    setCopiedIdx(null);
-    setCopiedAll(false);
-    setCopyError(false);
+    try {
+      const newUuids = Array.from({ length: Math.max(1, Math.min(100, count)) }, () => generateUUID());
+      setUuids(newUuids);
+      setGenerationError("");
+      setCopiedIdx(null);
+      setCopiedAll(false);
+      setCopyError(false);
+    } catch {
+      setUuids([]);
+      setGenerationError("Secure random generation is unavailable in this browser.");
+    }
   }, [count]);
 
   const copyOne = async (uuid: string, idx: number) => {
@@ -123,6 +143,7 @@ export default function UuidGenerator() {
               </button>
             </div>
           )}
+          {generationError && <p role="alert" className="text-sm text-red-600">{generationError}</p>}
           {copyError && <p role="alert" className="text-sm text-red-600">Clipboard unavailable. Select and copy manually.</p>}
           {uuids.map((uuid, i) => (
             <div
