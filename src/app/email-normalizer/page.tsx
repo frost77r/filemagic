@@ -10,14 +10,13 @@ function normalizeEmails(input: string, deduplicate: boolean, trimWhitespace = t
   if (lines.length > 500) throw new Error("Enter no more than 500 lines.");
   const seen = new Set<string>();
   return lines.map((raw, index) => {
-    if (/[\u0000-\u001f\u007f]/.test(raw)) return { line: index + 1, original: raw, error: "Control characters are not supported." };
     const value = trimWhitespace ? raw.trim() : raw;
+    if (/[\u0000-\u001f\u007f]/.test(value)) return { line: index + 1, original: raw, error: "Control characters are not supported." };
     if (!value) {
       return ignoreBlankLines
         ? { line: index + 1, original: raw, ignored: true }
         : { line: index + 1, original: raw, error: "Blank lines are not allowed when blank-line ignoring is disabled." };
     }
-    if (/[\u0000-\u001f\u007f]/.test(value)) return { line: index + 1, original: raw, error: "Control characters are not supported." };
     const at = value.indexOf("@");
     if (at < 1 || at !== value.lastIndexOf("@") || at === value.length - 1) return { line: index + 1, original: raw, error: "Use one address with a non-empty local part and domain." };
     const local = value.slice(0, at), domain = value.slice(at + 1);
