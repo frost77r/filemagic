@@ -5,23 +5,60 @@ import { Image as ImageIcon, CheckCircle2, ShieldCheck, Zap, HelpCircle, FileSta
 import Link from "next/link";
 import { useI18n } from "@/lib/i18n/context";
 
+const MAX_IMAGE_COUNT = 100;
+const MAX_TOTAL_INPUT_BYTES = 100 * 1024 * 1024;
+const MAX_TOTAL_IMAGE_PIXELS = 100_000_000;
+const MAX_IMAGE_PIXELS = 20_000_000;
+
 export default function JpgToPdf() {
   const { t } = useI18n();
   const handleProcess = async (files: File[]) => {
+    if (files.length === 0) throw new Error("Select at least one image.");
+    if (files.length > MAX_IMAGE_COUNT) {
+      throw new Error(`Select no more than ${MAX_IMAGE_COUNT} images.`);
+    }
+    const totalSize = files.reduce((total, file) => total + file.size, 0);
+    if (totalSize > MAX_TOTAL_INPUT_BYTES) {
+      throw new Error("The combined image size must not exceed 100 MB.");
+    }
+
     const { PDFDocument } = await import("pdf-lib");
     const pdfDoc = await PDFDocument.create();
+    let totalImagePixels = 0;
 
     for (const file of files) {
-      const arrayBuffer = await file.arrayBuffer();
       const type = file.type.toLowerCase();
       const extension = file.name.split(".").pop()?.toLowerCase();
+      if (!(type === "image/jpeg" || type === "image/jpg" || (!type && (extension === "jpg" || extension === "jpeg")) || type === "image/png" || (!type && extension === "png"))) {
+        throw new Error(`Unsupported image format: ${type || extension || "unknown"}. Please use JPG or PNG.`);
+      }
+
+      const url = URL.createObjectURL(file);
+      try {
+        const dimensions = await new Promise<{ width: number; height: number }>((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => resolve({ width: img.naturalWidth, height: img.naturalHeight });
+          img.onerror = () => reject(new Error(`Failed to read image dimensions for ${file.name}.`));
+          img.src = url;
+        });
+        const imagePixels = dimensions.width * dimensions.height;
+        if (!Number.isSafeInteger(dimensions.width) || !Number.isSafeInteger(dimensions.height) || dimensions.width <= 0 || dimensions.height <= 0 || imagePixels > MAX_IMAGE_PIXELS) {
+          throw new Error(`${file.name} has invalid dimensions or exceeds the 20 megapixel limit.`);
+        }
+        totalImagePixels += imagePixels;
+        if (totalImagePixels > MAX_TOTAL_IMAGE_PIXELS) {
+          throw new Error("The combined image dimensions exceed the 100 megapixel limit.");
+        }
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+
+      const arrayBuffer = await file.arrayBuffer();
       let image;
       if (type === "image/jpeg" || type === "image/jpg" || (!type && (extension === "jpg" || extension === "jpeg"))) {
         image = await pdfDoc.embedJpg(arrayBuffer);
-      } else if (type === "image/png" || (!type && extension === "png")) {
-        image = await pdfDoc.embedPng(arrayBuffer);
       } else {
-        throw new Error(`Unsupported image format: ${type || extension || "unknown"}. Please use JPG or PNG.`);
+        image = await pdfDoc.embedPng(arrayBuffer);
       }
 
       const page = pdfDoc.addPage([image.width, image.height]);
@@ -37,7 +74,6 @@ export default function JpgToPdf() {
     const blob = new Blob([new Uint8Array(pdfBytes)], { type: "application/pdf" });
     return { blob, fileName: "images_to_pdf.pdf" };
   };
-
   return (
     <div className="container mx-auto px-4 py-12">
       <div className="text-center mb-12">
