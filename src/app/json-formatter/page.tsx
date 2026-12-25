@@ -68,10 +68,15 @@ export default function JsonFormatter() {
     }
   };
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(jsonInput);
-    setSuccess("Copied to clipboard!");
-    setTimeout(() => setSuccess(null), 3000);
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(jsonInput);
+      setSuccess("Copied to clipboard!");
+      setTimeout(() => setSuccess(null), 3000);
+    } catch {
+      setSuccess(null);
+      setError("Clipboard unavailable. Select and copy the JSON manually.");
+    }
   };
 
   const handleDownload = () => {

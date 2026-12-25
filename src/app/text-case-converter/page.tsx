@@ -40,6 +40,7 @@ export default function TextCaseConverter() {
   const { t } = useI18n();
   const [input, setInput] = useState("");
   const [copied, setCopied] = useState<string | null>(null);
+  const [copyError, setCopyError] = useState<string | null>(null);
 
   const cases = useMemo(() => {
     if (!input) return [];
@@ -54,10 +55,16 @@ export default function TextCaseConverter() {
     ];
   }, [input, t]);
 
-  const copyValue = (text: string, key: string) => {
-    navigator.clipboard.writeText(text);
-    setCopied(key);
-    setTimeout(() => setCopied(null), 2000);
+  const copyValue = async (text: string, key: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(key);
+      setCopyError(null);
+      setTimeout(() => setCopied(null), 2000);
+    } catch {
+      setCopied(null);
+      setCopyError("Clipboard unavailable. Select and copy the result manually.");
+    }
   };
 
   return (
@@ -117,6 +124,7 @@ export default function TextCaseConverter() {
                 </button>
               </div>
             ))}
+            {copyError && <p role="alert" className="text-sm text-red-700 dark:text-red-300">{copyError}</p>}
           </div>
         )}
       </div>
