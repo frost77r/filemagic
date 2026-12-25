@@ -13,6 +13,7 @@ export default function PdfMerge() {
   const handleProcess = async (files: File[]) => {
     const { PDFDocument } = await import("pdf-lib");
     const mergedPdf = await PDFDocument.create();
+    const maxPages = 500;
 
     for (const file of files) {
       const arrayBuffer = await file.arrayBuffer();
@@ -20,6 +21,9 @@ export default function PdfMerge() {
       const pageIndices = pdf.getPageIndices();
       if (pageIndices.length === 0) {
         throw new Error(`The selected PDF "${file.name}" has no pages to merge.`);
+      }
+      if (mergedPdf.getPageCount() + pageIndices.length > maxPages) {
+        throw new Error(`The selected PDFs exceed the ${maxPages}-page merge limit.`);
       }
       const copiedPages = await mergedPdf.copyPages(pdf, pageIndices);
       copiedPages.forEach((page) => mergedPdf.addPage(page));
