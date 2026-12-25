@@ -13,6 +13,7 @@ export default function PdfReorder() {
   const [pages, setPages] = useState<{ id: number; dataUrl: string; originalIndex: number }[]>([]);
   const [isProcessing, setIsProcessing] = useState(false);
   const selectionId = useRef(0);
+  const [notice, setNotice] = useState("");
 
   const onFileSelect = async (files: File[]) => {
     const currentSelection = ++selectionId.current;
@@ -95,6 +96,7 @@ export default function PdfReorder() {
     const selectedFile = file;
     const selectedPages = pages;
     setIsProcessing(true);
+    setNotice("");
 
     // Yield to the main thread so the "processing" state can render
     await new Promise((resolve) => setTimeout(resolve, 50));
@@ -104,28 +106,26 @@ export default function PdfReorder() {
       if (currentSelection !== selectionId.current) return;
       const { PDFDocument } = await import("pdf-lib");
       if (currentSelection !== selectionId.current) return;
-      const srcDoc = await PDFDocument.load(arrayBuffer);
-      const newDoc = await PDFDocument.create();
-
-      const pageIndices = selectedPages.map(p => p.originalIndex);
-      const copiedPages = await newDoc.copyPages(srcDoc, pageIndices);
-      if (currentSelection !== selectionId.current) return;
 
       copiedPages.forEach(page => newDoc.addPage(page));
 
       const pdfBytes = await newDoc.save();
       if (currentSelection !== selectionId.current) return;
       const blob = new Blob([pdfBytes as any], { type: "application/pdf" });
+      const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       const downloadUrl = URL.createObjectURL(blob);
       link.href = downloadUrl;
       link.download = `reordered_${selectedFile.name}`;
+      document.body.appendChild(link);
       link.click();
+      link.remove();
       window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+      setNotice("Download started.");
     } catch (err) {
       if (currentSelection !== selectionId.current) return;
       console.error("Error saving reordered PDF:", err);
-      alert("Failed to save reordered PDF.");
+      setNotice("Failed to save reordered PDF. Please try again.");
     } finally {
       if (currentSelection === selectionId.current) setIsProcessing(false);
     }
@@ -165,7 +165,7 @@ export default function PdfReorder() {
                 <div className="flex flex-wrap gap-3">
                    <button
                      type="button"
-                     onClick={() => { selectionId.current += 1; setFile(null); setPages([]); setIsProcessing(false); }}
+                     onClick={() => { selectionId.current += 1; setFile(null); setPages([]); setIsProcessing(false); setNotice(""); }}
                      className="min-h-11 rounded-sm px-6 py-2 text-gray-600 dark:text-gray-300 font-bold hover:text-red-500 dark:hover:text-red-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950"
                    >
                      Reset
@@ -180,6 +180,7 @@ disabled={isProcessing || pages.length === 0}
                    </button>
                 </div>
              </div>
+             {notice && <p role="status" className="mb-6 text-sm text-green-600 dark:text-green-400">{notice}</p>}
 
              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-6">
                 {pages.map((page, index) => (
