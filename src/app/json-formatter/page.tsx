@@ -17,8 +17,10 @@ export default function JsonFormatter() {
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
   const successTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const copyRequest = useRef(0);
 
   useEffect(() => () => {
+    copyRequest.current++;
     if (successTimeout.current) clearTimeout(successTimeout.current);
   }, []);
 
@@ -42,6 +44,7 @@ export default function JsonFormatter() {
   const handleProcess = async (files: File[]) => {
     const file = files[0];
     if (!file) throw new Error("No file selected.");
+    copyRequest.current++;
     clearSuccessTimeout();
     setSuccess(null);
     setError(null);
@@ -79,6 +82,7 @@ export default function JsonFormatter() {
   };
 
   const handleFormat = () => {
+    copyRequest.current++;
     try {
       const parsed = parseInput();
       const formatted = JSON.stringify(parsed, null, 2);
@@ -93,6 +97,7 @@ export default function JsonFormatter() {
   };
 
   const handleMinify = () => {
+    copyRequest.current++;
     try {
       const parsed = parseInput();
       const minified = JSON.stringify(parsed);
@@ -107,6 +112,7 @@ export default function JsonFormatter() {
   };
 
   const handleValidate = () => {
+    copyRequest.current++;
     try {
       parseInput();
       showSuccess("JSON is valid!");
@@ -119,17 +125,22 @@ export default function JsonFormatter() {
 
   const handleCopy = async () => {
     if (!jsonInput) return;
+    const request = ++copyRequest.current;
     try {
+      if (!navigator.clipboard) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(jsonInput);
-      showSuccess("Copied to clipboard!");
+      if (request === copyRequest.current) showSuccess("Copied to clipboard!");
     } catch {
-      clearSuccessTimeout();
-      setSuccess(null);
-      setError("Unable to copy to clipboard. Please copy the text manually.");
+      if (request === copyRequest.current) {
+        clearSuccessTimeout();
+        setSuccess(null);
+        setError("Unable to copy to clipboard. Please copy the text manually.");
+      }
     }
   };
 
   const handleDownload = () => {
+    copyRequest.current++;
     if (jsonInput.length > MAX_JSON_INPUT_LENGTH) {
       setError(INPUT_TOO_LONG);
       return;
@@ -183,6 +194,7 @@ export default function JsonFormatter() {
             value={jsonInput}
             maxLength={MAX_JSON_INPUT_LENGTH}
             onChange={(e) => {
+              copyRequest.current++;
               setJsonInput(e.target.value);
               clearSuccessTimeout();
               setError(null);
