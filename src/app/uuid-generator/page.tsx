@@ -103,7 +103,7 @@ export default function UuidGenerator() {
         <div className="space-y-2">
           {uuids.length > 1 && (
             <div className="flex justify-end">
-              <button type="button" onClick={copyAll} className="min-h-11 flex items-center gap-1 text-sm text-violet-600 hover:text-violet-700 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500">
+              <button type="button" onClick={copyAll} className="min-h-11 flex items-center gap-1 text-sm text-violet-700 hover:text-violet-800 dark:text-violet-300 dark:hover:text-violet-200 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500">
                 {copiedAll ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 {copiedAll ? t("tools.uuidGenerator.copied") : t("tools.uuidGenerator.copyAll")}
               </button>
@@ -120,7 +120,7 @@ export default function UuidGenerator() {
                 onClick={() => copyOne(uuid, i)}
                 aria-label={`${copiedIdx === i ? "Copied" : "Copy UUID"} ${i + 1}`}
                 type="button"
-                className="min-h-11 min-w-11 shrink-0 flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity text-violet-600 hover:text-violet-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
+                className="min-h-11 min-w-11 shrink-0 flex items-center justify-center transition-opacity text-violet-700 hover:text-violet-800 dark:text-violet-300 dark:hover:text-violet-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
               >
                 {copiedIdx === i ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
               </button>

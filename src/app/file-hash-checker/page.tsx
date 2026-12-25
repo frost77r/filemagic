@@ -32,12 +32,12 @@ export default function FileHashChecker() {
     <section className="min-w-0 space-y-5 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6">
       <label className="block min-w-0 font-medium">{t("hash.file")}<input type="file" onChange={e => void calculate(e.target.files?.[0] ?? null)} className="mt-2 block min-h-11 min-w-0 w-full rounded-lg border border-gray-300 bg-gray-50 p-2 text-sm dark:border-gray-700 dark:bg-gray-800 file:mr-3 file:rounded-md file:border-0 file:bg-gray-200 file:px-3 file:py-1.5 file:text-sm dark:file:bg-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" /></label>
       <label className="block min-w-0 font-medium">{t("hash.algorithm")}<select value={algorithm} onChange={e => { const next = e.target.value as typeof algorithm; setAlgorithm(next); if (file) void calculate(file, next); }} className="mt-2 block min-h-11 min-w-0 w-full rounded-lg border bg-gray-50 p-2 dark:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"><option>SHA-256</option><option>SHA-384</option><option>SHA-512</option></select></label>
-      {file && <p className="break-all text-sm text-gray-500">{file.name} · {file.size.toLocaleString()} bytes</p>}
+      {file && <p className="break-all text-sm text-gray-500 dark:text-gray-400">{file.name} · {file.size.toLocaleString()} bytes</p>}
       {busy && <p aria-live="polite" role="status">{t("hash.calculating")}</p>}
       {digest && <label className="block min-w-0 font-medium">{t("hash.result")}<textarea readOnly value={digest} rows={3} className="mt-2 block min-h-11 min-w-0 w-full break-all rounded-lg border bg-gray-50 p-3 font-mono text-sm dark:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" /></label>}
       <label className="block min-w-0 font-medium">{t("hash.expected")}<input value={expected} onChange={e => setExpected(e.target.value)} className="mt-2 block min-h-11 min-w-0 w-full rounded-lg border bg-gray-50 p-3 font-mono dark:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" /></label>
-      {error && <p role="alert" className="text-red-600">{error}</p>}{expected && !expectedValid && <p role="alert" className="text-red-600">{t("hash.invalidExpected")}</p>}
-      {digest && expectedValid && expected.trim() && <p aria-live="polite" className={match ? "text-green-600" : "text-red-600"}>{match ? t("hash.match") : t("hash.noMatch")}</p>}
-      <p className="text-sm text-gray-500">{t("hash.note")}</p>
+      {error && <p role="alert" className="text-red-600 dark:text-red-400">{error}</p>}{expected && !expectedValid && <p role="alert" className="text-red-600 dark:text-red-400">{t("hash.invalidExpected")}</p>}
+      {digest && expectedValid && expected.trim() && <p aria-live="polite" className={match ? "text-green-600 dark:text-green-400" : "text-red-600 dark:text-red-400"}>{match ? t("hash.match") : t("hash.noMatch")}</p>}
+      <p className="text-sm text-gray-500 dark:text-gray-400">{t("hash.note")}</p>
     </section><div className="mt-10"><RelatedTools currentPath="/file-hash-checker" /></div></main>;
 }
