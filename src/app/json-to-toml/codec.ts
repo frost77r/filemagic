@@ -1,7 +1,29 @@
 type JsonValue = null | boolean | number | string | JsonValue[] | { [key: string]: JsonValue };
 
+const MAX_INPUT_LENGTH = 500_000;
+const MAX_OUTPUT_LENGTH = 1_000_000;
+const MAX_DEPTH = 100;
+const MAX_NODES = 100_000;
+
 function keyPart(key: string): string {
   return /^[A-Za-z0-9_-]+$/.test(key) ? key : JSON.stringify(key);
+}
+
+function validateValue(value: JsonValue, depth: number, state: { nodes: number }): void {
+  state.nodes += 1;
+  if (state.nodes > MAX_NODES) throw new Error("Input contains too many values (maximum 100,000). ");
+  if (depth > MAX_DEPTH) throw new Error("Input nesting is too deep (maximum 100 levels). ");
+  if (typeof value === "number" && !Number.isFinite(value)) throw new Error("TOML cannot represent non-finite numbers.");
+  if (value === null || typeof value !== "object") return;
+  if (Array.isArray(value)) {
+    for (const item of value) validateValue(item, depth + 1, state);
+    return;
+  }
+  for (const [key, item] of Object.entries(value)) {
+    // Key serialization is deliberately checked here too, before rendering a large tree.
+    keyPart(key);
+    validateValue(item, depth + 1, state);
+  }
 }
 
 function scalar(value: JsonValue): string {
@@ -21,10 +43,12 @@ function inlineTable(value: Record<string, JsonValue>): string {
 }
 
 export function jsonToToml(input: string): string {
+  if (input.length > MAX_INPUT_LENGTH) throw new Error("Input is limited to 500,000 characters.");
   let value: JsonValue;
   try { value = JSON.parse(input) as JsonValue; }
   catch (error) { throw new Error(`Invalid JSON: ${error instanceof Error ? error.message : "parse error"}`); }
   if (!value || Array.isArray(value) || typeof value !== "object") throw new Error("The JSON root must be an object.");
+  validateValue(value, 0, { nodes: 0 });
 
   const lines: string[] = [];
   function emitObject(object: Record<string, JsonValue>, path: string[]) {
@@ -43,5 +67,7 @@ export function jsonToToml(input: string): string {
     });
   }
   emitObject(value as Record<string, JsonValue>, []);
-  return lines.join("\n").trim() + "\n";
+  const output = lines.join("\n").trim() + "\n";
+  if (output.length > MAX_OUTPUT_LENGTH) throw new Error("Output is limited to 1,000,000 characters.");
+  return output;
 }
