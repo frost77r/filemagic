@@ -53,7 +53,7 @@ export default function JsonFormatter() {
       setJsonInput(formatted);
       return {
         blob: new Blob([formatted], { type: "application/json" }),
-        fileName: file.name.endsWith(".json") ? file.name : `${file.name}.json`,
+        fileName: file.name.toLowerCase().endsWith(".json") ? file.name : `${file.name}.json`,
       };
     } catch {
       setError("Invalid JSON file content.");
@@ -124,7 +124,7 @@ export default function JsonFormatter() {
     clearSuccessTimeout();
     setError(null);
     setSuccess(null);
-    const blob = new Blob([jsonInput], { type: "application/json" });
+    const blob = new Blob([JSON.stringify(JSON.parse(jsonInput), null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
