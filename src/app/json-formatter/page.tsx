@@ -8,6 +8,9 @@ import FileUpload from "@/components/FileUpload";
 import { FileJson, Code, ShieldCheck, Zap, HelpCircle, FileStack, Download, Globe, Info, Braces, Check, Copy, AlertCircle, Maximize2, Minimize2, Binary, Palette, FileSpreadsheet } from "lucide-react";
 import Link from "next/link";
 
+const MAX_JSON_INPUT_LENGTH = 1_000_000;
+const INPUT_TOO_LONG = "JSON input is limited to 1,000,000 characters.";
+
 export default function JsonFormatter() {
   const { t } = useI18n();
   const [jsonInput, setJsonInput] = useState<string>("");
@@ -42,7 +45,15 @@ export default function JsonFormatter() {
     clearSuccessTimeout();
     setSuccess(null);
     setError(null);
+    if (file.size > MAX_JSON_INPUT_LENGTH) {
+      setError(INPUT_TOO_LONG);
+      throw new Error(INPUT_TOO_LONG);
+    }
     const text = await file.text();
+    if (text.length > MAX_JSON_INPUT_LENGTH) {
+      setError(INPUT_TOO_LONG);
+      throw new Error(INPUT_TOO_LONG);
+    }
     setJsonInput(text);
     setError(null);
     setSuccess(null);
@@ -61,11 +72,21 @@ export default function JsonFormatter() {
     }
   };
 
+  const parseInput = () => {
+    if (!jsonInput.trim()) throw new Error("Enter JSON first.");
+    if (jsonInput.length > MAX_JSON_INPUT_LENGTH) {
+      throw new Error(INPUT_TOO_LONG);
+    }
+    return JSON.parse(jsonInput);
+  };
+
   const handleFormat = () => {
     setSuccess(null);
     try {
-      const parsed = JSON.parse(jsonInput);
-      setJsonInput(JSON.stringify(parsed, null, 2));
+      const parsed = parseInput();
+      const formatted = JSON.stringify(parsed, null, 2);
+      if (formatted.length > MAX_JSON_INPUT_LENGTH) throw new Error(INPUT_TOO_LONG);
+      setJsonInput(formatted);
       showSuccess("JSON formatted successfully!");
     } catch (err: unknown) {
       clearSuccessTimeout();
@@ -77,8 +98,10 @@ export default function JsonFormatter() {
   const handleMinify = () => {
     setSuccess(null);
     try {
-      const parsed = JSON.parse(jsonInput);
-      setJsonInput(JSON.stringify(parsed));
+      const parsed = parseInput();
+      const minified = JSON.stringify(parsed);
+      if (minified.length > MAX_JSON_INPUT_LENGTH) throw new Error(INPUT_TOO_LONG);
+      setJsonInput(minified);
       showSuccess("JSON minified successfully!");
     } catch (err: unknown) {
       clearSuccessTimeout();
@@ -90,7 +113,7 @@ export default function JsonFormatter() {
   const handleValidate = () => {
     setSuccess(null);
     try {
-      JSON.parse(jsonInput);
+      parseInput();
       showSuccess("JSON is valid!");
     } catch (err: unknown) {
       clearSuccessTimeout();
@@ -112,6 +135,10 @@ export default function JsonFormatter() {
   };
 
   const handleDownload = () => {
+    if (jsonInput.length > MAX_JSON_INPUT_LENGTH) {
+      setError(INPUT_TOO_LONG);
+      return;
+    }
     const blob = new Blob([jsonInput], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -162,6 +189,7 @@ export default function JsonFormatter() {
           <textarea
             aria-labelledby="json-input-label"
             value={jsonInput}
+            maxLength={MAX_JSON_INPUT_LENGTH}
             onChange={(e) => {
               setJsonInput(e.target.value);
               clearSuccessTimeout();

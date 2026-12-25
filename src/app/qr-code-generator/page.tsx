@@ -5,6 +5,11 @@ import { useI18n } from "@/lib/i18n/context";
 import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
 
+const MAX_TEXT_LENGTH = 4096;
+const MAX_SSID_LENGTH = 32;
+const MAX_PASSWORD_LENGTH = 63;
+const MAX_PAYLOAD_BYTES: Record<"L" | "M" | "Q" | "H", number> = { L: 2900, M: 2100, Q: 1600, H: 1200 };
+
 export default function QrCodeGenerator() {
   const { t } = useI18n();
   const [mode, setMode] = useState<"text" | "wifi">("text");
@@ -24,6 +29,11 @@ export default function QrCodeGenerator() {
   useEffect(() => {
     let live = true;
     if (!value.trim()) { setDataUrl(""); setError(""); return; }
+    if (new TextEncoder().encode(value).length > MAX_PAYLOAD_BYTES[level]) {
+      setDataUrl("");
+      setError(t("qr.error"));
+      return;
+    }
     QRCode.toDataURL(value, { width: size, margin: 2, errorCorrectionLevel: level, color: { dark: foreground, light: background } })
       .then((url) => { if (live) { setDataUrl(url); setError(""); } })
       .catch(() => { if (live) { setDataUrl(""); setError(t("qr.error")); } });
@@ -35,10 +45,10 @@ export default function QrCodeGenerator() {
     <section className="grid md:grid-cols-2 gap-6">
       <div className="p-6 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 space-y-4">
         <div className="flex flex-wrap gap-3"><button type="button" aria-pressed={mode === "text"} className={`min-h-11 px-4 py-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${mode === "text" ? "bg-primary-600 text-white" : "bg-gray-100 dark:bg-gray-800"}`} onClick={() => setMode("text")}>{t("qr.textMode")}</button><button type="button" aria-pressed={mode === "wifi"} className={`min-h-11 px-4 py-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${mode === "wifi" ? "bg-primary-600 text-white" : "bg-gray-100 dark:bg-gray-800"}`} onClick={() => setMode("wifi")}>{t("qr.wifiMode")}</button></div>
-        {mode === "text" ? <label className="block text-sm font-medium">{t("qr.content")}<textarea value={text} onChange={e=>setText(e.target.value)} rows={5} className="min-h-11 min-w-0 w-full rounded-xl border bg-gray-50 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:bg-gray-800" /></label> : <div className="space-y-3">
-          <label className="block text-sm">{t("qr.ssid")}<input value={ssid} onChange={e=>setSsid(e.target.value)} className="min-h-11 min-w-0 w-full rounded-lg border bg-gray-50 p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:bg-gray-800" /></label>
+        {mode === "text" ? <label className="block text-sm font-medium">{t("qr.content")}<textarea maxLength={MAX_TEXT_LENGTH} value={text} onChange={e=>setText(e.target.value)} rows={5} className="min-h-11 min-w-0 w-full rounded-xl border bg-gray-50 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:bg-gray-800" /></label> : <div className="space-y-3">
+          <label className="block text-sm">{t("qr.ssid")}<input maxLength={MAX_SSID_LENGTH} value={ssid} onChange={e=>setSsid(e.target.value)} className="min-h-11 min-w-0 w-full rounded-lg border bg-gray-50 p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:bg-gray-800" /></label>
           <label className="block text-sm">{t("qr.security")}<select value={security} onChange={e=>setSecurity(e.target.value)} className="min-h-11 min-w-0 w-full rounded-lg border bg-gray-50 p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:bg-gray-800"><option value="WPA">WPA/WPA2</option><option value="WEP">WEP</option><option value="nopass">{t("qr.open")}</option></select></label>
-          {security !== "nopass" && <label className="block text-sm">{t("qr.password")}<input value={password} onChange={e=>setPassword(e.target.value)} className="min-h-11 min-w-0 w-full rounded-lg border bg-gray-50 p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:bg-gray-800" /></label>}
+          {security !== "nopass" && <label className="block text-sm">{t("qr.password")}<input maxLength={MAX_PASSWORD_LENGTH} value={password} onChange={e=>setPassword(e.target.value)} className="min-h-11 min-w-0 w-full rounded-lg border bg-gray-50 p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:bg-gray-800" /></label>}
           <label className="flex min-h-11 items-center gap-2"><input type="checkbox" checked={hidden} onChange={e=>setHidden(e.target.checked)} className="size-4 accent-primary-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500" />{t("qr.hidden")}</label>
         </div>}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2"><label className="text-sm">{t("qr.size")}<input type="number" min="128" max="1024" value={size} onChange={e=>setSize(Math.max(128,Math.min(1024,Number(e.target.value)||128)))} className="min-h-11 min-w-0 w-full rounded-lg border bg-gray-50 p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:bg-gray-800" /></label><label className="text-sm">{t("qr.level")}<select value={level} onChange={e=>setLevel(e.target.value as typeof level)} className="min-h-11 min-w-0 w-full rounded-lg border bg-gray-50 p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:bg-gray-800">{["L","M","Q","H"].map(x=><option key={x}>{x}</option>)}</select></label></div>
