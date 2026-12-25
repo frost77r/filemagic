@@ -275,25 +275,25 @@ export default function ImageBackgroundColor() {
                     {t("tools.imageBackgroundColor.outputFormatLabel")}
                   </label>
                   <div className="flex gap-4">
-                    <label className="flex items-center gap-2 cursor-pointer text-gray-900 dark:text-gray-300">
+                    <label className="flex min-h-11 items-center gap-2 cursor-pointer text-gray-900 dark:text-gray-300">
                       <input 
                         type="radio" 
                         name="format" 
                         value="image/png" 
                         checked={outputFormat === "image/png"}
                         onChange={() => setOutputFormat("image/png")}
-                        className="text-blue-600 dark:text-blue-300 focus:ring-blue-500"
+                        className="size-4 shrink-0 accent-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
                       />
                       <span>PNG</span>
                     </label>
-                    <label className="flex items-center gap-2 cursor-pointer text-gray-900 dark:text-gray-300">
+                    <label className="flex min-h-11 items-center gap-2 cursor-pointer text-gray-900 dark:text-gray-300">
                       <input 
                         type="radio" 
                         name="format" 
                         value="image/jpeg" 
                         checked={outputFormat === "image/jpeg"}
                         onChange={() => setOutputFormat("image/jpeg")}
-                        className="text-blue-600 dark:text-blue-300 focus:ring-blue-500"
+                        className="size-4 shrink-0 accent-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
                       />
                       <span>JPG</span>
                     </label>
