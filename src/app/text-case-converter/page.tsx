@@ -89,7 +89,7 @@ export default function TextCaseConverter() {
         {/* Input */}
         <div>
           <div className="flex items-center justify-between mb-2">
-            <label htmlFor="text-case-input" className="text-sm font-medium text-gray-500">{t("tools.textCaseConverter.inputLabel")}</label>
+            <label htmlFor="text-case-input" className="text-sm font-medium text-gray-500 dark:text-gray-400">{t("tools.textCaseConverter.inputLabel")}</label>
             {input && (
               <button type="button" onClick={() => { setInput(""); setCopied(null); setCopyError(false); }} className="min-h-11 rounded px-2 text-sm text-red-700 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2">
                 {t("tools.textCaseConverter.clear")}

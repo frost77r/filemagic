@@ -139,7 +139,7 @@ export default function TimestampConverter() {
               onClick={() => copyValue(f.value, f.label)}
               className="min-h-11 min-w-0 p-3 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl text-left hover:border-amber-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
             >
-              <span className="block truncate text-[10px] font-bold uppercase tracking-wider text-gray-500">{f.label}</span>
+              <span className="block truncate text-[10px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">{f.label}</span>
               <p className="text-xs font-mono mt-1 truncate">{f.value}</p>
             </button>
           ))}
@@ -149,7 +149,7 @@ export default function TimestampConverter() {
         <div className="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 space-y-6">
           {/* Timestamp to Date */}
           <div>
-            <label htmlFor="timestamp-input" className="text-sm font-medium text-gray-500 mb-2 block">{t("tools.timestampConverter.timestampToDate")}</label>
+            <label htmlFor="timestamp-input" className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-2 block">{t("tools.timestampConverter.timestampToDate")}</label>
             <div className="flex flex-col gap-3 sm:flex-row">
               <input
                 id="timestamp-input"
@@ -190,7 +190,7 @@ export default function TimestampConverter() {
 
           {/* Date to Timestamp */}
           <div>
-            <label htmlFor="date-input" className="text-sm font-medium text-gray-500 mb-2 block">{t("tools.timestampConverter.dateToTimestamp")}</label>
+            <label htmlFor="date-input" className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-2 block">{t("tools.timestampConverter.dateToTimestamp")}</label>
             <div className="flex flex-col gap-3 sm:flex-row">
               <input
                 id="date-input"
@@ -258,7 +258,7 @@ export default function TimestampConverter() {
 
         <RelatedTools currentPath="/timestamp-converter" />
 
-        <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800 text-sm text-gray-500 text-center">
+        <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800 text-sm text-gray-500 dark:text-gray-400 text-center">
           &copy; {new Date().getFullYear()} FileMagic. All rights reserved.
         </div>
       </div>

@@ -85,7 +85,9 @@ export default function WordCounter() {
               <Trash2 className="w-4 h-4" /> Clear All
             </button>
           </div>
+          <label htmlFor="word-counter-input" className="sr-only">Writing editor</label>
           <textarea
+            id="word-counter-input"
             value={textInput}
             onChange={(e) => setTextInput(e.target.value)}
             placeholder={t("tools.wordCounter.textPlaceholder")}
@@ -102,19 +104,19 @@ export default function WordCounter() {
           <div className="grid grid-cols-2 gap-4">
             <div className="bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm text-center">
               <p className="text-3xl font-bold text-blue-600 mb-1">{stats.words}</p>
-              <p className="text-sm text-gray-500 uppercase tracking-wider font-semibold">{t("tools.wordCounter.wordCount")}</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400 uppercase tracking-wider font-semibold">{t("tools.wordCounter.wordCount")}</p>
             </div>
             <div className="bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm text-center">
               <p className="text-3xl font-bold text-blue-600 mb-1">{stats.charsWithSpaces}</p>
-              <p className="text-sm text-gray-500 uppercase tracking-wider font-semibold">{t("tools.wordCounter.charCount")}</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400 uppercase tracking-wider font-semibold">{t("tools.wordCounter.charCount")}</p>
             </div>
             <div className="bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm text-center">
               <p className="text-3xl font-bold text-blue-600 mb-1">{stats.sentences}</p>
-              <p className="text-sm text-gray-500 uppercase tracking-wider font-semibold">{t("tools.wordCounter.sentenceCount")}</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400 uppercase tracking-wider font-semibold">{t("tools.wordCounter.sentenceCount")}</p>
             </div>
             <div className="bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm text-center">
               <p className="text-3xl font-bold text-blue-600 mb-1">{stats.paragraphs}</p>
-              <p className="text-sm text-gray-500 uppercase tracking-wider font-semibold">{t("tools.wordCounter.paragraphCount")}</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400 uppercase tracking-wider font-semibold">{t("tools.wordCounter.paragraphCount")}</p>
             </div>
           </div>
 
@@ -134,7 +136,7 @@ export default function WordCounter() {
             </h3>
             <div className="space-y-3">
               <div className="flex justify-between items-center text-sm p-3 bg-gray-50 dark:bg-gray-900 rounded-xl">
-                <span className="text-gray-500">Characters (no spaces)</span>
+                <span className="text-gray-500 dark:text-gray-400">Characters (no spaces)</span>
                 <span className="font-bold">{stats.charsWithoutSpaces}</span>
               </div>
             </div>

@@ -144,7 +144,7 @@ export default function PdfSplit() {
                     onChange={(e) => setPageRange(e.target.value)}
                     className="min-h-11 w-full min-w-0 p-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-900 focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:border-red-500 focus-visible:outline-none transition-all text-gray-900 dark:text-white"
                   />
-                  <p className="text-sm text-gray-500 mt-2">
+                  <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">
                     Enter page numbers and/or ranges separated by commas. Max: {totalPages || "?"}
                   </p>
                 </div>
@@ -164,7 +164,7 @@ export default function PdfSplit() {
                 <span className="font-semibold text-gray-900 dark:text-white">Split every page into separate PDFs</span>
               </label>
               {mode === "split_all" && (
-                <p className="ml-8 mt-2 text-sm text-gray-500">
+                <p className="ml-8 mt-2 text-sm text-gray-500 dark:text-gray-400">
                   This will generate a ZIP file containing each page as an individual PDF.
                 </p>
               )}
