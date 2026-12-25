@@ -26,6 +26,7 @@ export default function UuidGenerator() {
   const { t } = useI18n();
   const [uuids, setUuids] = useState<string[]>([]);
   const [generationError, setGenerationError] = useState(false);
+  const [copyError, setCopyError] = useState(false);
   const [count, setCount] = useState(1);
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
   const [copiedAll, setCopiedAll] = useState(false);
@@ -46,6 +47,7 @@ export default function UuidGenerator() {
     }
     setCopiedIdx(null);
     setCopiedAll(false);
+    setCopyError(false);
   };
 
   const format = (uuid: string) => {
@@ -79,6 +81,7 @@ export default function UuidGenerator() {
     }
     setCopiedIdx(null);
     setCopiedAll(false);
+    setCopyError(false);
     try {
       if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(format(uuid));
@@ -96,6 +99,7 @@ export default function UuidGenerator() {
       if (copyRequestRef.current !== request) return;
       setCopiedIdx(null);
       setCopiedAll(false);
+      setCopyError(true);
     }
   };
 
@@ -107,6 +111,7 @@ export default function UuidGenerator() {
     }
     setCopiedIdx(null);
     setCopiedAll(false);
+    setCopyError(false);
     try {
       if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(uuids.map(format).join("\n"));
@@ -124,6 +129,7 @@ export default function UuidGenerator() {
       if (copyRequestRef.current !== request) return;
       setCopiedAll(false);
       setCopiedIdx(null);
+      setCopyError(true);
     }
   };
 
@@ -174,6 +180,7 @@ export default function UuidGenerator() {
             </button>
           </div>
           {generationError && <p role="alert" className="text-sm text-red-600 dark:text-red-400">Secure randomness is unavailable. Use a secure context or a supported browser to generate UUIDs.</p>}
+          {copyError && <p role="alert" className="text-sm text-red-600 dark:text-red-400">Could not copy to clipboard. Select and copy the UUID manually.</p>}
         </div>
 
         {/* Results */}
