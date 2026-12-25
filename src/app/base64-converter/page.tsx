@@ -7,6 +7,23 @@ import RelatedTools from "@/components/RelatedTools";
 import { Code, Copy, Check, ShieldCheck, Zap, HelpCircle, ArrowRightLeft, Binary, Palette, Fingerprint, CaseSensitive } from "lucide-react";
 import Link from "next/link";
 
+const MAX_INPUT_LENGTH = 1_000_000;
+
+function bytesToBase64(bytes: Uint8Array) {
+  let binary = "";
+  const chunkSize = 0x8000;
+  for (let offset = 0; offset < bytes.length; offset += chunkSize) {
+    binary += String.fromCharCode(...bytes.subarray(offset, offset + chunkSize));
+  }
+  return btoa(binary);
+}
+
+function base64ToText(value: string) {
+  const binary = atob(value);
+  const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+  return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+}
+
 export default function Base64Converter() {
   const { t } = useI18n();
   const [input, setInput] = useState("");
@@ -33,11 +50,20 @@ export default function Base64Converter() {
   const handleConvert = () => {
     setError(null);
     clearCopyFeedback();
+    if (input.length > MAX_INPUT_LENGTH) {
+      setOutput("");
+      setError(`Input is limited to ${MAX_INPUT_LENGTH.toLocaleString()} characters.`);
+      return;
+    }
     try {
       if (mode === "encode") {
-        setOutput(btoa(unescape(encodeURIComponent(input))));
+        setOutput(bytesToBase64(new TextEncoder().encode(input)));
       } else {
-        setOutput(decodeURIComponent(escape(atob(input))));
+        const normalized = input.replace(/[\t\n\f\r ]/g, "");
+        if (!normalized || normalized.length % 4 !== 0 || !/^[A-Za-z0-9+/]*={0,2}$/.test(normalized) || /=/.test(normalized.slice(0, -2))) {
+          throw new Error("Invalid Base64");
+        }
+        setOutput(base64ToText(normalized));
       }
     } catch {
       setOutput("");
@@ -122,11 +148,14 @@ export default function Base64Converter() {
           </label>
           <textarea
             id="base64-input"
+            maxLength={MAX_INPUT_LENGTH}
+            aria-describedby="base64-input-limit"
             value={input}
             onChange={(e) => handleInputChange(e.target.value)}
             placeholder={mode === "encode" ? t("tools.base64Converter.encodePlaceholder") : t("tools.base64Converter.decodePlaceholder")}
             className="min-h-11 min-w-0 w-full h-40 p-4 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 transition-all shadow-inner"
           />
+          <p id="base64-input-limit" className="mt-1 text-xs text-gray-500 dark:text-gray-400">Input is limited to {MAX_INPUT_LENGTH.toLocaleString()} characters.</p>
         </div>
 
         {/* Actions */}
