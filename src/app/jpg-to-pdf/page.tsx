@@ -13,15 +13,15 @@ export default function JpgToPdf() {
 
     for (const file of files) {
       const arrayBuffer = await file.arrayBuffer();
+      const type = file.type.toLowerCase();
+      const extension = file.name.split(".").pop()?.toLowerCase();
       let image;
-      if (file.type === "image/jpeg" || file.type === "image/jpg") {
+      if (type === "image/jpeg" || type === "image/jpg" || (!type && (extension === "jpg" || extension === "jpeg"))) {
         image = await pdfDoc.embedJpg(arrayBuffer);
-      } else if (file.type === "image/png") {
+      } else if (type === "image/png" || (!type && extension === "png")) {
         image = await pdfDoc.embedPng(arrayBuffer);
       } else {
-        // For other formats like WebP, a better approach would use Canvas to convert to JPG/PNG first.
-        // For this MVP, we'll limit to JPG/PNG or try to embed if compatible.
-        throw new Error(`Unsupported image format: ${file.type}. Please use JPG or PNG.`);
+        throw new Error(`Unsupported image format: ${type || extension || "unknown"}. Please use JPG or PNG.`);
       }
 
       const page = pdfDoc.addPage([image.width, image.height]);

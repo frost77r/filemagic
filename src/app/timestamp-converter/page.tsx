@@ -113,7 +113,8 @@ export default function TimestampConverter() {
       setError("Choose a valid local date and time.");
       return;
     }
-    setTimestamp(Math.floor(d.getTime() / 1000).toString());
+    const timestampValue = timestampUnit === "milliseconds" ? d.getTime() : Math.floor(d.getTime() / 1000);
+    setTimestamp(timestampValue.toString());
     setConvertedDate("");
     setError("");
   };

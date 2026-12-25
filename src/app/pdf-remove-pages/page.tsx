@@ -45,6 +45,9 @@ export default function PdfRemovePages() {
     const { PDFDocument } = await import("pdf-lib");
     const pdfDoc = await PDFDocument.load(arrayBuffer);
     const totalPages = pdfDoc.getPageCount();
+    if (totalPages === 0) {
+      throw new Error("The selected PDF has no pages to remove.");
+    }
 
     const toRemove = parsePageRange(pagesToRemove, totalPages);
 
