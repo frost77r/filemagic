@@ -18,13 +18,15 @@ export default function ImagesToPdf() {
       try {
         let image;
         
-        if (file.type === "image/jpeg" || file.type === "image/jpg") {
+        const extension = file.name.toLowerCase().split(".").pop();
+        const type = file.type.toLowerCase();
+        if (type === "image/jpeg" || type === "image/jpg" || (!type && (extension === "jpg" || extension === "jpeg"))) {
           const arrayBuffer = await file.arrayBuffer();
           image = await pdfDoc.embedJpg(arrayBuffer);
-        } else if (file.type === "image/png") {
+        } else if (type === "image/png" || (!type && extension === "png")) {
           const arrayBuffer = await file.arrayBuffer();
           image = await pdfDoc.embedPng(arrayBuffer);
-        } else if (file.type === "image/webp") {
+        } else if (type === "image/webp" || (!type && extension === "webp")) {
           const url = URL.createObjectURL(file);
           try {
             const img = new Image();
