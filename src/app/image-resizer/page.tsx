@@ -107,6 +107,7 @@ export default function ImageResizer() {
           setWidth(0);
           setHeight(0);
           setOriginalAspect(1);
+          setDimensionsReady(false);
         }
       };
       reader.readAsDataURL(file);
