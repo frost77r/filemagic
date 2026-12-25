@@ -27,3 +27,28 @@
 Co-Authored-By: Claude Code <noreply@anthropic.com>
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+---
+
+# 第 5 轮续：窄屏文本转换结果布局
+
+日期：2026-12-25
+
+## 本轮审查与修改
+
+- 查看近期提交及前序记录，避开已修复的页面；抽查 URL Slug、UUID、ULID、Text Case、Text Diff、Timestamp 与 Stopwatch。
+- Text Case Converter 的结果卡片原本始终横向排列，且结果标签固定占 7rem；在窄屏下长标签与复制按钮会挤压转换结果。改为移动端纵向排列，较宽屏恢复横向排列，并将标签固定宽度限制到 `sm` 断点以上。
+- 改动仅限 `src/app` 工具页面和本优化文档；未改共享注册/i18n文件、未启动常驻服务、未部署、未 push。
+
+## 验证
+
+- `git diff --check`：通过。
+- `npx --no-install tsc --noEmit`：未能运行。工作区缺少 TypeScript compiler，npx 提示 “This is not the tsc command you are looking for”；未安装依赖。
+
+## 本次变更
+
+- `src/app/text-case-converter/page.tsx`
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
