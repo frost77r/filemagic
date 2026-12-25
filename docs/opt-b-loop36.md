@@ -4,20 +4,23 @@
 
 ## 本轮审查与修改
 
-- 回看第 35 轮记录及最近提交，抽查此前未在最近几轮集中处理的工具页面；仅修复确认的对比度问题，未改共享组件、注册或 i18n 文件。
-- Color Converter：HEX/RGB/HSL 结果卡片的 10px 标签原为 `text-gray-400`，在浅色卡片背景上的对比度不足；改用 `text-gray-500`，提高小字号标签的可读性。
+- 回看最近提交及上一轮记录，继续抽查工具页的键盘焦点可见性；本轮修复 Color Converter 原生颜色选择器的焦点环在深色卡片上缺少间距背景的问题。
+- 为颜色选择器增加 `focus-visible:ring-offset-2` 与 `dark:focus-visible:ring-offset-gray-900`，使焦点环与深色表单卡片边界清晰分离，并与同页其他控件的焦点样式保持一致。
+- 未修改共享注册/i18n文件；未启动常驻服务、未部署、未 push。
 
 ## 验证
 
 - `git diff --check`：通过。
-- 运行 `npx --no-install tsc --noEmit`：失败，当前环境没有本地 TypeScript compiler（提示 “This is not the tsc command you are looking for”）；未安装依赖。
-- 未启动常驻服务、未部署、未 push。
+- `npx --no-install tsc --noEmit`：未能运行；当前环境没有本地 TypeScript compiler，npx 提示 “This is not the tsc command you are looking for”。未安装依赖。
 
 ## 变更文件
 
 - `src/app/color-converter/page.tsx`
 - `docs/opt-b-loop36.md`
 
-Co-Authored-By: Claude Code <noreply@anthropic.com>
+## Git
 
+- 本轮结束前暂存并提交；不 push、不部署、不启动常驻服务。
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
