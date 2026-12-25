@@ -145,7 +145,7 @@ export default function Base64Converter() {
 
         {/* Input */}
         <div>
-          <label htmlFor="base64-input" className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-2 block">
+          <label htmlFor="base64-input" className="text-sm font-medium text-gray-600 dark:text-gray-400 mb-2 block">
             {mode === "encode" ? t("tools.base64Converter.plainText") : "Base64"}
           </label>
           <textarea
@@ -198,7 +198,7 @@ export default function Base64Converter() {
         {output && (
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <label htmlFor="base64-output" className="min-w-0 text-sm font-medium text-gray-500 dark:text-gray-400">
+              <label htmlFor="base64-output" className="min-w-0 text-sm font-medium text-gray-600 dark:text-gray-400">
                 {mode === "encode" ? "Base64" : t("tools.base64Converter.plainText")}
               </label>
               <button type="button" onClick={handleCopy} className="min-h-11 flex items-center gap-1 text-sm text-emerald-600 dark:text-emerald-300 hover:text-emerald-700 dark:hover:text-emerald-200 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 dark:focus-visible:ring-emerald-300 rounded-sm">
