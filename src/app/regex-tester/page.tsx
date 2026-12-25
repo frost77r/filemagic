@@ -17,6 +17,7 @@ export default function RegexTester() {
 
   let matches: RegExpExecArray[] = [];
   let error = "";
+  let matchLimitReached = false;
   const inputTooLong = pattern.length > MAX_PATTERN_LENGTH || text.length > MAX_TEXT_LENGTH;
 
   if (inputTooLong) {
@@ -37,6 +38,7 @@ export default function RegexTester() {
           matches.push(match);
           if (!match[0]) re.lastIndex++;
         }
+        if (matches.length === MAX_MATCHES && re.exec(text)) matchLimitReached = true;
       }
     } catch {
       error = t("regex.invalid");
@@ -87,6 +89,7 @@ export default function RegexTester() {
           <>
             <p className="mt-4 font-semibold">
               {t("regex.matches").replace("{count}", String(matches.length))}
+              {matchLimitReached && <span className="ml-2 text-amber-700 dark:text-amber-400">(showing first {MAX_MATCHES.toLocaleString()} matches; more matches were omitted)</span>}
             </p>
             <ol className="mt-2 max-h-72 list-inside list-decimal overflow-auto rounded bg-gray-50 p-3 dark:bg-gray-800">
               {matches.map((match, index) => (
