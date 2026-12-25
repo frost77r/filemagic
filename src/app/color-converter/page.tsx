@@ -51,43 +51,43 @@ export default function ColorConverter() {
   const [hsl, setHsl] = useState({ h: 217, s: 91, l: 60 });
   const [copied, setCopied] = useState<string | null>(null);
   const [copyError, setCopyError] = useState(false);
+  const copyRequest = useRef(0);
   const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => () => {
     if (copyTimer.current) clearTimeout(copyTimer.current);
   }, []);
 
-  const syncFromHex = useCallback((val: string) => {
+  const invalidateCopy = useCallback(() => {
+    copyRequest.current++;
     if (copyTimer.current) clearTimeout(copyTimer.current);
     copyTimer.current = null;
-    setHex(val);
     setCopied(null);
     setCopyError(false);
+  }, []);
+
+  const syncFromHex = useCallback((val: string) => {
+    invalidateCopy();
+    setHex(val);
     const parsed = hexToRgb(val);
     if (parsed) {
       setRgb(parsed);
       setHsl(rgbToHsl(parsed.r, parsed.g, parsed.b));
     }
-  }, []);
+  }, [invalidateCopy]);
 
   const syncFromRgb = useCallback((r: number, g: number, b: number) => {
-    if (copyTimer.current) clearTimeout(copyTimer.current);
-    copyTimer.current = null;
-    setCopied(null);
-    setCopyError(false);
+    invalidateCopy();
     r = Math.round(Math.max(0, Math.min(255, r)));
     g = Math.round(Math.max(0, Math.min(255, g)));
     b = Math.round(Math.max(0, Math.min(255, b)));
     setRgb({ r, g, b });
     setHex(rgbToHex(r, g, b));
     setHsl(rgbToHsl(r, g, b));
-  }, []);
+  }, [invalidateCopy]);
 
   const syncFromHsl = useCallback((h: number, s: number, l: number) => {
-    if (copyTimer.current) clearTimeout(copyTimer.current);
-    copyTimer.current = null;
-    setCopied(null);
-    setCopyError(false);
+    invalidateCopy();
     h = Math.round(Math.max(0, Math.min(360, h)));
     s = Math.round(Math.max(0, Math.min(100, s)));
     l = Math.round(Math.max(0, Math.min(100, l)));
@@ -95,23 +95,28 @@ export default function ColorConverter() {
     const result = hslToRgb(h, s, l);
     setRgb(result);
     setHex(rgbToHex(result.r, result.g, result.b));
-  }, []);
+  }, [invalidateCopy]);
 
   const copyValue = async (text: string, label: string) => {
+    const request = ++copyRequest.current;
     if (copyTimer.current) clearTimeout(copyTimer.current);
+    copyTimer.current = null;
     setCopied(null);
+    setCopyError(false);
     try {
       if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(text);
+      if (request !== copyRequest.current) return;
       setCopied(label);
-      setCopyError(false);
       copyTimer.current = setTimeout(() => {
-        setCopied((current) => current === label ? null : current);
+        if (request === copyRequest.current) setCopied(null);
         copyTimer.current = null;
       }, 2000);
     } catch {
-      setCopied(null);
-      setCopyError(true);
+      if (request === copyRequest.current) {
+        setCopied(null);
+        setCopyError(true);
+      }
     }
   };
 
