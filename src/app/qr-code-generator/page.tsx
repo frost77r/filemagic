@@ -36,7 +36,10 @@ export default function QrCodeGenerator() {
     let live = true;
     if (!value.trim()) { setDataUrl(""); setError(""); setResultKey(requestKey); return; }
     if (mode === "wifi" && !ssid) { setDataUrl(""); setError("Enter a Wi-Fi network name (SSID)."); setResultKey(requestKey); return; }
+    if (mode === "wifi" && new TextEncoder().encode(ssid).length > 32) { setDataUrl(""); setError("SSID must be at most 32 UTF-8 bytes."); setResultKey(requestKey); return; }
     if (mode === "wifi" && security !== "nopass" && !password) { setDataUrl(""); setError("Enter a password for this secured Wi-Fi network."); setResultKey(requestKey); return; }
+    if (mode === "wifi" && security === "WPA" && !(/^[\x20-\x7e]{8,63}$/.test(password) || /^[\da-fA-F]{64}$/.test(password))) { setDataUrl(""); setError("WPA/WPA2 passwords must be 8–63 printable ASCII characters or 64 hexadecimal characters."); setResultKey(requestKey); return; }
+    if (mode === "wifi" && security === "WEP" && !(/^(?:[\x20-\x7e]{5}|[\x20-\x7e]{13})$/.test(password) || /^(?:[\da-fA-F]{10}|[\da-fA-F]{26})$/.test(password))) { setDataUrl(""); setError("WEP passwords must be 5 or 13 printable ASCII characters, or 10 or 26 hexadecimal characters."); setResultKey(requestKey); return; }
     if (!sizeValid) { setDataUrl(""); setError("Enter a whole QR size from 128 to 1024 pixels."); setResultKey(requestKey); return; }
     if (new TextEncoder().encode(value).length > MAX_PAYLOAD_BYTES[level]) {
       setDataUrl("");

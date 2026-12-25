@@ -20,13 +20,14 @@ export default function ImagesToPdf() {
         
         const extension = file.name.toLowerCase().split(".").pop();
         const type = file.type.toLowerCase();
-        if (type === "image/jpeg" || type === "image/jpg" || (!type && (extension === "jpg" || extension === "jpeg"))) {
+        const detectedType = type || (extension === "jpg" || extension === "jpeg" ? "image/jpeg" : extension === "png" ? "image/png" : extension === "webp" ? "image/webp" : "");
+        if (detectedType === "image/jpeg" || detectedType === "image/jpg") {
           const arrayBuffer = await file.arrayBuffer();
           image = await pdfDoc.embedJpg(arrayBuffer);
-        } else if (type === "image/png" || (!type && extension === "png")) {
+        } else if (detectedType === "image/png") {
           const arrayBuffer = await file.arrayBuffer();
           image = await pdfDoc.embedPng(arrayBuffer);
-        } else if (type === "image/webp" || (!type && extension === "webp")) {
+        } else if (detectedType === "image/webp") {
           const url = URL.createObjectURL(file);
           try {
             const img = new Image();
