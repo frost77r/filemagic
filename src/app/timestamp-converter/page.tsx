@@ -71,8 +71,8 @@ export default function TimestampConverter() {
             <Clock className="w-6 h-6" />
             <span className="font-bold text-lg">{t("tools.timestampConverter.currentTime")}</span>
           </div>
-          <p className="text-4xl font-black font-mono">{now}</p>
-          <p className="text-amber-100 mt-1 text-sm">{nowDate.toISOString()}</p>
+          <p className="min-w-0 break-all text-2xl font-black font-mono sm:text-4xl">{now}</p>
+          <p className="mt-1 break-all text-sm text-amber-100">{nowDate.toISOString()}</p>
         </div>
 
         {/* Current time formats */}
@@ -116,8 +116,8 @@ export default function TimestampConverter() {
               </button>
             </div>
             {dateStr && (
-              <div className="mt-3 p-3 bg-amber-50 dark:bg-amber-900/20 rounded-xl font-mono text-sm flex items-center justify-between">
-                <span>{dateStr}</span>
+              <div className="mt-3 flex min-w-0 items-center justify-between gap-2 rounded-xl bg-amber-50 p-3 font-mono text-sm dark:bg-amber-900/20">
+                <span className="min-w-0 break-all">{dateStr}</span>
                 <button
                   type="button"
                   aria-label="Copy date result"
