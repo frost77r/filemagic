@@ -56,20 +56,12 @@ export default function ImageConverter() {
       }
     }
 
-    if (results.length === 1) {
-      return results[0];
-    } else {
-      // If jszip was needed, we'd use it here. But FileUpload handles single or array? 
-      // Actually FileUpload expected {blob, fileName} or throws.
-      // Let's use JSZip since it's already in package.json
-      const JSZip = (await import("jszip")).default;
-      const zip = new JSZip();
-      results.forEach(res => {
-        zip.file(res.fileName, res.blob);
-      });
-      const zipBlob = await zip.generateAsync({ type: "blob" });
-      return { blob: zipBlob, fileName: "converted_images.zip" };
-    }
+    if (results.length === 1) return results[0];
+    const JSZip = (await import("jszip")).default;
+    const zip = new JSZip();
+    results.forEach(res => zip.file(res.fileName, res.blob));
+    const zipBlob = await zip.generateAsync({ type: "blob" });
+    return { blob: zipBlob, fileName: "converted_images.zip" };
   };
 
   return (
