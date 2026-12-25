@@ -25,7 +25,7 @@ export default function ContactPage() {
               </div>
               <div>
                 <h3 className="font-semibold text-gray-900 dark:text-white text-lg">{t("info.contact.emailTitle")}</h3>
-                <p className="text-primary-600 font-medium mb-1">newfrost77r1@gmail.com</p>
+                <p className="break-all text-primary-600 dark:text-primary-400 font-medium mb-1">newfrost77r1@gmail.com</p>
                 <p className="text-gray-600 dark:text-gray-400 text-sm">
                   {t("info.contact.emailDesc")}
                 </p>

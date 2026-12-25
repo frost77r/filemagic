@@ -93,19 +93,19 @@ export default function DocxToHtml() {
           </p>
         </div>
 
-        <h3 className="text-2xl font-bold mt-10 mb-4 text-red-600">{t("tools.docxToHtml.howTo.title")}</h3>
+        <h3 className="text-2xl font-bold mt-10 mb-4 text-red-600 dark:text-red-300">{t("tools.docxToHtml.howTo.title")}</h3>
         <div className="bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm not-prose">
           <div className="space-y-4">
             <div className="flex gap-4">
-              <div className="w-8 h-8 bg-red-100 dark:bg-red-900/30 text-red-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
+              <div className="w-8 h-8 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
               <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.docxToHtml.howTo.step1") }} />
             </div>
             <div className="flex gap-4">
-              <div className="w-8 h-8 bg-red-100 dark:bg-red-900/30 text-red-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
+              <div className="w-8 h-8 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
               <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.docxToHtml.howTo.step2") }} />
             </div>
             <div className="flex gap-4">
-              <div className="w-8 h-8 bg-red-100 dark:bg-red-900/30 text-red-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
+              <div className="w-8 h-8 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
               <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.docxToHtml.howTo.step3") }} />
             </div>
           </div>
@@ -114,25 +114,25 @@ export default function DocxToHtml() {
         <h3 className="text-2xl font-bold mt-12 mb-4">{t("tools.docxToHtml.features.title")}</h3>
         <div className="grid md:grid-cols-2 gap-6 not-prose">
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-            <div className="flex items-center gap-2 mb-2 font-bold text-red-600">
+            <div className="flex items-center gap-2 mb-2 font-bold text-red-600 dark:text-red-300">
               <Code className="w-5 h-5" /> <span>{t("tools.docxToHtml.features.item1Title")}</span>
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.docxToHtml.features.item1Desc")}</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-            <div className="flex items-center gap-2 mb-2 font-bold text-red-600">
+            <div className="flex items-center gap-2 mb-2 font-bold text-red-600 dark:text-red-300">
               <Globe className="w-5 h-5" /> <span>{t("tools.docxToHtml.features.item2Title")}</span>
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.docxToHtml.features.item2Desc")}</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-            <div className="flex items-center gap-2 mb-2 font-bold text-red-600">
+            <div className="flex items-center gap-2 mb-2 font-bold text-red-600 dark:text-red-300">
               <ShieldCheck className="w-5 h-5" /> <span>{t("tools.docxToHtml.features.item3Title")}</span>
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.docxToHtml.features.item3Desc")}</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-            <div className="flex items-center gap-2 mb-2 font-bold text-red-600">
+            <div className="flex items-center gap-2 mb-2 font-bold text-red-600 dark:text-red-300">
               <Info className="w-5 h-5" /> <span>{t("tools.docxToHtml.features.item4Title")}</span>
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.docxToHtml.features.item4Desc")}</p>
@@ -153,7 +153,7 @@ export default function DocxToHtml() {
         </p>
 
         <h3 className="text-2xl font-bold mt-12 mb-6 flex items-center gap-2">
-          <HelpCircle className="w-7 h-7 text-red-600" />
+          <HelpCircle className="w-7 h-7 text-red-600 dark:text-red-300" />
           {t("tools.docxToHtml.faq.title")}
         </h3>
         <div className="space-y-6 not-prose">
@@ -190,7 +190,7 @@ export default function DocxToHtml() {
             <span className="font-medium">{t("footer.csvToExcel")}</span>
           </Link>
           <Link href="/excel-to-csv" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-red-400 transition-colors">
-            <Table className="w-6 h-6 text-green-600" />
+            <Table className="w-6 h-6 text-green-600 dark:text-green-300" />
             <span className="font-medium">{t("footer.excelToCsv")}</span>
           </Link>
           <Link href="/json-formatter" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-red-400 transition-colors">

@@ -119,14 +119,14 @@ export default function TextCaseConverter() {
                 className="flex min-w-0 items-start gap-3 p-4 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl group hover:border-cyan-400 transition-colors"
               >
                 <div className="flex-shrink-0 w-28">
-                  <span className="text-xs font-bold uppercase tracking-wider text-cyan-600">{c.label}</span>
+                  <span className="text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-300">{c.label}</span>
                 </div>
                 <p className="min-w-0 flex-1 text-sm font-mono break-all whitespace-pre-wrap">{c.value}</p>
                 <button
                   type="button"
                   aria-label={`Copy ${c.label}`}
                   onClick={() => void copyValue(c.value, c.key)}
-                  className="flex min-h-11 min-w-11 flex-shrink-0 items-center justify-center rounded p-1 text-cyan-600 transition-colors hover:text-cyan-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2"
+                  className="flex min-h-11 min-w-11 flex-shrink-0 items-center justify-center rounded p-1 text-cyan-600 dark:text-cyan-300 transition-colors hover:text-cyan-700 dark:hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2"
                 >
                   {copied === c.key ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 </button>
@@ -147,7 +147,7 @@ export default function TextCaseConverter() {
           <div className="space-y-4">
             {[1, 2, 3].map((i) => (
               <div key={i} className="flex gap-4">
-                <div className="w-8 h-8 bg-cyan-100 dark:bg-cyan-900/30 text-cyan-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">{i}</div>
+                <div className="w-8 h-8 bg-cyan-100 dark:bg-cyan-900/30 text-cyan-600 dark:text-cyan-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">{i}</div>
                 <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t(`tools.textCaseConverter.howTo.step${i}`) }} />
               </div>
             ))}
@@ -163,7 +163,7 @@ export default function TextCaseConverter() {
             { icon: <ShieldCheck className="w-5 h-5" />, titleKey: "item4Title", descKey: "item4Desc" },
           ].map((f, i) => (
             <div key={i} className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-              <div className="flex items-center gap-2 mb-2 font-bold text-cyan-600">{f.icon} <span>{t(`tools.textCaseConverter.features.${f.titleKey}`)}</span></div>
+              <div className="flex items-center gap-2 mb-2 font-bold text-cyan-600 dark:text-cyan-300">{f.icon} <span>{t(`tools.textCaseConverter.features.${f.titleKey}`)}</span></div>
               <p className="text-sm text-gray-600 dark:text-gray-400">{t(`tools.textCaseConverter.features.${f.descKey}`)}</p>
             </div>
           ))}
@@ -173,7 +173,7 @@ export default function TextCaseConverter() {
         <p>{t("tools.textCaseConverter.privacy.desc")}</p>
 
         <h3 className="flex items-center gap-2">
-          <HelpCircle className="w-7 h-7 text-cyan-600" />
+          <HelpCircle className="w-7 h-7 text-cyan-600 dark:text-cyan-300" />
           {t("tools.textCaseConverter.faq.title")}
         </h3>
         <div className="space-y-6 not-prose">

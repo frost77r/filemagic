@@ -137,7 +137,7 @@ export default function UrlEncoderDecoder() {
               <label htmlFor="url-encoder-output" className="text-sm font-medium text-gray-500 dark:text-gray-400">
                 {mode === "encode" ? t("tools.urlEncoderDecoder.encodedText") : t("tools.urlEncoderDecoder.originalText")}
               </label>
-              <button type="button" onClick={handleCopy} className="min-h-11 flex items-center gap-1 text-sm text-indigo-600 hover:text-indigo-700 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 rounded-sm">
+              <button type="button" onClick={handleCopy} className="min-h-11 flex items-center gap-1 text-sm text-indigo-600 dark:text-indigo-300 hover:text-indigo-700 dark:hover:text-indigo-200 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 rounded-sm">
                 {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 {copied ? t("tools.urlEncoderDecoder.copied") : t("tools.urlEncoderDecoder.copy")}
               </button>
@@ -163,7 +163,7 @@ export default function UrlEncoderDecoder() {
           <div className="space-y-4">
             {[1, 2, 3].map((i) => (
               <div key={i} className="flex gap-4">
-                <div className="w-8 h-8 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">{i}</div>
+                <div className="w-8 h-8 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">{i}</div>
                 <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t(`tools.urlEncoderDecoder.howTo.step${i}`) }} />
               </div>
             ))}
@@ -179,7 +179,7 @@ export default function UrlEncoderDecoder() {
             { icon: <ShieldCheck className="w-5 h-5" />, titleKey: "item4Title", descKey: "item4Desc" },
           ].map((f, i) => (
             <div key={i} className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-              <div className="flex items-center gap-2 mb-2 font-bold text-indigo-600">{f.icon} <span>{t(`tools.urlEncoderDecoder.features.${f.titleKey}`)}</span></div>
+              <div className="flex items-center gap-2 mb-2 font-bold text-indigo-600 dark:text-indigo-300">{f.icon} <span>{t(`tools.urlEncoderDecoder.features.${f.titleKey}`)}</span></div>
               <p className="text-sm text-gray-600 dark:text-gray-400">{t(`tools.urlEncoderDecoder.features.${f.descKey}`)}</p>
             </div>
           ))}
@@ -189,7 +189,7 @@ export default function UrlEncoderDecoder() {
         <p>{t("tools.urlEncoderDecoder.privacy.desc")}</p>
 
         <h3 className="flex items-center gap-2">
-          <HelpCircle className="w-7 h-7 text-indigo-600" />
+          <HelpCircle className="w-7 h-7 text-indigo-600 dark:text-indigo-300" />
           {t("tools.urlEncoderDecoder.faq.title")}
         </h3>
         <div className="space-y-6 not-prose">

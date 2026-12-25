@@ -200,7 +200,7 @@ export default function JsonFormatter() {
         <div className="flex flex-col gap-4">
           <div className="flex items-center justify-between mb-2">
             <h2 id="json-input-label" className="text-xl font-bold flex items-center gap-2">
-              <Code className="w-5 h-5 text-yellow-500" />
+              <Code className="w-5 h-5 text-yellow-500 dark:text-yellow-300" />
               {t("tools.jsonFormatter.jsonInput")}
             </h2>
             <div className="flex flex-wrap gap-2">
@@ -273,7 +273,7 @@ export default function JsonFormatter() {
         </div>
         <div className="flex flex-col">
           <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
-            <FileJson className="w-5 h-5 text-yellow-500" />
+            <FileJson className="w-5 h-5 text-yellow-500 dark:text-yellow-300" />
             Upload JSON File
           </h2>
           <FileUpload 
@@ -310,19 +310,19 @@ export default function JsonFormatter() {
           </p>
         </div>
 
-        <h3 className="text-2xl font-bold mt-10 mb-4 text-yellow-600">{t("tools.jsonFormatter.howTo.title")}</h3>
+        <h3 className="text-2xl font-bold mt-10 mb-4 text-yellow-600 dark:text-yellow-300">{t("tools.jsonFormatter.howTo.title")}</h3>
         <div className="bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm not-prose">
           <div className="space-y-4">
             <div className="flex gap-4">
-              <div className="w-8 h-8 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
+              <div className="w-8 h-8 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-600 dark:text-yellow-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
               <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.jsonFormatter.howTo.step1") }} />
             </div>
             <div className="flex gap-4">
-              <div className="w-8 h-8 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
+              <div className="w-8 h-8 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-600 dark:text-yellow-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
               <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.jsonFormatter.howTo.step2") }} />
             </div>
             <div className="flex gap-4">
-              <div className="w-8 h-8 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
+              <div className="w-8 h-8 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-600 dark:text-yellow-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
               <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.jsonFormatter.howTo.step3") }} />
             </div>
           </div>
@@ -331,25 +331,25 @@ export default function JsonFormatter() {
         <h3 className="text-2xl font-bold mt-12 mb-4">{t("tools.jsonFormatter.features.title")}</h3>
         <div className="grid md:grid-cols-2 gap-6 not-prose">
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-            <div className="flex items-center gap-2 mb-2 font-bold text-yellow-600">
+            <div className="flex items-center gap-2 mb-2 font-bold text-yellow-600 dark:text-yellow-300">
               <Braces className="w-5 h-5" /> <span>{t("tools.jsonFormatter.features.item1Title")}</span>
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.jsonFormatter.features.item1Desc")}</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-            <div className="flex items-center gap-2 mb-2 font-bold text-yellow-600">
+            <div className="flex items-center gap-2 mb-2 font-bold text-yellow-600 dark:text-yellow-300">
               <Maximize2 className="w-5 h-5" /> <span>{t("tools.jsonFormatter.features.item2Title")}</span>
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.jsonFormatter.features.item2Desc")}</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-            <div className="flex items-center gap-2 mb-2 font-bold text-yellow-600">
+            <div className="flex items-center gap-2 mb-2 font-bold text-yellow-600 dark:text-yellow-300">
               <Minimize2 className="w-5 h-5" /> <span>{t("tools.jsonFormatter.features.item3Title")}</span>
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.jsonFormatter.features.item3Desc")}</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-            <div className="flex items-center gap-2 mb-2 font-bold text-yellow-600">
+            <div className="flex items-center gap-2 mb-2 font-bold text-yellow-600 dark:text-yellow-300">
               <ShieldCheck className="w-5 h-5" /> <span>{t("tools.jsonFormatter.features.item4Title")}</span>
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.jsonFormatter.features.item4Desc")}</p>
@@ -370,7 +370,7 @@ export default function JsonFormatter() {
         </p>
 
         <h3 className="text-2xl font-bold mt-12 mb-6 flex items-center gap-2">
-          <HelpCircle className="w-7 h-7 text-yellow-600" />
+          <HelpCircle className="w-7 h-7 text-yellow-600 dark:text-yellow-300" />
           {t("tools.jsonFormatter.faq.title")}
         </h3>
         <div className="space-y-6 not-prose">

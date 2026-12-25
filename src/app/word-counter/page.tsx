@@ -103,19 +103,19 @@ export default function WordCounter() {
           
           <div className="grid grid-cols-2 gap-4">
             <div className="bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm text-center">
-              <p className="text-3xl font-bold text-blue-600 mb-1">{stats.words}</p>
+              <p className="text-3xl font-bold text-blue-600 dark:text-blue-300 mb-1">{stats.words}</p>
               <p className="text-sm text-gray-500 dark:text-gray-400 uppercase tracking-wider font-semibold">{t("tools.wordCounter.wordCount")}</p>
             </div>
             <div className="bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm text-center">
-              <p className="text-3xl font-bold text-blue-600 mb-1">{stats.charsWithSpaces}</p>
+              <p className="text-3xl font-bold text-blue-600 dark:text-blue-300 mb-1">{stats.charsWithSpaces}</p>
               <p className="text-sm text-gray-500 dark:text-gray-400 uppercase tracking-wider font-semibold">{t("tools.wordCounter.charCount")}</p>
             </div>
             <div className="bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm text-center">
-              <p className="text-3xl font-bold text-blue-600 mb-1">{stats.sentences}</p>
+              <p className="text-3xl font-bold text-blue-600 dark:text-blue-300 mb-1">{stats.sentences}</p>
               <p className="text-sm text-gray-500 dark:text-gray-400 uppercase tracking-wider font-semibold">{t("tools.wordCounter.sentenceCount")}</p>
             </div>
             <div className="bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm text-center">
-              <p className="text-3xl font-bold text-blue-600 mb-1">{stats.paragraphs}</p>
+              <p className="text-3xl font-bold text-blue-600 dark:text-blue-300 mb-1">{stats.paragraphs}</p>
               <p className="text-sm text-gray-500 dark:text-gray-400 uppercase tracking-wider font-semibold">{t("tools.wordCounter.paragraphCount")}</p>
             </div>
           </div>
@@ -126,7 +126,7 @@ export default function WordCounter() {
               <h3 className="font-bold text-lg">{t("tools.wordCounter.readingTime")}</h3>
             </div>
             <p className="text-4xl font-black mb-1">~{stats.readingTime} {t("tools.wordCounter.readingTimeShort")}</p>
-            <p className="text-blue-100 text-sm">Estimated at 225 words per minute</p>
+            <p className="text-blue-100 dark:text-blue-100 text-sm">Estimated at 225 words per minute</p>
           </div>
 
           <div className="space-y-4">
@@ -174,19 +174,19 @@ export default function WordCounter() {
           </p>
         </div>
 
-        <h3 className="text-2xl font-bold mt-10 mb-4 text-blue-600">{t("tools.wordCounter.howTo.title")}</h3>
+        <h3 className="text-2xl font-bold mt-10 mb-4 text-blue-600 dark:text-blue-300">{t("tools.wordCounter.howTo.title")}</h3>
         <div className="bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm not-prose">
           <div className="space-y-4">
             <div className="flex gap-4">
-              <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 text-blue-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
+              <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
               <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.wordCounter.howTo.step1") }} />
             </div>
             <div className="flex gap-4">
-              <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 text-blue-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
+              <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
               <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.wordCounter.howTo.step2") }} />
             </div>
             <div className="flex gap-4">
-              <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 text-blue-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
+              <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
               <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.wordCounter.howTo.step3") }} />
             </div>
           </div>
@@ -195,25 +195,25 @@ export default function WordCounter() {
         <h3 className="text-2xl font-bold mt-12 mb-4">{t("tools.wordCounter.features.title")}</h3>
         <div className="grid md:grid-cols-2 gap-6 not-prose">
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-            <div className="flex items-center gap-2 mb-2 font-bold text-blue-600">
+            <div className="flex items-center gap-2 mb-2 font-bold text-blue-600 dark:text-blue-300">
               <Type className="w-5 h-5" /> <span>{t("tools.wordCounter.features.item1Title")}</span>
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.wordCounter.features.item1Desc")}</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-            <div className="flex items-center gap-2 mb-2 font-bold text-blue-600">
+            <div className="flex items-center gap-2 mb-2 font-bold text-blue-600 dark:text-blue-300">
               <Clock className="w-5 h-5" /> <span>{t("tools.wordCounter.features.item2Title")}</span>
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.wordCounter.features.item2Desc")}</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-            <div className="flex items-center gap-2 mb-2 font-bold text-blue-600">
+            <div className="flex items-center gap-2 mb-2 font-bold text-blue-600 dark:text-blue-300">
               <AlignLeft className="w-5 h-5" /> <span>{t("tools.wordCounter.features.item3Title")}</span>
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.wordCounter.features.item3Desc")}</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-            <div className="flex items-center gap-2 mb-2 font-bold text-blue-600">
+            <div className="flex items-center gap-2 mb-2 font-bold text-blue-600 dark:text-blue-300">
               <ShieldCheck className="w-5 h-5" /> <span>{t("tools.wordCounter.features.item4Title")}</span>
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.wordCounter.features.item4Desc")}</p>
@@ -235,7 +235,7 @@ export default function WordCounter() {
         </p>
 
         <h3 className="text-2xl font-bold mt-12 mb-6 flex items-center gap-2">
-          <HelpCircle className="w-7 h-7 text-blue-600" />
+          <HelpCircle className="w-7 h-7 text-blue-600 dark:text-blue-300" />
           {t("tools.wordCounter.faq.title")}
         </h3>
         <div className="space-y-6 not-prose">

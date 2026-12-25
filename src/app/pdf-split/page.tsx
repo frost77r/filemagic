@@ -195,15 +195,15 @@ export default function PdfSplit() {
         <div className="bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm not-prose">
           <div className="space-y-4">
             <div className="flex gap-4">
-              <div className="w-8 h-8 bg-red-100 dark:bg-red-900/30 text-red-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
+              <div className="w-8 h-8 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
               <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.pdfSplit.howTo.step1") }} />
             </div>
             <div className="flex gap-4">
-              <div className="w-8 h-8 bg-red-100 dark:bg-red-900/30 text-red-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
+              <div className="w-8 h-8 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
               <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.pdfSplit.howTo.step2") }} />
             </div>
             <div className="flex gap-4">
-              <div className="w-8 h-8 bg-red-100 dark:bg-red-900/30 text-red-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
+              <div className="w-8 h-8 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
               <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.pdfSplit.howTo.step3") }} />
             </div>
           </div>
@@ -212,25 +212,25 @@ export default function PdfSplit() {
         <h3 className="text-2xl font-bold mt-12 mb-4">{t("tools.pdfSplit.features.title")}</h3>
         <div className="grid md:grid-cols-2 gap-6 not-prose">
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-            <div className="flex items-center gap-2 mb-2 font-bold text-red-600">
+            <div className="flex items-center gap-2 mb-2 font-bold text-red-600 dark:text-red-300">
               <CheckCircle2 className="w-5 h-5" /> <span>{t("tools.pdfSplit.features.item1Title")}</span>
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.pdfSplit.features.item1Desc")}</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-            <div className="flex items-center gap-2 mb-2 font-bold text-red-600">
+            <div className="flex items-center gap-2 mb-2 font-bold text-red-600 dark:text-red-300">
               <Zap className="w-5 h-5" /> <span>{t("tools.pdfSplit.features.item2Title")}</span>
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.pdfSplit.features.item2Desc")}</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-            <div className="flex items-center gap-2 mb-2 font-bold text-red-600">
+            <div className="flex items-center gap-2 mb-2 font-bold text-red-600 dark:text-red-300">
               <ShieldCheck className="w-5 h-5" /> <span>{t("tools.pdfSplit.features.item3Title")}</span>
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.pdfSplit.features.item3Desc")}</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-            <div className="flex items-center gap-2 mb-2 font-bold text-red-600">
+            <div className="flex items-center gap-2 mb-2 font-bold text-red-600 dark:text-red-300">
               <Scissors className="w-5 h-5" /> <span>{t("tools.pdfSplit.features.item4Title")}</span>
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.pdfSplit.features.item4Desc")}</p>
@@ -251,7 +251,7 @@ export default function PdfSplit() {
         </ul>
 
         <h3 className="text-2xl font-bold mt-12 mb-6 flex items-center gap-2">
-          <HelpCircle className="w-7 h-7 text-red-600" />
+          <HelpCircle className="w-7 h-7 text-red-600 dark:text-red-300" />
           {t("tools.pdfSplit.faq.title")}
         </h3>
         <div className="space-y-6 not-prose">
@@ -288,11 +288,11 @@ export default function PdfSplit() {
             <span className="font-medium">{t("footer.jpgToPdf")}</span>
           </Link>
           <Link href="/pdf-remove-pages" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-red-400 transition-colors">
-            <Trash2 className="w-6 h-6 text-red-600" />
+            <Trash2 className="w-6 h-6 text-red-600 dark:text-red-300" />
             <span className="font-medium">{t("footer.removePages")}</span>
           </Link>
           <Link href="/pdf-rotate" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-red-400 transition-colors">
-            <RotateCw className="w-6 h-6 text-green-600" />
+            <RotateCw className="w-6 h-6 text-green-600 dark:text-green-300" />
             <span className="font-medium">{t("footer.rotatePdf")}</span>
           </Link>
           <Link href="/images-to-pdf" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-red-400 transition-colors">

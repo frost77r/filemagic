@@ -128,15 +128,15 @@ export default function ImageConverter() {
         <div className="bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm not-prose">
           <div className="space-y-4">
             <div className="flex gap-4">
-              <div className="w-8 h-8 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
+              <div className="w-8 h-8 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
               <p className="text-gray-700 dark:text-gray-300">{t("tools.imageConverter.howTo.step1")}</p>
             </div>
             <div className="flex gap-4">
-              <div className="w-8 h-8 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
+              <div className="w-8 h-8 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
               <p className="text-gray-700 dark:text-gray-300">{t("tools.imageConverter.howTo.step2")}</p>
             </div>
             <div className="flex gap-4">
-              <div className="w-8 h-8 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
+              <div className="w-8 h-8 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
               <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.imageConverter.howTo.step3") }} />
             </div>
           </div>
@@ -146,7 +146,7 @@ export default function ImageConverter() {
         <div className="grid md:grid-cols-2 gap-6 not-prose">
           {[1, 2, 3, 4].map((i) => (
             <div key={i} className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-              <div className="flex items-center gap-2 mb-2 font-bold text-indigo-600">
+              <div className="flex items-center gap-2 mb-2 font-bold text-indigo-600 dark:text-indigo-300">
                 <CheckCircle2 className="w-5 h-5" /> <span>{t(`tools.imageConverter.features.item${i}Title`)}</span>
               </div>
               <p className="text-sm text-gray-600 dark:text-gray-400">{t(`tools.imageConverter.features.item${i}Desc`)}</p>
@@ -158,7 +158,7 @@ export default function ImageConverter() {
         <p>{t("tools.imageConverter.privacy.desc")}</p>
 
         <h3 className="text-2xl font-bold mt-12 mb-6 flex items-center gap-2">
-          <HelpCircle className="w-7 h-7 text-indigo-600" />
+          <HelpCircle className="w-7 h-7 text-indigo-600 dark:text-indigo-300" />
           {t("tools.imageConverter.faq.title")}
         </h3>
         <div className="space-y-6 not-prose">

@@ -197,7 +197,7 @@ export default function Base64Converter() {
               <label htmlFor="base64-output" className="text-sm font-medium text-gray-500 dark:text-gray-400">
                 {mode === "encode" ? "Base64" : t("tools.base64Converter.plainText")}
               </label>
-              <button type="button" onClick={handleCopy} className="min-h-11 flex items-center gap-1 text-sm text-emerald-600 hover:text-emerald-700 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 rounded-sm">
+              <button type="button" onClick={handleCopy} className="min-h-11 flex items-center gap-1 text-sm text-emerald-600 dark:text-emerald-300 hover:text-emerald-700 dark:hover:text-emerald-200 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 rounded-sm">
                 {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 {copied ? t("tools.base64Converter.copied") : t("tools.base64Converter.copy")}
               </button>
@@ -223,7 +223,7 @@ export default function Base64Converter() {
           <div className="space-y-4">
             {[1, 2, 3].map((i) => (
               <div key={i} className="flex gap-4">
-                <div className="w-8 h-8 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">{i}</div>
+                <div className="w-8 h-8 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">{i}</div>
                 <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t(`tools.base64Converter.howTo.step${i}`) }} />
               </div>
             ))}
@@ -239,7 +239,7 @@ export default function Base64Converter() {
             { icon: <ShieldCheck className="w-5 h-5" />, titleKey: "item4Title", descKey: "item4Desc" },
           ].map((f, i) => (
             <div key={i} className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-              <div className="flex items-center gap-2 mb-2 font-bold text-emerald-600">{f.icon} <span>{t(`tools.base64Converter.features.${f.titleKey}`)}</span></div>
+              <div className="flex items-center gap-2 mb-2 font-bold text-emerald-600 dark:text-emerald-300">{f.icon} <span>{t(`tools.base64Converter.features.${f.titleKey}`)}</span></div>
               <p className="text-sm text-gray-600 dark:text-gray-400">{t(`tools.base64Converter.features.${f.descKey}`)}</p>
             </div>
           ))}
@@ -249,7 +249,7 @@ export default function Base64Converter() {
         <p>{t("tools.base64Converter.privacy.desc")}</p>
 
         <h3 className="flex items-center gap-2">
-          <HelpCircle className="w-7 h-7 text-emerald-600" />
+          <HelpCircle className="w-7 h-7 text-emerald-600 dark:text-emerald-300" />
           {t("tools.base64Converter.faq.title")}
         </h3>
         <div className="space-y-6 not-prose">
