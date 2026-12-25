@@ -22,7 +22,7 @@ function topLevelKeysInSource(input: string): string[] {
         else if (input[i++] === '"') break;
       }
       let next = i;
-      while (/\\s/.test(input[next] ?? "")) next++;
+      while (/\s/.test(input[next] ?? "")) next++;
       if (arrayDepth === 1 && objectDepth === 1 && input[next] === ":") {
         keys.add(JSON.parse(input.slice(start, i)) as string);
       }
