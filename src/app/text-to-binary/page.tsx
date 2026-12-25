@@ -65,7 +65,7 @@ export default function Page() {
       {error && <p role="alert" className="text-red-600 dark:text-red-400">{error}</p>}
       {didDecode && <div className="min-w-0 space-y-2"><label className="block min-w-0 font-medium">Decoded text<textarea readOnly rows={3} value={decoded} placeholder="(empty text)" className="mt-2 block min-w-0 w-full max-w-full rounded border bg-gray-50 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:bg-gray-800" /></label><button type="button" className="min-h-11 rounded border px-4 py-2 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" disabled={!decoded} onClick={() => void copy(decoded)}>Copy decoded text</button></div>}
       {notice && <p role="status" aria-live="polite" className="dark:text-gray-100">{notice}</p>}
-      <p className="text-sm text-gray-500 dark:text-gray-400">UTF-8 uses multiple bytes for some characters; this is not one byte per JavaScript character. Unpaired surrogates are rejected rather than silently replaced.</p>
+      <p className="text-sm text-gray-600 dark:text-gray-400">UTF-8 uses multiple bytes for some characters; this is not one byte per JavaScript character. Unpaired surrogates are rejected rather than silently replaced.</p>
     </section>
   </main>;
 }
