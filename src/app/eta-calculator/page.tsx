@@ -123,7 +123,7 @@ export default function Page() {
           <input type="number" min="0" max="100" step="any" value={percent} onChange={(event) => update(setPercent, event.target.value)} className="mt-1 block min-h-11 min-w-0 w-full rounded border bg-gray-50 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2 dark:bg-gray-800" />
         </label>}
         <button type="button" onClick={calculate} className="min-h-11 rounded-full bg-violet-600 px-5 py-2 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2">{copy.calculate}</button>
-        {hasError && <p role="alert" className="text-red-600">{copy.invalid}</p>}
+        {hasError && <p role="alert" className="text-red-600 dark:text-red-400">{copy.invalid}</p>}
         {output && <p role="status" aria-live="polite" className="break-words rounded bg-gray-50 p-4 dark:bg-gray-800">{output}</p>}
       </section>
       <div className="mt-10"><RelatedTools currentPath="/eta-calculator" /></div>

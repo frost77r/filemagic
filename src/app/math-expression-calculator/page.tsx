@@ -187,7 +187,7 @@ export default function Page() {
           <button type="button" onClick={() => { setInput(""); setOutput(""); setHasError(false); setStatus(""); }} className="min-h-11 rounded-full bg-gray-100 px-5 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:bg-gray-800">{text("clear")}</button>
           <button type="button" onClick={() => { setInput("sqrt(9) + 2^3"); setOutput(""); setHasError(false); setStatus(""); }} className="min-h-11 rounded-full bg-gray-100 px-5 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:bg-gray-800">{text("example")}</button>
         </div>
-        {hasError && <p role="alert" className="text-red-600">{text("error")}</p>}
+        {hasError && <p role="alert" className="text-red-600 dark:text-red-400">{text("error")}</p>}
         {output && <div className="rounded-lg bg-gray-50 p-4 dark:bg-gray-800">
           <p className="text-sm text-gray-500 dark:text-gray-400">{text("result")}</p>
           <output className="break-all font-mono text-xl">{output}</output>
