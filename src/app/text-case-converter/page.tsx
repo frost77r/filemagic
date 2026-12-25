@@ -108,9 +108,9 @@ export default function TextCaseConverter() {
             {cases.map((c) => (
               <div
                 key={c.key}
-                className="flex min-w-0 items-start gap-3 p-4 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl group hover:border-cyan-400 transition-colors"
+                className="flex min-w-0 flex-col items-start gap-2 p-4 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl group hover:border-cyan-400 transition-colors sm:flex-row sm:items-start sm:gap-3"
               >
-                <div className="flex-shrink-0 w-28">
+                <div className="w-auto flex-shrink-0 sm:w-28">
                   <span className="text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-300">{c.label}</span>
                 </div>
                 <p className="min-w-0 flex-1 text-sm font-mono break-all whitespace-pre-wrap">{c.value}</p>
