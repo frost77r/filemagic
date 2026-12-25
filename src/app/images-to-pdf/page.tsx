@@ -21,6 +21,28 @@ export default function ImagesToPdf() {
         const extension = file.name.toLowerCase().split(".").pop();
         const type = file.type.toLowerCase();
         const detectedType = type || (extension === "jpg" || extension === "jpeg" ? "image/jpeg" : extension === "png" ? "image/png" : extension === "webp" ? "image/webp" : "");
+        if (!["image/jpeg", "image/jpg", "image/png", "image/webp"].includes(detectedType)) {
+          throw new Error("Only JPEG, PNG, and WebP images are supported.");
+        }
+
+        // Compressed image files can decode to very large pixel buffers. Check the
+        // decoded dimensions for every supported format before embedding or drawing.
+        const url = URL.createObjectURL(file);
+        let img: HTMLImageElement;
+        try {
+          img = new Image();
+          await new Promise<void>((resolve, reject) => {
+            img.onload = () => resolve();
+            img.onerror = () => reject(new Error("Image load failed"));
+            img.src = url;
+          });
+          if (!Number.isSafeInteger(img.naturalWidth) || !Number.isSafeInteger(img.naturalHeight) || img.naturalWidth <= 0 || img.naturalHeight <= 0 || img.naturalWidth * img.naturalHeight > 20_000_000) {
+            throw new Error("Image dimensions are invalid or exceed the 20 megapixel limit.");
+          }
+        } finally {
+          URL.revokeObjectURL(url);
+        }
+
         if (detectedType === "image/jpeg" || detectedType === "image/jpg") {
           const arrayBuffer = await file.arrayBuffer();
           image = await pdfDoc.embedJpg(arrayBuffer);
@@ -28,37 +50,19 @@ export default function ImagesToPdf() {
           const arrayBuffer = await file.arrayBuffer();
           image = await pdfDoc.embedPng(arrayBuffer);
         } else if (detectedType === "image/webp") {
-          const url = URL.createObjectURL(file);
-          try {
-            const img = new Image();
-            await new Promise((resolve, reject) => {
-              img.onload = resolve;
-              img.onerror = () => reject(new Error("Image load failed"));
-              img.src = url;
-            });
+          const canvas = document.createElement("canvas");
+          canvas.width = img.naturalWidth;
+          canvas.height = img.naturalHeight;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) throw new Error("Canvas context unavailable.");
+          ctx.drawImage(img, 0, 0);
 
-            if (img.width <= 0 || img.height <= 0 || img.width * img.height > 20_000_000) {
-              throw new Error("Image dimensions are invalid or exceed the 20 megapixel limit.");
-            }
-
-            const canvas = document.createElement("canvas");
-            canvas.width = img.width;
-            canvas.height = img.height;
-            const ctx = canvas.getContext("2d");
-            if (!ctx) throw new Error("Canvas context null");
-            ctx.drawImage(img, 0, 0);
-
-            const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
-            if (!blob) throw new Error("Canvas toBlob failed");
-            const arrayBuffer = await blob.arrayBuffer();
-            image = await pdfDoc.embedPng(arrayBuffer);
-          } finally {
-            URL.revokeObjectURL(url);
-          }
+          const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
+          if (!blob) throw new Error("Image conversion to PNG failed.");
+          const arrayBuffer = await blob.arrayBuffer();
+          image = await pdfDoc.embedPng(arrayBuffer);
         } else {
-          // Fallback to attempting JPG if type is unknown
-          const arrayBuffer = await file.arrayBuffer();
-          image = await pdfDoc.embedJpg(arrayBuffer);
+          throw new Error("Only JPEG, PNG, and WebP images are supported.");
         }
 
         const page = pdfDoc.addPage([image.width, image.height]);
