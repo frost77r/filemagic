@@ -181,7 +181,7 @@ export default function TimestampConverter() {
               <input
                 type="datetime-local"
                 value={dateInput.replace(" ", "T").slice(0, 19)}
-                onChange={(e) => { setDateInput(e.target.value.replace("T", " ")); setError(""); }}
+                onChange={(e) => { setDateInput(e.target.value.replace("T", " ")); setTimestamp(""); setConvertedDate(""); setError(""); setCopied(null); }}
                 className="flex-1 px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-amber-500 outline-none"
               />
               <button onClick={dateToTs} className="px-6 py-3 bg-amber-600 hover:bg-amber-700 text-white rounded-xl font-semibold transition-colors">
