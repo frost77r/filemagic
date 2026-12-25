@@ -60,21 +60,23 @@ export default function TimestampConverter() {
   };
 
   const dateToTs = () => {
-    if (!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}(?::\d{2})?$/.test(dateInput)) {
+    const match = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})(?::(\d{2}))?$/.exec(dateInput);
+    if (!match) {
       setTimestamp("");
       setError("Choose a valid local date and time.");
       return;
     }
-    const d = new Date(dateInput.replace(" ", "T"));
-    if (isNaN(d.getTime())) {
-      setTimestamp("");
-      setError("Choose a valid local date and time.");
-      return;
-    }
-    const [datePart, timePart] = dateInput.split(" ");
-    const [year, month, day] = datePart.split("-").map(Number);
-    const [hour, minute, second = 0] = timePart.split(":").map(Number);
-    if (d.getFullYear() !== year || d.getMonth() + 1 !== month || d.getDate() !== day || d.getHours() !== hour || d.getMinutes() !== minute || d.getSeconds() !== second) {
+    const [, year, month, day, hour, minute, secondText = "0"] = match;
+    const yearNumber = Number(year);
+    const monthNumber = Number(month) - 1;
+    const dayNumber = Number(day);
+    const hourNumber = Number(hour);
+    const minuteNumber = Number(minute);
+    const second = Number(secondText);
+    const d = new Date(0);
+    d.setFullYear(yearNumber, monthNumber, dayNumber);
+    d.setHours(hourNumber, minuteNumber, second, 0);
+    if (d.getFullYear() !== yearNumber || d.getMonth() !== monthNumber || d.getDate() !== dayNumber || d.getHours() !== hourNumber || d.getMinutes() !== minuteNumber || d.getSeconds() !== second) {
       setTimestamp("");
       setError("Choose a valid local date and time.");
       return;
