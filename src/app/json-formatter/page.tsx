@@ -107,7 +107,7 @@ export default function JsonFormatter() {
         <div className="flex min-w-0 flex-col gap-4">
           <div className="mb-2 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
             <h2 id="json-input-label" className="text-xl font-bold flex items-center gap-2">
-              <Code className="w-5 h-5 text-yellow-500 dark:text-yellow-300" />
+              <Code className="w-5 h-5 text-yellow-700 dark:text-yellow-300" />
               {t("tools.jsonFormatter.jsonInput")}
             </h2>
             <div className="flex flex-wrap gap-2">
@@ -174,7 +174,7 @@ export default function JsonFormatter() {
         </div>
         <div className="flex flex-col">
           <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
-            <FileJson className="w-5 h-5 text-yellow-500 dark:text-yellow-300" />
+            <FileJson className="w-5 h-5 text-yellow-700 dark:text-yellow-300" />
             Upload JSON File
           </h2>
           <FileUpload 
