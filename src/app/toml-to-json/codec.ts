@@ -179,7 +179,10 @@ function parseValue(text: string, line: number): TomlValue {
     const quote = value.slice(0, 3);
     if (!value.endsWith(quote) || value.length < 6) return fail("unterminated multiline string", line);
     const body = value.slice(3, -3).replace(/^\r?\n/, "");
-    if (quote === "'''") return body;
+    if (quote === "'''") {
+      if (/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(body)) return fail("invalid multiline literal string", line);
+      return body;
+    }
     const normalized = body.replace(/\\\r?\n[ \t]*/g, "").replace(/\r?\n/g, "\\n").replace(/\t/g, "\\t");
     try { return JSON.parse(`"${normalized}"`) as string; }
     catch { return fail("invalid multiline basic string", line); }
@@ -189,8 +192,9 @@ function parseValue(text: string, line: number): TomlValue {
     try { return JSON.parse(value) as string; } catch { return fail("invalid string", line); }
   }
   if (value.startsWith("'") && value.endsWith("'") && value.length >= 2) {
-    if (value.slice(1, -1).includes("'")) return fail("invalid literal string", line);
-    return value.slice(1, -1);
+    const body = value.slice(1, -1);
+    if (body.includes("'") || /[\u0000-\u0008\u000a-\u001f\u007f]/.test(body)) return fail("invalid literal string", line);
+    return body;
   }
   if (value === "true" || value === "false") return value === "true";
   if (value.startsWith("[") && value.endsWith("]")) {
