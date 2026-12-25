@@ -126,7 +126,7 @@ export default function ImageResizer() {
             <input
               type="number"
               value={width}
-              onChange={(e) => handleWidthChange(parseInt(e.target.value) || 0)}
+              onChange={(e) => handleWidthChange(e.target.value === "" ? 0 : Number(e.target.value))}
               className="w-full px-4 py-2 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 focus:ring-2 focus:ring-purple-500 outline-none transition-all"
             />
           </div>
@@ -135,7 +135,7 @@ export default function ImageResizer() {
             <input
               type="number"
               value={height}
-              onChange={(e) => handleHeightChange(parseInt(e.target.value) || 0)}
+              onChange={(e) => handleHeightChange(e.target.value === "" ? 0 : Number(e.target.value))}
               className="w-full px-4 py-2 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 focus:ring-2 focus:ring-purple-500 outline-none transition-all"
             />
           </div>
