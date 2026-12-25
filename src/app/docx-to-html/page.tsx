@@ -58,7 +58,7 @@ export default function DocxToHtml() {
                 </div>
                 <div className="self-start sm:self-auto flex items-center gap-2 text-xs text-yellow-700 dark:text-yellow-200 bg-yellow-50 dark:bg-yellow-900/20 px-3 py-1.5 rounded-full border border-yellow-200 dark:border-yellow-800">
                   <AlertTriangle className="w-3 h-3 shrink-0" />
-                  <span>{t("tools.docxToHtml.formattingNote")}</span>
+                  <span className="max-w-full break-words">{t("tools.docxToHtml.formattingNote")}</span>
                 </div>
               </div>
               <div
