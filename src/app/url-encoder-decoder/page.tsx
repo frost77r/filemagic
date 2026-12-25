@@ -196,25 +196,25 @@ export default function UrlEncoderDecoder() {
 
         <h3>{t("tools.urlEncoderDecoder.exploreMore")}</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 not-prose">
-          <Link href="/base64-converter" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-indigo-400 transition-colors">
+          <Link href="/base64-converter" className="min-h-11 p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-indigo-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950">
             <Code className="w-6 h-6 text-emerald-500" />
-            <span className="font-medium">{t("footer.base64Converter")}</span>
+            <span className="min-w-0 break-words font-medium">{t("footer.base64Converter")}</span>
           </Link>
-          <Link href="/json-formatter" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-indigo-400 transition-colors">
+          <Link href="/json-formatter" className="min-h-11 p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-indigo-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950">
             <Link2 className="w-6 h-6 text-yellow-500" />
-            <span className="font-medium">{t("footer.jsonFormatter")}</span>
+            <span className="min-w-0 break-words font-medium">{t("footer.jsonFormatter")}</span>
           </Link>
-          <Link href="/color-converter" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-indigo-400 transition-colors">
+          <Link href="/color-converter" className="min-h-11 p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-indigo-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950">
             <Palette className="w-6 h-6 text-pink-500" />
-            <span className="font-medium">{t("footer.colorConverter")}</span>
+            <span className="min-w-0 break-words font-medium">{t("footer.colorConverter")}</span>
           </Link>
-          <Link href="/timestamp-converter" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-indigo-400 transition-colors">
+          <Link href="/timestamp-converter" className="min-h-11 p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-indigo-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950">
             <Clock className="w-6 h-6 text-amber-500" />
-            <span className="font-medium">{t("footer.timestampConverter")}</span>
+            <span className="min-w-0 break-words font-medium">{t("footer.timestampConverter")}</span>
           </Link>
-          <Link href="/uuid-generator" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-indigo-400 transition-colors">
+          <Link href="/uuid-generator" className="min-h-11 p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-indigo-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950">
             <Fingerprint className="w-6 h-6 text-violet-500" />
-            <span className="font-medium">{t("footer.uuidGenerator")}</span>
+            <span className="min-w-0 break-words font-medium">{t("footer.uuidGenerator")}</span>
           </Link>
         </div>
 
