@@ -214,7 +214,7 @@ export default function TimestampConverter() {
                   type="button"
                   aria-label="Copy date result"
                   onClick={() => void copyValue(convertedDate, "date")}
-                  className="min-h-11 min-w-11 rounded-md text-amber-600 dark:text-amber-300 hover:text-amber-700 dark:hover:text-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
+                  className="min-h-11 min-w-11 rounded-md text-amber-700 dark:text-amber-300 hover:text-amber-800 dark:hover:text-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
                 >
                   {copied === "date" ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 </button>

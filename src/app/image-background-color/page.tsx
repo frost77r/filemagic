@@ -313,16 +313,16 @@ export default function ImageBackgroundColor() {
                 </fieldset>
 
                 {/* Output Format */}
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                <fieldset>
+                  <legend className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
                     {t("tools.imageBackgroundColor.outputFormatLabel")}
-                  </label>
-                  <div className="flex gap-4">
+                  </legend>
+                  <div className="flex flex-wrap gap-4">
                     <label className="flex min-h-11 items-center gap-2 cursor-pointer text-gray-900 dark:text-gray-300">
-                      <input 
-                        type="radio" 
-                        name="format" 
-                        value="image/png" 
+                      <input
+                        type="radio"
+                        name="format"
+                        value="image/png"
                         checked={outputFormat === "image/png"}
                         onChange={() => setOutputFormat("image/png")}
                         className="size-4 shrink-0 accent-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
@@ -330,10 +330,10 @@ export default function ImageBackgroundColor() {
                       <span>PNG</span>
                     </label>
                     <label className="flex min-h-11 items-center gap-2 cursor-pointer text-gray-900 dark:text-gray-300">
-                      <input 
-                        type="radio" 
-                        name="format" 
-                        value="image/jpeg" 
+                      <input
+                        type="radio"
+                        name="format"
+                        value="image/jpeg"
                         checked={outputFormat === "image/jpeg"}
                         onChange={() => setOutputFormat("image/jpeg")}
                         className="size-4 shrink-0 accent-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
@@ -341,7 +341,7 @@ export default function ImageBackgroundColor() {
                       <span>JPG</span>
                     </label>
                   </div>
-                </div>
+                </fieldset>
 
               </div>
             </div>
