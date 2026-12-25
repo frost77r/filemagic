@@ -106,15 +106,15 @@ export default function RemoveExif() {
         <div className="bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm not-prose">
           <div className="space-y-4">
             <div className="flex gap-4">
-              <div className="w-8 h-8 bg-rose-100 dark:bg-rose-900/30 text-rose-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
+              <div className="w-8 h-8 bg-rose-100 dark:bg-rose-900/30 text-rose-600 dark:text-rose-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
               <p className="text-gray-700 dark:text-gray-300">{t("tools.removeExif.howTo.step1")}</p>
             </div>
             <div className="flex gap-4">
-              <div className="w-8 h-8 bg-rose-100 dark:bg-rose-900/30 text-rose-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
+              <div className="w-8 h-8 bg-rose-100 dark:bg-rose-900/30 text-rose-600 dark:text-rose-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
               <p className="text-gray-700 dark:text-gray-300">{t("tools.removeExif.howTo.step2")}</p>
             </div>
             <div className="flex gap-4">
-              <div className="w-8 h-8 bg-rose-100 dark:bg-rose-900/30 text-rose-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
+              <div className="w-8 h-8 bg-rose-100 dark:bg-rose-900/30 text-rose-600 dark:text-rose-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
               <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.removeExif.howTo.step3") }} />
             </div>
           </div>
