@@ -164,7 +164,7 @@ export default function ImageBackgroundColor() {
       <div className="mb-16">
         {file && previewSrc && (
           <div className="max-w-4xl mx-auto mb-8 bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm transition-all">
-            <div className="grid md:grid-cols-2 gap-8">
+            <div className="grid min-w-0 md:grid-cols-2 gap-8">
               {/* Preview Area */}
               <div className="flex flex-col items-center">
                 <h3 className="text-xl font-bold mb-4">Preview</h3>
@@ -222,12 +222,14 @@ export default function ImageBackgroundColor() {
                 {/* Tolerance Slider (Only in Replace mode) */}
                 {mode === "replace" && (
                   <div className="mb-6">
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 flex justify-between">
+                    <label htmlFor="tolerance" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 flex justify-between">
                       <span>{t("tools.imageBackgroundColor.toleranceLabel")}</span>
-                      <span>{tolerance}%</span>
+                      <span aria-hidden="true">{tolerance}%</span>
                     </label>
-                    <input 
-                      type="range" 
+                    <input
+                      id="tolerance"
+                      type="range"
+                      aria-valuetext={`${tolerance}%`}
                       min="0" 
                       max="100" 
                       value={tolerance}
