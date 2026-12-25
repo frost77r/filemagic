@@ -11,6 +11,8 @@ export default function TimestampConverter() {
   const { t } = useI18n();
   const [timestamp, setTimestamp] = useState("");
   const [dateStr, setDateStr] = useState("");
+  const [timestampUnit, setTimestampUnit] = useState<"auto" | "seconds" | "milliseconds">("auto");
+  const [timestampError, setTimestampError] = useState(false);
   const [now, setNow] = useState(Math.floor(Date.now() / 1000));
   const [copied, setCopied] = useState<string | null>(null);
   const [copyError, setCopyError] = useState(false);
@@ -36,19 +38,23 @@ export default function TimestampConverter() {
     const value = timestamp.trim();
     if (!/^[+-]?\d+$/.test(value)) {
       setDateStr("");
+      setTimestampError(true);
       return;
     }
     const ts = Number(value);
     if (!Number.isSafeInteger(ts)) {
       setDateStr("");
+      setTimestampError(true);
       return;
     }
-    const ms = Math.abs(ts) >= 1e12 ? ts : ts * 1000;
+    const ms = timestampUnit === "milliseconds" ? ts : timestampUnit === "seconds" ? ts * 1000 : Math.abs(ts) >= 1e12 ? ts : ts * 1000;
     const d = new Date(ms);
     if (isNaN(d.getTime())) {
       setDateStr("");
+      setTimestampError(true);
       return;
     }
+    setTimestampError(false);
     const pad = (part: number) => String(part).padStart(2, "0");
     setDateStr(`${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`);
   };
@@ -129,7 +135,7 @@ export default function TimestampConverter() {
               <input
                 type="text"
                 value={timestamp}
-                onChange={(e) => { setTimestamp(e.target.value); setDateStr(""); }}
+                onChange={(e) => { setTimestamp(e.target.value); setDateStr(""); setTimestampError(false); }}
                 placeholder={t("tools.timestampConverter.timestampPlaceholder")}
                 className="flex-1 px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-mono focus:ring-2 focus:ring-amber-500 outline-none"
               />
@@ -140,6 +146,15 @@ export default function TimestampConverter() {
                 {t("tools.timestampConverter.convert")}
               </button>
             </div>
+            <label className="mt-3 flex flex-wrap items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
+              Timestamp unit
+              <select value={timestampUnit} onChange={(e) => setTimestampUnit(e.target.value as "auto" | "seconds" | "milliseconds")} className="rounded-lg border bg-gray-50 px-3 py-2 dark:bg-gray-800">
+                <option value="auto">Auto-detect (12+ digits = milliseconds)</option>
+                <option value="seconds">Seconds</option>
+                <option value="milliseconds">Milliseconds</option>
+              </select>
+            </label>
+            {timestampError && <p role="alert" className="mt-2 text-sm text-red-600">Enter a whole timestamp within the supported date range.</p>}
             {copyError && <p role="alert" className="mt-3 text-sm text-red-600">Clipboard unavailable. Select and copy manually.</p>}
             {dateStr && (
               <div className="mt-3 p-3 bg-amber-50 dark:bg-amber-900/20 rounded-xl font-mono text-sm flex items-center justify-between">
