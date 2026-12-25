@@ -21,15 +21,14 @@ type Conversion = { output: string; invalid: string[] };
 function convert(input: string, mode: "encode" | "decode"): Conversion {
   if (mode === "encode") {
     const invalid = new Set<string>();
-    const output = Array.from(input.toUpperCase(), (character) => {
-      if (character === " ") return "/";
+    const output = input.trim().split(/\s+/u).filter(Boolean).map((word) => Array.from(word.toUpperCase(), (character) => {
       const code = pairs[character];
       if (!code) {
         invalid.add(character);
         return "�";
       }
       return code;
-    }).filter(Boolean).join(" ");
+    }).join(" ")).join(" / ");
     return { output, invalid: [...invalid] };
   }
 
