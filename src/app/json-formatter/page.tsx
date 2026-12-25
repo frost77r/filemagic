@@ -191,15 +191,29 @@ export default function JsonFormatter() {
     clearSuccessTimeout();
     setError(null);
     setSuccess(null);
-    const blob = new Blob([jsonInput], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "formatted.json";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    let url: string | null = null;
+    let a: HTMLAnchorElement | null = null;
+    try {
+      const blob = new Blob([jsonInput], { type: "application/json;charset=utf-8" });
+      url = URL.createObjectURL(blob);
+      a = document.createElement("a");
+      a.href = url;
+      a.download = "formatted.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      a = null;
+      const downloadUrl = url;
+      window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+      url = null;
+      showSuccess("JSON downloaded successfully!");
+    } catch {
+      a?.remove();
+      if (url) URL.revokeObjectURL(url);
+      clearSuccessTimeout();
+      setSuccess(null);
+      setError("Unable to download JSON in this browser.");
+    }
   };
 
   return (

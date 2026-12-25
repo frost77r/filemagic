@@ -1,3 +1,6 @@
+const MAX_INPUT_LENGTH = 500_000;
+const MAX_NESTING_DEPTH = 100;
+
 export type TomlValue = string | number | boolean | TomlValue[] | { [key: string]: TomlValue };
 type ObjectValue = { [key: string]: TomlValue };
 
@@ -72,7 +75,13 @@ function logicalLines(input: string): string[] {
       continue;
     }
     if (char === '"' || char === "'") { current += char; quote = char; index++; continue; }
-    if (char === "[" || char === "{") { brackets.push(char); current += char; index++; continue; }
+    if (char === "[" || char === "{") {
+      brackets.push(char);
+      if (brackets.length > MAX_NESTING_DEPTH) fail(`maximum nesting depth (${MAX_NESTING_DEPTH}) exceeded`, line);
+      current += char;
+      index++;
+      continue;
+    }
     if (char === "]" || char === "}") {
       const expected = char === "]" ? "[" : "{";
       if (brackets.pop() !== expected) fail("mismatched closing bracket", line);
@@ -113,6 +122,7 @@ function unquoteKey(key: string, line: number): string {
 function splitDotted(text: string, line: number): string[] {
   const parts = splitTop(text, ".", line).map(part => unquoteKey(part, line));
   if (parts.some(part => !part)) fail("invalid dotted key", line);
+  if (parts.length > MAX_NESTING_DEPTH) fail(`maximum nesting depth (${MAX_NESTING_DEPTH}) exceeded`, line);
   return parts;
 }
 
@@ -229,6 +239,7 @@ function parseValue(text: string, line: number): TomlValue {
 }
 
 export function tomlToJson(input: string): TomlValue {
+  if (input.length > MAX_INPUT_LENGTH) throw new Error(`Input is too large; limit TOML to ${MAX_INPUT_LENGTH.toLocaleString()} characters.`);
   if (!input.trim()) throw new Error("Enter TOML to convert.");
   const root: ObjectValue = Object.create(null) as ObjectValue;
   let current: ObjectValue = root;
