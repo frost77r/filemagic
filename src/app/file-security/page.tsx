@@ -40,7 +40,7 @@ export default function FileSecurityPage() {
         <h2 className="text-2xl font-bold mt-10 mb-4">{t("info.fileSecurity.s6Title")}</h2>
         <p dangerouslySetInnerHTML={{ __html: t("info.fileSecurity.s6Desc") }} />
 
-        <p className="mt-12 text-sm text-gray-500 italic">{t("info.fileSecurity.lastUpdated")}</p>
+        <p className="mt-12 text-sm text-gray-500 dark:text-gray-400 italic">{t("info.fileSecurity.lastUpdated")}</p>
       </div>
     </div>
   );
