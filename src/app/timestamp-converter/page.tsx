@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { useI18n } from "@/lib/i18n/context";
 import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
@@ -15,6 +15,21 @@ export default function TimestampConverter() {
   const [now, setNow] = useState(Math.floor(Date.now() / 1000));
   const [copied, setCopied] = useState<string | null>(null);
   const [error, setError] = useState("");
+  const copyRequest = useRef(0);
+  const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const resetCopyState = () => {
+    copyRequest.current++;
+    if (copyTimer.current !== null) {
+      clearTimeout(copyTimer.current);
+      copyTimer.current = null;
+    }
+    setCopied(null);
+  };
+
+  useEffect(() => () => {
+    if (copyTimer.current !== null) clearTimeout(copyTimer.current);
+  }, []);
 
   useEffect(() => {
     const interval = setInterval(() => setNow(Math.floor(Date.now() / 1000)), 1000);
@@ -22,18 +37,29 @@ export default function TimestampConverter() {
   }, []);
 
   const copyValue = async (text: string, label: string) => {
+    const request = ++copyRequest.current;
+    if (copyTimer.current !== null) {
+      clearTimeout(copyTimer.current);
+      copyTimer.current = null;
+    }
+    setCopied(null);
     try {
       if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(text);
+      if (request !== copyRequest.current) return;
       setCopied(label);
       setError("");
-      setTimeout(() => setCopied(null), 2000);
+      copyTimer.current = setTimeout(() => {
+        if (request === copyRequest.current) setCopied(null);
+        copyTimer.current = null;
+      }, 2000);
     } catch {
-      setError("Clipboard unavailable. Select and copy the value manually.");
+      if (request === copyRequest.current) setError("Clipboard unavailable. Select and copy the value manually.");
     }
   };
 
   const tsToDate = () => {
+    resetCopyState();
     const value = timestamp.trim();
     if (value.length > 32) {
       setConvertedDate("");
@@ -63,6 +89,7 @@ export default function TimestampConverter() {
   };
 
   const dateToTs = () => {
+    resetCopyState();
     setConvertedDate("");
     if (!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}(?::\d{2})?$/.test(dateInput)) {
       setTimestamp("");
@@ -89,6 +116,7 @@ export default function TimestampConverter() {
   };
 
   const useNow = () => {
+    resetCopyState();
     setTimestamp(now.toString());
     setConvertedDate("");
     setError("");
@@ -150,7 +178,7 @@ export default function TimestampConverter() {
                 maxLength={32}
                 inputMode="numeric"
                 value={timestamp}
-                onChange={(e) => { setTimestamp(e.target.value); setConvertedDate(""); setError(""); }}
+                onChange={(e) => { resetCopyState(); setTimestamp(e.target.value); setConvertedDate(""); setError(""); }}
                 placeholder={t("tools.timestampConverter.timestampPlaceholder")}
                 className="flex-1 px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-mono focus:ring-2 focus:ring-amber-500 outline-none"
               />
@@ -181,7 +209,7 @@ export default function TimestampConverter() {
               <input
                 type="datetime-local"
                 value={dateInput.replace(" ", "T").slice(0, 19)}
-                onChange={(e) => { setDateInput(e.target.value.replace("T", " ")); setTimestamp(""); setConvertedDate(""); setError(""); setCopied(null); }}
+                onChange={(e) => { resetCopyState(); setDateInput(e.target.value.replace("T", " ")); setTimestamp(""); setConvertedDate(""); setError(""); }}
                 className="flex-1 px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-amber-500 outline-none"
               />
               <button onClick={dateToTs} className="px-6 py-3 bg-amber-600 hover:bg-amber-700 text-white rounded-xl font-semibold transition-colors">
