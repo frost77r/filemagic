@@ -246,25 +246,25 @@ export default function ImageResizer() {
 
         <h3 className="text-2xl font-bold mt-16 mb-6">{t("tools.resizeImage.exploreMore")}</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 not-prose">
-          <Link href="/image-compressor" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-purple-400 transition-colors">
+          <Link href="/image-compressor" className="min-h-11 p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-purple-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950">
             <Zap className="w-6 h-6 text-orange-500" />
-            <span className="font-medium">{t("footer.compressImage")}</span>
+            <span className="min-w-0 break-words font-medium">{t("footer.compressImage")}</span>
           </Link>
-          <Link href="/image-background-color" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-purple-400 transition-colors">
+          <Link href="/image-background-color" className="min-h-11 p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-purple-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950">
             <ImageIcon className="w-6 h-6 text-blue-500" />
-            <span className="font-medium">{t("footer.imageBackgroundColor")}</span>
+            <span className="min-w-0 break-words font-medium">{t("footer.imageBackgroundColor")}</span>
           </Link>
-          <Link href="/images-to-pdf" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-purple-400 transition-colors">
+          <Link href="/images-to-pdf" className="min-h-11 p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-purple-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950">
             <Images className="w-6 h-6 text-indigo-500" />
-            <span className="font-medium">{t("footer.imagesToPdf")}</span>
+            <span className="min-w-0 break-words font-medium">{t("footer.imagesToPdf")}</span>
           </Link>
-          <Link href="/jpg-to-pdf" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-purple-400 transition-colors">
+          <Link href="/jpg-to-pdf" className="min-h-11 p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-purple-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950">
             <ImageIcon className="w-6 h-6 text-purple-500" />
-            <span className="font-medium">{t("footer.jpgToPdf")}</span>
+            <span className="min-w-0 break-words font-medium">{t("footer.jpgToPdf")}</span>
           </Link>
-          <Link href="/pdf-merge" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-purple-400 transition-colors">
+          <Link href="/pdf-merge" className="min-h-11 p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-purple-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950">
             <FileStack className="w-6 h-6 text-orange-500" />
-            <span className="font-medium">{t("footer.mergePdf")}</span>
+            <span className="min-w-0 break-words font-medium">{t("footer.mergePdf")}</span>
           </Link>
         </div>
 
