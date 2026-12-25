@@ -84,7 +84,7 @@ export default function TimestampConverter() {
       setError("Timestamp is outside the supported date range.");
       return;
     }
-    setConvertedDate(d.toISOString().slice(0, 19).replace("T", " "));
+    setConvertedDate(d.toISOString());
     setError("");
   };
 
