@@ -87,7 +87,7 @@ export default function TextCaseConverter() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder={t("tools.textCaseConverter.placeholder")}
-            className="w-full h-40 p-4 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 text-base focus:ring-2 focus:ring-cyan-500 outline-none transition-all shadow-inner"
+            className="min-h-40 w-full rounded-2xl border border-gray-200 bg-white p-4 text-base shadow-inner transition-all focus-visible:border-cyan-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 dark:border-gray-800 dark:bg-gray-900"
           />
         </div>
 
