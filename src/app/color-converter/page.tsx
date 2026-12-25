@@ -149,7 +149,7 @@ export default function ColorConverter() {
               />
           </div>
 
-          {copyError && <p role="status" aria-live="polite" className="text-sm text-red-600 dark:text-red-400">Clipboard unavailable. Select and copy the color value manually.</p>}
+          <p role="status" aria-live="polite" className={`min-h-5 text-sm ${copyError ? "text-red-600 dark:text-red-400" : "text-gray-600 dark:text-gray-300"}`}>{copyError ? "Clipboard unavailable. Select and copy the color value manually." : copied ? `${copied} copied to clipboard.` : ""}</p>
           {/* HEX Input */}
           <div>
             <label htmlFor="hex-input" className="text-sm font-medium text-gray-600 dark:text-gray-300 mb-2 block">HEX</label>
