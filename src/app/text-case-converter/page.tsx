@@ -140,7 +140,7 @@ export default function TextCaseConverter() {
           <div className="space-y-4">
             {[1, 2, 3].map((i) => (
               <div key={i} className="flex gap-4">
-                <div className="w-8 h-8 bg-cyan-100 dark:bg-cyan-900/30 text-cyan-600 dark:text-cyan-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">{i}</div>
+                <div className="w-8 h-8 bg-cyan-100 dark:bg-cyan-900/30 text-cyan-800 dark:text-cyan-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">{i}</div>
                 <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t(`tools.textCaseConverter.howTo.step${i}`) }} />
               </div>
             ))}

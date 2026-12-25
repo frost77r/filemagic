@@ -159,7 +159,7 @@ export default function Base64Converter() {
           <div className="space-y-4">
             {[1, 2, 3].map((i) => (
               <div key={i} className="flex gap-4">
-                <div className="w-8 h-8 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">{i}</div>
+                <div className="w-8 h-8 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-800 dark:text-emerald-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">{i}</div>
                 <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t(`tools.base64Converter.howTo.step${i}`) }} />
               </div>
             ))}
