@@ -15,14 +15,16 @@ export default function ImageConverter() {
     const results: { blob: Blob; fileName: string }[] = [];
 
     for (const file of files) {
+      let url: string | null = null;
       try {
-        const url = URL.createObjectURL(file);
+        url = URL.createObjectURL(file);
         const img = new Image();
-        
+        const imageUrl = url;
+
         await new Promise((resolve, reject) => {
           img.onload = resolve;
           img.onerror = () => reject(new Error("Image load failed"));
-          img.src = url;
+          img.src = imageUrl;
         });
 
         const canvas = document.createElement("canvas");
@@ -30,43 +32,31 @@ export default function ImageConverter() {
         canvas.height = img.height;
         const ctx = canvas.getContext("2d");
         if (!ctx) throw new Error("Canvas context null");
-        
+
         ctx.drawImage(img, 0, 0);
-        
+
         const mimeType = `image/${targetFormat}`;
-        const blob = await new Promise<Blob | null>((resolve) => 
+        const blob = await new Promise<Blob | null>((resolve) =>
           canvas.toBlob(resolve, mimeType, 0.9)
         );
-        
-        URL.revokeObjectURL(url);
-        
         if (!blob) throw new Error("Canvas toBlob failed");
-        
+
         const baseName = file.name.substring(0, file.name.lastIndexOf(".")) || file.name;
-        results.push({
-          blob,
-          fileName: `${baseName}.${targetFormat}`
-        });
+        results.push({ blob, fileName: `${baseName}.${targetFormat}` });
       } catch (err) {
         console.error(`Error processing ${file.name}:`, err);
         throw new Error(`Failed to convert ${file.name}`);
+      } finally {
+        if (url) URL.revokeObjectURL(url);
       }
     }
 
-    if (results.length === 1) {
-      return results[0];
-    } else {
-      // If jszip was needed, we'd use it here. But FileUpload handles single or array? 
-      // Actually FileUpload expected {blob, fileName} or throws.
-      // Let's use JSZip since it's already in package.json
-      const JSZip = (await import("jszip")).default;
-      const zip = new JSZip();
-      results.forEach(res => {
-        zip.file(res.fileName, res.blob);
-      });
-      const zipBlob = await zip.generateAsync({ type: "blob" });
-      return { blob: zipBlob, fileName: "converted_images.zip" };
-    }
+    if (results.length === 1) return results[0];
+    const JSZip = (await import("jszip")).default;
+    const zip = new JSZip();
+    results.forEach(res => zip.file(res.fileName, res.blob));
+    const zipBlob = await zip.generateAsync({ type: "blob" });
+    return { blob: zipBlob, fileName: "converted_images.zip" };
   };
 
   return (
