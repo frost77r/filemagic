@@ -50,9 +50,11 @@ export default function ColorConverter() {
   const [rgb, setRgb] = useState({ r: 59, g: 130, b: 246 });
   const [hsl, setHsl] = useState({ h: 217, s: 91, l: 60 });
   const [copied, setCopied] = useState<string | null>(null);
+  const [copyError, setCopyError] = useState("");
 
   const syncFromHex = useCallback((val: string) => {
     setHex(val);
+    setCopyError("");
     const parsed = hexToRgb(val);
     if (parsed) {
       setRgb(parsed);
@@ -61,6 +63,7 @@ export default function ColorConverter() {
   }, []);
 
   const syncFromRgb = useCallback((r: number, g: number, b: number) => {
+    setCopyError("");
     r = Math.max(0, Math.min(255, r));
     g = Math.max(0, Math.min(255, g));
     b = Math.max(0, Math.min(255, b));
@@ -70,6 +73,7 @@ export default function ColorConverter() {
   }, []);
 
   const syncFromHsl = useCallback((h: number, s: number, l: number) => {
+    setCopyError("");
     h = Math.max(0, Math.min(360, h));
     s = Math.max(0, Math.min(100, s));
     l = Math.max(0, Math.min(100, l));
@@ -79,10 +83,17 @@ export default function ColorConverter() {
     setHex(rgbToHex(result.r, result.g, result.b));
   }, []);
 
-  const copyValue = (text: string, label: string) => {
-    navigator.clipboard.writeText(text);
-    setCopied(label);
-    setTimeout(() => setCopied(null), 2000);
+  const copyValue = async (text: string, label: string) => {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(text);
+      setCopied(label);
+      setCopyError("");
+      setTimeout(() => setCopied(null), 2000);
+    } catch {
+      setCopied(null);
+      setCopyError("Clipboard unavailable. Select and copy the value manually.");
+    }
   };
 
   const formats = [
@@ -207,6 +218,7 @@ export default function ColorConverter() {
             </div>
           </div>
         </div>
+        {copyError && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{copyError}</p>}
       </div>
 
       {/* SEO Content */}
