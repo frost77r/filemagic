@@ -196,9 +196,9 @@ export default function JsonFormatter() {
         <PrivacyBadge localProcessing={true} />
       </div>
 
-      <div className="grid lg:grid-cols-2 gap-8 mb-16">
-        <div className="flex flex-col gap-4">
-          <div className="flex items-center justify-between mb-2">
+      <div className="grid min-w-0 gap-8 mb-16 lg:grid-cols-2">
+        <div className="flex min-w-0 flex-col gap-4">
+          <div className="mb-2 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
             <h2 id="json-input-label" className="text-xl font-bold flex items-center gap-2">
               <Code className="w-5 h-5 text-yellow-500 dark:text-yellow-300" />
               {t("tools.jsonFormatter.jsonInput")}
