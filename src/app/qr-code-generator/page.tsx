@@ -25,13 +25,16 @@ export default function QrCodeGenerator() {
   const value = mode === "text" ? text : `WIFI:T:${security};S:${escapeWifi(ssid)};${security === "nopass" ? "" : `P:${escapeWifi(password)};`}H:${hidden ? "true" : "false"};;`;
   useEffect(() => {
     let live = true;
-    if (!value.trim()) { setDataUrl(""); setError(""); return; }
-    if (!sizeValid) { setDataUrl(""); setError("Enter a whole QR size from 128 to 1024 pixels."); return; }
+    setDataUrl("");
+    if (!value.trim()) { setError(""); return; }
+    if (mode === "wifi" && !ssid) { setError("Enter a Wi-Fi network name (SSID)."); return; }
+    if (mode === "wifi" && security !== "nopass" && !password) { setError("Enter a password for this secured Wi-Fi network."); return; }
+    if (!sizeValid) { setError("Enter a whole QR size from 128 to 1024 pixels."); return; }
     QRCode.toDataURL(value, { width: sizeNumber, margin: 2, errorCorrectionLevel: level, color: { dark: foreground, light: background } })
       .then((url) => { if (live) { setDataUrl(url); setError(""); } })
       .catch(() => { if (live) { setDataUrl(""); setError(t("qr.error")); } });
     return () => { live = false; };
-  }, [value, sizeNumber, sizeValid, level, foreground, background, t]);
+  }, [value, mode, ssid, password, security, sizeNumber, sizeValid, level, foreground, background, t]);
   const download = () => { if (!dataUrl) return; const a = document.createElement("a"); a.href = dataUrl; a.download = "filemagic-qr.png"; a.click(); };
   return <main className="container mx-auto px-4 py-12 max-w-4xl">
     <header className="text-center mb-10"><h1 className="text-4xl font-extrabold mb-3">{t("qr.title")}</h1><p className="text-gray-600 dark:text-gray-400">{t("qr.subtitle")}</p><PrivacyBadge localProcessing /></header>
