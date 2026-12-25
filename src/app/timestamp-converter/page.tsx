@@ -74,6 +74,7 @@ export default function TimestampConverter() {
     d.setHours(hourNumber, minuteNumber, secondNumber, 0);
     if (d.getFullYear() !== yearNumber || d.getMonth() !== monthNumber || d.getDate() !== dayNumber || d.getHours() !== hourNumber || d.getMinutes() !== minuteNumber || d.getSeconds() !== secondNumber) { setTimestamp(""); return; }
     setTimestamp(Math.floor(d.getTime() / 1000).toString());
+    setTimestampError(false);
   };
 
   const useNow = () => {
