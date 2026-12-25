@@ -40,7 +40,7 @@ export default function TextCaseConverter() {
   const { t } = useI18n();
   const [input, setInput] = useState("");
   const [copied, setCopied] = useState<string | null>(null);
-  const [copyError, setCopyError] = useState(false);
+  const [copyError, setCopyError] = useState("");
   const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => () => {
@@ -65,12 +65,12 @@ export default function TextCaseConverter() {
       if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(text);
       setCopied(key);
-      setCopyError(false);
+      setCopyError("");
       if (copyTimer.current) clearTimeout(copyTimer.current);
       copyTimer.current = setTimeout(() => setCopied(null), 2000);
     } catch {
       setCopied(null);
-      setCopyError(true);
+      setCopyError("Clipboard unavailable. Select and copy the value manually.");
     }
   };
 
@@ -91,7 +91,7 @@ export default function TextCaseConverter() {
           <div className="flex items-center justify-between mb-2">
             <label htmlFor="text-case-input" className="text-sm font-medium text-gray-500 dark:text-gray-400">{t("tools.textCaseConverter.inputLabel")}</label>
             {input && (
-              <button type="button" onClick={() => { setInput(""); setCopied(null); setCopyError(false); }} className="min-h-11 rounded px-2 text-sm text-red-700 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2">
+              <button type="button" onClick={() => { setInput(""); setCopied(null); setCopyError(""); }} className="min-h-11 rounded px-2 text-sm text-red-700 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2">
                 {t("tools.textCaseConverter.clear")}
               </button>
             )}
@@ -99,7 +99,7 @@ export default function TextCaseConverter() {
           <textarea
             id="text-case-input"
             value={input}
-            onChange={(e) => { setInput(e.target.value); setCopied(null); setCopyError(false); }}
+            onChange={(e) => { setInput(e.target.value); setCopied(null); setCopyError(""); }}
             placeholder={t("tools.textCaseConverter.placeholder")}
             className="w-full h-40 p-4 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 text-base focus:ring-2 focus:ring-cyan-500 outline-none transition-all shadow-inner"
           />
@@ -112,6 +112,7 @@ export default function TextCaseConverter() {
               <Type className="w-5 h-5 text-cyan-500" />
               {t("tools.textCaseConverter.results")}
             </h2>
+            <p role="status" aria-live="polite" className="text-sm text-amber-700 dark:text-amber-300">{copyError}</p>
             {cases.map((c) => (
               <div
                 key={c.key}
@@ -124,7 +125,7 @@ export default function TextCaseConverter() {
                 <button
                   type="button"
                   aria-label={`Copy ${c.label}`}
-                  onClick={() => copyValue(c.value, c.key)}
+                  onClick={() => void copyValue(c.value, c.key)}
                   className="flex min-h-11 min-w-11 flex-shrink-0 items-center justify-center rounded p-1 text-cyan-600 transition-colors hover:text-cyan-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2"
                 >
                   {copied === c.key ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
@@ -133,7 +134,6 @@ export default function TextCaseConverter() {
             ))}
           </div>
         )}
-        {copyError && <p role="alert" className="text-sm text-red-600">Clipboard unavailable. Select and copy the text manually.</p>}
       </div>
 
       {/* SEO Content */}
