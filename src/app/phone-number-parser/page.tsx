@@ -39,6 +39,7 @@ function parsePhone(input: string, region: string) {
     if (config.trunk && national.startsWith("0")) national = national.slice(1);
   }
   const code = COUNTRIES[country]?.code;
+  if (isInternational && COUNTRIES[country]?.trunk && national.startsWith("0")) throw Error("invalid");
   const candidates = Object.entries(COUNTRIES).filter(([, item]) => item.code === code);
   const validCountries = candidates.filter(([, item]) => {
     const candidateNational = item.trunk && !isInternational && national.startsWith("0") ? national.slice(1) : national;
