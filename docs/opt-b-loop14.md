@@ -26,13 +26,22 @@
 - `src/app/yaml-viewer/page.tsx`
 - `docs/opt-b-loop14.md`
 
-## Git
+## 本次 loop 14 继续审查
 
-- 本轮结束前提交；不 push、不部署、不启动常驻服务。
+- 在回看近期记录并避开已处理页面后，继续检查文本转换工具的窄屏布局。
+- 修复 Text to Binary 页面外层工具卡片、二进制输入/输出及解码结果区域缺少 `min-w-0` / `max-w-full` 约束的问题，避免长连续二进制内容在移动端撑宽页面。
+- 为“Copy decoded text”按钮补足 `min-h-11` 触控高度，保持该页操作按钮的一致性。
+- 未修改共享注册/i18n文件或工具处理逻辑；未启动常驻服务、未部署、未 push。
 
-## 后续
+## 本次验证
 
-- 继续检查剩余工具页的长内容换行、复杂结果状态、深色模式对比度与小屏键盘操作；TypeScript compiler 可用时再次验证。
+- `git diff --check`：通过。
+- `npx --no-install tsc --noEmit`：未能运行；工作区没有本地 TypeScript compiler，npx 返回 “This is not the tsc command you are looking for”，未下载或新增依赖。
+
+## 本次变更文件
+
+- `src/app/text-to-binary/page.tsx`
+- `docs/opt-b-loop14.md`
 
 Co-Authored-By: Claude Code <noreply@anthropic.com>
 
