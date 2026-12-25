@@ -96,7 +96,7 @@ export default function Base64Converter() {
 
         <div>
           <label className="text-sm font-medium text-gray-500 mb-2 block">{mode === "encode" ? t("tools.base64Converter.plainText") : "Base64"}
-            <textarea maxLength={MAX_INPUT_LENGTH} aria-describedby="base64-input-limit" value={input} onChange={(e) => { setInput(e.target.value); clearResult(); }} placeholder={mode === "encode" ? t("tools.base64Converter.encodePlaceholder") : t("tools.base64Converter.decodePlaceholder")} className="mt-2 w-full h-40 p-4 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 font-mono text-sm focus:ring-2 focus:ring-emerald-500 outline-none transition-all shadow-inner" />
+            <textarea maxLength={MAX_INPUT_LENGTH + 1} aria-describedby="base64-input-limit" value={input} onChange={(e) => { setInput(e.target.value); clearResult(); }} placeholder={mode === "encode" ? t("tools.base64Converter.encodePlaceholder") : t("tools.base64Converter.decodePlaceholder")} className="mt-2 w-full h-40 p-4 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 font-mono text-sm focus:ring-2 focus:ring-emerald-500 outline-none transition-all shadow-inner" />
             <p id="base64-input-limit" className="mt-1 text-xs text-gray-500">Input is limited to {MAX_INPUT_LENGTH.toLocaleString()} characters.</p>
           </label>
         </div>
