@@ -113,10 +113,10 @@ export default function UuidGenerator() {
           {uuids.map((uuid, i) => (
             <div
               key={i}
-              className="flex items-center gap-3 p-4 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl group hover:border-violet-400 transition-colors"
+              className="flex min-w-0 items-center gap-3 p-4 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl group hover:border-violet-400 transition-colors"
             >
               <span className="text-xs text-gray-500 dark:text-gray-400 w-6 text-right font-mono">{i + 1}</span>
-              <code className="flex-1 font-mono text-sm break-all">{format(uuid)}</code>
+              <code className="min-w-0 flex-1 font-mono text-sm break-all">{format(uuid)}</code>
               <button
                 onClick={() => copyOne(uuid, i)}
                 aria-label={`${copiedIdx === i ? "Copied" : "Copy UUID"} ${i + 1}`}
