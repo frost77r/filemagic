@@ -167,6 +167,7 @@ export default function TimestampConverter() {
             >
               <span className="block truncate text-[10px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">{f.label}</span>
               <p className="min-w-0 text-xs font-mono mt-1 break-words">{f.value}</p>
+              {copied === f.label && <span role="status" className="mt-1 block text-xs text-amber-600 dark:text-amber-400">{t("tools.timestampConverter.copied")}</span>}
             </button>
           ))}
         </div>
