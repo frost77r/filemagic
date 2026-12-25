@@ -55,8 +55,18 @@ export default function UuidGenerator() {
     return result;
   };
 
+  const updateFormat = (update: () => void) => {
+    update();
+    clearCopyTimeout();
+    setCopiedIdx(null);
+    setCopiedAll(false);
+    setCopyError(false);
+  };
+
   const generate = useCallback(() => {
-    const newUuids = Array.from({ length: Math.max(1, Math.min(100, count)) }, () => generateUUID());
+    const quantity = Math.max(1, Math.min(100, Math.floor(count)));
+    setCount(quantity);
+    const newUuids = Array.from({ length: quantity }, () => generateUUID());
     setUuids(newUuids);
     clearCopyTimeout();
     setCopiedIdx(null);
@@ -115,16 +125,16 @@ export default function UuidGenerator() {
                 min={1}
                 max={100}
                 value={count}
-                onChange={(e) => setCount(parseInt(e.target.value) || 1)}
+                onChange={(e) => updateFormat(() => setCount(parseInt(e.target.value) || 1))}
                 className="min-w-0 w-20 min-h-11 px-3 py-2 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-mono text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
               />
             </div>
             <label className="flex items-center gap-2 text-sm cursor-pointer">
-              <input type="checkbox" checked={uppercase} onChange={(e) => setUppercase(e.target.checked)} className="rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500" />
+              <input type="checkbox" checked={uppercase} onChange={(e) => updateFormat(() => setUppercase(e.target.checked))} className="rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500" />
               {t("tools.uuidGenerator.uppercase")}
             </label>
             <label className="flex items-center gap-2 text-sm cursor-pointer">
-              <input type="checkbox" checked={noDashes} onChange={(e) => setNoDashes(e.target.checked)} className="rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500" />
+              <input type="checkbox" checked={noDashes} onChange={(e) => updateFormat(() => setNoDashes(e.target.checked))} className="rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500" />
               {t("tools.uuidGenerator.noDashes")}
             </label>
             <button
