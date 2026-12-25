@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import { useI18n } from "@/lib/i18n/context";
 import { Palette, Copy, Check, ShieldCheck, Zap, HelpCircle, ArrowRightLeft, Pipette, Binary, Globe, Type } from "lucide-react";
 import Link from "next/link";
@@ -51,9 +51,18 @@ export default function ColorConverter() {
   const [hsl, setHsl] = useState({ h: 217, s: 91, l: 60 });
   const [copied, setCopied] = useState<string | null>(null);
   const [copyError, setCopyError] = useState(false);
+  const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => () => {
+    if (copyTimer.current) clearTimeout(copyTimer.current);
+  }, []);
 
   const syncFromHex = useCallback((val: string) => {
+    if (copyTimer.current) clearTimeout(copyTimer.current);
+    copyTimer.current = null;
     setHex(val);
+    setCopied(null);
+    setCopyError(false);
     const parsed = hexToRgb(val);
     if (parsed) {
       setRgb(parsed);
@@ -62,6 +71,10 @@ export default function ColorConverter() {
   }, []);
 
   const syncFromRgb = useCallback((r: number, g: number, b: number) => {
+    if (copyTimer.current) clearTimeout(copyTimer.current);
+    copyTimer.current = null;
+    setCopied(null);
+    setCopyError(false);
     r = Math.round(Math.max(0, Math.min(255, r)));
     g = Math.round(Math.max(0, Math.min(255, g)));
     b = Math.round(Math.max(0, Math.min(255, b)));
@@ -71,6 +84,10 @@ export default function ColorConverter() {
   }, []);
 
   const syncFromHsl = useCallback((h: number, s: number, l: number) => {
+    if (copyTimer.current) clearTimeout(copyTimer.current);
+    copyTimer.current = null;
+    setCopied(null);
+    setCopyError(false);
     h = Math.round(Math.max(0, Math.min(360, h)));
     s = Math.round(Math.max(0, Math.min(100, s)));
     l = Math.round(Math.max(0, Math.min(100, l)));
@@ -81,11 +98,16 @@ export default function ColorConverter() {
   }, []);
 
   const copyValue = async (text: string, label: string) => {
+    if (copyTimer.current) clearTimeout(copyTimer.current);
+    setCopied(null);
     try {
       await navigator.clipboard.writeText(text);
       setCopied(label);
       setCopyError(false);
-      setTimeout(() => setCopied(null), 2000);
+      copyTimer.current = setTimeout(() => {
+        setCopied((current) => current === label ? null : current);
+        copyTimer.current = null;
+      }, 2000);
     } catch {
       setCopied(null);
       setCopyError(true);
