@@ -5,7 +5,7 @@ import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
 
 function randomBytes(length: number) { const bytes = new Uint8Array(length); crypto.getRandomValues(bytes); return bytes; }
-function randomIndex(max: number) { const limit = Math.floor(256 / max) * max; let value = 255; while (value >= limit) value = randomBytes(1)[0]; return value % max; }
+function randomIndex(max: number) { const limit = Math.floor(256 / max) * max; let value; do { value = randomBytes(1)[0]; } while (value >= limit); return value % max; }
 function securePick(alphabet: string, count: number) { return Array.from({ length: count }, () => alphabet[randomIndex(alphabet.length)]); }
 function secureShuffle<T>(items: T[]) { const result = [...items]; for (let i = result.length - 1; i > 0; i--) { const j = randomIndex(i + 1); [result[i], result[j]] = [result[j], result[i]]; } return result; }
 

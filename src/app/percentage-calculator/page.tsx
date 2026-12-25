@@ -125,7 +125,7 @@ export default function PercentageCalculator() {
         <CalculatorCard title="A is what percent of B?" labels={["Value A", "Value B"]} formula="(A / B) × 100" compute={([a, b]) => b === 0 ? null : safe(([x, y]) => x / y * 100)([a, b])} digits={digits} onCopy={copy} onInputChange={() => setStatus("")} validPrecision={validPrecision} />
         <CalculatorCard title="Percentage change" labels={["Starting value X", "Final value Y"]} formula="((Y − X) / X) × 100" compute={change} digits={digits} onCopy={copy} onInputChange={() => setStatus("")} validPrecision={validPrecision} />
         <p className="text-sm text-gray-500 dark:text-gray-400">Percentage change measures relative change from a starting value. Percentage points are the direct difference between percentages. Inputs may be negative or exceed 100%; no currency or unit is assumed.</p>
-        {status && <p role="status" aria-live="polite" className="text-sm text-violet-600">{status}</p>}
+        {status && <p role="status" aria-live="polite" className="text-sm text-violet-600 dark:text-violet-300">{status}</p>}
       </section>
       <div className="mt-10"><RelatedTools currentPath="/percentage-calculator" /></div>
     </main>
