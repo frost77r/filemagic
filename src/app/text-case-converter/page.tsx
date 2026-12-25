@@ -125,6 +125,9 @@ export default function TextCaseConverter() {
               </div>
             ))}
             {copyError && <p role="alert" className="text-sm text-red-700 dark:text-red-300">{copyError}</p>}
+            <p role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+              {copied ? `${cases.find((item) => item.key === copied)?.label} copied to clipboard.` : ""}
+            </p>
           </div>
         )}
       </div>
