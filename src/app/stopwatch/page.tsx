@@ -94,7 +94,7 @@ export default function Page() {
         <PrivacyBadge localProcessing />
       </header>
       <section className="space-y-5 rounded-2xl border bg-white p-6 dark:bg-gray-900">
-        <output role="timer" aria-live="off" className="block max-w-full overflow-x-auto text-center font-mono text-4xl font-bold tabular-nums sm:text-6xl">{formatDuration(elapsed)}</output>
+        <output role="timer" aria-live="off" className="block max-w-full break-all text-center font-mono text-[clamp(1.5rem,9vw,3.75rem)] font-bold tabular-nums">{formatDuration(elapsed)}</output>
         <p role="status" aria-live="polite" className="text-center text-sm text-gray-500 dark:text-gray-400">{status}</p>
         <div className="flex flex-wrap justify-center gap-3">
           <button type="button" onClick={toggle} className="min-h-11 rounded-full bg-violet-600 px-5 py-2 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2">{running ? copy.pause : started ? copy.resume : copy.start}</button>
