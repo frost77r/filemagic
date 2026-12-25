@@ -132,7 +132,7 @@ export default function PdfSplit() {
               </label>
               
               {mode === "extract" && (
-                <div className="ml-8 mt-2">
+                <div className="ml-0 mt-2 sm:ml-8">
                   <label htmlFor="pdf-split-pages" className="sr-only">Pages to extract</label>
                   <input
                     id="pdf-split-pages"
