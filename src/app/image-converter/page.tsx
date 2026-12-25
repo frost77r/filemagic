@@ -12,6 +12,8 @@ export default function ImageConverter() {
   const [targetFormat, setTargetFormat] = useState<"webp" | "jpeg" | "png">("webp");
 
   const handleProcess = async (files: File[]) => {
+    // Keep each batch internally consistent if the format selector changes while images are decoding.
+    const format = targetFormat;
     const results: { blob: Blob; fileName: string }[] = [];
 
     const usedNames = new Map<string, number>();
@@ -34,19 +36,21 @@ export default function ImageConverter() {
 
         ctx.drawImage(img, 0, 0);
 
-        const mimeType = `image/${targetFormat}`;
+        const mimeType = `image/${format}`;
         const blob = await new Promise<Blob | null>((resolve) =>
           canvas.toBlob(resolve, mimeType, 0.9)
         );
 
         if (!blob) throw new Error("Canvas toBlob failed");
+        // Browsers silently fall back to PNG when the requested encoder is unsupported.
+        if (blob.type !== mimeType) throw new Error(`The ${format} image encoder is unavailable in this browser`);
 
         const baseName = file.name.substring(0, file.name.lastIndexOf(".")) || file.name;
         const duplicateCount = usedNames.get(baseName) ?? 0;
         usedNames.set(baseName, duplicateCount + 1);
         results.push({
           blob,
-          fileName: `${baseName}${duplicateCount ? `_${duplicateCount + 1}` : ""}.${targetFormat}`
+          fileName: `${baseName}${duplicateCount ? `_${duplicateCount + 1}` : ""}.${format}`
         });
       } catch (err) {
         console.error(`Error processing ${file.name}:`, err);
