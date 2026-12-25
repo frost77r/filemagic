@@ -103,7 +103,7 @@ export default function ImageResizer() {
               aria-describedby="resize-dimension-tip"
               value={width}
               onChange={(e) => handleWidthChange(parseInt(e.target.value) || 0)}
-              className="min-w-0 min-h-11 w-full px-4 py-2 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 focus-visible:ring-offset-2 transition-all"
+              className="min-w-0 min-h-11 w-full px-4 py-2 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900 transition-all"
             />
           </div>
           <div>
@@ -114,7 +114,7 @@ export default function ImageResizer() {
               aria-describedby="resize-dimension-tip"
               value={height}
               onChange={(e) => handleHeightChange(parseInt(e.target.value) || 0)}
-              className="min-w-0 min-h-11 w-full px-4 py-2 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 focus-visible:ring-offset-2 transition-all"
+              className="min-w-0 min-h-11 w-full px-4 py-2 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900 transition-all"
             />
           </div>
         </div>
@@ -124,7 +124,7 @@ export default function ImageResizer() {
             id="aspectRatio"
             checked={lockAspectRatio}
             onChange={(e) => setLockAspectRatio(e.target.checked)}
-            className="w-5 h-5 shrink-0 rounded text-purple-600 dark:text-purple-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 focus-visible:ring-offset-2"
+            className="w-5 h-5 shrink-0 rounded text-purple-600 dark:text-purple-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900"
           />
           <label htmlFor="aspectRatio" className="flex min-h-11 cursor-pointer items-center gap-1 text-sm text-gray-600 dark:text-gray-400">
             <Scan className="w-4 h-4" /> {t("tools.resizeImage.keepAspectRatio")}
