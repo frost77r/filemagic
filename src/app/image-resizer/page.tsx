@@ -148,9 +148,9 @@ export default function ImageResizer() {
             id="aspectRatio"
             checked={lockAspectRatio}
             onChange={(e) => setLockAspectRatio(e.target.checked)}
-            className="w-4 h-4 rounded text-purple-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 focus-visible:ring-offset-2"
+            className="w-5 h-5 shrink-0 rounded text-purple-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 focus-visible:ring-offset-2"
           />
-          <label htmlFor="aspectRatio" className="text-sm text-gray-600 dark:text-gray-400 flex items-center gap-1 cursor-pointer">
+          <label htmlFor="aspectRatio" className="flex min-h-11 cursor-pointer items-center gap-1 text-sm text-gray-600 dark:text-gray-400">
             <Scan className="w-4 h-4" /> {t("tools.resizeImage.keepAspectRatio")}
           </label>
         </div>
