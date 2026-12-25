@@ -76,16 +76,16 @@ export default function ImageBackgroundColor() {
     const img = new Image();
     img.onload = () => {
       if (loadedFileRef.current !== selectedFile) {
-        URL.revokeObjectURL(nextPreviewSrc);
+        URL.revokeObjectURL(previewSrc);
         return;
       }
       if (!img.naturalWidth || !img.naturalHeight || img.naturalWidth * img.naturalHeight > MAX_IMAGE_PIXELS) {
         loadedFileRef.current = null;
         imgRef.current = null;
-        URL.revokeObjectURL(nextPreviewSrc);
+        URL.revokeObjectURL(previewSrc);
         setPreviewSrc("");
         setFile(null);
-        setLoadError("Image is empty or exceeds the 40-megapixel processing limit.");
+        setLoadError("Image is empty or exceeds the 20-megapixel processing limit.");
         return;
       }
       imgRef.current = img;
@@ -95,7 +95,7 @@ export default function ImageBackgroundColor() {
       if (loadedFileRef.current === selectedFile) {
         loadedFileRef.current = null;
         imgRef.current = null;
-        URL.revokeObjectURL(nextPreviewSrc);
+        URL.revokeObjectURL(previewSrc);
         setPreviewSrc("");
         setFile(null);
         setLoadError("The selected file could not be decoded as an image.");
