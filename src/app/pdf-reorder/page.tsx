@@ -29,9 +29,16 @@ export default function PdfReorder() {
 
     try {
       const pdfjs = await import("pdfjs-dist");
+      // Use the bundled PDF.js worker so processing stays local and does not
+      // depend on a CDN-hosted worker (disableWorker is not a valid option
+      // in this pdfjs-dist version and fails type checking).
+      pdfjs.GlobalWorkerOptions.workerSrc = new URL(
+        "pdfjs-dist/build/pdf.worker.min.mjs",
+        import.meta.url
+      ).toString();
 
       const arrayBuffer = await selectedFile.arrayBuffer();
-      const pdf = await pdfjs.getDocument({ data: arrayBuffer, disableWorker: true }).promise;
+      const pdf = await pdfjs.getDocument({ data: arrayBuffer }).promise;
       if (currentSelection !== selectionId.current) return;
 
       const pageThumbnails = [];
