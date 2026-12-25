@@ -142,7 +142,8 @@ export default function ImageBackgroundColor() {
       canvasRef.current.toBlob((blob) => {
         if (!blob) return reject(new Error("Failed to generate image"));
         
-        const originalName = file.name.split('.').slice(0, -1).join('.');
+        const extensionIndex = file.name.lastIndexOf(".");
+        const originalName = extensionIndex > 0 ? file.name.slice(0, extensionIndex) : file.name;
         const ext = outputFormat === "image/jpeg" ? "jpg" : "png";
         
         resolve({
