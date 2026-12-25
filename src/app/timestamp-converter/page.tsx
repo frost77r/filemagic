@@ -121,7 +121,7 @@ export default function TimestampConverter() {
 
   const useNow = () => {
     resetCopyState();
-    setTimestamp(now.toString());
+    setTimestamp((timestampUnit === "milliseconds" ? now * 1000 : now).toString());
     setConvertedDate("");
     setError("");
   };
