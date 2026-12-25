@@ -26,7 +26,7 @@ export default function UuidGenerator() {
   const { t } = useI18n();
   const [uuids, setUuids] = useState<string[]>([]);
   const [generationError, setGenerationError] = useState("");
-  const [count, setCount] = useState(1);
+  const [count, setCount] = useState("1");
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
   const [copiedAll, setCopiedAll] = useState(false);
   const [copyError, setCopyError] = useState(false);
@@ -50,8 +50,16 @@ export default function UuidGenerator() {
   };
 
   const generate = useCallback(() => {
+    if (!/^\d+$/.test(count) || !Number.isSafeInteger(Number(count)) || Number(count) < 1 || Number(count) > 100) {
+      setUuids([]);
+      setGenerationError("Enter a whole number from 1 to 100.");
+      setCopiedIdx(null);
+      setCopiedAll(false);
+      setCopyError(false);
+      return;
+    }
     try {
-      const newUuids = Array.from({ length: Math.max(1, Math.min(100, count)) }, () => generateUUID());
+      const newUuids = Array.from({ length: Number(count) }, () => generateUUID());
       setUuids(newUuids);
       setGenerationError("");
       setCopiedIdx(null);
@@ -110,7 +118,7 @@ export default function UuidGenerator() {
                 min={1}
                 max={100}
                 value={count}
-                onChange={(e) => setCount(parseInt(e.target.value) || 1)}
+                onChange={(e) => setCount(e.target.value)}
                 className="w-20 px-3 py-2 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-mono text-center focus:ring-2 focus:ring-violet-500 outline-none"
               />
             </div>
