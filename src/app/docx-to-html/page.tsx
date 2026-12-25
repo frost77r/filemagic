@@ -22,7 +22,7 @@ export default function DocxToHtml() {
       const blob = new Blob([result.value], { type: "text/html" });
       return {
         blob,
-        fileName: `${file.name.replace(".docx", "")}.html`,
+        fileName: `${file.name.replace(/\.docx$/i, "") || file.name}.html`,
       };
     } catch (error) {
       console.error("Conversion error:", error);
