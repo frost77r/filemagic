@@ -25,7 +25,9 @@ export default function PdfToImages() {
       ).toString();
       const arrayBuffer = await file.arrayBuffer();
       const pdf = await pdfjs.getDocument({ data: arrayBuffer }).promise;
-      
+      if (pdf.numPages === 0) {
+        throw new Error("This PDF contains no pages to convert.");
+      }
       const JSZip = (await import("jszip")).default;
       const zip = new JSZip();
       

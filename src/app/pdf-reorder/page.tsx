@@ -188,13 +188,13 @@ disabled={isProcessing || pages.length === 0}
                       <div className="flex items-center justify-between gap-1">
                          <span className="text-xs font-bold text-gray-500 dark:text-gray-400">#{index + 1}</span>
                          <div className="flex gap-1">
-                            <button type="button" aria-label={`Move page ${index + 1} left`} onClick={() => movePage(index, "left")} disabled={index === 0} className="min-h-11 min-w-11 rounded p-2 hover:bg-gray-200 dark:hover:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 disabled:opacity-30">
+                            <button type="button" aria-label={`Move page ${index + 1} left`} onClick={() => movePage(index, "left")} disabled={isProcessing || index === 0} className="min-h-11 min-w-11 rounded p-2 hover:bg-gray-200 dark:hover:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 disabled:opacity-30">
                                <ArrowLeft className="w-3 h-3" aria-hidden="true" />
                             </button>
-                            <button type="button" aria-label={`Move page ${index + 1} right`} onClick={() => movePage(index, "right")} disabled={index === pages.length - 1} className="min-h-11 min-w-11 rounded p-2 hover:bg-gray-200 dark:hover:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 disabled:opacity-30">
+                            <button type="button" aria-label={`Move page ${index + 1} right`} onClick={() => movePage(index, "right")} disabled={isProcessing || index === pages.length - 1} className="min-h-11 min-w-11 rounded p-2 hover:bg-gray-200 dark:hover:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 disabled:opacity-30">
                                <ArrowRight className="w-3 h-3" aria-hidden="true" />
                             </button>
-                            <button type="button" aria-label={`Remove page ${index + 1}`} onClick={() => removePage(index)} disabled={pages.length <= 1} className="min-h-11 min-w-11 rounded p-2 hover:text-red-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-40">
+                            <button type="button" aria-label={`Remove page ${index + 1}`} onClick={() => removePage(index)} disabled={isProcessing || pages.length <= 1} className="min-h-11 min-w-11 rounded p-2 hover:text-red-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-40">
                                <Trash2 className="w-3 h-3" aria-hidden="true" />
                             </button>
                          </div>

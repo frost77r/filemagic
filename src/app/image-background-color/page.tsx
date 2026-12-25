@@ -8,6 +8,7 @@ import Link from "next/link";
 
 type ProcessingMode = "transparent" | "replace";
 type OutputFormat = "image/png" | "image/jpeg";
+const MAX_IMAGE_PIXELS = 20_000_000;
 
 const COLORS = [
   { name: "White", hex: "#FFFFFF" },
@@ -30,6 +31,7 @@ export default function ImageBackgroundColor() {
   const { t } = useI18n();
   const [file, setFile] = useState<File | null>(null);
   const [previewSrc, setPreviewSrc] = useState<string>("");
+  const [loadError, setLoadError] = useState("");
   
   const [mode, setMode] = useState<ProcessingMode>("transparent");
   const [newColor, setNewColor] = useState<string>("#FFFFFF");
@@ -44,6 +46,7 @@ export default function ImageBackgroundColor() {
   settingsRef.current = { mode, newColor, originalColor, tolerance };
 
   const handleFileSelect = (files: File[]) => {
+    setLoadError("");
     if (files.length === 0) {
       loadedFileRef.current = null;
       setFile(null);
@@ -55,7 +58,8 @@ export default function ImageBackgroundColor() {
     loadedFileRef.current = null;
     imgRef.current = null;
     setFile(selectedFile);
-    setPreviewSrc(URL.createObjectURL(selectedFile));
+    const nextPreviewSrc = URL.createObjectURL(selectedFile);
+    setPreviewSrc(nextPreviewSrc);
 
     if (selectedFile.type === "image/jpeg" && mode === "replace") {
       setOutputFormat("image/jpeg");
@@ -71,7 +75,19 @@ export default function ImageBackgroundColor() {
     loadedFileRef.current = selectedFile;
     const img = new Image();
     img.onload = () => {
-      if (loadedFileRef.current !== selectedFile) return;
+      if (loadedFileRef.current !== selectedFile) {
+        URL.revokeObjectURL(nextPreviewSrc);
+        return;
+      }
+      if (!img.naturalWidth || !img.naturalHeight || img.naturalWidth * img.naturalHeight > MAX_IMAGE_PIXELS) {
+        loadedFileRef.current = null;
+        imgRef.current = null;
+        URL.revokeObjectURL(nextPreviewSrc);
+        setPreviewSrc("");
+        setFile(null);
+        setLoadError("Image is empty or exceeds the 40-megapixel processing limit.");
+        return;
+      }
       imgRef.current = img;
       processPreview();
     };
@@ -79,6 +95,10 @@ export default function ImageBackgroundColor() {
       if (loadedFileRef.current === selectedFile) {
         loadedFileRef.current = null;
         imgRef.current = null;
+        URL.revokeObjectURL(nextPreviewSrc);
+        setPreviewSrc("");
+        setFile(null);
+        setLoadError("The selected file could not be decoded as an image.");
       }
     };
     img.src = previewSrc;
@@ -356,6 +376,7 @@ export default function ImageBackgroundColor() {
           multiple={false}
           maxSizeMB={10}
         />
+        {loadError && <p role="alert" className="mx-auto mt-3 max-w-2xl text-center text-sm text-red-600">{loadError}</p>}
       </div>
 
       {/* Long Content Section */}
