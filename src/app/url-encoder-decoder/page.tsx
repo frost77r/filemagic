@@ -52,6 +52,7 @@ export default function UrlEncoderDecoder() {
     setOutput("");
     setMode(mode === "encode" ? "decode" : "encode");
     setError(null);
+    setCopied(false);
   };
 
   return (

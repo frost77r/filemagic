@@ -5,6 +5,7 @@ import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
 
 type Token = { value: string; kind: "word" | "string" | "comment" | "quoted" | "symbol" };
+const MAX_SQL_INPUT_LENGTH = 200_000;
 const keywordSet = new Set("SELECT FROM WHERE JOIN LEFT RIGHT FULL INNER OUTER CROSS ON GROUP BY ORDER HAVING LIMIT OFFSET UNION ALL DISTINCT INSERT INTO VALUES UPDATE SET DELETE CREATE ALTER DROP TABLE AS CASE WHEN THEN ELSE END IS NULL NOT AND OR IN LIKE BETWEEN EXISTS WITH RETURNING ASC DESC".split(" "));
 
 function tokenize(sql: string): Token[] {
@@ -48,7 +49,7 @@ function tokenize(sql: string): Token[] {
 }
 
 function formatSql(sql: string, width: number, casing: string): string {
-  if (sql.length > 200000) throw new Error("Input is limited to 200,000 characters.");
+  if (sql.length > MAX_SQL_INPUT_LENGTH) throw new Error("Input is limited to 200,000 characters.");
   const tokens = tokenize(sql.trim());
   if (!tokens.length) throw new Error("Enter SQL to format.");
   const lines: string[] = [];
