@@ -240,6 +240,8 @@ export default function JsonFormatter() {
           </div>
           <textarea
             aria-labelledby="json-input-label"
+            aria-invalid={!!error}
+            aria-describedby={error ? "json-formatter-error" : undefined}
             value={jsonInput}
             maxLength={MAX_JSON_INPUT_LENGTH}
             onChange={(e) => {
@@ -278,7 +280,7 @@ export default function JsonFormatter() {
             </button>
           </div>
           {error && (
-            <div role="alert" className="p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 rounded-2xl flex items-center gap-2">
+            <div id="json-formatter-error" role="alert" className="p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 rounded-2xl flex items-center gap-2">
               <AlertCircle className="w-5 h-5 flex-shrink-0" />
               <p className="text-sm">{error}</p>
             </div>

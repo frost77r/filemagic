@@ -4,26 +4,28 @@
 
 ## 本轮审查与修改
 
-- 回看第 29 轮记录与近期提交，继续抽查近期未改动的 URL Slug Generator、JSON/YAML Converter 等工具页面。
-- URL Slug Generator 统一输入、分隔符和结果控件的边框对比度及键盘焦点环/偏移；文本区允许纵向调整，结果字段标签容器增加窄屏收缩约束。
-- JSON/YAML Converter 补齐表单控件边框对比度、暗色模式焦点偏移，并为小屏卡片减少内边距；编辑区增加明确的最小高度且保留窄屏宽度约束。
-- 抽查 Morse Code Converter 和 CSV to JSON 的表单控件、焦点状态及窄屏布局，本轮未发现需要在允许范围内修改的明确问题。
-- 未修改共享注册/i18n文件、共享组件或工具处理逻辑；未启动常驻服务、未部署、未 push。
+- 回看近期提交与第 29 轮记录，确认上轮检查 PDF/图片工具页并补齐 PDF 暗色悬停及格式选择语义；本轮避开最近修过的控件错误关联，抽查 JSON→TOML、MIME Type Lookup 和 Email Normalizer 页面。
+- JSON→TOML 转换失败时原先只显示全局 alert，JSON 输入框没有 `aria-invalid` 状态或到错误文本的关联。为 JSON 输入框添加条件性 `aria-invalid`、`aria-describedby`，并给错误消息增加稳定 ID；错误清除时关联自动移除。
+- 抽查 MIME Type Lookup 与 Email Normalizer 的长内容换行、控件焦点、移动端弹性布局及状态提示，本轮未发现需要修改的其他明确缺陷。
+- 未修改共享注册/i18n 文件或共享组件；未启动常驻服务、未部署、未 push。
 
 ## 验证
 
 - `git diff --check`：通过。
-- `npx --no-install tsc --noEmit`：尝试执行；当前工作区未安装本地 TypeScript compiler，npx 提示该命令不可用。未安装或新增依赖。
+- `npx --no-install tsc --noEmit`：未能运行；工作区没有本地 TypeScript compiler，npx 返回 “This is not the tsc command you are looking for”。未安装依赖。
 
 ## 变更文件
 
-- `src/app/url-slug-generator/page.tsx`
-- `src/app/json-yaml-converter/page.tsx`
+- `src/app/json-to-toml/page.tsx`
 - `docs/opt-b-loop30.md`
 
 ## Git
 
-- 本轮结束前暂存并提交；不 push、不部署。
+- 本轮按要求暂存并提交；不 push、不部署。
+
+## 后续
+
+- 继续检查其他近期未覆盖工具页的错误与输入关联、窄屏布局和暗色对比，避免重复近期已完成的修复。
 
 Co-Authored-By: Claude Code <noreply@anthropic.com>
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
