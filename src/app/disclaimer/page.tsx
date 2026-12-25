@@ -46,7 +46,7 @@ export default function DisclaimerPage() {
         <h2 className="text-2xl font-bold mt-10 mb-4">{t("info.disclaimer.s9Title")}</h2>
         <p dangerouslySetInnerHTML={{ __html: t("info.disclaimer.s9Desc") }} />
 
-        <p className="mt-12 text-sm text-gray-500 italic">{t("info.disclaimer.lastUpdated")}</p>
+        <p className="mt-12 text-sm text-gray-500 italic dark:text-gray-400">{t("info.disclaimer.lastUpdated")}</p>
       </div>
     </div>
   );
