@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useRef } from "react";
+import { useState, useCallback, useRef, useEffect } from "react";
 import { useI18n } from "@/lib/i18n/context";
 import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
@@ -28,9 +28,18 @@ export default function UuidGenerator() {
   const [uppercase, setUppercase] = useState(false);
   const [noDashes, setNoDashes] = useState(false);
   const copyRequestRef = useRef(0);
+  const copyTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => () => {
+    if (copyTimeoutRef.current !== null) clearTimeout(copyTimeoutRef.current);
+  }, []);
 
   const invalidateCopyFeedback = () => {
     copyRequestRef.current += 1;
+    if (copyTimeoutRef.current !== null) {
+      clearTimeout(copyTimeoutRef.current);
+      copyTimeoutRef.current = null;
+    }
     setCopiedIdx(null);
     setCopiedAll(false);
   };
@@ -54,13 +63,24 @@ export default function UuidGenerator() {
 
   const copyOne = async (uuid: string, idx: number) => {
     const request = ++copyRequestRef.current;
+    if (copyTimeoutRef.current !== null) {
+      clearTimeout(copyTimeoutRef.current);
+      copyTimeoutRef.current = null;
+    }
+    setCopiedIdx(null);
+    setCopiedAll(false);
     try {
       if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(format(uuid));
       if (copyRequestRef.current !== request) return;
       setCopiedIdx(idx);
-      setTimeout(() => {
-        if (copyRequestRef.current === request) setCopiedIdx((current) => current === idx ? null : current);
+      setCopiedAll(false);
+      if (copyTimeoutRef.current !== null) clearTimeout(copyTimeoutRef.current);
+      copyTimeoutRef.current = setTimeout(() => {
+        if (copyRequestRef.current === request) {
+          setCopiedIdx((current) => current === idx ? null : current);
+          copyTimeoutRef.current = null;
+        }
       }, 2000);
     } catch {
       if (copyRequestRef.current !== request) return;
@@ -71,13 +91,24 @@ export default function UuidGenerator() {
 
   const copyAll = async () => {
     const request = ++copyRequestRef.current;
+    if (copyTimeoutRef.current !== null) {
+      clearTimeout(copyTimeoutRef.current);
+      copyTimeoutRef.current = null;
+    }
+    setCopiedIdx(null);
+    setCopiedAll(false);
     try {
       if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(uuids.map(format).join("\n"));
       if (copyRequestRef.current !== request) return;
+      setCopiedIdx(null);
       setCopiedAll(true);
-      setTimeout(() => {
-        if (copyRequestRef.current === request) setCopiedAll(false);
+      if (copyTimeoutRef.current !== null) clearTimeout(copyTimeoutRef.current);
+      copyTimeoutRef.current = setTimeout(() => {
+        if (copyRequestRef.current === request) {
+          setCopiedAll(false);
+          copyTimeoutRef.current = null;
+        }
       }, 2000);
     } catch {
       if (copyRequestRef.current !== request) return;
