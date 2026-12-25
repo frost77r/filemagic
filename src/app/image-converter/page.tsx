@@ -12,6 +12,15 @@ export default function ImageConverter() {
   const [targetFormat, setTargetFormat] = useState<"webp" | "jpeg" | "png">("webp");
 
   const handleProcess = async (files: File[]) => {
+    const maxFiles = 100;
+    const maxBatchBytes = 100 * 1024 * 1024;
+    if (files.length > maxFiles) {
+      throw new Error(`Please convert no more than ${maxFiles} images at a time.`);
+    }
+    if (files.reduce((total, file) => total + file.size, 0) > maxBatchBytes) {
+      throw new Error("The total size of selected images must not exceed 100 MB.");
+    }
+
     // Keep each batch internally consistent if the format selector changes while images are decoding.
     const format = targetFormat;
     const results: { blob: Blob; fileName: string }[] = [];

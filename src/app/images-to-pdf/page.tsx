@@ -7,12 +7,26 @@ import { useI18n } from "@/lib/i18n/context";
 import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
 
+const MAX_IMAGE_COUNT = 100;
+const MAX_TOTAL_INPUT_BYTES = 100 * 1024 * 1024;
+const MAX_TOTAL_IMAGE_PIXELS = 100_000_000;
+
 export default function ImagesToPdf() {
   const { t } = useI18n();
 
   const handleProcess = async (files: File[]) => {
+    if (files.length === 0) throw new Error("Select at least one image.");
+    if (files.length > MAX_IMAGE_COUNT) {
+      throw new Error(`Select no more than ${MAX_IMAGE_COUNT} images.`);
+    }
+    const totalInputBytes = files.reduce((total, file) => total + file.size, 0);
+    if (totalInputBytes > MAX_TOTAL_INPUT_BYTES) {
+      throw new Error("The combined image size must not exceed 100 MB.");
+    }
+
     const { PDFDocument } = await import("pdf-lib");
     const pdfDoc = await PDFDocument.create();
+    let totalImagePixels = 0;
 
     for (const file of files) {
       try {
@@ -36,8 +50,13 @@ export default function ImagesToPdf() {
             img.onerror = () => reject(new Error("Image load failed"));
             img.src = url;
           });
-          if (!Number.isSafeInteger(img.naturalWidth) || !Number.isSafeInteger(img.naturalHeight) || img.naturalWidth <= 0 || img.naturalHeight <= 0 || img.naturalWidth * img.naturalHeight > 20_000_000) {
+          const imagePixels = img.naturalWidth * img.naturalHeight;
+          if (!Number.isSafeInteger(img.naturalWidth) || !Number.isSafeInteger(img.naturalHeight) || img.naturalWidth <= 0 || img.naturalHeight <= 0 || imagePixels > 20_000_000) {
             throw new Error("Image dimensions are invalid or exceed the 20 megapixel limit.");
+          }
+          totalImagePixels += imagePixels;
+          if (totalImagePixels > MAX_TOTAL_IMAGE_PIXELS) {
+            throw new Error("The combined image dimensions exceed the 100 megapixel limit.");
           }
         } finally {
           URL.revokeObjectURL(url);
