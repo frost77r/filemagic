@@ -75,6 +75,7 @@ export default function Base64Converter() {
   };
 
   const handleSwap = () => {
+    if (!output) return;
     setInput(output);
     setOutput("");
     setMode(mode === "encode" ? "decode" : "encode");
@@ -143,7 +144,8 @@ export default function Base64Converter() {
           <button
             type="button"
             onClick={handleSwap}
-            className="p-3 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+            disabled={!output}
+            className="p-3 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
             title="Swap"
           >
             <ArrowRightLeft className="w-5 h-5 text-gray-600 dark:text-gray-400" />
