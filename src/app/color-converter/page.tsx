@@ -127,10 +127,10 @@ export default function ColorConverter() {
               </button>
             ))}
           </div>
-          <p role="status" aria-live="polite" className="min-h-5 text-sm text-gray-600 dark:text-gray-300">
-            {copied === "error" ? "Clipboard unavailable. Select the value and copy it manually." : copied ? `${copied} copied to clipboard.` : ""}
-          </p>
         </div>
+        <p role="status" aria-live="polite" className="mt-2 min-h-5 text-sm text-gray-600 dark:text-gray-300">
+          {copied === "error" ? "Clipboard unavailable. Select the value and copy it manually." : copied ? `${copied} copied to clipboard.` : ""}
+        </p>
 
         {/* Color Picker */}
         <div className="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 space-y-6">
