@@ -131,7 +131,7 @@ export default function PdfReorder() {
                    <h3 className="break-all text-xl font-bold text-gray-900 dark:text-white">{file.name}</h3>
                    <p className="text-sm text-gray-500" role="status" aria-live="polite">{pages.length} pages</p>
                 </div>
-                <div className="flex gap-3">
+                <div className="flex flex-wrap gap-3">
                    <button
                      type="button"
                      onClick={() => setFile(null)}
@@ -150,7 +150,7 @@ export default function PdfReorder() {
                 </div>
              </div>
 
-             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-6">
                 {pages.map((page, index) => (
                    <div key={`${page.id}-${index}`} className="group relative bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-2 transition-all hover:border-blue-400">
                       <div className="aspect-[3/4] bg-white rounded overflow-hidden mb-2 shadow-sm">
