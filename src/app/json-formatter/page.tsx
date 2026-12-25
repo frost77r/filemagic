@@ -112,6 +112,18 @@ export default function JsonFormatter() {
   };
 
   const handleDownload = () => {
+    try {
+      JSON.parse(jsonInput);
+    } catch (err: unknown) {
+      clearSuccessTimeout();
+      setSuccess(null);
+      setError(`Invalid JSON: ${err instanceof Error ? err.message : "Unknown error"}`);
+      return;
+    }
+
+    clearSuccessTimeout();
+    setError(null);
+    setSuccess(null);
     const blob = new Blob([jsonInput], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
