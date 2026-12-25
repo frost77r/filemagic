@@ -101,6 +101,7 @@ export default function UrlEncoderDecoder() {
             onClick={handleSwap}
             className="min-h-11 min-w-11 p-3 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
             title="Swap"
+            aria-label="Swap input and output"
           >
             <ArrowRightLeft className="w-5 h-5 text-gray-600 dark:text-gray-400" />
           </button>
@@ -115,8 +116,8 @@ export default function UrlEncoderDecoder() {
         {/* Output */}
         {output && (
           <div>
-            <div className="flex items-center justify-between mb-2">
-              <label htmlFor="url-encoder-output" className="text-sm font-medium text-gray-500 dark:text-gray-400">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <label htmlFor="url-encoder-output" className="min-w-0 text-sm font-medium text-gray-500 dark:text-gray-400">
                 {mode === "encode" ? t("tools.urlEncoderDecoder.encodedText") : t("tools.urlEncoderDecoder.originalText")}
               </label>
               <button type="button" onClick={handleCopy} className="min-h-11 flex items-center gap-1 text-sm text-indigo-600 dark:text-indigo-300 hover:text-indigo-700 dark:hover:text-indigo-200 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 rounded-sm">
