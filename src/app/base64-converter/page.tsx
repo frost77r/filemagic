@@ -122,7 +122,8 @@ export default function Base64Converter() {
 
       <div className="max-w-3xl mx-auto mb-16 space-y-6">
         {/* Mode Toggle */}
-        <div className="flex flex-wrap items-center justify-center gap-2">
+        <fieldset className="flex flex-wrap items-center justify-center gap-2">
+          <legend className="sr-only">Encode or decode</legend>
           <button
             type="button"
             aria-pressed={mode === "encode"}
@@ -139,7 +140,7 @@ export default function Base64Converter() {
           >
             {t("tools.base64Converter.decode")}
           </button>
-        </div>
+        </fieldset>
 
         {/* Input */}
         <div>
