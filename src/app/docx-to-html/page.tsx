@@ -6,6 +6,33 @@ import FileUpload from "@/components/FileUpload";
 import { FileText, ShieldCheck, Zap, HelpCircle, FileStack, Scissors, Download, Code, Globe, Info, AlertTriangle, FileSpreadsheet, Table, FileJson } from "lucide-react";
 import Link from "next/link";
 
+function sanitizeHtml(html: string): string {
+  const document = new DOMParser().parseFromString(html, "text/html");
+  document.querySelectorAll("script, iframe, object, embed, form, meta, link, style").forEach((element) => element.remove());
+  document.querySelectorAll("*").forEach((element) => {
+    [...element.attributes].forEach((attribute) => {
+      const name = attribute.name.toLowerCase();
+      const value = attribute.value.trim().toLowerCase();
+      if (name.startsWith("on") || name === "style" || name === "srcset" || name === "poster" || name === "action" || name === "formaction" || name === "xlink:href") {
+        element.removeAttribute(attribute.name);
+      } else if (name === "href") {
+        const safeLink = element.tagName.toLowerCase() === "a" && (
+          value.startsWith("#") || value.startsWith("https://") || value.startsWith("http://") ||
+          value.startsWith("mailto:") || value.startsWith("tel:")
+        );
+        if (!safeLink) element.removeAttribute(attribute.name);
+      } else if (name === "src") {
+        const safeImage = element.tagName.toLowerCase() === "img" && (
+          value.startsWith("https://") || value.startsWith("http://") ||
+          /^data:image\/(?:png|jpeg|gif|webp);base64,/i.test(attribute.value)
+        );
+        if (!safeImage) element.removeAttribute(attribute.name);
+      }
+    });
+  });
+  return document.body.innerHTML;
+}
+
 export default function DocxToHtml() {
   const { t } = useI18n();
   const [htmlContent, setHtmlContent] = useState<string>("");
@@ -23,9 +50,10 @@ export default function DocxToHtml() {
       if (requestId !== conversionId.current) {
         throw new Error("A newer file was selected. Please process it again.");
       }
-      setHtmlContent(result.value);
+      const sanitizedHtml = sanitizeHtml(result.value);
+      setHtmlContent(sanitizedHtml);
 
-      const blob = new Blob([result.value], { type: "text/html;charset=utf-8" });
+      const blob = new Blob([sanitizedHtml], { type: "text/html;charset=utf-8" });
       return {
         blob,
         fileName: `${file.name.replace(/\.docx$/i, "") || file.name}.html`,
