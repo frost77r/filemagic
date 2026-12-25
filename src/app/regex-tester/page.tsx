@@ -96,7 +96,7 @@ export default function RegexTester() {
           <p role="alert" className="mt-3 text-red-600 dark:text-red-400">{error}</p>
         ) : (
           <>
-            <p className="mt-4 font-semibold">
+            <p aria-live="polite" aria-atomic="true" className="mt-4 font-semibold">
               {t("regex.matches").replace("{count}", String(matches.length))}
               {matchLimitReached && <span className="ml-2 text-amber-700 dark:text-amber-400">(showing first {MAX_MATCHES.toLocaleString()} matches; more matches were omitted)</span>}
             </p>

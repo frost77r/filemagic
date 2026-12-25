@@ -190,7 +190,7 @@ export default function Page() {
         {hasError && <p role="alert" className="text-red-600 dark:text-red-400">{text("error")}</p>}
         {output && <div className="rounded-lg bg-gray-50 p-4 dark:bg-gray-800">
           <p className="text-sm text-gray-500 dark:text-gray-400">{text("result")}</p>
-          <output className="break-all font-mono text-xl">{output}</output>
+          <output aria-live="polite" aria-atomic="true" className="break-all font-mono text-xl">{output}</output>
           <button type="button" onClick={() => void copyResult()} className="ml-0 mt-2 inline-flex min-h-11 items-center px-2 text-violet-600 dark:text-violet-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 sm:ml-4 sm:mt-0">{text("copy")}</button>
         </div>}
         {status && <p role="status" aria-live="polite" className="text-violet-600 dark:text-violet-300">{status}</p>}

@@ -132,6 +132,7 @@ export default function TextCaseConverter() {
               {t("tools.textCaseConverter.results")}
             </h2>
             <p role="status" aria-live="polite" className="text-sm text-amber-700 dark:text-amber-300">{copyError}</p>
+            <p role="status" aria-live="polite" aria-atomic="true" className="sr-only">{copied ? `${cases.find((item) => item.key === copied)?.label} copied to clipboard.` : ""}</p>
             {cases.map((c) => (
               <div
                 key={c.key}
