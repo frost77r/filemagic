@@ -269,25 +269,25 @@ export default function PdfRotate() {
 
         <h3 className="text-2xl font-bold mt-16 mb-6">{t("tools.pdfRotate.exploreMore")}</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 not-prose">
-          <Link href="/pdf-merge" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-green-400 transition-colors">
-            <FileStack className="w-6 h-6 text-orange-500" />
-            <span className="font-medium">{t("footer.mergePdf")}</span>
+          <Link href="/pdf-merge" className="min-h-11 min-w-0 p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-green-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950">
+            <FileStack className="w-6 h-6 shrink-0 text-orange-500" />
+            <span className="min-w-0 break-words font-medium">{t("footer.mergePdf")}</span>
           </Link>
-          <Link href="/pdf-split" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-green-400 transition-colors">
-            <Scissors className="w-6 h-6 text-red-500" />
-            <span className="font-medium">{t("footer.splitPdf")}</span>
+          <Link href="/pdf-split" className="min-h-11 min-w-0 p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-green-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950">
+            <Scissors className="w-6 h-6 shrink-0 text-red-500" />
+            <span className="min-w-0 break-words font-medium">{t("footer.splitPdf")}</span>
           </Link>
-          <Link href="/pdf-remove-pages" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-green-400 transition-colors">
-            <Trash2 className="w-6 h-6 text-red-600 dark:text-red-300" />
-            <span className="font-medium">{t("footer.removePages")}</span>
+          <Link href="/pdf-remove-pages" className="min-h-11 min-w-0 p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-green-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950">
+            <Trash2 className="w-6 h-6 shrink-0 text-red-600 dark:text-red-300" />
+            <span className="min-w-0 break-words font-medium">{t("footer.removePages")}</span>
           </Link>
-          <Link href="/jpg-to-pdf" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-green-400 transition-colors">
-            <ImageIcon className="w-6 h-6 text-purple-500" />
-            <span className="font-medium">{t("footer.jpgToPdf")}</span>
+          <Link href="/jpg-to-pdf" className="min-h-11 min-w-0 p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-green-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950">
+            <ImageIcon className="w-6 h-6 shrink-0 text-purple-500" />
+            <span className="min-w-0 break-words font-medium">{t("footer.jpgToPdf")}</span>
           </Link>
-          <Link href="/images-to-pdf" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-green-400 transition-colors">
-            <Images className="w-6 h-6 text-indigo-500" />
-            <span className="font-medium">{t("footer.imagesToPdf")}</span>
+          <Link href="/images-to-pdf" className="min-h-11 min-w-0 p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-green-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950">
+            <Images className="w-6 h-6 shrink-0 text-indigo-500" />
+            <span className="min-w-0 break-words font-medium">{t("footer.imagesToPdf")}</span>
           </Link>
         </div>
       </div>
