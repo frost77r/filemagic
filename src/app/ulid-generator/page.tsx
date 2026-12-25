@@ -30,6 +30,16 @@ function encodeUlid(timestamp: number, randomness: Uint8Array): string {
   return output;
 }
 
+function timestampFromUlid(value: string): number {
+  let timestamp = 0;
+  for (const character of value.slice(0, 10)) {
+    const digit = ALPHABET.indexOf(character);
+    if (digit < 0) throw new Error("Invalid ULID character.");
+    timestamp = timestamp * 32 + digit;
+  }
+  return Math.floor(timestamp / 4);
+}
+
 function makeUlid(): string {
   const webCrypto = globalThis.crypto;
   if (!webCrypto || typeof webCrypto.getRandomValues !== "function") {
@@ -83,7 +93,7 @@ export default function UlidGenerator() {
       <label className="block font-medium">Number to generate (1–20)<input aria-label="Number of ULIDs" type="number" min="1" max="20" value={count} onChange={e => updateCount(e.target.value)} className="mt-2 block min-h-11 min-w-0 w-full rounded border bg-gray-50 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:bg-gray-800" /></label>
       <button type="button" onClick={generate} className="min-h-11 rounded-full bg-violet-600 px-5 py-2 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2">Generate ULIDs</button>
       {error && <p role="alert" className="text-red-600 dark:text-red-400">{error}</p>}
-      {results.length > 0 && <><ul className="space-y-2">{results.map((result, index) => <li key={`${result}-${index}`} className="flex flex-wrap items-center justify-between gap-3 rounded bg-gray-50 p-3 dark:bg-gray-800"><div className="min-w-0"><code className="break-all font-mono">{result}</code><p className="text-xs text-gray-500 dark:text-gray-400">First 10 characters: millisecond timestamp · last 16: random data</p></div><button type="button" onClick={() => void copy(result)} className="min-h-11 shrink-0 rounded px-3 text-sm text-violet-600 dark:text-violet-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2">Copy</button></li>)}</ul><button type="button" onClick={() => void copy(results.join("\n"))} className="min-h-11 rounded px-3 text-violet-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2">Copy all</button></>}
+      {results.length > 0 && <><ul className="space-y-2">{results.map((result, index) => <li key={`${result}-${index}`} className="flex flex-wrap items-center justify-between gap-3 rounded bg-gray-50 p-3 dark:bg-gray-800"><div className="min-w-0"><code className="break-all font-mono">{result}</code><p className="text-xs text-gray-600 dark:text-gray-400">Timestamp: {new Date(timestampFromUlid(result)).toISOString()} · first 10 characters encode milliseconds · last 16: random data</p></div><button type="button" onClick={() => void copy(result)} className="min-h-11 shrink-0 rounded px-3 text-sm text-violet-600 dark:text-violet-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2">Copy</button></li>)}</ul><button type="button" onClick={() => void copy(results.join("\n"))} className="min-h-11 rounded px-3 text-violet-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2">Copy all</button></>}
       {status && <p role="status" aria-live="polite" className="text-sm text-violet-600 dark:text-violet-300">{status}</p>}
       <p className="text-sm text-gray-600 dark:text-gray-400">The clock comes from this browser and is not an accuracy guarantee. Batch values from the same millisecond are not promised to be monotonic, and global uniqueness is not guaranteed.</p>
     </section><div className="mt-10"><RelatedTools currentPath="/ulid-generator" /></div>
