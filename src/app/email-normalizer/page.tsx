@@ -9,6 +9,7 @@ export type EmailResult = { line: number; original: string; normalized?: string;
 function normalizeEmails(input: string, deduplicate: boolean, trimWhitespace = true, ignoreBlankLines = true): EmailResult[] {
   if (input.length > MAX_EMAIL_INPUT_LENGTH) throw new Error(`Input is limited to ${MAX_EMAIL_INPUT_LENGTH.toLocaleString()} characters.`);
   const lines = input.split(/\r\n|\n|\r/);
+  if (lines.at(-1) === "" && /(?:\r\n|\n|\r)$/.test(input)) lines.pop();
   if (lines.length > 500) throw new Error("Enter no more than 500 lines.");
   const seen = new Set<string>();
   return lines.map((raw, index) => {
