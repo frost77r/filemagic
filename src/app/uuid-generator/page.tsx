@@ -30,7 +30,7 @@ export default function UuidGenerator() {
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
   const [copiedAll, setCopiedAll] = useState(false);
   const [copyError, setCopyError] = useState(false);
-  const [uppercase, setUppercase] = useState(false);
+  const [generationAnnouncement, setGenerationAnnouncement] = useState("");  const [uppercase, setUppercase] = useState(false);
   const [noDashes, setNoDashes] = useState(false);
   const copyTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const copyRequestRef = useRef(0);
@@ -82,6 +82,7 @@ export default function UuidGenerator() {
     if (!/^\d+$/.test(count) || !Number.isSafeInteger(Number(count)) || Number(count) < 1 || Number(count) > 100) {
       setUuids([]);
       setGenerationError("Enter a whole number from 1 to 100.");
+      setGenerationAnnouncement("");
       invalidateCopyFeedback();
       return;
     }
@@ -90,12 +91,14 @@ export default function UuidGenerator() {
       setUuids(newUuids);
       setGenerationError("");
       invalidateCopyFeedback();
+      setGenerationAnnouncement("");
+      requestAnimationFrame(() => setGenerationAnnouncement(`Generated ${newUuids.length} UUID${newUuids.length === 1 ? "" : "s"}.`));
     } catch {
       setUuids([]);
       setGenerationError("Secure random generation is unavailable in this browser.");
+      setGenerationAnnouncement("");
       invalidateCopyFeedback();
-    }
-  }, [count]);
+    }  }, [count]);
 
   const updateFormat = (update: () => void) => {
     update();
@@ -199,7 +202,7 @@ export default function UuidGenerator() {
           )}
           {generationError && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{generationError}</p>}
           {copyError && <p role="alert" className="text-sm text-red-600">Clipboard unavailable. Select and copy manually.</p>}
-          {uuids.map((uuid, i) => (
+          {generationAnnouncement && <p role="status" aria-live="polite" className="sr-only">{generationAnnouncement}</p>}          {uuids.map((uuid, i) => (
             <div
               key={i}
               className="flex min-w-0 items-center gap-3 p-4 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl group hover:border-violet-400 transition-colors"
