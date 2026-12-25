@@ -33,6 +33,7 @@ export default function UuidGenerator() {
   const [uppercase, setUppercase] = useState(false);
   const [noDashes, setNoDashes] = useState(false);
   const copyTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const copyRequestRef = useRef(0);
 
   useEffect(() => () => {
     if (copyTimeout.current) clearTimeout(copyTimeout.current);
@@ -51,6 +52,14 @@ export default function UuidGenerator() {
       clear();
       copyTimeout.current = null;
     }, 2000);
+  };
+
+  const invalidateCopyFeedback = () => {
+    copyRequestRef.current += 1;
+    clearCopyTimeout();
+    setCopiedIdx(null);
+    setCopiedAll(false);
+    setCopyError(false);
   };
 
   useEffect(() => {
@@ -73,49 +82,60 @@ export default function UuidGenerator() {
     if (!/^\d+$/.test(count) || !Number.isSafeInteger(Number(count)) || Number(count) < 1 || Number(count) > 100) {
       setUuids([]);
       setGenerationError("Enter a whole number from 1 to 100.");
-      setCopiedIdx(null);
-      setCopiedAll(false);
-      setCopyError(false);
+      invalidateCopyFeedback();
       return;
     }
     try {
       const newUuids = Array.from({ length: Number(count) }, () => generateUUID());
       setUuids(newUuids);
-      clearCopyTimeout();
       setGenerationError("");
-      setCopiedIdx(null);
-      setCopiedAll(false);
-      setCopyError(false);
+      invalidateCopyFeedback();
     } catch {
       setUuids([]);
       setGenerationError("Secure random generation is unavailable in this browser.");
+      invalidateCopyFeedback();
     }
   }, [count]);
 
+  const updateFormat = (update: () => void) => {
+    update();
+    invalidateCopyFeedback();
+  };
+
   const copyOne = async (uuid: string, idx: number) => {
+    const request = ++copyRequestRef.current;
     clearCopyTimeout();
     setCopiedIdx(null);
     setCopiedAll(false);
     setCopyError(false);
     try {
       await navigator.clipboard.writeText(format(uuid));
+      if (copyRequestRef.current !== request) return;
       setCopiedIdx(idx);
-      scheduleCopyClear(() => setCopiedIdx(null));
+      scheduleCopyClear(() => {
+        if (copyRequestRef.current === request) setCopiedIdx((current) => current === idx ? null : current);
+      });
     } catch {
+      if (copyRequestRef.current !== request) return;
       setCopyError(true);
     }
   };
 
   const copyAll = async () => {
+    const request = ++copyRequestRef.current;
     clearCopyTimeout();
     setCopiedIdx(null);
     setCopiedAll(false);
     setCopyError(false);
     try {
       await navigator.clipboard.writeText(uuids.map(format).join("\n"));
+      if (copyRequestRef.current !== request) return;
       setCopiedAll(true);
-      scheduleCopyClear(() => setCopiedAll(false));
+      scheduleCopyClear(() => {
+        if (copyRequestRef.current === request) setCopiedAll(false);
+      });
     } catch {
+      if (copyRequestRef.current !== request) return;
       setCopyError(true);
     }
   };
@@ -149,11 +169,11 @@ export default function UuidGenerator() {
               />
             </div>
             <label className="flex min-h-11 items-center gap-2 text-sm cursor-pointer">
-              <input type="checkbox" checked={uppercase} onChange={(e) => setUppercase(e.target.checked)} className="rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500" />
+              <input type="checkbox" checked={uppercase} onChange={(e) => updateFormat(() => setUppercase(e.target.checked))} className="rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500" />
               {t("tools.uuidGenerator.uppercase")}
             </label>
             <label className="flex min-h-11 items-center gap-2 text-sm cursor-pointer">
-              <input type="checkbox" checked={noDashes} onChange={(e) => setNoDashes(e.target.checked)} className="rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500" />
+              <input type="checkbox" checked={noDashes} onChange={(e) => updateFormat(() => setNoDashes(e.target.checked))} className="rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500" />
               {t("tools.uuidGenerator.noDashes")}
             </label>
             <button
