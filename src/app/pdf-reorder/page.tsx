@@ -146,7 +146,7 @@ export default function PdfReorder() {
                    <h3 className="break-all text-xl font-bold text-gray-900 dark:text-white">{file.name}</h3>
                    <p className="text-sm text-gray-500" role="status" aria-live="polite">{pages.length} pages</p>
                 </div>
-                <div className="flex gap-3">
+                <div className="flex flex-wrap gap-3">
                    <button
                      type="button"
                      onClick={() => { selectionId.current += 1; setFile(null); setPages([]); setIsProcessing(false); }}
@@ -165,14 +165,14 @@ export default function PdfReorder() {
                 </div>
              </div>
 
-             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-6">
                 {pages.map((page, index) => (
                    <div key={`${page.id}-${index}`} className="group relative bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-2 transition-all hover:border-blue-400">
                       <div className="aspect-[3/4] bg-white rounded overflow-hidden mb-2 shadow-sm">
                          <img src={page.dataUrl} alt={`Page ${index + 1}`} className="w-full h-full object-contain" />
                       </div>
                       <div className="flex items-center justify-between gap-1">
-                         <span className="text-xs font-bold text-gray-400">#{index + 1}</span>
+                         <span className="text-xs font-bold text-gray-500">#{index + 1}</span>
                          <div className="flex gap-1">
                             <button type="button" aria-label={`Move page ${index + 1} left`} onClick={() => movePage(index, "left")} disabled={index === 0} className="min-h-11 min-w-11 rounded p-2 hover:bg-gray-200 dark:hover:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 disabled:opacity-30">
                                <ArrowLeft className="w-3 h-3" aria-hidden="true" />

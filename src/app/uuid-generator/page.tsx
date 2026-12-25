@@ -94,11 +94,11 @@ export default function UuidGenerator() {
                 className="min-w-0 w-20 min-h-11 px-3 py-2 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-mono text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
               />
             </div>
-            <label className="flex items-center gap-2 text-sm cursor-pointer">
+            <label className="flex min-h-11 items-center gap-2 text-sm cursor-pointer">
               <input type="checkbox" checked={uppercase} onChange={(e) => setUppercase(e.target.checked)} className="rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500" />
               {t("tools.uuidGenerator.uppercase")}
             </label>
-            <label className="flex items-center gap-2 text-sm cursor-pointer">
+            <label className="flex min-h-11 items-center gap-2 text-sm cursor-pointer">
               <input type="checkbox" checked={noDashes} onChange={(e) => setNoDashes(e.target.checked)} className="rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500" />
               {t("tools.uuidGenerator.noDashes")}
             </label>
@@ -129,7 +129,7 @@ export default function UuidGenerator() {
               key={i}
               className="flex items-center gap-3 p-4 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl group hover:border-violet-400 transition-colors"
             >
-              <span className="text-xs text-gray-400 w-6 text-right font-mono">{i + 1}</span>
+              <span className="text-xs text-gray-500 w-6 text-right font-mono">{i + 1}</span>
               <code className="flex-1 font-mono text-sm break-all">{format(uuid)}</code>
               <button
                 onClick={() => copyOne(uuid, i)}

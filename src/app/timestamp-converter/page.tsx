@@ -127,11 +127,12 @@ export default function TimestampConverter() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           {nowFormats.map((f) => (
             <button
+              type="button"
               key={f.label}
               onClick={() => copyValue(f.value, f.label)}
-              className="p-3 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl text-left hover:border-amber-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
+              className="min-w-0 p-3 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl text-left hover:border-amber-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
             >
-              <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400">{f.label}</span>
+              <span className="block truncate text-[10px] font-bold uppercase tracking-wider text-gray-500">{f.label}</span>
               <p className="text-xs font-mono mt-1 truncate">{f.value}</p>
             </button>
           ))}
