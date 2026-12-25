@@ -120,15 +120,24 @@ export default function JsonFormatter() {
   };
 
   const handleDownload = () => {
-    const blob = new Blob([jsonInput], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "formatted.json";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setSuccess(null);
+    try {
+      rejectRoundedNumbers(jsonInput);
+      const parsed = JSON.parse(jsonInput);
+      const formatted = JSON.stringify(parsed, null, 2);
+      const blob = new Blob([formatted], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "formatted.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setError(null);
+    } catch (err: any) {
+      setError(`Invalid JSON: ${err.message}`);
+    }
   };
 
   return (
