@@ -4,6 +4,37 @@ import { useI18n } from "@/lib/i18n/context";
 import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
 
+function rejectRoundedNumbers(source: string): void {
+  let inString = false;
+  let escaped = false;
+  for (let index = 0; index < source.length; index += 1) {
+    const char = source[index];
+    if (inString) {
+      if (escaped) escaped = false;
+      else if (char === "\\") escaped = true;
+      else if (char === '"') inString = false;
+      continue;
+    }
+    if (char === '"') { inString = true; continue; }
+    if (char !== "-" && (char < "0" || char > "9")) continue;
+    const token = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/.exec(source.slice(index))?.[0];
+    if (!token) continue;
+    const parsed = Number(token);
+    if (!Number.isFinite(parsed) || Object.is(parsed, -0)) throw new Error("JSON number cannot be represented precisely.");
+    const canonical = (text: string) => {
+      const match = /^(-?)(\d+)(?:\.(\d+))?(?:[eE]([+-]?\d+))?$/.exec(text);
+      if (!match) return null;
+      const fraction = match[3] || "";
+      let digits = `${match[2]}${fraction}`.replace(/^0+/, "") || "0";
+      if (digits === "0") return `${match[1]}0e0`;
+      let exponent = Number(match[4] || 0) - fraction.length;
+      while (digits.length > 1 && digits.endsWith("0")) { digits = digits.slice(0, -1); exponent += 1; }
+      return `${match[1]}${digits}e${exponent}`;
+    };
+    if (canonical(token) !== canonical(String(parsed))) throw new Error("JSON number cannot be represented precisely.");
+    index += token.length - 1;
+  }
+}
 function csvCell(value: unknown): string {
   const text = value == null ? "" : typeof value === "object" ? JSON.stringify(value) : String(value);
   return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
@@ -35,6 +66,7 @@ function topLevelKeysInSource(input: string): string[] {
   return [...keys];
 }
 function convert(input: string): string {
+  rejectRoundedNumbers(input);
   const data: unknown = JSON.parse(input);
   if (!Array.isArray(data) || !data.every(row => row !== null && typeof row === "object" && !Array.isArray(row))) throw new Error("Expected an array of objects.");
   const rows = data as Record<string, unknown>[];
