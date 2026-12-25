@@ -67,6 +67,8 @@ export default function RegexTester() {
             <span>/</span>
             <input
               aria-label={t("regex.pattern")}
+              aria-invalid={!!error}
+              aria-describedby={error ? "regex-error" : undefined}
               value={pattern}
               onChange={(event) => setPattern(event.target.value)}
               maxLength={MAX_PATTERN_LENGTH + 1}
@@ -75,6 +77,8 @@ export default function RegexTester() {
             <span>/</span>
             <input
               aria-label={t("regex.flags")}
+              aria-invalid={!!error}
+              aria-describedby={error ? "regex-error" : undefined}
               value={flags}
               onChange={(event) => setFlags(event.target.value)}
               maxLength={100}
@@ -93,7 +97,7 @@ export default function RegexTester() {
           />
         </label>
         {error ? (
-          <p role="alert" className="mt-3 text-red-600 dark:text-red-400">{error}</p>
+          <p id="regex-error" role="alert" className="mt-3 text-red-600 dark:text-red-400">{error}</p>
         ) : (
           <>
             <p aria-live="polite" aria-atomic="true" className="mt-4 font-semibold">

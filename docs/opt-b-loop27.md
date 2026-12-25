@@ -4,19 +4,18 @@
 
 ## 本轮审查与修改
 
-- 回看第 25—26 轮记录与近期提交，避免重复处理已覆盖的工具页；本轮抽查 JSON 差异比较、文件哈希校验和 MIME 类型查询页面。
-- JSON 差异结果此前把整个结果区标记为 `role="status"` 并设置 `aria-live="polite"`，可能导致屏幕阅读器在比较后把大量差异逐项作为状态更新播报。改为有名称的结果区域；保留错误和复制反馈各自的状态/告警语义，结果列表仍可聚焦并用键盘滚动。
-- 抽查文件哈希与 MIME 查询页的窄屏布局、焦点反馈和控件触控高度；本轮未发现足够明确且独立于已有修改的问题，因此未改动这两页。
-- 未修改共享注册/i18n文件或共享组件；未启动常驻服务、未部署、未 push。
+- 回看第 26 轮记录及最近提交，延续未覆盖页面的审查；抽查文件哈希校验页面。
+- 文件哈希计算的文件选择错误此前只以告警文本呈现，未与文件控件关联。现在文件控件在错误时暴露 `aria-invalid`，并通过 `aria-describedby` 指向错误说明，辅助技术可直接感知错误状态和原因。
+- 未修改共享注册/i18n文件、公共组件或工具处理逻辑；未启动常驻服务、未部署、未 push。
 
 ## 验证
 
 - `git diff --check`：通过。
-- `npx --no-install tsc --noEmit`：未能运行；当前工作区未安装 TypeScript compiler，命令提示需要先安装 TypeScript。未安装或新增依赖。
+- `npx --no-install tsc --noEmit`：未能运行；当前工作区未安装 TypeScript compiler，命令提示需要先安装 TypeScript。未安装依赖。
 
 ## 变更文件
 
-- `src/app/json-diff/page.tsx`
+- `src/app/file-hash-checker/page.tsx`
 - `docs/opt-b-loop27.md`
 
 ## Git
@@ -25,7 +24,7 @@
 
 ## 后续
 
-- 继续抽查尚未覆盖的工具页，关注结果动态播报是否过量，以及文件选择控件和长结果在窄屏/键盘下的可用性。
+- 继续审查剩余工具页面的错误关联、长结果窄屏表现和键盘可用性，避免重复最近已修复页面。
 
 Co-Authored-By: Claude Code <noreply@anthropic.com>
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
