@@ -16,6 +16,16 @@ export default function TimestampConverter() {
   const [copied, setCopied] = useState<string | null>(null);
   const [error, setError] = useState("");
   const copyTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const copyRequest = useRef(0);
+
+  const resetCopyState = () => {
+    copyRequest.current++;
+    if (copyTimeout.current !== null) {
+      clearTimeout(copyTimeout.current);
+      copyTimeout.current = null;
+    }
+    setCopied(null);
+  };
 
   useEffect(() => {
     const interval = setInterval(() => setNow(Math.floor(Date.now() / 1000)), 1000);
@@ -26,22 +36,32 @@ export default function TimestampConverter() {
   }, []);
 
   const copyValue = async (text: string, label: string) => {
-    if (copyTimeout.current) clearTimeout(copyTimeout.current);
+    const request = ++copyRequest.current;
+    if (copyTimeout.current !== null) {
+      clearTimeout(copyTimeout.current);
+      copyTimeout.current = null;
+    }
     setCopied(null);
     setError("");
     try {
       if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(text);
+      if (request !== copyRequest.current) return;
       setCopied(label);
       setError("");
-      copyTimeout.current = setTimeout(() => { setCopied(null); copyTimeout.current = null; }, 2000);
+      copyTimeout.current = setTimeout(() => {
+        if (request === copyRequest.current) setCopied(null);
+        copyTimeout.current = null;
+      }, 2000);
     } catch {
+      if (request !== copyRequest.current) return;
       setCopied(null);
       setError("Clipboard unavailable. Select and copy the value manually.");
     }
   };
 
   const tsToDate = () => {
+    resetCopyState();
     const value = timestamp.trim();
     if (!/^[+-]?\d+$/.test(value)) {
       setConvertedDate("");
@@ -67,6 +87,8 @@ export default function TimestampConverter() {
   };
 
   const dateToTs = () => {
+    resetCopyState();
+    setConvertedDate("");
     const match = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})(?::(\d{2}))?$/.exec(dateInput);
     if (!match) {
       setTimestamp("");
@@ -94,6 +116,7 @@ export default function TimestampConverter() {
   };
 
   const useNow = () => {
+    resetCopyState();
     setTimestamp(now.toString());
     setConvertedDate("");
     setError("");
@@ -157,7 +180,7 @@ export default function TimestampConverter() {
                 maxLength={32}
                 inputMode="numeric"
                 value={timestamp}
-                onChange={(e) => { setTimestamp(e.target.value); setConvertedDate(""); setError(""); }}
+                onChange={(e) => { resetCopyState(); setTimestamp(e.target.value); setConvertedDate(""); setError(""); }}
                 placeholder={t("tools.timestampConverter.timestampPlaceholder")}
                 className="min-w-0 flex-1 px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
               />
@@ -198,7 +221,7 @@ export default function TimestampConverter() {
                 id="date-input"
                 type="datetime-local"
                 value={dateInput.replace(" ", "T").slice(0, 19)}
-                onChange={(e) => { setDateInput(e.target.value.replace("T", " ")); setTimestamp(""); setConvertedDate(""); setError(""); setCopied(null); }}
+                onChange={(e) => { resetCopyState(); setDateInput(e.target.value.replace("T", " ")); setTimestamp(""); setConvertedDate(""); setError(""); }}
                 className="min-w-0 flex-1 px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
               />
               <button type="button" onClick={dateToTs} className="min-h-11 w-full shrink-0 px-6 py-3 bg-amber-600 hover:bg-amber-700 text-white rounded-xl font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 sm:w-auto">
