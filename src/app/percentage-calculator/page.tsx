@@ -45,7 +45,7 @@ function CalculatorCard({
   const values = inputs.map(decimal);
   const result = values.every((value) => value !== null) ? compute(values as number[]) : null;
   const text = typeof result === "number" ? format(result, digits) : result;
-  const suffix = title === "Percentage change" ? "%" : "";
+  const suffix = title === "X percent of Y" ? "" : "%";
 
   return (
     <article className="space-y-4 rounded-xl border p-4">
