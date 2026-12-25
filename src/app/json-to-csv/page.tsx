@@ -39,39 +39,13 @@ function csvCell(value: unknown): string {
   const text = value == null ? "" : typeof value === "object" ? JSON.stringify(value) : String(value);
   return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
-function topLevelKeysInSource(input: string): string[] {
-  const keys = new Set<string>();
-  let objectDepth = 0;
-  let arrayDepth = 0;
-  for (let i = 0; i < input.length; i++) {
-    const ch = input[i];
-    if (ch === '"') {
-      const start = i;
-      i++;
-      while (i < input.length) {
-        if (input[i] === "\\") i += 2;
-        else if (input[i++] === '"') break;
-      }
-      let next = i;
-      while (/\s/.test(input[next] ?? "")) next++;
-      if (arrayDepth === 1 && objectDepth === 1 && input[next] === ":") {
-        keys.add(JSON.parse(input.slice(start, i)) as string);
-      }
-      i--;
-    } else if (ch === "{") objectDepth++;
-    else if (ch === "}") objectDepth--;
-    else if (ch === "[") arrayDepth++;
-    else if (ch === "]") arrayDepth--;
-  }
-  return [...keys];
-}
 function convert(input: string): string {
   rejectRoundedNumbers(input);
   const data: unknown = JSON.parse(input);
   if (!Array.isArray(data) || !data.every(row => row !== null && typeof row === "object" && !Array.isArray(row))) throw new Error("Expected an array of objects.");
   const rows = data as Record<string, unknown>[];
   if (!rows.length) return "";
-  const columns = topLevelKeysInSource(input);
+  const columns = [...new Set(rows.flatMap(row => Object.keys(row)))];
   if (!columns.length) return "";
   return [columns.map(csvCell).join(","), ...rows.map(row => columns.map(key => csvCell(Object.prototype.hasOwnProperty.call(row, key) ? row[key] : undefined)).join(","))].join("\r\n");
 }
