@@ -17,8 +17,16 @@ export default function PdfMerge() {
     for (const file of files) {
       const arrayBuffer = await file.arrayBuffer();
       const pdf = await PDFDocument.load(arrayBuffer);
-      const copiedPages = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
+      const pageIndices = pdf.getPageIndices();
+      if (pageIndices.length === 0) {
+        throw new Error(`The selected PDF "${file.name}" has no pages to merge.`);
+      }
+      const copiedPages = await mergedPdf.copyPages(pdf, pageIndices);
       copiedPages.forEach((page) => mergedPdf.addPage(page));
+    }
+
+    if (mergedPdf.getPageCount() === 0) {
+      throw new Error("Select at least one PDF with pages to merge.");
     }
 
     const pdfBytes = await mergedPdf.save();
