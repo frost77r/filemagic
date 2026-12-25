@@ -1,5 +1,45 @@
 type JsonValue = null | boolean | number | string | JsonValue[] | { [key: string]: JsonValue };
 
+function rejectRoundedNumbers(source: string): void {
+  let inString = false;
+  let escaped = false;
+  for (let index = 0; index < source.length; index += 1) {
+    const char = source[index];
+    if (inString) {
+      if (escaped) escaped = false;
+      else if (char === "\\") escaped = true;
+      else if (char === '"') inString = false;
+      continue;
+    }
+    if (char === '"') { inString = true; continue; }
+    if (char !== "-" && (char < "0" || char > "9")) continue;
+    const token = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/.exec(source.slice(index))?.[0];
+    if (!token) continue;
+    const parsed = Number(token);
+    if (!Number.isFinite(parsed)) throw new Error("JSON number is outside JavaScript's finite range.");
+    const match = /^(-?)(\d+)(?:\.(\d+))?(?:[eE]([+-]?\d+))?$/.exec(token);
+    if (!match) continue;
+    const fraction = match[3] || "";
+    let digits = `${match[2]}${fraction}`.replace(/^0+/, "");
+    if (!digits) digits = "0";
+    let exponent = Number(match[4] || 0) - fraction.length;
+    while (digits.length > 1 && digits.endsWith("0")) { digits = digits.slice(0, -1); exponent += 1; }
+    const canonical = `${match[1]}${digits}e${exponent}`;
+    const parsedText = String(parsed);
+    const parsedMatch = /^(-?)(\d+)(?:\.(\d+))?(?:[eE]([+-]?\d+))?$/.exec(parsedText);
+    if (!parsedMatch) throw new Error("JSON number cannot be represented precisely by JavaScript.");
+    const parsedFraction = parsedMatch[3] || "";
+    let parsedDigits = `${parsedMatch[2]}${parsedFraction}`.replace(/^0+/, "");
+    if (!parsedDigits) parsedDigits = "0";
+    let parsedExponent = Number(parsedMatch[4] || 0) - parsedFraction.length;
+    while (parsedDigits.length > 1 && parsedDigits.endsWith("0")) { parsedDigits = parsedDigits.slice(0, -1); parsedExponent += 1; }
+    if (Object.is(parsed, -0) || canonical !== `${parsedMatch[1]}${parsedDigits}e${parsedExponent}`) {
+      throw new Error("JSON number cannot be represented precisely by JavaScript.");
+    }
+    index += token.length - 1;
+  }
+}
+
 function keyPart(key: string): string {
   return /^[A-Za-z0-9_-]+$/.test(key) ? key : JSON.stringify(key);
 }
@@ -22,7 +62,7 @@ function inlineTable(value: Record<string, JsonValue>): string {
 
 export function jsonToToml(input: string): string {
   let value: JsonValue;
-  try { value = JSON.parse(input) as JsonValue; }
+  try { rejectRoundedNumbers(input); value = JSON.parse(input) as JsonValue; }
   catch (error) { throw new Error(`Invalid JSON: ${error instanceof Error ? error.message : "parse error"}`); }
   if (!value || Array.isArray(value) || typeof value !== "object") throw new Error("The JSON root must be an object.");
 
