@@ -100,6 +100,7 @@ export default function ImageResizer() {
             <input
               id="resize-width"
               type="number"
+              aria-describedby="resize-dimension-tip"
               value={width}
               onChange={(e) => handleWidthChange(parseInt(e.target.value) || 0)}
               className="min-w-0 min-h-11 w-full px-4 py-2 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 focus-visible:ring-offset-2 transition-all"
@@ -110,6 +111,7 @@ export default function ImageResizer() {
             <input
               id="resize-height"
               type="number"
+              aria-describedby="resize-dimension-tip"
               value={height}
               onChange={(e) => handleHeightChange(parseInt(e.target.value) || 0)}
               className="min-w-0 min-h-11 w-full px-4 py-2 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 focus-visible:ring-offset-2 transition-all"
@@ -128,7 +130,7 @@ export default function ImageResizer() {
             <Scan className="w-4 h-4" /> {t("tools.resizeImage.keepAspectRatio")}
           </label>
         </div>
-        <p className="text-xs text-gray-500 dark:text-gray-400 mt-4 italic">
+        <p id="resize-dimension-tip" className="mt-4 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
           {t("tools.resizeImage.dimensionTip")}
         </p>
       </div>
