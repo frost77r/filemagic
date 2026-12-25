@@ -17,8 +17,7 @@ function toSentenceCase(str: string): string {
 }
 
 function toToggleCase(str: string): string {
-  return str
-    .split("")
+  return Array.from(str)
     .map((c) => (c === c.toUpperCase() ? c.toLowerCase() : c.toUpperCase()))
     .join("");
 }
