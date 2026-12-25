@@ -8,6 +8,8 @@ import { useI18n } from "@/lib/i18n/context";
 
 export default function ImageResizer() {
   const { t } = useI18n();
+  const MAX_IMAGE_PIXELS = 20_000_000;
+  const [dimensionError, setDimensionError] = useState("");
   const [width, setWidth] = useState<number>(1080);
   const [height, setHeight] = useState<number>(1080);
   const [lockAspectRatio, setLockAspectRatio] = useState<boolean>(true);
@@ -24,11 +26,21 @@ export default function ImageResizer() {
     if (!file || !Number.isInteger(width) || !Number.isInteger(height) || width < 1 || height < 1) {
       throw new Error("Width and height must be positive whole numbers.");
     }
+    if (width * height > MAX_IMAGE_PIXELS) {
+      throw new Error("Output dimensions exceed the 20-megapixel processing limit.");
+    }
+    if (dimensionError) {
+      throw new Error(dimensionError);
+    }
     return new Promise<{ blob: Blob; fileName: string }>((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = (e) => {
         const img = new Image();
         img.onload = () => {
+          if (!img.naturalWidth || !img.naturalHeight || img.naturalWidth * img.naturalHeight > MAX_IMAGE_PIXELS) {
+            reject(new Error("The selected image is empty or exceeds the 20-megapixel processing limit."));
+            return;
+          }
           const canvas = document.createElement("canvas");
           canvas.width = width;
           canvas.height = height;
@@ -76,6 +88,7 @@ export default function ImageResizer() {
   const handleFileSelect = (files: File[]) => {
     const currentSelection = ++selectionId.current;
     setResizingInfo("");
+    setDimensionError("");
     if (files.length > 0) {
       setDimensionsReady(false);
       setWidth(0);
@@ -87,9 +100,18 @@ export default function ImageResizer() {
         const img = new Image();
         img.onload = () => {
           if (currentSelection !== selectionId.current) return;
+          if (!img.naturalWidth || !img.naturalHeight || img.naturalWidth * img.naturalHeight > MAX_IMAGE_PIXELS) {
+            setWidth(0);
+            setHeight(0);
+            setOriginalAspect(1);
+            setDimensionError("The selected image is empty or exceeds the 20-megapixel processing limit.");
+            setDimensionsReady(false);
+            return;
+          }
           setWidth(img.width);
           setHeight(img.height);
           setOriginalAspect(img.width / img.height);
+          setDimensionError("");
           setDimensionsReady(true);
         };
         img.onerror = () => {
@@ -97,6 +119,7 @@ export default function ImageResizer() {
             setWidth(0);
             setHeight(0);
             setOriginalAspect(1);
+            setDimensionError("The selected file could not be decoded as an image.");
             setDimensionsReady(false);
           }
         };
@@ -113,6 +136,7 @@ export default function ImageResizer() {
       reader.readAsDataURL(file);
     } else {
       setDimensionsReady(true);
+      setDimensionError("");
       setWidth(1080);
       setHeight(1080);
       setOriginalAspect(1);
@@ -166,6 +190,7 @@ export default function ImageResizer() {
         <p className="text-xs text-gray-400 mt-4 italic">
           {t("tools.resizeImage.dimensionTip")}
         </p>
+        {dimensionError && <p role="alert" className="mt-3 text-sm text-red-600">{dimensionError}</p>}
       </div>
 
       <div className="mb-16">
