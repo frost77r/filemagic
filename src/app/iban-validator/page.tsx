@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const W = {
   en: { title: "IBAN Validator", input: "IBAN", check: "Validate", clear: "Clear", example: "Example", copy: "Copy normalized IBAN", copied: "Copied.", copyFail: "Clipboard unavailable; select the normalized IBAN manually.", empty: "Enter an IBAN.", tooLong: "The input is too long to validate safely.", invalid: "The format, country length, or MOD-97 checksum is invalid.", valid: "The checksum and country length are valid. This does not confirm that an account exists or can receive funds.", unknown: "This IBAN country is unknown or unsupported.", details: "Normalized details", country: "Country", checkDigits: "Check digits", bban: "BBAN", language: "Language", note: "Validation is local: it checks structure, country length, and MOD-97 only. No bank or account lookup is performed." },
@@ -33,11 +33,20 @@ export default function Page() {
   const [value, setValue] = useState("");
   const [result, setResult] = useState<IbanResult | null>(null);
   const [message, setMessage] = useState("");
+  const copyRequest = useRef(0);
+  useEffect(() => () => { copyRequest.current++; }, []);
   const t = W[lang];
   const normalized = result?.iban.match(/.{1,4}/g)?.join(" ") || "";
   const copy = async () => {
     if (!normalized || !navigator.clipboard?.writeText) { setMessage(t.copyFail); return; }
-    try { await navigator.clipboard.writeText(normalized); setMessage(t.copied); } catch { setMessage(t.copyFail); }
+    const request = ++copyRequest.current;
+    setMessage("");
+    try {
+      await navigator.clipboard.writeText(normalized);
+      if (request === copyRequest.current) setMessage(t.copied);
+    } catch {
+      if (request === copyRequest.current) setMessage(t.copyFail);
+    }
   };
-  return <main className="mx-auto max-w-3xl px-4 py-10"><div className="flex justify-between gap-4"><h1 className="text-3xl font-bold">{t.title}</h1><select aria-label={t.language} value={lang} onChange={e => setLang(e.target.value as keyof typeof W)} className="rounded border bg-transparent"><option value="en">English</option><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="ja">日本語</option><option value="es">Español</option></select></div><p className="mt-2 text-gray-600 dark:text-gray-300">{t.note}</p><section className="mt-6 space-y-4 rounded-xl border p-5"><label className="block">{t.input}<input value={value} maxLength={512} onChange={e => { setValue(e.target.value); setResult(null); setMessage(""); }} className="mt-2 block w-full rounded border bg-transparent p-3 font-mono" /></label><div className="flex flex-wrap gap-2"><button className="rounded border px-4 py-2" onClick={() => { setResult(validateIban(value)); setMessage(""); }}>{t.check}</button><button className="rounded border px-4 py-2" onClick={() => { setValue("GB82 WEST 1234 5698 7654 32"); setResult(null); setMessage(""); }}>{t.example}</button><button className="rounded border px-4 py-2" onClick={() => { setValue(""); setResult(null); setMessage(""); }}>{t.clear}</button><button disabled={!result?.iban} className="rounded border px-4 py-2 disabled:opacity-50" onClick={() => void copy()}>{t.copy}</button></div>{result && <div role={result.ok ? "status" : "alert"}>{result.empty ? t.empty : result.tooLong ? t.tooLong : result.unknown ? t.unknown : result.ok ? t.valid : t.invalid}{result.country && <dl className="mt-3 grid gap-2 sm:grid-cols-2"><dt>{t.country}</dt><dd>{result.country}</dd><dt>{t.checkDigits}</dt><dd>{result.check}</dd><dt>{t.bban}</dt><dd className="break-all font-mono">{result.bban}</dd></dl>}</div>}{message && <p role="status">{message}</p>}</section></main>;
+  return <main className="mx-auto max-w-3xl px-4 py-10"><div className="flex justify-between gap-4"><h1 className="text-3xl font-bold">{t.title}</h1><select aria-label={t.language} value={lang} onChange={e => { copyRequest.current++; setLang(e.target.value as keyof typeof W); setMessage(""); }} className="rounded border bg-transparent"><option value="en">English</option><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="ja">日本語</option><option value="es">Español</option></select></div><p className="mt-2 text-gray-600 dark:text-gray-300">{t.note}</p><section className="mt-6 space-y-4 rounded-xl border p-5"><label className="block">{t.input}<input value={value} maxLength={512} onChange={e => { copyRequest.current++; setValue(e.target.value); setResult(null); setMessage(""); }} className="mt-2 block w-full rounded border bg-transparent p-3 font-mono" /></label><div className="flex flex-wrap gap-2"><button className="rounded border px-4 py-2" onClick={() => { copyRequest.current++; setResult(validateIban(value)); setMessage(""); }}>{t.check}</button><button className="rounded border px-4 py-2" onClick={() => { copyRequest.current++; setValue("GB82 WEST 1234 5698 7654 32"); setResult(null); setMessage(""); }}>{t.example}</button><button className="rounded border px-4 py-2" onClick={() => { copyRequest.current++; setValue(""); setResult(null); setMessage(""); }}>{t.clear}</button><button disabled={!result?.iban} className="rounded border px-4 py-2 disabled:opacity-50" onClick={() => void copy()}>{t.copy}</button></div>{result && <div role={result.ok ? "status" : "alert"}>{result.empty ? t.empty : result.tooLong ? t.tooLong : result.unknown ? t.unknown : result.ok ? t.valid : t.invalid}{result.country && <dl className="mt-3 grid gap-2 sm:grid-cols-2"><dt>{t.country}</dt><dd>{result.country}</dd><dt>{t.checkDigits}</dt><dd>{result.check}</dd><dt>{t.bban}</dt><dd className="break-all font-mono">{result.bban}</dd></dl>}</div>}{message && <p role="status">{message}</p>}</section></main>;
 }
