@@ -181,7 +181,7 @@ disabled={isProcessing || pages.length === 0}
 
              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-6">
                 {pages.map((page, index) => (
-                   <div key={`${page.id}-${index}`} className="group relative bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-2 transition-all hover:border-blue-400">
+                   <div key={page.id} className="group relative bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-2 transition-all hover:border-blue-400">
                       <div className="aspect-[3/4] bg-white rounded overflow-hidden mb-2 shadow-sm">
                          <img src={page.dataUrl} alt={`Page ${index + 1}`} className="w-full h-full object-contain" />
                       </div>

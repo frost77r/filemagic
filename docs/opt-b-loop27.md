@@ -1,23 +1,22 @@
 # 工具页面视觉与可访问性优化：第 27 轮
 
-日期：2026-12-24
+日期：2026-12-25
 
 ## 本轮审查与修改
 
-- 回看近期提交及第 24—26 轮记录，继续检查此前未涉及的工具页面；本轮聚焦电话号码解析与 IPv6 ULA 生成器的窄屏控件和触控可用性。
-- 电话号码解析器的电话号码输入和默认地区选择补齐 44px 最小高度，输入框增加 `min-w-0`，避免窄屏 flex/网格环境下内容撑宽。
-- IPv6 ULA 生成器的语言选择、生成按钮、结果输入框和复制操作补齐 44px 最小触控高度；结果项增加 `min-w-0`，长 IPv6 地址可在输入框内横向查看且不会扩张页面。
-- 未修改共享注册/i18n文件、共享组件或工具处理逻辑；未启动常驻服务、未部署、未 push。
+- 回看第 25—26 轮记录与近期提交，避免重复处理已覆盖的工具页；本轮抽查 JSON 差异比较、文件哈希校验和 MIME 类型查询页面。
+- JSON 差异结果此前把整个结果区标记为 `role="status"` 并设置 `aria-live="polite"`，可能导致屏幕阅读器在比较后把大量差异逐项作为状态更新播报。改为有名称的结果区域；保留错误和复制反馈各自的状态/告警语义，结果列表仍可聚焦并用键盘滚动。
+- 抽查文件哈希与 MIME 查询页的窄屏布局、焦点反馈和控件触控高度；本轮未发现足够明确且独立于已有修改的问题，因此未改动这两页。
+- 未修改共享注册/i18n文件或共享组件；未启动常驻服务、未部署、未 push。
 
 ## 验证
 
-- `git diff --check`：通过（待提交前复核）。
-- `tsc --noEmit`：当前工作区未安装 TypeScript compiler，无法执行；未安装或新增依赖。
+- `git diff --check`：通过。
+- `npx --no-install tsc --noEmit`：未能运行；当前工作区未安装 TypeScript compiler，命令提示需要先安装 TypeScript。未安装或新增依赖。
 
 ## 变更文件
 
-- `src/app/ipv6-ula-generator/page.tsx`
-- `src/app/phone-number-parser/page.tsx`
+- `src/app/json-diff/page.tsx`
 - `docs/opt-b-loop27.md`
 
 ## Git
@@ -26,8 +25,7 @@
 
 ## 后续
 
-- 继续审查剩余文件工具页的上传/结果状态语义与键盘可达性，并检查长文件名和错误提示在深色模式下的表现。
+- 继续抽查尚未覆盖的工具页，关注结果动态播报是否过量，以及文件选择控件和长结果在窄屏/键盘下的可用性。
 
 Co-Authored-By: Claude Code <noreply@anthropic.com>
-
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
