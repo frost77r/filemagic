@@ -282,7 +282,7 @@ export default function ImageBackgroundColor() {
                         value="image/png" 
                         checked={outputFormat === "image/png"}
                         onChange={() => setOutputFormat("image/png")}
-                        className="text-blue-600 focus:ring-blue-500"
+                        className="text-blue-600 dark:text-blue-300 focus:ring-blue-500"
                       />
                       <span>PNG</span>
                     </label>
@@ -293,7 +293,7 @@ export default function ImageBackgroundColor() {
                         value="image/jpeg" 
                         checked={outputFormat === "image/jpeg"}
                         onChange={() => setOutputFormat("image/jpeg")}
-                        className="text-blue-600 focus:ring-blue-500"
+                        className="text-blue-600 dark:text-blue-300 focus:ring-blue-500"
                       />
                       <span>JPG</span>
                     </label>
@@ -329,15 +329,15 @@ export default function ImageBackgroundColor() {
         <div className="bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm not-prose">
           <div className="space-y-4">
             <div className="flex gap-4">
-              <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 text-blue-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
+              <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
               <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.imageBackgroundColor.howTo.step1") }} />
             </div>
             <div className="flex gap-4">
-              <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 text-blue-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
+              <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
               <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.imageBackgroundColor.howTo.step2") }} />
             </div>
             <div className="flex gap-4">
-              <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 text-blue-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
+              <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
               <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.imageBackgroundColor.howTo.step3") }} />
             </div>
           </div>
@@ -346,25 +346,25 @@ export default function ImageBackgroundColor() {
         <h3 className="text-2xl font-bold mt-12 mb-4">{t("tools.imageBackgroundColor.features.title")}</h3>
         <div className="grid md:grid-cols-2 gap-6 not-prose">
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-            <div className="flex items-center gap-2 mb-2 font-bold text-blue-600">
+            <div className="flex items-center gap-2 mb-2 font-bold text-blue-600 dark:text-blue-300">
               <ShieldCheck className="w-5 h-5" /> <span>{t("tools.imageBackgroundColor.features.item1Title")}</span>
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.imageBackgroundColor.features.item1Desc")}</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-            <div className="flex items-center gap-2 mb-2 font-bold text-blue-600">
+            <div className="flex items-center gap-2 mb-2 font-bold text-blue-600 dark:text-blue-300">
               <CheckCircle2 className="w-5 h-5" /> <span>{t("tools.imageBackgroundColor.features.item2Title")}</span>
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.imageBackgroundColor.features.item2Desc")}</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-            <div className="flex items-center gap-2 mb-2 font-bold text-blue-600">
+            <div className="flex items-center gap-2 mb-2 font-bold text-blue-600 dark:text-blue-300">
               <Zap className="w-5 h-5" /> <span>{t("tools.imageBackgroundColor.features.item3Title")}</span>
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.imageBackgroundColor.features.item3Desc")}</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-            <div className="flex items-center gap-2 mb-2 font-bold text-blue-600">
+            <div className="flex items-center gap-2 mb-2 font-bold text-blue-600 dark:text-blue-300">
               <ImageIcon className="w-5 h-5" /> <span>{t("tools.imageBackgroundColor.features.item4Title")}</span>
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.imageBackgroundColor.features.item4Desc")}</p>
@@ -377,7 +377,7 @@ export default function ImageBackgroundColor() {
         </p>
 
         <h3 className="text-2xl font-bold mt-12 mb-6 flex items-center gap-2">
-          <HelpCircle className="w-7 h-7 text-blue-600" />
+          <HelpCircle className="w-7 h-7 text-blue-600 dark:text-blue-300" />
           {t("tools.imageBackgroundColor.faq.title")}
         </h3>
         <div className="space-y-6 not-prose">
