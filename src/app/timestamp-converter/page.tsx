@@ -136,7 +136,7 @@ export default function TimestampConverter() {
   return (
     <div className="container mx-auto px-4 py-12">
       <div className="text-center mb-12">
-        <h1 className="text-4xl md:text-5xl font-extrabold mb-4 bg-gradient-to-r from-amber-600 to-orange-400 bg-clip-text text-transparent">
+        <h1 className="text-4xl md:text-5xl font-extrabold mb-4 text-amber-700 dark:text-amber-300">
           {t("tools.timestampConverter.title")}
         </h1>
         <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg">
