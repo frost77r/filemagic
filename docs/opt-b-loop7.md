@@ -11,8 +11,9 @@
 - Image Converter 的格式按钮此前缺少按钮类型、选中状态语义与焦点反馈；增加 `type="button"`、`aria-pressed` 和焦点环。
 - Regex Tester 的 flags 输入和测试文本区此前缺少焦点反馈；补充焦点环。
 - JSON Compressor 的输入/输出文本区与全部操作按钮此前缺少焦点反馈，按钮未声明类型；补充焦点环并统一声明 `type="button"`。
-- 未修改共享注册/i18n文件或工具处理逻辑；改动仅限 `src/app` 工具页面与本记录。
-- 未启动常驻服务、未部署、未 push。
+- UUID Generator 的数量输入框有焦点环，但未设置偏移；补充浅色与暗色主题焦点环偏移，避免焦点反馈贴合边框。
+- 本轮额外抽查设备信息、Emoji Picker、ETA Calculator、HTML Entity Converter、IPv4 Converter、IBAN Validator、Image Resizer、Password Strength、Stopwatch 等页面的主要输入和操作控件，未发现需要追加修改的同类问题。
+- 未修改共享注册/i18n文件或工具处理逻辑；未启动常驻服务、未部署、未 push。
 
 ## 验证与限制
 
@@ -31,11 +32,12 @@
 - `src/app/temperature-converter/page.tsx`
 - `src/app/text-to-unicode/page.tsx`
 - `src/app/url-slug-generator/page.tsx`
+- `src/app/uuid-generator/page.tsx`
 - `docs/opt-b-loop7.md`
 
 ## 提交
 
-本轮提交：待提交。
+本轮提交：`ecfb7ed`（`fix(opt-b): clarify UUID count input focus`）。
 
 ## 未完成 / 后续建议
 
@@ -50,7 +52,7 @@
 ## Git
 
 - 未 push、未部署。
-- 提交信息：待提交。
+- 提交信息：`fix(opt-b): clarify UUID count input focus`。
 
 ## 遗留问题
 
@@ -66,9 +68,12 @@
 - [x] 检查并修复未覆盖工具页的焦点可见性与按钮语义问题。
 - [x] 运行 `git diff --check`。
 - [ ] `tsc`：因环境无 compiler 未完成。
-- [ ] commit：本轮结束前完成。
-- [ ] push/deploy：按要求不执行。
+- [x] commit：`ecfb7ed`。
+- [x] push/deploy：按要求不执行。
 
 ## 说明
 
 本记录仅记录本轮审查和验证，不修改共享注册/i18n文件。
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
+🤖 Generated with [Claude Code](https://claude.com/claude-code)

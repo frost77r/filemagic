@@ -168,7 +168,7 @@ export default function UuidGenerator() {
                 max={100}
                 value={count}
                 onChange={(e) => { setCount(e.target.value); setUuids([]); setGenerationError(""); setCopiedIdx(null); setCopiedAll(false); setCopyError(false); }}
-                className="min-w-0 w-20 min-h-11 px-3 py-2 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-mono text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
+                className="min-w-0 w-20 min-h-11 px-3 py-2 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-mono text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900"
               />
             </div>
             <label className="flex min-h-11 items-center gap-2 text-sm cursor-pointer">
