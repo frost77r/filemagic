@@ -78,7 +78,7 @@ export default function Page() {
 
     const progress = mode === "amount" ? completedAmount / totalAmount : completionPercent / 100;
     const remainingHours = progress === 1 ? 0 : elapsedHours * (1 - progress) / progress;
-    const finish = now + remainingHours * 3_600_000;
+    const finish = startMs + (elapsedHours + remainingHours) * 3_600_000;
     const rate = mode === "amount" ? completedAmount / elapsedHours : completionPercent / elapsedHours;
     if (!Number.isFinite(finish) || !Number.isFinite(remainingHours) || !Number.isFinite(rate) || finish > 8.64e15) {
       setResult(null);
