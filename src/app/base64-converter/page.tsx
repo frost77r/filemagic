@@ -123,7 +123,8 @@ export default function Base64Converter() {
           </button>
           <button
             onClick={handleSwap}
-            className="p-3 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full transition-colors"
+            disabled={!output}
+            className="p-3 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full transition-colors disabled:cursor-not-allowed disabled:opacity-50"
             title="Swap"
           >
             <ArrowRightLeft className="w-5 h-5 text-gray-600 dark:text-gray-400" />
