@@ -2,7 +2,7 @@
 
 import { useI18n } from "@/lib/i18n/context";
 import PrivacyBadge from "@/components/PrivacyBadge";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 type Kind = "added" | "removed" | "changed" | "same";
 type Diff = { kind: Kind; path: string; before?: unknown; after?: unknown };
@@ -77,15 +77,28 @@ export default function JsonDiff() {
   const t = copy[locale] || copy.en;
   const [left, setLeft] = useState(""); const [right, setRight] = useState("");
   const [diffs, setDiffs] = useState<Diff[] | null>(null); const [error, setError] = useState(""); const [notice, setNotice] = useState("");
-  const invalidate = () => { setDiffs(null); setError(""); setNotice(""); };
+  const copyRequest = useRef(0);
+  const invalidate = () => { copyRequest.current += 1; setDiffs(null); setError(""); setNotice(""); };
   const doCompare = () => {
+    copyRequest.current += 1;
     setNotice(""); setError(""); setDiffs(null);
     if (!left.trim() || !right.trim()) { setError(t.empty); return; }
     if (left.length > MAX_INPUT || right.length > MAX_INPUT) { setError(t.tooLong); return; }
     try { const a = JSON.parse(left) as unknown; const b = JSON.parse(right) as unknown; inspect(a); inspect(b); setDiffs(compare(a, b)); }
     catch (e) { setError(e instanceof Error && e.message === "LIMIT" ? t.tooDeep : e instanceof Error && e.message === "NONFINITE" ? t.nonFinite : e instanceof Error && e.message === "UNSAFENUMBER" ? t.unsafeNumber : `${t.invalid}${e instanceof Error ? e.message : ""}`); }
   };
-  const copyResult = async () => { if (!diffs) return; try { await navigator.clipboard.writeText(resultText(diffs, t)); setNotice(t.copied); } catch { setNotice(t.copyFailed); } };
+  const copyResult = async () => {
+    if (!diffs) return;
+    const request = ++copyRequest.current;
+    setNotice("");
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(resultText(diffs, t));
+      if (request === copyRequest.current) setNotice(t.copied);
+    } catch {
+      if (request === copyRequest.current) setNotice(t.copyFailed);
+    }
+  };
   return <main className="container mx-auto max-w-6xl px-4 py-12"><header className="mb-8 text-center"><h1 className="mb-3 text-4xl font-extrabold">{t.title}</h1><p className="text-lg text-gray-600 dark:text-gray-400">{t.subtitle}</p><PrivacyBadge localProcessing /></header>
     <section className="rounded-3xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900"><div className="grid gap-5 md:grid-cols-2"><label className="font-semibold">{t.left}<span className="float-right text-xs font-normal text-gray-500">{left.length.toLocaleString()} / {MAX_INPUT.toLocaleString()}</span><textarea value={left} maxLength={MAX_INPUT} onChange={(e) => { setLeft(e.target.value); invalidate(); }} spellCheck={false} rows={14} className="mt-2 block w-full rounded-xl border bg-gray-50 p-4 font-mono text-sm dark:border-gray-700 dark:bg-gray-800" /></label><label className="font-semibold">{t.right}<span className="float-right text-xs font-normal text-gray-500">{right.length.toLocaleString()} / {MAX_INPUT.toLocaleString()}</span><textarea value={right} maxLength={MAX_INPUT} onChange={(e) => { setRight(e.target.value); invalidate(); }} spellCheck={false} rows={14} className="mt-2 block w-full rounded-xl border bg-gray-50 p-4 font-mono text-sm dark:border-gray-700 dark:bg-gray-800" /></label></div><div className="mt-4 flex flex-wrap gap-3"><button onClick={doCompare} className="rounded-full bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700">{t.compare}</button><button onClick={() => { setLeft(EXAMPLE_LEFT); setRight(EXAMPLE_RIGHT); invalidate(); }} className="rounded-full bg-gray-100 px-5 py-3 font-semibold dark:bg-gray-800">{t.example}</button><button onClick={() => { setLeft(""); setRight(""); invalidate(); }} className="rounded-full bg-gray-100 px-5 py-3 font-semibold dark:bg-gray-800">{t.clear}</button>{diffs && <button onClick={copyResult} className="rounded-full bg-gray-100 px-5 py-3 font-semibold dark:bg-gray-800">{t.copy}</button>}</div>{error && <p role="alert" className="mt-4 rounded-xl bg-red-50 p-3 text-red-700 dark:bg-red-950/30 dark:text-red-300">{error}</p>}{notice && <p role="status" className="mt-4 rounded-xl bg-green-50 p-3 text-green-700 dark:bg-green-950/30 dark:text-green-300">{notice}</p>}
       <div className="mt-6"><h2 className="mb-3 text-xl font-bold">{t.result}</h2>{diffs === null ? <p className="rounded-xl bg-gray-50 p-4 text-gray-500 dark:bg-gray-800">—</p> : !diffs.length ? <p role="status" className="rounded-xl bg-green-50 p-4 text-green-700 dark:bg-green-950/30 dark:text-green-300">{t.same}</p> : <div className="overflow-auto rounded-xl bg-gray-950 p-4 font-mono text-sm text-gray-100">{diffs.map((d, i) => <div key={`${d.path}-${i}`} className={d.kind === "added" ? "text-green-300" : d.kind === "removed" ? "text-red-300" : "text-yellow-200"}>{d.kind === "added" ? "+" : d.kind === "removed" ? "-" : "~"} {d.path || "$"} {d.kind === "added" ? format(d.after) : d.kind === "removed" ? format(d.before) : `${format(d.before)} → ${format(d.after)}`}</div>)}</div>}</div><p className="mt-4 text-sm text-gray-500">{t.hint}</p></section></main>;
