@@ -144,9 +144,10 @@ export default function PdfRotate() {
             placeholder="All pages or 1,3,5-7"
             value={pageRange}
             onChange={(e) => setPageRange(e.target.value)}
+            aria-describedby="pdf-rotate-pages-help"
             className="min-h-11 w-full p-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-900 focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2 focus-visible:border-green-500 focus-visible:outline-none transition-all text-gray-900 dark:text-white"
           />
-          <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">
+          <p id="pdf-rotate-pages-help" className="text-sm text-gray-600 dark:text-gray-400 mt-2 leading-relaxed">
             Leave blank or type "all" to rotate every page.
           </p>
         </div>
