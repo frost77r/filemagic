@@ -9,8 +9,41 @@ function decodePart(part: string) {
   const bytes = Uint8Array.from(atob(normalized), c => c.charCodeAt(0));
   return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
 }
+function canonicalDecimal(value: string) {
+  const match = /^(-?)(\d+)(?:\.(\d+))?(?:[eE]([+-]?\d+))?$/.exec(value);
+  if (!match) return null;
+  const fraction = match[3] || "";
+  let digits = `${match[2]}${fraction}`.replace(/^0+/, "");
+  if (!digits) return "0";
+  let exponent = Number(match[4] || 0) - fraction.length;
+  while (digits.endsWith("0")) { digits = digits.slice(0, -1); exponent += 1; }
+  return `${match[1]}${digits}e${exponent}`;
+}
+function rejectRoundedJsonNumbers(source: string) {
+  let inString = false;
+  let escaped = false;
+  for (let i = 0; i < source.length; i += 1) {
+    const char = source[i];
+    if (inString) {
+      if (escaped) escaped = false;
+      else if (char === "\\") escaped = true;
+      else if (char === '"') inString = false;
+      continue;
+    }
+    if (char === '"') { inString = true; continue; }
+    if (char === "-" || (char >= "0" && char <= "9")) {
+      const token = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/.exec(source.slice(i))?.[0];
+      if (token) {
+        const parsed = Number(token);
+        if (!Number.isFinite(parsed) || Object.is(parsed, -0) || canonicalDecimal(token) !== canonicalDecimal(String(parsed))) throw new Error("Rounded JSON number");
+        i += token.length - 1;
+      }
+    }
+  }
+}
 function parsePart(part: string) {
   const text = decodePart(part);
+  rejectRoundedJsonNumbers(text);
   const parsed: unknown = JSON.parse(text);
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("JWT JSON segment must be an object");
   return { value: JSON.stringify(parsed, null, 2), object: parsed as Record<string, unknown> };
