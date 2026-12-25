@@ -12,10 +12,16 @@ export default function UrlEncoderDecoder() {
   const [mode, setMode] = useState<"encode" | "decode">("encode");
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const MAX_INPUT = 200_000;
 
   const handleConvert = () => {
     setError(null);
     setCopied(false);
+    setOutput("");
+    if (input.length > MAX_INPUT) {
+      setError(t("tools.urlEncoderDecoder.invalidInput"));
+      return;
+    }
     try {
       if (mode === "encode") {
         setOutput(encodeURIComponent(input));
@@ -88,10 +94,12 @@ export default function UrlEncoderDecoder() {
           <textarea
             id="url-encoder-input"
             value={input}
+            maxLength={MAX_INPUT}
             onChange={(e) => { setInput(e.target.value); setOutput(""); setError(null); setCopied(false); }}
             placeholder={mode === "encode" ? t("tools.urlEncoderDecoder.encodePlaceholder") : t("tools.urlEncoderDecoder.decodePlaceholder")}
             className="min-w-0 w-full h-40 p-4 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 transition-all shadow-inner"
           />
+          <p className="mt-1 text-xs text-gray-500">Maximum {MAX_INPUT.toLocaleString()} characters</p>
         </div>
 
         {/* Actions */}
