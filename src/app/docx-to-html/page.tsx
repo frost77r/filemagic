@@ -28,7 +28,7 @@ export default function DocxToHtml() {
       const blob = new Blob([result.value], { type: "text/html;charset=utf-8" });
       return {
         blob,
-        fileName: `${file.name.replace(/\.docx$/i, "")}.html`,
+        fileName: `${file.name.replace(/\.docx$/i, "") || file.name}.html`,
       };
     } catch (error) {
       if (requestId === conversionId.current) setHtmlContent("");
