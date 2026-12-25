@@ -32,8 +32,9 @@ export default function Page() {
   const t = T[lang];
   const focusClass = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2";
   const inputClass = `mt-2 block w-full min-w-0 rounded border bg-transparent p-3 font-mono ${focusClass}`;
-  const generate = () => { try { setResult(makeUla(subnet, interfaceId)); setError(""); setMessage(""); } catch { setResult(null); setError(t.error); } };
+  const generate = () => { try { setResult(makeUla(subnet, interfaceId)); setError(""); setMessage(""); } catch { setResult(null); setError(t.error); setMessage(""); } };
   const copy = async (value: string) => {
+    setMessage("");
     if (!value || !navigator.clipboard?.writeText) { setMessage(t.copyFail); return; }
     try { await navigator.clipboard.writeText(value); setMessage(t.copied); } catch { setMessage(t.copyFail); }
   };
