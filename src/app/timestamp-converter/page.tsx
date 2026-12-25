@@ -69,12 +69,14 @@ export default function TimestampConverter() {
   const dateToTs = () => {
     if (!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}(?::\d{2})?$/.test(dateInput)) {
       setTimestamp("");
+      setConvertedDate("");
       setError("Choose a valid local date and time.");
       return;
     }
     const d = new Date(dateInput.replace(" ", "T"));
     if (isNaN(d.getTime())) {
       setTimestamp("");
+      setConvertedDate("");
       setError("Choose a valid local date and time.");
       return;
     }
@@ -83,6 +85,7 @@ export default function TimestampConverter() {
     const [hour, minute, second = 0] = timePart.split(":").map(Number);
     if (d.getFullYear() !== year || d.getMonth() + 1 !== month || d.getDate() !== day || d.getHours() !== hour || d.getMinutes() !== minute || d.getSeconds() !== second) {
       setTimestamp("");
+      setConvertedDate("");
       setError("Choose a valid local date and time.");
       return;
     }
