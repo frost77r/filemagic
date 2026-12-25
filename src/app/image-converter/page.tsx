@@ -13,6 +13,7 @@ export default function ImageConverter() {
 
   const handleProcess = async (files: File[]) => {
     const results: { blob: Blob; fileName: string }[] = [];
+    const fileNameCounts = new Map<string, number>();
 
     for (const file of files) {
       const url = URL.createObjectURL(file);
@@ -41,9 +42,13 @@ export default function ImageConverter() {
         if (!blob) throw new Error("Canvas toBlob failed");
 
         const baseName = file.name.substring(0, file.name.lastIndexOf(".")) || file.name;
+        const extension = targetFormat === "jpeg" ? "jpg" : targetFormat;
+        const baseFileName = `${baseName}.${extension}`;
+        const count = (fileNameCounts.get(baseFileName) ?? 0) + 1;
+        fileNameCounts.set(baseFileName, count);
         results.push({
           blob,
-          fileName: `${baseName}.${targetFormat}`
+          fileName: count === 1 ? baseFileName : `${baseName} (${count}).${extension}`
         });
       } catch (err) {
         console.error(`Error processing ${file.name}:`, err);
