@@ -32,6 +32,7 @@ function parseCsv(text: string): { cells: string[]; blank: boolean }[] {
   return rows;
 }
 function convert(input: string): string {
+  if (input.length > 200_000) throw new Error("Input exceeds the 200,000-character limit.");
   if (!input.trim()) return "[]";
   const rows = parseCsv(input.replace(/^﻿/, ""));
   const headers = rows[0]?.cells;

@@ -10,6 +10,7 @@ function escapeXml(value: string): string {
 
 function formatXml(input: string, spaces: number): string {
   if (!input.trim()) throw new Error("Enter XML to format.");
+  if (input.length > 200000) throw new Error("Input is limited to 200,000 characters.");
   const parsed = new DOMParser().parseFromString(input, "application/xml");
   if (parsed.doctype) throw new Error("DOCTYPE and external entities are not supported.");
   const root = parsed.documentElement;
