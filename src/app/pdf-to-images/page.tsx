@@ -13,7 +13,9 @@ export default function PdfToImages() {
 
   const handleProcess = async (files: File[]) => {
     const file = files[0];
-    
+    // Keep one export internally consistent if the selector changes while pages render.
+    const outputFormat = format;
+
     try {
       // Import PDF.js dynamically
       const pdfjs = await import("pdfjs-dist");
@@ -23,6 +25,9 @@ export default function PdfToImages() {
       const pdf = await pdfjs.getDocument({ data: arrayBuffer, disableWorker: true }).promise;
       if (pdf.numPages === 0) {
         throw new Error("This PDF contains no pages to convert.");
+      }
+      if (pdf.numPages > 500) {
+        throw new Error("This PDF has too many pages to convert at once (maximum 500).");
       }
 
       const JSZip = (await import("jszip")).default;
@@ -46,12 +51,12 @@ export default function PdfToImages() {
             canvas: canvas as any
           }).promise;
 
-          const blob = await new Promise<Blob | null>((resolve) => 
-            canvas.toBlob(resolve, `image/${format}`, 0.9)
+          const blob = await new Promise<Blob | null>((resolve) =>
+            canvas.toBlob(resolve, `image/${outputFormat}`, 0.9)
           );
 
-          if (!blob) throw new Error(`Could not encode page ${i} as ${format.toUpperCase()}.`);
-          zip.file(`page_${i}.${format}`, blob);
+          if (!blob || blob.type !== `image/${outputFormat}`) throw new Error(`Could not encode page ${i} as ${outputFormat.toUpperCase()}.`);
+          zip.file(`page_${i}.${outputFormat}`, blob);
         }
       }
 
@@ -61,6 +66,9 @@ export default function PdfToImages() {
 
     } catch (err) {
       console.error("PDF to Image conversion error:", err);
+      if (err instanceof Error && (err.message === "This PDF contains no pages to convert." || err.message === "This PDF has too many pages to convert at once (maximum 500).")) {
+        throw err;
+      }
       throw new Error("Failed to convert PDF to images. Please ensure the file is not corrupted or password protected.");
     }
   };
