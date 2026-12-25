@@ -15,17 +15,14 @@ function parseCsv(text: string): { cells: string[]; blank: boolean }[] {
       else cell += ch;
     } else if (afterQuote) {
       if (ch === ",") { row.push(cell); cell = ""; afterQuote = false; rowHasSyntax = true; }
-      else if (ch === "\r" && text[i + 1] === "\n") { row.push(cell); rows.push({ cells: row, blank: !rowHasSyntax }); row = []; cell = ""; afterQuote = false; rowHasSyntax = false; i++; }
-      else if (ch === "\n") { row.push(cell); rows.push({ cells: row, blank: !rowHasSyntax }); row = []; cell = ""; afterQuote = false; rowHasSyntax = false; }
+      else if (ch === "\r" || ch === "\n") { row.push(cell); rows.push({ cells: row, blank: !rowHasSyntax }); row = []; cell = ""; afterQuote = false; rowHasSyntax = false; if (ch === "\r" && text[i + 1] === "\n") i++; }
       else throw new Error("Unexpected character after closing quote.");
     } else if (ch === '"') {
       if (cell !== "") throw new Error("Quote must start at the beginning of a field.");
       quoted = true; rowHasSyntax = true;
     } else if (ch === ",") { row.push(cell); cell = ""; rowHasSyntax = true; }
-    else if (ch === "\r" && text[i + 1] === "\n") { row.push(cell); rows.push({ cells: row, blank: !rowHasSyntax }); row = []; cell = ""; rowHasSyntax = false; i++; }
-    else if (ch === "\n") { row.push(cell); rows.push({ cells: row, blank: !rowHasSyntax }); row = []; cell = ""; rowHasSyntax = false; }
-    else if (ch !== "\r") { cell += ch; rowHasSyntax = true; }
-    else throw new Error("Unexpected carriage return.");
+    else if (ch === "\r" || ch === "\n") { row.push(cell); rows.push({ cells: row, blank: !rowHasSyntax }); row = []; cell = ""; rowHasSyntax = false; if (ch === "\r" && text[i + 1] === "\n") i++; }
+    else { cell += ch; rowHasSyntax = true; }
   }
   if (quoted) throw new Error("Unclosed quoted field.");
   if (cell !== "" || row.length || afterQuote || rowHasSyntax) { row.push(cell); rows.push({ cells: row, blank: false }); }
