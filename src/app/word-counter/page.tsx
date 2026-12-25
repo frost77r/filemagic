@@ -24,17 +24,6 @@ export default function WordCounter() {
 
   const stats = useMemo(() => {
     const text = textInput.trim();
-    if (!text) {
-      return {
-        words: 0,
-        charsWithSpaces: 0,
-        charsWithoutSpaces: 0,
-        sentences: 0,
-        paragraphs: 0,
-        readingTime: 0
-      };
-    }
-
     const wordSegments = typeof Intl.Segmenter === "function"
       ? Array.from(new Intl.Segmenter(undefined, { granularity: "word" }).segment(text))
       : null;
@@ -51,8 +40,8 @@ export default function WordCounter() {
     const sentences = text.split(/[.!?。！？]+/u).filter(s => s.trim().length > 0).length;
     const paragraphs = textInput.split(/\n+/u).filter(p => p.trim().length > 0).length;
     
-    // Average reading speed: 200-250 words per minute
-    const readingTime = Math.ceil(words / 225);
+    // Keep actual prose from displaying an impossible zero-minute reading estimate.
+    const readingTime = words > 0 ? Math.max(1, Math.ceil(words / 225)) : 0;
 
     return { words, charsWithSpaces, charsWithoutSpaces, sentences, paragraphs, readingTime };
   }, [textInput]);
