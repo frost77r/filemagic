@@ -71,7 +71,11 @@ function formatSql(sql: string, width: number, casing: string): string {
       const pair = `${previousWord} ${upper}`;
       if (pairClauses.has(pair)) {
         const previous = tokens[index - 1];
-        if (current.trim().toUpperCase().endsWith(previousWord)) current = current.trimEnd().slice(0, -previousWord.length).trimEnd();
+        if (current.trim().toUpperCase().endsWith(previousWord)) {
+          current = current.trimEnd().slice(0, -previousWord.length).trimEnd();
+        } else if (lines.at(-1)?.trimEnd().toUpperCase().endsWith(previousWord)) {
+          lines.pop();
+        }
         flush(); current = `${transform(previous!.value)} ${transform(token.value)}`; flush(); continue;
       }
       if (singleClauses.has(upper)) { flush(); current = transform(token.value); flush(); continue; }
