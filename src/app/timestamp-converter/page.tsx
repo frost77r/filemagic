@@ -83,7 +83,7 @@ export default function TimestampConverter() {
         </div>
 
         {/* Current time formats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div className="grid min-w-0 grid-cols-2 md:grid-cols-4 gap-3">
           {nowFormats.map((f) => (
             <button
               type="button"
