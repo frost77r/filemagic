@@ -127,7 +127,7 @@ export default function ImageResizer() {
               id="resize-width"
               type="number"
               value={width}
-              onChange={(e) => handleWidthChange(parseInt(e.target.value) || 0)}
+              onChange={(e) => handleWidthChange(e.target.value === "" ? 0 : Number(e.target.value))}
               className="min-w-0 min-h-11 w-full px-4 py-2 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 focus-visible:ring-offset-2 transition-all"
             />
           </div>
@@ -137,7 +137,7 @@ export default function ImageResizer() {
               id="resize-height"
               type="number"
               value={height}
-              onChange={(e) => handleHeightChange(parseInt(e.target.value) || 0)}
+              onChange={(e) => handleHeightChange(e.target.value === "" ? 0 : Number(e.target.value))}
               className="min-w-0 min-h-11 w-full px-4 py-2 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 focus-visible:ring-offset-2 transition-all"
             />
           </div>
