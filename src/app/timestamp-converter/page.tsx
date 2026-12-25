@@ -91,7 +91,7 @@ export default function TimestampConverter() {
               onClick={() => copyValue(f.value, f.label)}
               className="min-h-11 min-w-0 p-3 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl text-left hover:border-amber-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
             >
-              <span className="block truncate text-[10px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">{f.label}</span>
+              <span className="block break-words text-[10px] font-bold uppercase leading-tight tracking-wider text-gray-500 dark:text-gray-400">{f.label}</span>
               <p className="min-w-0 text-xs font-mono mt-1 break-words">{f.value}</p>
             </button>
           ))}
