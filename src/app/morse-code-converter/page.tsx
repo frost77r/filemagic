@@ -29,7 +29,7 @@ export default function MorseCodeConverter(){
       // Empty words between separators are meaningful Morse spaces, not empty codes.
       if(!trimmed){decoded.push("");continue;}
       const codes=trimmed.split(/\s+/);
-      const bad=codes.filter((code)=>!reverse[code]); if(bad.length) return { output:"", invalid:[...new Set(bad)] };
+      const bad=codes.filter((code)=>!Object.prototype.hasOwnProperty.call(reverse,code)); if(bad.length) return { output:"", invalid:[...new Set(bad)] };
       decoded.push(codes.map((code)=>reverse[code]).join(""));
     }
     return { output:decoded.join(" "), invalid:[] as string[] };
