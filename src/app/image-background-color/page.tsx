@@ -85,13 +85,6 @@ export default function ImageBackgroundColor() {
     }
   }, [mode, newColor, originalColor, tolerance]);
 
-  useEffect(() => () => {
-    if (previewUrlRef.current) {
-      URL.revokeObjectURL(previewUrlRef.current);
-      previewUrlRef.current = "";
-    }
-  }, []);
-
   const processPreview = () => {
     if (!imgRef.current || !canvasRef.current) return;
     
