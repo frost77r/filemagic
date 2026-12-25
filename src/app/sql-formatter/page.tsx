@@ -15,8 +15,8 @@ function tokenize(sql: string): Token[] {
     const char = sql[index];
     if (/\s/.test(char)) { index++; continue; }
     if (sql.startsWith("--", index)) {
-      const newline = sql.indexOf("\n", index);
-      const end = newline < 0 ? sql.length : newline;
+      const newline = sql.slice(index).search(/[\r\n]/);
+      const end = newline < 0 ? sql.length : index + newline;
       tokens.push({ value: sql.slice(index, end), kind: "comment" }); index = end; continue;
     }
     if (sql.startsWith("/*", index)) {
