@@ -12,6 +12,7 @@ export default function UrlEncoderDecoder() {
   const [mode, setMode] = useState<"encode" | "decode">("encode");
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState(false);
   const copyRequest = useRef(0);
   const copyTimer = useRef<number | null>(null);
   const MAX_INPUT = 200_000;
@@ -27,6 +28,7 @@ export default function UrlEncoderDecoder() {
       copyTimer.current = null;
     }
     setCopied(false);
+    setCopyError(false);
   };
 
   const handleConvert = () => {
@@ -55,7 +57,9 @@ export default function UrlEncoderDecoder() {
       copyTimer.current = null;
     }
     setCopied(false);
+    setCopyError(false);
     try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(output);
       if (request !== copyRequest.current) return;
       setCopied(true);
@@ -64,7 +68,7 @@ export default function UrlEncoderDecoder() {
         copyTimer.current = null;
       }, 2000);
     } catch {
-      if (request === copyRequest.current) setCopied(false);
+      if (request === copyRequest.current) setCopyError(true);
     }
   };
 
@@ -156,6 +160,7 @@ export default function UrlEncoderDecoder() {
                 {copied ? t("tools.urlEncoderDecoder.copied") : t("tools.urlEncoderDecoder.copy")}
               </button>
             </div>
+            {copyError && <p role="status" aria-live="polite" className="mb-2 text-sm text-red-600">Clipboard unavailable; select and copy manually.</p>}
             <textarea
               readOnly
               value={output}
