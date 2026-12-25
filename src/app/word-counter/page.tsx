@@ -104,19 +104,19 @@ export default function WordCounter() {
           <div className="grid grid-cols-2 gap-4">
             <div className="min-w-0 bg-white dark:bg-gray-950 p-4 sm:p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm text-center">
               <p className="text-3xl font-bold text-blue-600 dark:text-blue-300 mb-1">{stats.words}</p>
-              <p className="break-words text-sm text-gray-500 dark:text-gray-400 uppercase tracking-normal sm:tracking-wider font-semibold">{t("tools.wordCounter.wordCount")}</p>
+              <p className="break-words text-sm text-gray-600 dark:text-gray-400 uppercase tracking-normal sm:tracking-wider font-semibold">{t("tools.wordCounter.wordCount")}</p>
             </div>
             <div className="min-w-0 bg-white dark:bg-gray-950 p-4 sm:p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm text-center">
               <p className="text-3xl font-bold text-blue-600 dark:text-blue-300 mb-1">{stats.charsWithSpaces}</p>
-              <p className="break-words text-sm text-gray-500 dark:text-gray-400 uppercase tracking-normal sm:tracking-wider font-semibold">{t("tools.wordCounter.charCount")}</p>
+              <p className="break-words text-sm text-gray-600 dark:text-gray-400 uppercase tracking-normal sm:tracking-wider font-semibold">{t("tools.wordCounter.charCount")}</p>
             </div>
             <div className="min-w-0 bg-white dark:bg-gray-950 p-4 sm:p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm text-center">
               <p className="text-3xl font-bold text-blue-600 dark:text-blue-300 mb-1">{stats.sentences}</p>
-              <p className="break-words text-sm text-gray-500 dark:text-gray-400 uppercase tracking-normal sm:tracking-wider font-semibold">{t("tools.wordCounter.sentenceCount")}</p>
+              <p className="break-words text-sm text-gray-600 dark:text-gray-400 uppercase tracking-normal sm:tracking-wider font-semibold">{t("tools.wordCounter.sentenceCount")}</p>
             </div>
             <div className="min-w-0 bg-white dark:bg-gray-950 p-4 sm:p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm text-center">
               <p className="text-3xl font-bold text-blue-600 dark:text-blue-300 mb-1">{stats.paragraphs}</p>
-              <p className="break-words text-sm text-gray-500 dark:text-gray-400 uppercase tracking-normal sm:tracking-wider font-semibold">{t("tools.wordCounter.paragraphCount")}</p>
+              <p className="break-words text-sm text-gray-600 dark:text-gray-400 uppercase tracking-normal sm:tracking-wider font-semibold">{t("tools.wordCounter.paragraphCount")}</p>
             </div>
           </div>
 
