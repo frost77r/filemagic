@@ -12,7 +12,7 @@ function isEscaped(text: string, index: number): boolean {
 function splitTop(text: string, separator: string, line: number): string[] {
   const result: string[] = [];
   let start = 0;
-  let depth = 0;
+  const brackets: string[] = [];
   let quote = "";
   let triple = false;
   for (let index = 0; index < text.length; index++) {
@@ -24,11 +24,14 @@ function splitTop(text: string, separator: string, line: number): string[] {
     }
     if ((char === '"' || char === "'") && text.startsWith(char.repeat(3), index)) { quote = char; triple = true; index += 2; continue; }
     if (char === '"' || char === "'") { quote = char; continue; }
-    if (char === "[" || char === "{") depth++;
-    else if (char === "]" || char === "}") { depth--; if (depth < 0) fail("unexpected closing bracket", line); }
-    else if (char === separator && depth === 0) { result.push(text.slice(start, index)); start = index + 1; }
+    if (char === "[" || char === "{") brackets.push(char);
+    else if (char === "]" || char === "}") {
+      const expected = char === "]" ? "[" : "{";
+      if (brackets.pop() !== expected) fail("mismatched closing bracket", line);
+    }
+    else if (char === separator && brackets.length === 0) { result.push(text.slice(start, index)); start = index + 1; }
   }
-  if (quote || depth !== 0) fail("unclosed string, array, or inline table", line);
+  if (quote || brackets.length !== 0) fail("unclosed string, array, or inline table", line);
   result.push(text.slice(start));
   return result;
 }
@@ -38,7 +41,7 @@ function logicalLines(input: string): string[] {
   let current = "";
   let quote = "";
   let triple = false;
-  let depth = 0;
+  const brackets: string[] = [];
   let line = 1;
   let index = 0;
   while (index < input.length) {
@@ -69,16 +72,16 @@ function logicalLines(input: string): string[] {
       continue;
     }
     if (char === '"' || char === "'") { current += char; quote = char; index++; continue; }
-    if (char === "[" || char === "{") { depth++; current += char; index++; continue; }
+    if (char === "[" || char === "{") { brackets.push(char); current += char; index++; continue; }
     if (char === "]" || char === "}") {
-      depth--;
-      if (depth < 0) fail("unexpected closing bracket", line);
+      const expected = char === "]" ? "[" : "{";
+      if (brackets.pop() !== expected) fail("mismatched closing bracket", line);
       current += char;
       index++;
       continue;
     }
     if (char === "\n") {
-      if (quote || depth > 0) current += char;
+      if (quote || brackets.length > 0) current += char;
       else { lines.push(current); current = ""; }
       line++;
       index++;
@@ -87,7 +90,7 @@ function logicalLines(input: string): string[] {
     current += char;
     index++;
   }
-  if (quote || depth !== 0) fail("unclosed string, array, or inline table", line);
+  if (quote || brackets.length !== 0) fail("unclosed string, array, or inline table", line);
   lines.push(current);
   return lines;
 }
