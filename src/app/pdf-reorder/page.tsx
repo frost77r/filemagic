@@ -40,6 +40,7 @@ export default function PdfReorder() {
       const arrayBuffer = await selectedFile.arrayBuffer();
       const pdf = await pdfjs.getDocument({ data: arrayBuffer }).promise;
       if (currentSelection !== selectionId.current) return;
+      if (pdf.numPages === 0) throw new Error("The PDF has no pages to reorder.");
 
       const pageThumbnails = [];
       const canvas = document.createElement("canvas");

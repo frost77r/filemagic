@@ -36,6 +36,10 @@ export default function ImagesToPdf() {
               img.src = url;
             });
 
+            if (img.width <= 0 || img.height <= 0 || img.width * img.height > 20_000_000) {
+              throw new Error("Image dimensions are invalid or exceed the 20 megapixel limit.");
+            }
+
             const canvas = document.createElement("canvas");
             canvas.width = img.width;
             canvas.height = img.height;
