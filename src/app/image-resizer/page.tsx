@@ -13,10 +13,14 @@ export default function ImageResizer() {
   const [lockAspectRatio, setLockAspectRatio] = useState<boolean>(true);
   const [originalAspect, setOriginalAspect] = useState<number>(1);
   const [resizingInfo, setResizingInfo] = useState<string>("");
+  const [dimensionsReady, setDimensionsReady] = useState(true);
   const selectionId = useRef(0);
 
   const handleProcess = async (files: File[]) => {
     const file = files[0];
+    if (!dimensionsReady) {
+      throw new Error("Please wait for the selected image dimensions to finish loading, then try again.");
+    }
     if (!file || !Number.isInteger(width) || !Number.isInteger(height) || width < 1 || height < 1) {
       throw new Error("Width and height must be positive whole numbers.");
     }
@@ -73,6 +77,9 @@ export default function ImageResizer() {
     const currentSelection = ++selectionId.current;
     setResizingInfo("");
     if (files.length > 0) {
+      setDimensionsReady(false);
+      setWidth(0);
+      setHeight(0);
       const file = files[0];
       const reader = new FileReader();
       reader.onload = (e) => {
@@ -83,12 +90,14 @@ export default function ImageResizer() {
           setWidth(img.width);
           setHeight(img.height);
           setOriginalAspect(img.width / img.height);
+          setDimensionsReady(true);
         };
         img.onerror = () => {
           if (currentSelection === selectionId.current) {
             setWidth(0);
             setHeight(0);
             setOriginalAspect(1);
+            setDimensionsReady(false);
           }
         };
         img.src = e.target?.result as string;
@@ -102,6 +111,7 @@ export default function ImageResizer() {
       };
       reader.readAsDataURL(file);
     } else {
+      setDimensionsReady(true);
       setWidth(1080);
       setHeight(1080);
       setOriginalAspect(1);
