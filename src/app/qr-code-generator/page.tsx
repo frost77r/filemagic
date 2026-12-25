@@ -28,7 +28,10 @@ export default function QrCodeGenerator() {
     setDataUrl("");
     if (!value.trim()) { setError(""); return; }
     if (mode === "wifi" && !ssid) { setError("Enter a Wi-Fi network name (SSID)."); return; }
+    if (mode === "wifi" && new TextEncoder().encode(ssid).length > 32) { setError("SSID must be at most 32 UTF-8 bytes."); return; }
     if (mode === "wifi" && security !== "nopass" && !password) { setError("Enter a password for this secured Wi-Fi network."); return; }
+    if (mode === "wifi" && security === "WPA" && !(/^[\x20-\x7e]{8,63}$/.test(password) || /^[\da-fA-F]{64}$/.test(password))) { setError("WPA/WPA2 passwords must be 8–63 printable ASCII characters or 64 hexadecimal characters."); return; }
+    if (mode === "wifi" && security === "WEP" && !(/^(?:[\x20-\x7e]{5}|[\x20-\x7e]{13})$/.test(password) || /^(?:[\da-fA-F]{10}|[\da-fA-F]{26})$/.test(password))) { setError("WEP passwords must be 5 or 13 printable ASCII characters, or 10 or 26 hexadecimal characters."); return; }
     if (!sizeValid) { setError("Enter a whole QR size from 128 to 1024 pixels."); return; }
     QRCode.toDataURL(value, { width: sizeNumber, margin: 2, errorCorrectionLevel: level, color: { dark: foreground, light: background } })
       .then((url) => { if (live) { setDataUrl(url); setError(""); } })
