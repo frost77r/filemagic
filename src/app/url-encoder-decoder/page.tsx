@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/lib/i18n/context";
 import { Globe, Copy, Check, ShieldCheck, Zap, HelpCircle, ArrowRightLeft, Link2, Code, Palette, Clock, Fingerprint, Binary } from "lucide-react";
 import Link from "next/link";
@@ -12,10 +12,23 @@ export default function UrlEncoderDecoder() {
   const [mode, setMode] = useState<"encode" | "decode">("encode");
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const copyTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => () => {
+    if (copyTimeoutRef.current) clearTimeout(copyTimeoutRef.current);
+  }, []);
+
+  const clearCopyFeedback = () => {
+    if (copyTimeoutRef.current) {
+      clearTimeout(copyTimeoutRef.current);
+      copyTimeoutRef.current = null;
+    }
+    setCopied(false);
+  };
 
   const handleConvert = () => {
     setError(null);
-    setCopied(false);
+    clearCopyFeedback();
     try {
       if (mode === "encode") {
         setOutput(encodeURIComponent(input));
@@ -29,13 +42,16 @@ export default function UrlEncoderDecoder() {
   };
 
   const handleCopy = async () => {
-    setCopied(false);
+    clearCopyFeedback();
     setError(null);
     try {
       if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(output);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      copyTimeoutRef.current = setTimeout(() => {
+        setCopied(false);
+        copyTimeoutRef.current = null;
+      }, 2000);
     } catch {
       setError("Clipboard unavailable. Select and copy the output manually.");
     }
@@ -46,6 +62,7 @@ export default function UrlEncoderDecoder() {
     setOutput("");
     setMode(mode === "encode" ? "decode" : "encode");
     setError(null);
+    clearCopyFeedback();
   };
 
   return (
@@ -65,7 +82,7 @@ export default function UrlEncoderDecoder() {
           <button
             type="button"
             aria-pressed={mode === "encode"}
-            onClick={() => { setMode("encode"); setOutput(""); setError(null); setCopied(false); }}
+            onClick={() => { setMode("encode"); setOutput(""); setError(null); clearCopyFeedback(); }}
             className={`px-5 py-2 rounded-full text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 ${mode === "encode" ? "bg-indigo-600 text-white" : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400"}`}
           >
             {t("tools.urlEncoderDecoder.encode")}
@@ -73,7 +90,7 @@ export default function UrlEncoderDecoder() {
           <button
             type="button"
             aria-pressed={mode === "decode"}
-            onClick={() => { setMode("decode"); setOutput(""); setError(null); setCopied(false); }}
+            onClick={() => { setMode("decode"); setOutput(""); setError(null); clearCopyFeedback(); }}
             className={`px-5 py-2 rounded-full text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 ${mode === "decode" ? "bg-indigo-600 text-white" : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400"}`}
           >
             {t("tools.urlEncoderDecoder.decode")}
@@ -88,7 +105,7 @@ export default function UrlEncoderDecoder() {
           <textarea
             id="url-encoder-input"
             value={input}
-            onChange={(e) => { setInput(e.target.value); setOutput(""); setError(null); setCopied(false); }}
+            onChange={(e) => { setInput(e.target.value); setOutput(""); setError(null); clearCopyFeedback(); }}
             placeholder={mode === "encode" ? t("tools.urlEncoderDecoder.encodePlaceholder") : t("tools.urlEncoderDecoder.decodePlaceholder")}
             className="min-w-0 w-full h-40 p-4 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 transition-all shadow-inner"
           />
@@ -108,7 +125,8 @@ export default function UrlEncoderDecoder() {
           <button
             type="button"
             onClick={handleSwap}
-            className="min-h-11 min-w-11 p-3 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+            disabled={!output}
+            className="min-h-11 min-w-11 p-3 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
             title="Swap"
           >
             <ArrowRightLeft className="w-5 h-5 text-gray-600 dark:text-gray-400" />
