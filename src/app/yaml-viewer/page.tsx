@@ -42,7 +42,7 @@ export default function YamlViewer() {
       addOutputLength(4 + depth * 2); // punctuation plus pretty-print indentation allowance per value
       if (item === null || typeof item === "boolean") { addOutputLength(item === null ? 4 : 5); return; }
       if (typeof item === "string") { addOutputLength(JSON.stringify(item).length); return; }
-      if (typeof item === "number") { if (!Number.isFinite(item)) throw new Error(t.nonJson); addOutputLength(String(item).length); return; }
+      if (typeof item === "number") { if (!Number.isFinite(item) || (Number.isInteger(item) && !Number.isSafeInteger(item))) throw new Error(t.nonJson); addOutputLength(String(item).length); return; }
       if (typeof item !== "object" || depth > 100 || ancestors.has(item)) throw new Error(t.nonJson);
       if (item instanceof Date) {
         if (!Number.isFinite(item.getTime())) throw new Error(t.nonJson);
