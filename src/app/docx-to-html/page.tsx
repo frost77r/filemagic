@@ -22,10 +22,8 @@ function sanitizeHtml(html: string): string {
         );
         if (!safeLink) element.removeAttribute(attribute.name);
       } else if (name === "src") {
-        const safeImage = element.tagName.toLowerCase() === "img" && (
-          value.startsWith("https://") || value.startsWith("http://") ||
-          /^data:image\/(?:png|jpeg|gif|webp);base64,/i.test(attribute.value)
-        );
+        const safeImage = element.tagName.toLowerCase() === "img" &&
+          /^data:image\/(?:png|jpeg|gif|webp);base64,/i.test(attribute.value);
         if (!safeImage) element.removeAttribute(attribute.name);
       }
     });
