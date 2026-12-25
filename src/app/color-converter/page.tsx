@@ -236,7 +236,7 @@ export default function ColorConverter() {
           <div className="space-y-4">
             {[1, 2, 3].map((i) => (
               <div key={i} className="flex gap-4">
-                <div className="w-8 h-8 bg-pink-100 dark:bg-pink-900/30 text-pink-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">{i}</div>
+                <div className="w-8 h-8 bg-pink-100 dark:bg-pink-900/30 text-pink-600 dark:text-pink-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">{i}</div>
                 <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t(`tools.colorConverter.howTo.step${i}`) }} />
               </div>
             ))}
@@ -252,7 +252,7 @@ export default function ColorConverter() {
             { icon: <ShieldCheck className="w-5 h-5" />, titleKey: "item4Title", descKey: "item4Desc" },
           ].map((f, i) => (
             <div key={i} className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-              <div className="flex items-center gap-2 mb-2 font-bold text-pink-600">{f.icon} <span>{t(`tools.colorConverter.features.${f.titleKey}`)}</span></div>
+              <div className="flex items-center gap-2 mb-2 font-bold text-pink-600 dark:text-pink-300">{f.icon} <span>{t(`tools.colorConverter.features.${f.titleKey}`)}</span></div>
               <p className="text-sm text-gray-600 dark:text-gray-400">{t(`tools.colorConverter.features.${f.descKey}`)}</p>
             </div>
           ))}
@@ -262,7 +262,7 @@ export default function ColorConverter() {
         <p>{t("tools.colorConverter.privacy.desc")}</p>
 
         <h3 className="flex items-center gap-2">
-          <HelpCircle className="w-7 h-7 text-pink-600" />
+          <HelpCircle className="w-7 h-7 text-pink-600 dark:text-pink-300" />
           {t("tools.colorConverter.faq.title")}
         </h3>
         <div className="space-y-6 not-prose">

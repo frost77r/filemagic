@@ -85,7 +85,7 @@ export default function TimestampConverter() {
               className="min-h-11 min-w-0 p-3 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl text-left hover:border-amber-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
             >
               <span className="block truncate text-[10px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">{f.label}</span>
-              <p className="text-xs font-mono mt-1 truncate">{f.value}</p>
+              <p className="min-w-0 text-xs font-mono mt-1 break-words">{f.value}</p>
             </button>
           ))}
         </div>
@@ -122,7 +122,7 @@ export default function TimestampConverter() {
                   type="button"
                   aria-label="Copy date result"
                   onClick={() => copyValue(dateStr, "date")}
-                  className="min-h-11 min-w-11 rounded-md text-amber-600 hover:text-amber-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
+                  className="min-h-11 min-w-11 rounded-md text-amber-600 dark:text-amber-300 hover:text-amber-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
                 >
                   {copied === "date" ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 </button>
@@ -162,7 +162,7 @@ export default function TimestampConverter() {
           <div className="space-y-4">
             {[1, 2, 3].map((i) => (
               <div key={i} className="flex gap-4">
-                <div className="w-8 h-8 bg-amber-100 dark:bg-amber-900/30 text-amber-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">{i}</div>
+                <div className="w-8 h-8 bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">{i}</div>
                 <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t(`tools.timestampConverter.howTo.step${i}`) }} />
               </div>
             ))}
@@ -178,7 +178,7 @@ export default function TimestampConverter() {
             { icon: <ShieldCheck className="w-5 h-5" />, titleKey: "item4Title", descKey: "item4Desc" },
           ].map((f, i) => (
             <div key={i} className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-              <div className="flex items-center gap-2 mb-2 font-bold text-amber-600">{f.icon} <span>{t(`tools.timestampConverter.features.${f.titleKey}`)}</span></div>
+              <div className="flex items-center gap-2 mb-2 font-bold text-amber-600 dark:text-amber-300">{f.icon} <span>{t(`tools.timestampConverter.features.${f.titleKey}`)}</span></div>
               <p className="text-sm text-gray-600 dark:text-gray-400">{t(`tools.timestampConverter.features.${f.descKey}`)}</p>
             </div>
           ))}
@@ -188,7 +188,7 @@ export default function TimestampConverter() {
         <p>{t("tools.timestampConverter.privacy.desc")}</p>
 
         <h3 className="flex items-center gap-2">
-          <HelpCircle className="w-7 h-7 text-amber-600" />
+          <HelpCircle className="w-7 h-7 text-amber-600 dark:text-amber-300" />
           {t("tools.timestampConverter.faq.title")}
         </h3>
         <div className="space-y-6 not-prose">

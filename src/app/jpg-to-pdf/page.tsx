@@ -69,15 +69,15 @@ export default function JpgToPdf() {
         <div className="bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm not-prose">
           <div className="space-y-4">
             <div className="flex gap-4">
-              <div className="w-8 h-8 bg-purple-100 dark:bg-purple-900/30 text-purple-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
+              <div className="w-8 h-8 bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
               <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.jpgToPdf.howTo.step1") }} />
             </div>
             <div className="flex gap-4">
-              <div className="w-8 h-8 bg-purple-100 dark:bg-purple-900/30 text-purple-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
+              <div className="w-8 h-8 bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
               <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.jpgToPdf.howTo.step2") }} />
             </div>
             <div className="flex gap-4">
-              <div className="w-8 h-8 bg-purple-100 dark:bg-purple-900/30 text-purple-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
+              <div className="w-8 h-8 bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
               <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.jpgToPdf.howTo.step3") }} />
             </div>
           </div>
@@ -86,25 +86,25 @@ export default function JpgToPdf() {
         <h3 className="text-2xl font-bold mt-12 mb-4">{t("tools.jpgToPdf.features.title")}</h3>
         <div className="grid md:grid-cols-2 gap-6 not-prose">
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-            <div className="flex items-center gap-2 mb-2 font-bold text-purple-600">
+            <div className="flex items-center gap-2 mb-2 font-bold text-purple-600 dark:text-purple-300">
               <CheckCircle2 className="w-5 h-5" /> <span>{t("tools.jpgToPdf.features.item1Title")}</span>
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.jpgToPdf.features.item1Desc")}</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-            <div className="flex items-center gap-2 mb-2 font-bold text-purple-600">
+            <div className="flex items-center gap-2 mb-2 font-bold text-purple-600 dark:text-purple-300">
               <Zap className="w-5 h-5" /> <span>{t("tools.jpgToPdf.features.item2Title")}</span>
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.jpgToPdf.features.item2Desc")}</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-            <div className="flex items-center gap-2 mb-2 font-bold text-purple-600">
+            <div className="flex items-center gap-2 mb-2 font-bold text-purple-600 dark:text-purple-300">
               <ShieldCheck className="w-5 h-5" /> <span>{t("tools.jpgToPdf.features.item3Title")}</span>
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.jpgToPdf.features.item3Desc")}</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-            <div className="flex items-center gap-2 mb-2 font-bold text-purple-600">
+            <div className="flex items-center gap-2 mb-2 font-bold text-purple-600 dark:text-purple-300">
               <ImageIcon className="w-5 h-5" /> <span>{t("tools.jpgToPdf.features.item4Title")}</span>
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.jpgToPdf.features.item4Desc")}</p>
@@ -114,7 +114,7 @@ export default function JpgToPdf() {
         <h3 className="text-2xl font-bold mt-12 mb-4">{t("tools.jpgToPdf.privacy.title")}</h3>
         <p>
           {t("tools.jpgToPdf.privacy.desc")}
-          {" "}For more details, please visit our <Link href="/file-security" className="text-purple-600 hover:underline">{t("nav.fileSecurity")}</Link> page.
+          {" "}For more details, please visit our <Link href="/file-security" className="text-purple-600 dark:text-purple-300 hover:underline">{t("nav.fileSecurity")}</Link> page.
         </p>
 
         <h3 className="text-2xl font-bold mt-12 mb-4">{t("tools.jpgToPdf.useCases.title")}</h3>
@@ -126,7 +126,7 @@ export default function JpgToPdf() {
         </ul>
 
         <h3 className="text-2xl font-bold mt-12 mb-6 flex items-center gap-2">
-          <HelpCircle className="w-7 h-7 text-purple-600" />
+          <HelpCircle className="w-7 h-7 text-purple-600 dark:text-purple-300" />
           {t("tools.jpgToPdf.faq.title")}
         </h3>
         <div className="space-y-6 not-prose">
@@ -163,11 +163,11 @@ export default function JpgToPdf() {
             <span className="font-medium">{t("footer.splitPdf")}</span>
           </Link>
           <Link href="/pdf-remove-pages" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-purple-400 transition-colors">
-            <Trash2 className="w-6 h-6 text-red-600" />
+            <Trash2 className="w-6 h-6 text-red-600 dark:text-red-300" />
             <span className="font-medium">{t("footer.removePages")}</span>
           </Link>
           <Link href="/pdf-rotate" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-purple-400 transition-colors">
-            <RotateCw className="w-6 h-6 text-green-600" />
+            <RotateCw className="w-6 h-6 text-green-600 dark:text-green-300" />
             <span className="font-medium">{t("footer.rotatePdf")}</span>
           </Link>
           <Link href="/images-to-pdf" className="p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-purple-400 transition-colors">

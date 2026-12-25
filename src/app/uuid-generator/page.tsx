@@ -140,7 +140,7 @@ export default function UuidGenerator() {
           <div className="space-y-4">
             {[1, 2, 3].map((i) => (
               <div key={i} className="flex gap-4">
-                <div className="w-8 h-8 bg-violet-100 dark:bg-violet-900/30 text-violet-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">{i}</div>
+                <div className="w-8 h-8 bg-violet-100 dark:bg-violet-900/30 text-violet-600 dark:text-violet-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">{i}</div>
                 <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t(`tools.uuidGenerator.howTo.step${i}`) }} />
               </div>
             ))}
@@ -156,7 +156,7 @@ export default function UuidGenerator() {
             { icon: <ShieldCheck className="w-5 h-5" />, titleKey: "item4Title", descKey: "item4Desc" },
           ].map((f, i) => (
             <div key={i} className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-              <div className="flex items-center gap-2 mb-2 font-bold text-violet-600">{f.icon} <span>{t(`tools.uuidGenerator.features.${f.titleKey}`)}</span></div>
+              <div className="flex items-center gap-2 mb-2 font-bold text-violet-600 dark:text-violet-300">{f.icon} <span>{t(`tools.uuidGenerator.features.${f.titleKey}`)}</span></div>
               <p className="text-sm text-gray-600 dark:text-gray-400">{t(`tools.uuidGenerator.features.${f.descKey}`)}</p>
             </div>
           ))}
@@ -166,7 +166,7 @@ export default function UuidGenerator() {
         <p>{t("tools.uuidGenerator.privacy.desc")}</p>
 
         <h3 className="flex items-center gap-2">
-          <HelpCircle className="w-7 h-7 text-violet-600" />
+          <HelpCircle className="w-7 h-7 text-violet-600 dark:text-violet-300" />
           {t("tools.uuidGenerator.faq.title")}
         </h3>
         <div className="space-y-6 not-prose">

@@ -122,7 +122,7 @@ export default function ImageResizer() {
             id="aspectRatio"
             checked={lockAspectRatio}
             onChange={(e) => setLockAspectRatio(e.target.checked)}
-            className="w-5 h-5 shrink-0 rounded text-purple-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 focus-visible:ring-offset-2"
+            className="w-5 h-5 shrink-0 rounded text-purple-600 dark:text-purple-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 focus-visible:ring-offset-2"
           />
           <label htmlFor="aspectRatio" className="flex min-h-11 cursor-pointer items-center gap-1 text-sm text-gray-600 dark:text-gray-400">
             <Scan className="w-4 h-4" /> {t("tools.resizeImage.keepAspectRatio")}
@@ -151,19 +151,19 @@ export default function ImageResizer() {
         <p>{t("tools.resizeImage.intro.p1")}</p>
         <p>{t("tools.resizeImage.intro.p2")}</p>
 
-        <h3 className="text-2xl font-bold mt-10 mb-4 text-purple-600">{t("tools.resizeImage.howTo.title")}</h3>
+        <h3 className="text-2xl font-bold mt-10 mb-4 text-purple-600 dark:text-purple-300">{t("tools.resizeImage.howTo.title")}</h3>
         <div className="bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm not-prose">
           <div className="space-y-4">
             <div className="flex gap-4">
-              <div className="w-8 h-8 bg-purple-100 dark:bg-purple-900/30 text-purple-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
+              <div className="w-8 h-8 bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
               <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.resizeImage.howTo.step1") }} />
             </div>
             <div className="flex gap-4">
-              <div className="w-8 h-8 bg-purple-100 dark:bg-purple-900/30 text-purple-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
+              <div className="w-8 h-8 bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
               <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.resizeImage.howTo.step2") }} />
             </div>
             <div className="flex gap-4">
-              <div className="w-8 h-8 bg-purple-100 dark:bg-purple-900/30 text-purple-600 rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
+              <div className="w-8 h-8 bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
               <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.resizeImage.howTo.step3") }} />
             </div>
           </div>
@@ -172,25 +172,25 @@ export default function ImageResizer() {
         <h3 className="text-2xl font-bold mt-12 mb-4">{t("tools.resizeImage.features.title")}</h3>
         <div className="grid md:grid-cols-2 gap-6 not-prose">
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-            <div className="flex items-center gap-2 mb-2 font-bold text-purple-600">
+            <div className="flex items-center gap-2 mb-2 font-bold text-purple-600 dark:text-purple-300">
               <Maximize className="w-5 h-5" /> <span>{t("tools.resizeImage.features.item1Title")}</span>
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.resizeImage.features.item1Desc")}</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-            <div className="flex items-center gap-2 mb-2 font-bold text-purple-600">
+            <div className="flex items-center gap-2 mb-2 font-bold text-purple-600 dark:text-purple-300">
               <Scan className="w-5 h-5" /> <span>{t("tools.resizeImage.features.item2Title")}</span>
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.resizeImage.features.item2Desc")}</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-            <div className="flex items-center gap-2 mb-2 font-bold text-purple-600">
+            <div className="flex items-center gap-2 mb-2 font-bold text-purple-600 dark:text-purple-300">
               <ShieldCheck className="w-5 h-5" /> <span>{t("tools.resizeImage.features.item3Title")}</span>
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.resizeImage.features.item3Desc")}</p>
           </div>
           <div className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-            <div className="flex items-center gap-2 mb-2 font-bold text-purple-600">
+            <div className="flex items-center gap-2 mb-2 font-bold text-purple-600 dark:text-purple-300">
               <LayoutIcon className="w-5 h-5" /> <span>{t("tools.resizeImage.features.item4Title")}</span>
             </div>
             <p className="text-sm text-gray-600 dark:text-gray-400">{t("tools.resizeImage.features.item4Desc")}</p>
@@ -209,14 +209,14 @@ export default function ImageResizer() {
         </ul>
 
         <h3 className="text-2xl font-bold mt-12 mb-4 flex items-center gap-2">
-          <Info className="w-7 h-7 text-purple-600" />
+          <Info className="w-7 h-7 text-purple-600 dark:text-purple-300" />
           {t("tools.resizeImage.privacy.title")}
         </h3>
 
         <p>{t("tools.resizeImage.privacy.desc")}</p>
 
         <h3 className="text-2xl font-bold mt-12 mb-6 flex items-center gap-2">
-          <HelpCircle className="w-7 h-7 text-purple-600" />
+          <HelpCircle className="w-7 h-7 text-purple-600 dark:text-purple-300" />
           {t("tools.resizeImage.faq.title")}
         </h3>
         <div className="space-y-6 not-prose">
@@ -233,7 +233,7 @@ export default function ImageResizer() {
             <p className="text-gray-600 dark:text-gray-400">
               {t("tools.resizeImage.faq.a3")}
               {" "}For even more reduction, use our{" "}
-              <Link href="/image-compressor" className="text-purple-600 hover:underline">{t("nav.compressImage")}</Link>.
+              <Link href="/image-compressor" className="text-purple-600 dark:text-purple-300 hover:underline">{t("nav.compressImage")}</Link>.
             </p>
           </div>
           <div className="p-6 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800">
