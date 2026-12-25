@@ -176,7 +176,7 @@ export default function ColorConverter() {
                 type="color"
                 value={hex}
                 onChange={(e) => syncFromHex(e.target.value)}
-                className="min-h-11 min-w-11 cursor-pointer rounded-lg border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500"
+                className="min-h-11 min-w-11 cursor-pointer rounded-lg border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900"
               />
           </div>
 
