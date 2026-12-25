@@ -61,7 +61,12 @@ export default function DocxToHtml() {
                   <span>{t("tools.docxToHtml.formattingNote")}</span>
                 </div>
               </div>
-              <div className="min-w-0 p-4 sm:p-8 max-h-[500px] overflow-auto prose dark:prose-invert max-w-none">
+              <div
+                tabIndex={0}
+                role="region"
+                aria-label="HTML preview content"
+                className="min-w-0 p-4 sm:p-8 max-h-[500px] overflow-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-inset prose dark:prose-invert max-w-none"
+              >
                 <div dangerouslySetInnerHTML={{ __html: htmlContent }} />
               </div>
             </div>
