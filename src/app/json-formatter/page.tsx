@@ -11,6 +11,38 @@ import Link from "next/link";
 const MAX_JSON_INPUT_LENGTH = 1_000_000;
 const INPUT_TOO_LONG = "JSON input is limited to 1,000,000 characters.";
 
+function rejectRoundedNumbers(source: string) {
+  let inString = false;
+  let escaped = false;
+  for (let index = 0; index < source.length; index += 1) {
+    const char = source[index];
+    if (inString) {
+      if (escaped) escaped = false;
+      else if (char === "\\") escaped = true;
+      else if (char === '"') inString = false;
+      continue;
+    }
+    if (char === '"') { inString = true; continue; }
+    if (char !== "-" && (char < "0" || char > "9")) continue;
+    const token = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/.exec(source.slice(index))?.[0];
+    if (!token) continue;
+    const value = Number(token);
+    if (!Number.isFinite(value) || Object.is(value, -0)) throw new Error("JSON number cannot be represented precisely.");
+    const normalize = (text: string) => {
+      const match = /^(-?)(\d+)(?:\.(\d+))?(?:[eE]([+-]?\d+))?$/.exec(text);
+      if (!match) return null;
+      const fraction = match[3] || "";
+      let digits = `${match[2]}${fraction}`.replace(/^0+/, "") || "0";
+      if (digits === "0") return `${match[1]}0e0`;
+      let exponent = Number(match[4] || 0) - fraction.length;
+      while (digits.length > 1 && digits.endsWith("0")) { digits = digits.slice(0, -1); exponent += 1; }
+      return `${match[1]}${digits}e${exponent}`;
+    };
+    if (normalize(token) !== normalize(String(value))) throw new Error("JSON number cannot be represented precisely.");
+    index += token.length - 1;
+  }
+}
+
 export default function JsonFormatter() {
   const { t } = useI18n();
   const [jsonInput, setJsonInput] = useState<string>("");
@@ -59,6 +91,7 @@ export default function JsonFormatter() {
     setSuccess(null);
 
     try {
+      rejectRoundedNumbers(text);
       const parsed = JSON.parse(text);
       const formatted = JSON.stringify(parsed, null, 2);
       setJsonInput(formatted);
@@ -77,6 +110,7 @@ export default function JsonFormatter() {
     if (jsonInput.length > MAX_JSON_INPUT_LENGTH) {
       throw new Error(INPUT_TOO_LONG);
     }
+    rejectRoundedNumbers(jsonInput);
     return JSON.parse(jsonInput);
   };
 
