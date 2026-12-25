@@ -91,6 +91,7 @@ export default function PercentageCalculator() {
   const digits = validPrecision ? Number(precision) : 2;
 
   async function copy(value: string) {
+    setStatus("");
     try {
       await navigator.clipboard.writeText(value);
       setStatus("Copied to clipboard.");
