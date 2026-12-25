@@ -76,8 +76,9 @@ export default function ImageConverter() {
         <PrivacyBadge />
       </div>
 
-      <div className="max-w-4xl mx-auto mb-8 bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm flex flex-wrap items-center justify-center gap-4">
-        <label className="font-bold text-gray-700 dark:text-gray-300">{t("tools.imageConverter.formatLabel")}:</label>
+      <fieldset className="mx-auto mb-8 flex max-w-4xl flex-wrap items-center justify-center gap-4 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-950">
+        <legend className="sr-only">{t("tools.imageConverter.formatLabel")}</legend>
+        <span aria-hidden="true" className="font-bold text-gray-700 dark:text-gray-300">{t("tools.imageConverter.formatLabel")}:</span>
         <div className="flex flex-wrap gap-2">
           {(["webp", "jpeg", "png"] as const).map((format) => (
             <button
@@ -95,7 +96,7 @@ export default function ImageConverter() {
             </button>
           ))}
         </div>
-      </div>
+      </fieldset>
 
       <div className="mb-16">
         <FileUpload
