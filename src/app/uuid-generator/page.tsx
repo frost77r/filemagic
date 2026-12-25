@@ -11,6 +11,9 @@ function generateUUID(): string {
   if (typeof crypto !== "undefined" && crypto.randomUUID) {
     return crypto.randomUUID();
   }
+  if (typeof crypto === "undefined" || !crypto.getRandomValues) {
+    throw new Error("Secure randomness is unavailable");
+  }
   const bytes = new Uint8Array(16);
   crypto.getRandomValues(bytes);
   bytes[6] = (bytes[6] & 0x0f) | 0x40;
@@ -21,7 +24,8 @@ function generateUUID(): string {
 
 export default function UuidGenerator() {
   const { t } = useI18n();
-  const [uuids, setUuids] = useState<string[]>([generateUUID()]);
+  const [uuids, setUuids] = useState<string[]>([]);
+  const [generationError, setGenerationError] = useState(false);
   const [count, setCount] = useState(1);
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
   const [copiedAll, setCopiedAll] = useState(false);
@@ -51,9 +55,15 @@ export default function UuidGenerator() {
   };
 
   const generate = useCallback(() => {
-    const newUuids = Array.from({ length: Math.max(1, Math.min(100, count)) }, () => generateUUID());
-    setUuids(newUuids);
     invalidateCopyFeedback();
+    try {
+      const newUuids = Array.from({ length: Math.max(1, Math.min(100, count)) }, () => generateUUID());
+      setUuids(newUuids);
+      setGenerationError(false);
+    } catch {
+      setUuids([]);
+      setGenerationError(true);
+    }
   }, [count]);
 
   const updateFormat = (update: () => void) => {
@@ -163,6 +173,7 @@ export default function UuidGenerator() {
               {t("tools.uuidGenerator.generate")}
             </button>
           </div>
+          {generationError && <p role="alert" className="text-sm text-red-600 dark:text-red-400">Secure randomness is unavailable. Use a secure context or a supported browser to generate UUIDs.</p>}
         </div>
 
         {/* Results */}
