@@ -29,12 +29,14 @@ export default function UrlEncoderDecoder() {
   };
 
   const handleCopy = async () => {
+    setCopied(false);
+    setError(null);
     try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(output);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      setCopied(false);
       setError("Clipboard unavailable. Select and copy the output manually.");
     }
   };
