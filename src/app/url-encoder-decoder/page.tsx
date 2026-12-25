@@ -73,7 +73,7 @@ export default function UrlEncoderDecoder() {
 
         {/* Input */}
         <div>
-          <label htmlFor="url-encoder-input" className="text-sm font-medium text-gray-500 mb-2 block">
+          <label htmlFor="url-encoder-input" className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-2 block">
             {mode === "encode" ? t("tools.urlEncoderDecoder.originalText") : t("tools.urlEncoderDecoder.encodedText")}
           </label>
           <textarea
@@ -81,7 +81,7 @@ export default function UrlEncoderDecoder() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder={mode === "encode" ? t("tools.urlEncoderDecoder.encodePlaceholder") : t("tools.urlEncoderDecoder.decodePlaceholder")}
-            className="min-w-0 w-full h-40 p-4 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 transition-all shadow-inner"
+            className="min-h-11 min-w-0 w-full h-40 p-4 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 transition-all shadow-inner"
           />
         </div>
 
@@ -107,7 +107,7 @@ export default function UrlEncoderDecoder() {
         </div>
 
         {error && (
-          <div className="p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 rounded-2xl text-sm">
+          <div role="alert" className="p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 rounded-2xl text-sm">
             {error}
           </div>
         )}
@@ -116,7 +116,7 @@ export default function UrlEncoderDecoder() {
         {output && (
           <div>
             <div className="flex items-center justify-between mb-2">
-              <label htmlFor="url-encoder-output" className="text-sm font-medium text-gray-500">
+              <label htmlFor="url-encoder-output" className="text-sm font-medium text-gray-500 dark:text-gray-400">
                 {mode === "encode" ? t("tools.urlEncoderDecoder.encodedText") : t("tools.urlEncoderDecoder.originalText")}
               </label>
               <button type="button" onClick={handleCopy} className="min-h-11 flex items-center gap-1 text-sm text-indigo-600 hover:text-indigo-700 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 rounded-sm">
@@ -128,7 +128,7 @@ export default function UrlEncoderDecoder() {
               id="url-encoder-output"
               readOnly
               value={output}
-              className="min-w-0 w-full h-40 p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-200 dark:border-indigo-800 font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+              className="min-h-11 min-w-0 w-full h-40 p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-200 dark:border-indigo-800 font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
             />
           </div>
         )}
