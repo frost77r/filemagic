@@ -85,8 +85,12 @@ export default function Page() {
       return;
     }
 
-    const progress = mode === "amount" ? completedAmount / totalAmount : completionPercent / 100;
-    const remainingHours = progress === 1 ? 0 : elapsedHours * (1 - progress) / progress;
+    const complete = mode === "amount" ? completedAmount === totalAmount : completionPercent === 100;
+    const remainingHours = complete
+      ? 0
+      : mode === "amount"
+        ? elapsedHours * ((totalAmount - completedAmount) / completedAmount)
+        : elapsedHours * ((100 - completionPercent) / completionPercent);
     const finish = startMs + (elapsedHours + remainingHours) * 3_600_000;
     const rate = mode === "amount" ? completedAmount / elapsedHours : completionPercent / elapsedHours;
     if (!Number.isFinite(finish) || !Number.isFinite(remainingHours) || !Number.isFinite(rate) || finish > 8.64e15) {
