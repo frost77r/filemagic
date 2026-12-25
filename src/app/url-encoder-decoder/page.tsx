@@ -12,9 +12,11 @@ export default function UrlEncoderDecoder() {
   const [mode, setMode] = useState<"encode" | "decode">("encode");
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState(false);
 
   const handleConvert = () => {
     setError(null);
+    setCopyError(false);
     try {
       if (mode === "encode") {
         setOutput(encodeURIComponent(input));
@@ -26,10 +28,16 @@ export default function UrlEncoderDecoder() {
     }
   };
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(output);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(output);
+      setCopied(true);
+      setCopyError(false);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+      setCopyError(true);
+    }
   };
 
   const handleSwap = () => {
@@ -121,10 +129,11 @@ export default function UrlEncoderDecoder() {
                 {mode === "encode" ? t("tools.urlEncoderDecoder.encodedText") : t("tools.urlEncoderDecoder.originalText")}
               </label>
               <button type="button" onClick={handleCopy} className="min-h-11 flex items-center gap-1 text-sm text-indigo-600 dark:text-indigo-300 hover:text-indigo-700 dark:hover:text-indigo-200 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 rounded-sm">
-                {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 {copied ? t("tools.urlEncoderDecoder.copied") : t("tools.urlEncoderDecoder.copy")}
               </button>
+              <span className="sr-only" role="status" aria-live="polite">{copied ? t("tools.urlEncoderDecoder.copied") : ""}</span>
             </div>
+            {copyError && <p role="alert" className="mt-2 text-sm text-red-700 dark:text-red-300">Clipboard unavailable. Select and copy the result manually.</p>}
             <textarea
               id="url-encoder-output"
               readOnly

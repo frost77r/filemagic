@@ -14,9 +14,11 @@ export default function Base64Converter() {
   const [mode, setMode] = useState<"encode" | "decode">("encode");
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState(false);
 
   const handleConvert = () => {
     setError(null);
+    setCopyError(false);
     try {
       if (mode === "encode") {
         setOutput(btoa(unescape(encodeURIComponent(input))));
@@ -28,10 +30,16 @@ export default function Base64Converter() {
     }
   };
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(output);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(output);
+      setCopied(true);
+      setCopyError(false);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+      setCopyError(true);
+    }
   };
 
   const handleSwap = () => {
@@ -127,7 +135,9 @@ export default function Base64Converter() {
                 {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 {copied ? t("tools.base64Converter.copied") : t("tools.base64Converter.copy")}
               </button>
+              <span className="sr-only" role="status" aria-live="polite">{copied ? t("tools.base64Converter.copied") : ""}</span>
             </div>
+            {copyError && <p role="alert" className="mt-2 text-sm text-red-700 dark:text-red-300">Clipboard unavailable. Select and copy the result manually.</p>}
             <textarea
               id="base64-output"
               readOnly

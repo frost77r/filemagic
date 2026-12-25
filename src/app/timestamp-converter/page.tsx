@@ -13,16 +13,23 @@ export default function TimestampConverter() {
   const [dateStr, setDateStr] = useState("");
   const [now, setNow] = useState(Math.floor(Date.now() / 1000));
   const [copied, setCopied] = useState<string | null>(null);
+  const [copyError, setCopyError] = useState(false);
 
   useEffect(() => {
     const interval = setInterval(() => setNow(Math.floor(Date.now() / 1000)), 1000);
     return () => clearInterval(interval);
   }, []);
 
-  const copyValue = (text: string, label: string) => {
-    navigator.clipboard.writeText(text);
-    setCopied(label);
-    setTimeout(() => setCopied(null), 2000);
+  const copyValue = async (text: string, label: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(label);
+      setCopyError(false);
+      setTimeout(() => setCopied(null), 2000);
+    } catch {
+      setCopied(null);
+      setCopyError(true);
+    }
   };
 
   const tsToDate = () => {
@@ -90,6 +97,8 @@ export default function TimestampConverter() {
           ))}
         </div>
 
+        {copyError && <p role="alert" className="text-sm text-red-700 dark:text-red-300">Clipboard unavailable. Select and copy the value manually.</p>}
+        <span className="sr-only" role="status" aria-live="polite">{copied ? "Copied to clipboard." : ""}</span>
         {/* Converter */}
         <div className="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 space-y-6">
           {/* Timestamp to Date */}
@@ -126,6 +135,7 @@ export default function TimestampConverter() {
                 >
                   {copied === "date" ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 </button>
+                <span className="sr-only" role="status" aria-live="polite">{copied === "date" ? "Copied to clipboard." : ""}</span>
               </div>
             )}
           </div>
