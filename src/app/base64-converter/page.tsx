@@ -201,7 +201,7 @@ export default function Base64Converter() {
               <label htmlFor="base64-output" className="min-w-0 text-sm font-medium text-gray-600 dark:text-gray-400">
                 {mode === "encode" ? "Base64" : t("tools.base64Converter.plainText")}
               </label>
-              <button type="button" onClick={handleCopy} className="min-h-11 flex items-center gap-1 text-sm text-emerald-600 dark:text-emerald-300 hover:text-emerald-700 dark:hover:text-emerald-200 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 dark:focus-visible:ring-emerald-300 rounded-sm">
+              <button type="button" onClick={handleCopy} className="min-h-11 flex items-center gap-1 text-sm text-emerald-700 dark:text-emerald-300 hover:text-emerald-800 dark:hover:text-emerald-200 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 dark:focus-visible:ring-emerald-300 rounded-sm">
                 {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 {copied ? t("tools.base64Converter.copied") : t("tools.base64Converter.copy")}
               </button>
