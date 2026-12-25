@@ -72,8 +72,8 @@ function CalculatorCard({
         ) : typeof result === "string" ? (
           <p role="alert" className="text-red-600 dark:text-red-400">The calculation overflowed; use smaller values.</p>
         ) : (
-          <div className="flex items-center justify-between gap-3 rounded bg-gray-50 p-3 dark:bg-gray-800">
-            <output aria-live="polite" className="break-all font-mono font-semibold">{text}{suffix}</output>
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded bg-gray-50 p-3 dark:bg-gray-800">
+            <output aria-live="polite" className="min-w-0 break-all font-mono font-semibold">{text}{suffix}</output>
             <button type="button" onClick={() => onCopy(`${text}${suffix}`)} className="min-h-11 shrink-0 rounded px-2 text-sm text-violet-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:text-violet-300 dark:focus-visible:ring-offset-gray-900">Copy result</button>
           </div>
         )
