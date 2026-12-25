@@ -12,6 +12,7 @@ export default function PdfReorder() {
   const [file, setFile] = useState<File | null>(null);
   const [pages, setPages] = useState<{ id: number; dataUrl: string; originalIndex: number }[]>([]);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [notice, setNotice] = useState("");
 
   const onFileSelect = async (files: File[]) => {
     if (files.length === 0) return;
@@ -70,32 +71,38 @@ export default function PdfReorder() {
   };
 
   const handleDownload = async () => {
-    if (!file) return;
+    if (!file || pages.length === 0) return;
     setIsProcessing(true);
-    
+    setNotice("");
+
     // Yield to the main thread so the "processing" state can render
     await new Promise((resolve) => setTimeout(resolve, 50));
-    
+
     try {
       const arrayBuffer = await file.arrayBuffer();
       const { PDFDocument } = await import("pdf-lib");
-    const srcDoc = await PDFDocument.load(arrayBuffer);
+      const srcDoc = await PDFDocument.load(arrayBuffer);
       const newDoc = await PDFDocument.create();
 
       const pageIndices = pages.map(p => p.originalIndex);
       const copiedPages = await newDoc.copyPages(srcDoc, pageIndices);
-      
+
       copiedPages.forEach(page => newDoc.addPage(page));
 
       const pdfBytes = await newDoc.save();
       const blob = new Blob([pdfBytes as any], { type: "application/pdf" });
+      const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
-      link.href = URL.createObjectURL(blob);
+      link.href = url;
       link.download = `reordered_${file.name}`;
+      document.body.appendChild(link);
       link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setNotice("Download started.");
     } catch (err) {
       console.error("Error saving reordered PDF:", err);
-      alert("Failed to save reordered PDF.");
+      setNotice("Failed to save reordered PDF. Please try again.");
     } finally {
       setIsProcessing(false);
     }
@@ -132,13 +139,13 @@ export default function PdfReorder() {
                    <p className="text-sm text-gray-500">{pages.length} pages</p>
                 </div>
                 <div className="flex gap-3">
-                   <button 
-                     onClick={() => setFile(null)}
+                   <button
+                     onClick={() => { setFile(null); setPages([]); setNotice(""); }}
                      className="px-6 py-2 text-gray-600 font-bold hover:text-red-500 transition-colors"
                    >
                      Reset
                    </button>
-                   <button 
+                   <button
                      onClick={handleDownload}
                      disabled={isProcessing}
                      className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-8 rounded-full shadow-lg shadow-blue-500/30 transition-all flex items-center gap-2"
@@ -147,6 +154,7 @@ export default function PdfReorder() {
                    </button>
                 </div>
              </div>
+             {notice && <p role="status" className="mb-6 text-sm text-green-600 dark:text-green-400">{notice}</p>}
 
              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
                 {pages.map((page, index) => (
