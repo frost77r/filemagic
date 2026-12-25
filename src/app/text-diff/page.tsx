@@ -5,7 +5,7 @@ import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
 
 function diffLines(a: string, b: string) {
-  const left = a.split("\n"), right = b.split("\n");
+  const left = a.split(/\r\n|\n|\r/), right = b.split(/\r\n|\n|\r/);
   // LCS gives a compact, readable line-level edit script for typical pasted snippets.
   if (left.length * right.length > 250000) return [...left.map((text, i) => ({ kind: "remove", text, key: `a${i}` })), ...right.map((text, i) => ({ kind: "add", text, key: `b${i}` }))];
   const dp = Array.from({ length: left.length + 1 }, () => new Uint32Array(right.length + 1));
