@@ -28,9 +28,15 @@ export default function ImageConverter() {
           img.src = url;
         });
 
+        const width = img.naturalWidth;
+        const height = img.naturalHeight;
+        if (!Number.isSafeInteger(width) || !Number.isSafeInteger(height) || width <= 0 || height <= 0 || width * height > 20_000_000) {
+          throw new Error("Image dimensions must be valid and no larger than 20 megapixels");
+        }
+
         const canvas = document.createElement("canvas");
-        canvas.width = img.width;
-        canvas.height = img.height;
+        canvas.width = width;
+        canvas.height = height;
         const ctx = canvas.getContext("2d");
         if (!ctx) throw new Error("Canvas context null");
 
@@ -59,7 +65,7 @@ export default function ImageConverter() {
         });
       } catch (err) {
         console.error(`Error processing ${file.name}:`, err);
-        throw new Error(`Failed to convert ${file.name}`);
+        throw new Error(`Failed to convert ${file.name}: ${err instanceof Error ? err.message : "unknown processing error"}`);
       } finally {
         URL.revokeObjectURL(url);
       }
