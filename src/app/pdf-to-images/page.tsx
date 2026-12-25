@@ -88,9 +88,9 @@ export default function PdfToImages() {
               key={f}
               onClick={() => setFormat(f)}
               aria-pressed={format === f}
-              className={`min-h-11 min-w-16 rounded-full px-4 py-2 text-sm font-bold uppercase transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 ${
+              className={`min-h-11 min-w-16 rounded-full px-4 py-2 text-sm font-bold uppercase transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 dark:focus-visible:ring-emerald-300 ${
                 format === f
-                  ? "bg-emerald-600 text-white shadow-md shadow-emerald-500/20"
+                  ? "bg-emerald-700 text-white shadow-md shadow-emerald-500/20 hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500"
                   : "bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800"
               }`}
             >
