@@ -65,7 +65,7 @@ function convertDockerRun(input: string): string {
   let name = "", restart = "", workdir = "", user = "", image = "", entrypoint = "", network = "";
   let command: string[] = [];
   const ports: string[] = [], volumes: string[] = [], env: string[] = [], capAdd: string[] = [], capDrop: string[] = [];
-  let readOnly = false, privileged = false;
+  let readOnly = false, privileged = false, stdinOpen = false, tty = false, init = false;
   const take = (inline: string | undefined): string => {
     const value = inline !== undefined ? inline : (() => {
       if (index >= args.length || args[index] === "--") throw Error("missing");
@@ -112,8 +112,11 @@ function convertDockerRun(input: string): string {
     else if (key === "--cap-drop") capDrop.push(take(inline));
     else if (key === "--read-only" && inline === undefined) readOnly = true;
     else if (key === "--privileged" && inline === undefined) privileged = true;
-    else if (inline !== undefined && ["--read-only", "--privileged", "-d", "--detach", "-i", "--interactive", "-t", "--tty", "-it", "-ti", "--init"].includes(key)) throw Error("unsupported");
-    else if (["-d", "--detach", "-i", "--interactive", "-t", "--tty", "-it", "-ti", "--init"].includes(token)) { /* Compose has no direct equivalent needed here. */ }
+    else if (key === "-i" || key === "--interactive") { if (inline !== undefined) throw Error("unsupported"); stdinOpen = true; }
+    else if (key === "-t" || key === "--tty") { if (inline !== undefined) throw Error("unsupported"); tty = true; }
+    else if (key === "--init") { if (inline !== undefined) throw Error("unsupported"); init = true; }
+    else if (key === "-d" || key === "--detach") { if (inline !== undefined) throw Error("unsupported"); }
+    else if (key === "-it" || key === "-ti") { if (inline !== undefined) throw Error("unsupported"); stdinOpen = true; tty = true; }
     else throw Error("unsupported");
   }
   if (!image) throw Error("image");
@@ -131,6 +134,9 @@ function convertDockerRun(input: string): string {
   else if (network) lines.push(`    networks: [${yaml(network)}]`);
   if (workdir) lines.push(`    working_dir: ${yaml(workdir)}`);
   if (user) lines.push(`    user: ${yaml(user)}`);
+  if (stdinOpen) lines.push("    stdin_open: true");
+  if (tty) lines.push("    tty: true");
+  if (init) lines.push("    init: true");
   if (readOnly) lines.push("    read_only: true");
   if (privileged) lines.push("    privileged: true");
   if (capAdd.length) lines.push("    cap_add:", ...capAdd.map(item => `      - ${yaml(item)}`));

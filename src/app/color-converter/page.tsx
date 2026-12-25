@@ -71,6 +71,7 @@ export default function ColorConverter() {
   }, []);
 
   const syncFromRgb = useCallback((r: number, g: number, b: number) => {
+    if (![r, g, b].every(Number.isFinite)) return;
     if (copyTimer.current) clearTimeout(copyTimer.current);
     copyTimer.current = null;
     setCopied(null);
@@ -84,6 +85,7 @@ export default function ColorConverter() {
   }, []);
 
   const syncFromHsl = useCallback((h: number, s: number, l: number) => {
+    if (![h, s, l].every(Number.isFinite)) return;
     if (copyTimer.current) clearTimeout(copyTimer.current);
     copyTimer.current = null;
     setCopied(null);
@@ -196,7 +198,7 @@ export default function ColorConverter() {
                     min={0}
                     max={255}
                     value={rgb[ch]}
-                    onChange={(e) => syncFromRgb(ch === "r" ? +e.target.value : rgb.r, ch === "g" ? +e.target.value : rgb.g, ch === "b" ? +e.target.value : rgb.b)}
+                    onChange={(e) => { const value = Number.parseFloat(e.target.value); if (Number.isFinite(value)) syncFromRgb(ch === "r" ? value : rgb.r, ch === "g" ? value : rgb.g, ch === "b" ? value : rgb.b); }}
                     className="flex-1 accent-red-500"
                   />
                   <input
@@ -204,7 +206,7 @@ export default function ColorConverter() {
                     min={0}
                     max={255}
                     value={rgb[ch]}
-                    onChange={(e) => syncFromRgb(ch === "r" ? +e.target.value : rgb.r, ch === "g" ? +e.target.value : rgb.g, ch === "b" ? +e.target.value : rgb.b)}
+                    onChange={(e) => { const value = Number.parseFloat(e.target.value); if (Number.isFinite(value)) syncFromRgb(ch === "r" ? value : rgb.r, ch === "g" ? value : rgb.g, ch === "b" ? value : rgb.b); }}
                     className="w-16 px-2 py-1 text-center rounded-lg bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-mono text-sm"
                   />
                 </div>
@@ -228,7 +230,7 @@ export default function ColorConverter() {
                     min={0}
                     max={max}
                     value={hsl[key]}
-                    onChange={(e) => syncFromHsl(key === "h" ? +e.target.value : hsl.h, key === "s" ? +e.target.value : hsl.s, key === "l" ? +e.target.value : hsl.l)}
+                    onChange={(e) => { const value = Number.parseFloat(e.target.value); if (Number.isFinite(value)) syncFromHsl(key === "h" ? value : hsl.h, key === "s" ? value : hsl.s, key === "l" ? value : hsl.l); }}
                     className="flex-1 accent-purple-500"
                   />
                   <input
@@ -236,7 +238,7 @@ export default function ColorConverter() {
                     min={0}
                     max={max}
                     value={hsl[key]}
-                    onChange={(e) => syncFromHsl(key === "h" ? +e.target.value : hsl.h, key === "s" ? +e.target.value : hsl.s, key === "l" ? +e.target.value : hsl.l)}
+                    onChange={(e) => { const value = Number.parseFloat(e.target.value); if (Number.isFinite(value)) syncFromHsl(key === "h" ? value : hsl.h, key === "s" ? value : hsl.s, key === "l" ? value : hsl.l); }}
                     className="w-16 px-2 py-1 text-center rounded-lg bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-mono text-sm"
                   />
                 </div>
