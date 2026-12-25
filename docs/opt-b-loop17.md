@@ -1,30 +1,24 @@
 # 工具页面视觉与可访问性优化：第 17 轮
 
-日期：2026-12-24
+日期：2026-12-25
 
 ## 本轮审查与修改
 
-- 回看近期 git log 与第 15、16 轮记录，避开已处理的 PDF、Text Diff、CSV/Excel/DOCX、Subnet/JSON to CSV 等页面，继续抽查时间戳、IPv6 ULA、Emoji、Word Counter 与 JSON Formatter。
-- Timestamp Converter 的时间输入补充 `min-w-0` 和 `focus-visible` 焦点环，窄屏 flex 布局不再被输入内容撑宽；当前时间格式卡片、转换按钮和日期结果复制按钮补齐键盘焦点反馈，并将图标复制按钮扩大到至少 44px 触控目标。
-- IPv6 ULA Generator 的语言选择器、输入/结果控件及复制/生成按钮补充统一焦点环和 `min-w-0`，避免长 IPv6 值在移动端撑宽；结果渲染统一为可维护的映射结构并补充按钮类型。
-- Emoji Picker 的搜索/分类/已选文本框补充窄屏约束和焦点反馈，emoji 按钮扩大到至少 48px 触控目标。
-- Word Counter 编辑器替换为 `focus-visible` 焦点样式并补充 `min-w-0`，避免键盘焦点不明显和网格子项溢出。
-- JSON Formatter 输入区补充 `min-w-0` 与 `focus-visible` 焦点样式，避免长 JSON 在窄屏撑宽并保持键盘焦点清晰。
-- 未修改共享注册/i18n文件或工具处理逻辑；仅修改 `src/app` 工具页面与本轮记录。
+- 回看最近提交与第 100–102 轮记录，确认最近一轮主要修复密码可见性状态暴露，前几轮已覆盖多个长结果区的键盘滚动；本轮不重复这些修改。
+- 继续抽查 Emoji Picker、CSV to JSON、YAML Viewer、SVG Placeholder Generator 与 CSV to Excel 的窄屏布局、控件焦点和内容访问方式。
+- Emoji Picker 的结果容器原本只有 `aria-label`，但没有可访问的 landmark/region 语义，名称无法稳定地作为区域名称传达。补充 `role="region"`，使屏幕阅读器用户能够按命名区域定位结果。
+- 将 Emoji Picker 网格在窄屏下从四列改为三列，增加小屏下每个表情按钮的横向空间；保留中、大屏现有列数及按钮尺寸。
+- 其余抽查未发现需本轮确认修复的新增问题；未修改共享注册/i18n文件、公共组件或工具处理逻辑。
 - 未启动常驻服务、未部署、未 push。
 
 ## 验证
 
 - `git diff --check`：通过。
-- `npx --no-install tsc --noEmit`：未能运行；项目环境缺少 TypeScript compiler，npx 返回 “This is not the tsc command you are looking for”，未下载或新增依赖。
+- `npm exec --no -- tsc --noEmit`：未能运行；当前工作区缺少 TypeScript compiler，npm 提示需安装 TypeScript。按要求未安装依赖。
 
 ## 变更文件
 
 - `src/app/emoji-picker/page.tsx`
-- `src/app/ipv6-ula-generator/page.tsx`
-- `src/app/json-formatter/page.tsx`
-- `src/app/timestamp-converter/page.tsx`
-- `src/app/word-counter/page.tsx`
 - `docs/opt-b-loop17.md`
 
 ## Git
@@ -32,11 +26,8 @@
 - 本轮结束前提交；未 push、未部署。
 - 未启动常驻服务。
 
-## 后续
-
-- 继续检查未覆盖工具页中的复杂结果、文件控件与长文本在窄屏下的布局，以及错误/成功状态的对比度和键盘反馈。
-
 Co-Authored-By: Claude Code <noreply@anthropic.com>
-
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
+---
+*Round 17 record; commit status is recorded in git history.*
