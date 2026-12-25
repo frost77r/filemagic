@@ -27,17 +27,23 @@ export default function PasswordGenerator() {
   function generate() {
     resetCopyFeedback();
     setError("");
+    setResults([]);
+    const validationMessage = ({ zh: "请输入有效范围内的整数：密码长度 8–128、令牌字节数 1–128、数量 1–20。", ja: "有効な整数を入力してください（パスワード長 8～128、トークンのバイト数 1～128、個数 1～20）。", ko: "유효한 정수를 입력하세요 (비밀번호 길이 8–128, 토큰 바이트 1–128, 개수 1–20).", es: "Introduce enteros válidos (longitud 8–128, bytes del token 1–128 y cantidad 1–20)." } as Record<string, string>)[locale] ?? "Enter valid whole numbers (password length 8–128, token bytes 1–128, and count 1–20).";
+    if (!Number.isInteger(count) || count < 1 || count > 20 || (mode === "password" && (!Number.isInteger(length) || length < 8 || length > 128)) || (mode === "token" && (!Number.isInteger(bytes) || bytes < 1 || bytes > 128))) {
+      setError(validationMessage);
+      return;
+    }
     try {
       if (!globalThis.crypto?.getRandomValues) throw new Error();
-      const quantity = Math.max(1, Math.min(20, Number(count) || 1));
+      const quantity = count;
       if (mode === "password") {
         const groups = [lower ? "abcdefghijkmnopqrstuvwxyz" : "", upper ? "ABCDEFGHJKLMNPQRSTUVWXYZ" : "", digits ? "23456789" : "", symbols ? "!@#$%^&*()-_=+[]{};:,.?" : ""].filter(Boolean);
         if (!groups.length) { setError(t("password.noCharset")); return; }
-        const size = Math.max(8, Math.min(128, Number(length) || 8)); const alphabet = groups.join("");
+        const size = length; const alphabet = groups.join("");
         setResults(Array.from({ length: quantity }, () => secureShuffle([...groups.flatMap(group => securePick(group, 1)), ...securePick(alphabet, size - groups.length)]).join("")));
       } else {
         setResults(Array.from({ length: quantity }, () => {
-          const data = randomBytes(Math.max(1, Math.min(128, Number(bytes) || 1)));
+          const data = randomBytes(bytes);
           return format === "hex" ? Array.from(data, byte => byte.toString(16).padStart(2, "0")).join("") : btoa(String.fromCharCode(...data)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
         }));
       }
