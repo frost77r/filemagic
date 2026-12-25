@@ -108,7 +108,7 @@ export default function Page() {
             return <li key={`${index}-${lapTime}`} className="flex flex-wrap justify-between gap-2 rounded bg-gray-50 p-3 dark:bg-gray-800"><span>#{laps.length - index}</span><span>{copy.lapTime}: <code>{formatDuration(lapTime - previous)}</code></span><span>{copy.split}: <code>{formatDuration(lapTime)}</code></span></li>;
           })}
         </ol>
-        {laps.length >= 1000 && <p role="status" className="text-sm text-amber-700">{copy.lapLimit}</p>}
+        {laps.length >= 1000 && <p role="status" className="text-sm text-amber-700 dark:text-amber-300">{copy.lapLimit}</p>}
       </section>
       <div className="mt-10"><RelatedTools currentPath="/stopwatch" /></div>
     </main>
