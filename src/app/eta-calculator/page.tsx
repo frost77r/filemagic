@@ -105,24 +105,24 @@ export default function Page() {
       </header>
       <section className="space-y-4 rounded-2xl border bg-white p-6 dark:bg-gray-900">
         <label className="block font-medium">{copy.start}
-          <input type="datetime-local" value={start} onChange={(event) => update(setStart, event.target.value)} className="mt-1 block min-h-11 min-w-0 w-full rounded border bg-gray-50 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2 dark:bg-gray-800" />
+          <input type="datetime-local" value={start} onChange={(event) => update(setStart, event.target.value)} className="mt-1 block min-h-11 min-w-0 w-full rounded border bg-gray-50 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2 dark:bg-gray-800 dark:focus-visible:ring-offset-gray-900" />
         </label>
         <label className="block font-medium">{copy.elapsed}
-          <input type="number" min="0" step="any" value={elapsed} onChange={(event) => update(setElapsed, event.target.value)} className="mt-1 block min-h-11 min-w-0 w-full rounded border bg-gray-50 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2 dark:bg-gray-800" />
+          <input type="number" min="0" step="any" value={elapsed} onChange={(event) => update(setElapsed, event.target.value)} className="mt-1 block min-h-11 min-w-0 w-full rounded border bg-gray-50 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2 dark:bg-gray-800 dark:focus-visible:ring-offset-gray-900" />
         </label>
         <label className="block font-medium">{copy.mode}
-          <select value={mode} onChange={(event) => { setMode(event.target.value as Mode); setResult(null); setHasError(false); }} className="mt-1 block min-h-11 min-w-0 w-full rounded border bg-gray-50 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2 dark:bg-gray-800">
+          <select value={mode} onChange={(event) => { setMode(event.target.value as Mode); setResult(null); setHasError(false); }} className="mt-1 block min-h-11 min-w-0 w-full rounded border bg-gray-50 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2 dark:bg-gray-800 dark:focus-visible:ring-offset-gray-900">
             <option value="amount">{copy.amountMode}</option>
             <option value="percent">{copy.percentMode}</option>
           </select>
         </label>
         {mode === "amount" ? <div className="grid gap-4 sm:grid-cols-2">
-          <label className="block font-medium">{copy.completed}<input type="number" min="0" step="any" value={completed} onChange={(event) => update(setCompleted, event.target.value)} className="mt-1 block min-h-11 min-w-0 w-full rounded border bg-gray-50 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2 dark:bg-gray-800" /></label>
-          <label className="block font-medium">{copy.total}<input type="number" min="0" step="any" value={total} onChange={(event) => update(setTotal, event.target.value)} className="mt-1 block min-h-11 min-w-0 w-full rounded border bg-gray-50 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2 dark:bg-gray-800" /></label>
+          <label className="block font-medium">{copy.completed}<input type="number" min="0" step="any" value={completed} onChange={(event) => update(setCompleted, event.target.value)} className="mt-1 block min-h-11 min-w-0 w-full rounded border bg-gray-50 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2 dark:bg-gray-800 dark:focus-visible:ring-offset-gray-900" /></label>
+          <label className="block font-medium">{copy.total}<input type="number" min="0" step="any" value={total} onChange={(event) => update(setTotal, event.target.value)} className="mt-1 block min-h-11 min-w-0 w-full rounded border bg-gray-50 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2 dark:bg-gray-800 dark:focus-visible:ring-offset-gray-900" /></label>
         </div> : <label className="block font-medium">{copy.percent}
-          <input type="number" min="0" max="100" step="any" value={percent} onChange={(event) => update(setPercent, event.target.value)} className="mt-1 block min-h-11 min-w-0 w-full rounded border bg-gray-50 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2 dark:bg-gray-800" />
+          <input type="number" min="0" max="100" step="any" value={percent} onChange={(event) => update(setPercent, event.target.value)} className="mt-1 block min-h-11 min-w-0 w-full rounded border bg-gray-50 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2 dark:bg-gray-800 dark:focus-visible:ring-offset-gray-900" />
         </label>}
-        <button type="button" onClick={calculate} className="min-h-11 rounded-full bg-violet-600 px-5 py-2 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2">{copy.calculate}</button>
+        <button type="button" onClick={calculate} className="min-h-11 rounded-full bg-violet-600 px-5 py-2 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900">{copy.calculate}</button>
         {hasError && <p role="alert" className="text-red-600 dark:text-red-400">{copy.invalid}</p>}
         {output && <p role="status" aria-live="polite" className="break-words rounded bg-gray-50 p-4 dark:bg-gray-800 dark:text-gray-100">{output}</p>}
       </section>
