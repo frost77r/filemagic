@@ -22,15 +22,23 @@ export default function PasswordGenerator() {
     invalidateResults();
     try {
       if (!globalThis.crypto?.getRandomValues) throw new Error();
-      const quantity = Math.max(1, Math.min(20, Number(count) || 1));
+      if (!/^\d+$/.test(String(count)) || !Number.isInteger(count) || count < 1 || count > 20) {
+        setError("Enter a whole number from 1 to 20."); return;
+      }
       if (mode === "password") {
+        if (!/^\d+$/.test(String(length)) || !Number.isInteger(length) || length < 8 || length > 128) {
+          setError("Enter a whole password length from 8 to 128."); return;
+        }
         const groups = [lower ? "abcdefghijkmnopqrstuvwxyz" : "", upper ? "ABCDEFGHJKLMNPQRSTUVWXYZ" : "", digits ? "23456789" : "", symbols ? "!@#$%^&*()-_=+[]{};:,.?" : ""].filter(Boolean);
         if (!groups.length) { setError(t("password.noCharset")); return; }
-        const size = Math.max(groups.length, Math.min(128, Number(length) || groups.length)); const alphabet = groups.join("");
-        setResults(Array.from({ length: quantity }, () => secureShuffle([...groups.flatMap(group => securePick(group, 1)), ...securePick(alphabet, size - groups.length)]).join("")));
+        const size = Math.max(groups.length, length); const alphabet = groups.join("");
+        setResults(Array.from({ length: count }, () => secureShuffle([...groups.flatMap(group => securePick(group, 1)), ...securePick(alphabet, size - groups.length)]).join("")));
       } else {
-        setResults(Array.from({ length: quantity }, () => {
-          const data = randomBytes(Math.max(1, Math.min(128, Number(bytes) || 1)));
+        if (!/^\d+$/.test(String(bytes)) || !Number.isInteger(bytes) || bytes < 1 || bytes > 128) {
+          setError("Enter a whole token size from 1 to 128 bytes."); return;
+        }
+        setResults(Array.from({ length: count }, () => {
+          const data = randomBytes(bytes);
           return format === "hex" ? Array.from(data, byte => byte.toString(16).padStart(2, "0")).join("") : btoa(String.fromCharCode(...data)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
         }));
       }

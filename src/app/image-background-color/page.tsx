@@ -39,6 +39,8 @@ export default function ImageBackgroundColor() {
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
+  const settingsRef = useRef({ mode, newColor, originalColor, tolerance });
+  settingsRef.current = { mode, newColor, originalColor, tolerance };
 
   const handleFileSelect = (files: File[]) => {
     if (files.length === 0) {
@@ -93,6 +95,7 @@ export default function ImageBackgroundColor() {
     if (!ctx) return;
 
     const img = imgRef.current;
+    const { mode, newColor, originalColor, tolerance } = settingsRef.current;
     canvas.width = img.width;
     canvas.height = img.height;
 
