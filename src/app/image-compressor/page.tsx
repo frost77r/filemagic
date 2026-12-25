@@ -50,7 +50,11 @@ export default function ImageCompressor() {
   };
 
   const successMessage = compressionInfo
-    ? `Successfully compressed! Original: ${compressionInfo.original} → Compressed: ${compressionInfo.compressed} (Reduced by ${compressionInfo.ratio})`
+    ? (() => {
+      const change = Number.parseFloat(compressionInfo.ratio);
+      const description = change >= 0 ? `Reduced by ${compressionInfo.ratio}` : `Increased by ${Math.abs(change).toFixed(1)}%`;
+      return `Successfully processed! Original: ${compressionInfo.original} → Output: ${compressionInfo.compressed} (${description})`;
+    })()
     : "Your image has been compressed locally and is ready.";
 
   return (
