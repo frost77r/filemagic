@@ -202,6 +202,7 @@ export default function Base64Converter() {
                 {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 {copied ? t("tools.base64Converter.copied") : t("tools.base64Converter.copy")}
               </button>
+              <span className="sr-only" role="status" aria-live="polite">{copied ? t("tools.base64Converter.copied") : ""}</span>
             </div>
             <textarea
               id="base64-output"

@@ -169,6 +169,7 @@ export default function TimestampConverter() {
           ))}
         </div>
 
+        <span className="sr-only" role="status" aria-live="polite">{copied ? "Copied to clipboard." : ""}</span>
         {/* Converter */}
         <div className="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 space-y-6">
           {/* Timestamp to Date */}
@@ -215,6 +216,7 @@ export default function TimestampConverter() {
                 >
                   {copied === "date" ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 </button>
+                <span className="sr-only" role="status" aria-live="polite">{copied === "date" ? "Copied to clipboard." : ""}</span>
               </div>
             )}
             {error && <p role="alert" className="mt-3 text-sm text-red-600 dark:text-red-400">{error}</p>}

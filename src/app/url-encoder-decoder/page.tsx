@@ -166,6 +166,7 @@ export default function UrlEncoderDecoder() {
                 {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 {copied ? t("tools.urlEncoderDecoder.copied") : t("tools.urlEncoderDecoder.copy")}
               </button>
+              <span className="sr-only" role="status" aria-live="polite">{copied ? t("tools.urlEncoderDecoder.copied") : ""}</span>
             </div>
             <textarea
               id="url-encoder-output"
