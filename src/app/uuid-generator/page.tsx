@@ -26,6 +26,7 @@ export default function UuidGenerator() {
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
   const [copiedAll, setCopiedAll] = useState(false);
   const [copyNotice, setCopyNotice] = useState("");
+  const [generationAnnouncement, setGenerationAnnouncement] = useState("");
   const [uppercase, setUppercase] = useState(false);
   const [noDashes, setNoDashes] = useState(false);
 
@@ -41,6 +42,9 @@ export default function UuidGenerator() {
     setCopiedIdx(null);
     setCopiedAll(false);
     setCopyNotice("");
+    setGenerationCount(newUuids.length);
+    setGenerationAnnouncement("");
+    requestAnimationFrame(() => setGenerationAnnouncement(`Generated ${newUuids.length} UUID${newUuids.length === 1 ? "" : "s"}.`));
   }, [count]);
 
   const copyOne = async (uuid: string, idx: number) => {
@@ -122,6 +126,7 @@ export default function UuidGenerator() {
               </button>
             </div>
           )}
+          {generationAnnouncement && <p role="status" aria-live="polite" className="sr-only">{generationAnnouncement}</p>}
           {copyNotice && <p role="status" aria-live="polite" className="text-right text-sm text-gray-600 dark:text-gray-300">{copyNotice}</p>}
           {uuids.map((uuid, i) => (
             <div
