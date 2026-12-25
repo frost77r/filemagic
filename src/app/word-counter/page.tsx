@@ -110,7 +110,7 @@ export default function WordCounter() {
             </div>
           </div>
 
-          <div className="bg-blue-600 text-white p-6 rounded-3xl shadow-lg shadow-blue-500/20">
+          <div className="bg-blue-600 text-white p-6 rounded-3xl shadow-lg shadow-blue-500/20 dark:bg-blue-700">
             <div className="flex items-center gap-3 mb-4">
               <Clock className="w-6 h-6" />
               <h3 className="font-bold text-lg">{t("tools.wordCounter.readingTime")}</h3>
