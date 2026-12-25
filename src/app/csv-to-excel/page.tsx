@@ -20,9 +20,10 @@ export default function CsvToExcel() {
       const excelBuffer = XLSX.write(workbook, { bookType: "xlsx", type: "array" });
       
       const blob = new Blob([excelBuffer], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+      const baseName = file.name.toLowerCase().endsWith(".csv") ? file.name.slice(0, -4) || "converted" : file.name;
       return {
         blob,
-        fileName: `${file.name.split('.').slice(0, -1).join('.')}.xlsx`,
+        fileName: `${baseName}.xlsx`,
       };
     } catch (error) {
       console.error("Conversion error:", error);

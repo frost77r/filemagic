@@ -66,10 +66,10 @@ export default function ExcelToCsv() {
       }
 
       const csvContent = XLSX.utils.sheet_to_csv(worksheet);
-      
+
       const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-      const originalName = file.name.split('.').slice(0, -1).join('.');
-      
+      const originalName = file.name.split('.').slice(0, -1).join('.') || file.name;
+
       return {
         blob,
         fileName: `${originalName}_${sheetToProcess}.csv`,

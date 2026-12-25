@@ -8,6 +8,38 @@ import FileUpload from "@/components/FileUpload";
 import { FileJson, Code, ShieldCheck, Zap, HelpCircle, FileStack, Download, Globe, Info, Braces, Check, Copy, AlertCircle, Maximize2, Minimize2, Binary, Palette, FileSpreadsheet } from "lucide-react";
 import Link from "next/link";
 
+function rejectRoundedNumbers(source: string) {
+  let inString = false;
+  let escaped = false;
+  for (let index = 0; index < source.length; index += 1) {
+    const char = source[index];
+    if (inString) {
+      if (escaped) escaped = false;
+      else if (char === "\\") escaped = true;
+      else if (char === '"') inString = false;
+      continue;
+    }
+    if (char === '"') { inString = true; continue; }
+    if (char !== "-" && (char < "0" || char > "9")) continue;
+    const token = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/.exec(source.slice(index))?.[0];
+    if (!token) continue;
+    const value = Number(token);
+    if (!Number.isFinite(value) || Object.is(value, -0)) throw new Error("JSON number cannot be represented precisely.");
+    const normalize = (text: string) => {
+      const match = /^(-?)(\d+)(?:\.(\d+))?(?:[eE]([+-]?\d+))?$/.exec(text);
+      if (!match) return null;
+      const fraction = match[3] || "";
+      let digits = `${match[2]}${fraction}`.replace(/^0+/, "") || "0";
+      if (digits === "0") return `${match[1]}0e0`;
+      let exponent = Number(match[4] || 0) - fraction.length;
+      while (digits.length > 1 && digits.endsWith("0")) { digits = digits.slice(0, -1); exponent += 1; }
+      return `${match[1]}${digits}e${exponent}`;
+    };
+    if (normalize(token) !== normalize(String(value))) throw new Error("JSON number cannot be represented precisely.");
+    index += token.length - 1;
+  }
+}
+
 export default function JsonFormatter() {
   const { t } = useI18n();
   const [jsonInput, setJsonInput] = useState<string>("");
@@ -22,6 +54,7 @@ export default function JsonFormatter() {
     setSuccess(null);
 
     try {
+      rejectRoundedNumbers(text);
       const parsed = JSON.parse(text);
       const formatted = JSON.stringify(parsed, null, 2);
       const blob = new Blob([formatted], { type: "application/json" });
@@ -38,6 +71,7 @@ export default function JsonFormatter() {
   const handleFormat = () => {
     setSuccess(null);
     try {
+      rejectRoundedNumbers(jsonInput);
       const parsed = JSON.parse(jsonInput);
       setJsonInput(JSON.stringify(parsed, null, 2));
       setError(null);
@@ -51,6 +85,7 @@ export default function JsonFormatter() {
   const handleMinify = () => {
     setSuccess(null);
     try {
+      rejectRoundedNumbers(jsonInput);
       const parsed = JSON.parse(jsonInput);
       setJsonInput(JSON.stringify(parsed));
       setError(null);
@@ -64,6 +99,7 @@ export default function JsonFormatter() {
   const handleValidate = () => {
     setSuccess(null);
     try {
+      rejectRoundedNumbers(jsonInput);
       JSON.parse(jsonInput);
       setError(null);
       setSuccess("JSON is valid!");

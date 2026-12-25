@@ -39,7 +39,7 @@ export default function TimestampConverter() {
       return;
     }
     const ts = Number(value);
-    if (!Number.isFinite(ts)) {
+    if (!Number.isSafeInteger(ts)) {
       setDateStr("");
       return;
     }
