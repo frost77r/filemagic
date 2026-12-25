@@ -130,6 +130,7 @@ export default function ImageResizer() {
           setWidth(0);
           setHeight(0);
           setOriginalAspect(1);
+          setDimensionError("The selected image could not be read. Please choose the file again.");
           setDimensionsReady(false);
         }
       };
