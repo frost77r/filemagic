@@ -10,7 +10,7 @@ function toTitleCase(str: string): string {
 }
 
 function toSentenceCase(str: string): string {
-  return str.replace(/(^\s*\w|[.!?]\s+\w)/g, (c) => c.toUpperCase());
+  return str.toLowerCase().replace(/(^\s*\w|[.!?]\s+\w)/g, (c) => c.toUpperCase());
 }
 
 function toToggleCase(str: string): string {
