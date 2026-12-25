@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/lib/i18n/context";
 import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
@@ -14,9 +14,26 @@ export default function FileHashChecker() {
   const [expected, setExpected] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState(false);
   const calculationId = useRef(0);
+  const copyTimer = useRef<number | null>(null);
+
+  useEffect(() => () => {
+    if (copyTimer.current !== null) window.clearTimeout(copyTimer.current);
+  }, []);
+
+  function resetCopyState() {
+    if (copyTimer.current !== null) {
+      window.clearTimeout(copyTimer.current);
+      copyTimer.current = null;
+    }
+    setCopied(false);
+    setCopyError(false);
+  }
   async function calculate(nextFile: File | null, nextAlgorithm = algorithm) {
     const id = ++calculationId.current;
+    resetCopyState();
     setFile(nextFile); setDigest(""); setError("");
     if (!nextFile) { setBusy(false); return; }
     if (nextFile.size > MAX_BYTES) { setBusy(false); setError(t("hash.tooLarge")); return; }
@@ -33,6 +50,20 @@ export default function FileHashChecker() {
       if (id === calculationId.current) setBusy(false);
     }
   }
+  async function copyDigest() {
+    resetCopyState();
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(digest);
+      setCopied(true);
+      copyTimer.current = window.setTimeout(() => {
+        setCopied(false);
+        copyTimer.current = null;
+      }, 2000);
+    } catch {
+      setCopyError(true);
+    }
+  }
   const expectedLength = algorithm === "SHA-256" ? 64 : algorithm === "SHA-384" ? 96 : 128;
   const expectedValid = !expected.trim() || (/^[a-f\d]+$/i.test(expected.trim()) && expected.trim().length === expectedLength);
   const match = !!digest && !!expected.trim() && expectedValid && digest === expected.trim().toLowerCase();
@@ -42,8 +73,9 @@ export default function FileHashChecker() {
       <label className="block font-medium">{t("hash.algorithm")}<select value={algorithm} onChange={e => { const next = e.target.value as typeof algorithm; setAlgorithm(next); if (file) void calculate(file, next); }} className="mt-2 block rounded-lg border bg-gray-50 dark:bg-gray-800 p-2"><option>SHA-256</option><option>SHA-384</option><option>SHA-512</option></select></label>
       {file && <p className="text-sm text-gray-500">{file.name} · {file.size.toLocaleString()} bytes</p>}
       {busy && <p aria-live="polite">{t("hash.calculating")}</p>}
-      {digest && <label className="block font-medium">{t("hash.result")}<textarea readOnly value={digest} rows={3} className="mt-2 block w-full break-all rounded-lg border bg-gray-50 dark:bg-gray-800 p-3 font-mono text-sm" /></label>}
-      <label className="block font-medium">{t("hash.expected")}<input value={expected} onChange={e => setExpected(e.target.value)} className="mt-2 block w-full rounded-lg border bg-gray-50 dark:bg-gray-800 p-3 font-mono" /></label>
+      {digest && <label className="block font-medium">{t("hash.result")}<div className="mt-2 flex gap-2"><textarea readOnly value={digest} rows={3} className="block min-w-0 flex-1 break-all rounded-lg border bg-gray-50 dark:bg-gray-800 p-3 font-mono text-sm" /><button type="button" onClick={() => void copyDigest()} className="self-start rounded-lg border px-3 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-800">{copied ? "Copied" : "Copy"}</button></div></label>}
+      {copyError && <p role="status" aria-live="polite" className="text-sm text-red-600">Clipboard unavailable; select and copy manually.</p>}
+      <label className="block font-medium">{t("hash.expected")}<input value={expected} onChange={e => { resetCopyState(); setExpected(e.target.value); }} className="mt-2 block w-full rounded-lg border bg-gray-50 dark:bg-gray-800 p-3 font-mono" /></label>
       {error && <p role="alert" className="text-red-600">{error}</p>}{expected && !expectedValid && <p role="alert" className="text-red-600">{t("hash.invalidExpected")}</p>}
       {digest && expectedValid && expected.trim() && <p aria-live="polite" className={match ? "text-green-600" : "text-red-600"}>{match ? t("hash.match") : t("hash.noMatch")}</p>}
       <p className="text-sm text-gray-500">{t("hash.note")}</p>
