@@ -24,7 +24,7 @@ export default function PasswordGenerator() {
       if (mode === "password") {
         const groups = [lower ? "abcdefghijkmnopqrstuvwxyz" : "", upper ? "ABCDEFGHJKLMNPQRSTUVWXYZ" : "", digits ? "23456789" : "", symbols ? "!@#$%^&*()-_=+[]{};:,.?" : ""].filter(Boolean);
         if (!groups.length) { setError(t("password.noCharset")); return; }
-        const size = Math.max(groups.length, Math.min(128, Number(length) || groups.length)); const alphabet = groups.join("");
+        const size = Math.max(8, Math.min(128, Number(length) || 8)); const alphabet = groups.join("");
         setResults(Array.from({ length: quantity }, () => secureShuffle([...groups.flatMap(group => securePick(group, 1)), ...securePick(alphabet, size - groups.length)]).join("")));
       } else {
         setResults(Array.from({ length: quantity }, () => {
