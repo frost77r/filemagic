@@ -125,7 +125,7 @@ export default function PdfRotate() {
                 className={`min-h-11 min-w-20 px-6 py-3 rounded-xl font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2 ${
                   rotation === deg
                   ? "bg-green-700 text-white shadow-lg shadow-green-500/30 scale-105"
-                  : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200"
+                  : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700"
                 }`}
               >
                 {deg}°

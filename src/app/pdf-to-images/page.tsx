@@ -80,13 +80,14 @@ export default function PdfToImages() {
 
       <fieldset className="max-w-4xl mx-auto mb-8 bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm flex flex-wrap items-center justify-center gap-4">
         <legend className="sr-only">Output format</legend>
-        <span className="font-bold text-gray-700 dark:text-gray-300">Output Format:</span>
+        <span aria-hidden="true" className="font-bold text-gray-700 dark:text-gray-300">Output Format:</span>
         <div className="flex gap-2">
           {(["png", "jpeg"] as const).map((f) => (
             <button
               type="button"
               key={f}
               onClick={() => setFormat(f)}
+              aria-label={`Output format: ${f}`}
               aria-pressed={format === f}
               className={`min-h-11 min-w-16 rounded-full px-4 py-2 text-sm font-bold uppercase transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 dark:focus-visible:ring-emerald-300 ${
                 format === f
