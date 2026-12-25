@@ -128,7 +128,7 @@ export default function ImageResizer() {
             <Scan className="w-4 h-4" /> {t("tools.resizeImage.keepAspectRatio")}
           </label>
         </div>
-        <p className="text-xs text-gray-500 mt-4 italic">
+        <p className="text-xs text-gray-500 dark:text-gray-400 mt-4 italic">
           {t("tools.resizeImage.dimensionTip")}
         </p>
       </div>
