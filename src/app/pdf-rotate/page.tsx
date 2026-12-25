@@ -114,10 +114,10 @@ export default function PdfRotate() {
           </div>
         )}
 
-        <div className="text-center mb-8">
-          <p className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-4">
+        <fieldset className="text-center mb-8">
+          <legend className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-4">
             {t("tools.pdfRotate.angleLabel")}
-          </p>
+          </legend>
           <div className="flex flex-wrap justify-center gap-4">
             {[90, 180, 270].map((deg) => (
               <button
@@ -135,7 +135,7 @@ export default function PdfRotate() {
               </button>
             ))}
           </div>
-        </div>
+        </fieldset>
 
         <div className="text-left max-w-md mx-auto">
           <label htmlFor="pdf-rotate-pages" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
