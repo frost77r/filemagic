@@ -9,6 +9,15 @@ const MAX_PATTERN_LENGTH = 10_000;
 const MAX_TEXT_LENGTH = 200_000;
 const MAX_MATCHES = 1_000;
 
+function advanceAfterEmptyMatch(index: number, text: string, unicode: boolean): number {
+  if (!unicode || index + 1 >= text.length) return index + 1;
+  const first = text.charCodeAt(index);
+  const second = text.charCodeAt(index + 1);
+  return first >= 0xd800 && first <= 0xdbff && second >= 0xdc00 && second <= 0xdfff
+    ? index + 2
+    : index + 1;
+}
+
 export default function RegexTester() {
   const { t } = useI18n();
   const [pattern, setPattern] = useState("\\b\\w+\\b");
@@ -36,7 +45,7 @@ export default function RegexTester() {
           const match = re.exec(text);
           if (!match) break;
           matches.push(match);
-          if (!match[0]) re.lastIndex++;
+          if (!match[0]) re.lastIndex = advanceAfterEmptyMatch(re.lastIndex, text, re.unicode || re.unicodeSets);
         }
         if (matches.length === MAX_MATCHES && re.exec(text)) matchLimitReached = true;
       }
