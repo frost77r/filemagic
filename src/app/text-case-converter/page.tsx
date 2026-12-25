@@ -6,11 +6,14 @@ import { CaseSensitive, Copy, Check, ShieldCheck, Zap, HelpCircle, Type, FileTex
 import Link from "next/link";
 
 function toTitleCase(str: string): string {
-  return str.replace(/\w\S*/g, (txt) => txt.charAt(0).toUpperCase() + txt.slice(1).toLowerCase());
+  return str.replace(/[\p{L}\p{M}\p{N}]+(?:['’][\p{L}\p{M}\p{N}]+)*/gu, (word) => {
+    const first = Array.from(word)[0];
+    return first.toUpperCase() + word.slice(first.length).toLowerCase();
+  });
 }
 
 function toSentenceCase(str: string): string {
-  return str.toLowerCase().replace(/(^\s*\w|[.!?]\s+\w)/g, (c) => c.toUpperCase());
+  return str.toLowerCase().replace(/(^\s*[\p{L}\p{N}]|[.!?]\s+[\p{L}\p{N}])/gu, (c) => c.toUpperCase());
 }
 
 function toToggleCase(str: string): string {
@@ -23,7 +26,7 @@ function toToggleCase(str: string): string {
 function toSlugCase(str: string): string {
   return str
     .toLowerCase()
-    .replace(/[^\w\s-]/g, "")
+    .replace(/[^\p{L}\p{M}\p{N}\s-]/gu, "")
     .replace(/[\s_]+/g, "-")
     .replace(/-+/g, "-")
     .replace(/^-|-$/g, "");
@@ -32,7 +35,7 @@ function toSlugCase(str: string): string {
 function toDotCase(str: string): string {
   return str
     .toLowerCase()
-    .replace(/[^\w\s]/g, "")
+    .replace(/[^\p{L}\p{M}\p{N}\s_]/gu, "")
     .replace(/[\s_]+/g, ".");
 }
 
@@ -42,6 +45,14 @@ export default function TextCaseConverter() {
   const [copied, setCopied] = useState<string | null>(null);
   const [copyError, setCopyError] = useState("");
   const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const copyRequest = useRef(0);
+  const invalidateCopy = () => {
+    copyRequest.current += 1;
+    if (copyTimer.current) clearTimeout(copyTimer.current);
+    copyTimer.current = null;
+    setCopied(null);
+    setCopyError("");
+  };
 
   useEffect(() => () => {
     if (copyTimer.current) clearTimeout(copyTimer.current);
@@ -61,14 +72,23 @@ export default function TextCaseConverter() {
   }, [input, t]);
 
   const copyValue = async (text: string, key: string) => {
+    const request = ++copyRequest.current;
+    if (copyTimer.current) clearTimeout(copyTimer.current);
+    copyTimer.current = null;
+    setCopied(null);
+    setCopyError("");
     try {
       if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(text);
+      if (request !== copyRequest.current) return;
       setCopied(key);
       setCopyError("");
-      if (copyTimer.current) clearTimeout(copyTimer.current);
-      copyTimer.current = setTimeout(() => setCopied(null), 2000);
+      copyTimer.current = setTimeout(() => {
+        if (request === copyRequest.current) setCopied(null);
+        copyTimer.current = null;
+      }, 2000);
     } catch {
+      if (request !== copyRequest.current) return;
       setCopied(null);
       setCopyError("Clipboard unavailable. Select and copy the value manually.");
     }
@@ -91,7 +111,7 @@ export default function TextCaseConverter() {
           <div className="flex items-center justify-between mb-2">
             <label htmlFor="text-case-input" className="text-sm font-medium text-gray-500 dark:text-gray-400">{t("tools.textCaseConverter.inputLabel")}</label>
             {input && (
-              <button type="button" onClick={() => { setInput(""); setCopied(null); setCopyError(""); }} className="min-h-11 rounded px-2 text-sm text-red-700 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2">
+              <button type="button" onClick={() => { setInput(""); invalidateCopy(); }} className="min-h-11 rounded px-2 text-sm text-red-700 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2">
                 {t("tools.textCaseConverter.clear")}
               </button>
             )}
@@ -99,7 +119,7 @@ export default function TextCaseConverter() {
           <textarea
             id="text-case-input"
             value={input}
-            onChange={(e) => { setInput(e.target.value); setCopied(null); setCopyError(""); }}
+            onChange={(e) => { setInput(e.target.value); invalidateCopy(); }}
             placeholder={t("tools.textCaseConverter.placeholder")}
             className="min-h-40 w-full rounded-2xl border border-gray-200 bg-white p-4 text-base shadow-inner transition-all focus-visible:border-cyan-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 dark:border-gray-800 dark:bg-gray-900"
           />
