@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import { useI18n } from "@/lib/i18n/context";
 import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
@@ -28,6 +28,26 @@ export default function UuidGenerator() {
   const [copyError, setCopyError] = useState(false);
   const [uppercase, setUppercase] = useState(false);
   const [noDashes, setNoDashes] = useState(false);
+  const copyTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => () => {
+    if (copyTimeout.current) clearTimeout(copyTimeout.current);
+  }, []);
+
+  const clearCopyTimeout = () => {
+    if (copyTimeout.current) {
+      clearTimeout(copyTimeout.current);
+      copyTimeout.current = null;
+    }
+  };
+
+  const scheduleCopyClear = (clear: () => void) => {
+    clearCopyTimeout();
+    copyTimeout.current = setTimeout(() => {
+      clear();
+      copyTimeout.current = null;
+    }, 2000);
+  };
 
   const format = (uuid: string) => {
     let result = uppercase ? uuid.toUpperCase() : uuid;
@@ -38,33 +58,38 @@ export default function UuidGenerator() {
   const generate = useCallback(() => {
     const newUuids = Array.from({ length: Math.max(1, Math.min(100, count)) }, () => generateUUID());
     setUuids(newUuids);
+    clearCopyTimeout();
     setCopiedIdx(null);
     setCopiedAll(false);
     setCopyError(false);
   }, [count]);
 
   const copyOne = async (uuid: string, idx: number) => {
+    clearCopyTimeout();
+    setCopiedIdx(null);
+    setCopiedAll(false);
+    setCopyError(false);
     try {
       await navigator.clipboard.writeText(format(uuid));
       setCopiedIdx(idx);
-      setCopyError(false);
+      scheduleCopyClear(() => setCopiedIdx(null));
     } catch {
-      setCopiedIdx(null);
       setCopyError(true);
     }
-    setTimeout(() => setCopiedIdx(null), 2000);
   };
 
   const copyAll = async () => {
+    clearCopyTimeout();
+    setCopiedIdx(null);
+    setCopiedAll(false);
+    setCopyError(false);
     try {
       await navigator.clipboard.writeText(uuids.map(format).join("\n"));
       setCopiedAll(true);
-      setCopyError(false);
+      scheduleCopyClear(() => setCopiedAll(false));
     } catch {
-      setCopiedAll(false);
       setCopyError(true);
     }
-    setTimeout(() => setCopiedAll(false), 2000);
   };
 
   return (
