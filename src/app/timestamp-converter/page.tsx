@@ -73,7 +73,8 @@ export default function TimestampConverter() {
     d.setFullYear(yearNumber, monthNumber, dayNumber);
     d.setHours(hourNumber, minuteNumber, secondNumber, 0);
     if (d.getFullYear() !== yearNumber || d.getMonth() !== monthNumber || d.getDate() !== dayNumber || d.getHours() !== hourNumber || d.getMinutes() !== minuteNumber || d.getSeconds() !== secondNumber) { setTimestamp(""); return; }
-    setTimestamp(Math.floor(d.getTime() / 1000).toString());
+    const timestampValue = timestampUnit === "milliseconds" ? d.getTime() : Math.floor(d.getTime() / 1000);
+    setTimestamp(timestampValue.toString());
     setTimestampError(false);
   };
 
