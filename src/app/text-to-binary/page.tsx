@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 
 const MAX = 10_000;
 const MAX_BINARY_INPUT = MAX * 36;
@@ -39,13 +39,24 @@ export default function Page() {
   const [didDecode, setDidDecode] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const copyRequest = useRef(0);
   const encoded = useMemo(() => {
     try { return { output: encode(text, joined), error: "" }; }
     catch (cause) { return { output: "", error: cause instanceof Error ? cause.message : "Invalid text input." }; }
   }, [text, joined]);
   async function copy(value: string) {
-    try { await navigator.clipboard.writeText(value); setNotice("Copied to clipboard."); }
-    catch { setNotice("Clipboard unavailable. Select and copy the result manually."); }
+    const request = ++copyRequest.current;
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(value);
+      if (request === copyRequest.current) setNotice("Copied to clipboard.");
+    } catch {
+      if (request === copyRequest.current) setNotice("Clipboard unavailable. Select and copy the result manually.");
+    }
+  }
+  function invalidateCopyNotice() {
+    copyRequest.current += 1;
+    setNotice("");
   }
   function decode() {
     try { setDecoded(decodeBinary(binary)); setError(""); setDidDecode(true); }
@@ -55,12 +66,12 @@ export default function Page() {
     <h1 className="text-3xl font-bold">Text to Binary</h1>
     <p className="mt-2 text-gray-600 dark:text-gray-300">Convert text to UTF-8 bytes as 8-bit binary groups. Processing stays in this browser.</p>
     <section className="mt-6 min-w-0 space-y-4 rounded-xl border p-5">
-      <label className="block min-w-0 font-medium">Text (maximum {MAX} UTF-16 units)<textarea maxLength={MAX} rows={5} value={text} onChange={event => { setText(event.target.value); setNotice(""); }} className="mt-2 block min-w-0 w-full max-w-full rounded border bg-transparent p-3 font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" /></label>
+      <label className="block min-w-0 font-medium">Text (maximum {MAX} UTF-16 units)<textarea maxLength={MAX} rows={5} value={text} onChange={event => { invalidateCopyNotice(); setText(event.target.value); }} className="mt-2 block min-w-0 w-full max-w-full rounded border bg-transparent p-3 font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" /></label>
       {encoded.error && <p role="alert" className="text-red-600 dark:text-red-400">{encoded.error}</p>}
-      <label className="flex min-h-11 items-center gap-2"><input type="checkbox" checked={joined} onChange={event => setJoined(event.target.checked)} className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" />Join groups without spaces</label>
+      <label className="flex min-h-11 items-center gap-2"><input type="checkbox" checked={joined} onChange={event => { invalidateCopyNotice(); setJoined(event.target.checked); }} className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" />Join groups without spaces</label>
       <label className="block min-w-0 font-medium">UTF-8 binary output<textarea readOnly rows={5} value={encoded.output} className="mt-2 block min-w-0 w-full max-w-full rounded border bg-gray-50 p-3 font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:bg-gray-800" /></label>
-      <div className="flex flex-wrap gap-2"><button type="button" className="min-h-11 rounded bg-blue-600 px-4 py-2 text-white disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" disabled={!encoded.output || !!encoded.error} onClick={() => void copy(encoded.output)}>Copy output</button><button type="button" className="min-h-11 rounded border px-4 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" onClick={() => { setText(""); setBinary(""); setDecoded(""); setDidDecode(false); setError(""); setNotice(""); }}>Clear</button><button type="button" className="min-h-11 rounded border px-4 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" onClick={() => setText("Hi 😀")}>Load example</button></div>
-      <label className="block min-w-0 font-medium">Binary to decode (maximum {MAX_BINARY_INPUT} characters)<textarea maxLength={MAX_BINARY_INPUT} rows={3} value={binary} onChange={event => { setBinary(event.target.value); setError(""); setDecoded(""); setDidDecode(false); }} className="mt-2 block min-w-0 w-full max-w-full rounded border bg-transparent p-3 font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" /></label>
+      <div className="flex flex-wrap gap-2"><button type="button" className="min-h-11 rounded bg-blue-600 px-4 py-2 text-white disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" disabled={!encoded.output || !!encoded.error} onClick={() => void copy(encoded.output)}>Copy output</button><button type="button" className="min-h-11 rounded border px-4 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" onClick={() => { invalidateCopyNotice(); setText(""); setBinary(""); setDecoded(""); setDidDecode(false); setError(""); }}>Clear</button><button type="button" className="min-h-11 rounded border px-4 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" onClick={() => { invalidateCopyNotice(); setText("Hi 😀"); }}>Load example</button></div>
+      <label className="block min-w-0 font-medium">Binary to decode (maximum {MAX_BINARY_INPUT} characters)<textarea maxLength={MAX_BINARY_INPUT} rows={3} value={binary} onChange={event => { invalidateCopyNotice(); setBinary(event.target.value); setError(""); setDecoded(""); setDidDecode(false); }} className="mt-2 block min-w-0 w-full max-w-full rounded border bg-transparent p-3 font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" /></label>
       <button type="button" className="min-h-11 rounded border px-4 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" onClick={decode}>Decode UTF-8</button>
       {error && <p role="alert" className="text-red-600 dark:text-red-400">{error}</p>}
       {didDecode && <div className="min-w-0 space-y-2"><label className="block min-w-0 font-medium">Decoded text<textarea readOnly rows={3} value={decoded} placeholder="(empty text)" className="mt-2 block min-w-0 w-full max-w-full rounded border bg-gray-50 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:bg-gray-800" /></label><button type="button" className="min-h-11 rounded border px-4 py-2 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" disabled={!decoded} onClick={() => void copy(decoded)}>Copy decoded text</button></div>}
