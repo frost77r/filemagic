@@ -160,7 +160,7 @@ export default function UuidGenerator() {
         <div className="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 space-y-4">
           <div className="flex flex-wrap items-center gap-4">
             <div className="flex items-center gap-2">
-              <label htmlFor="uuid-count" className="text-sm font-medium text-gray-500 dark:text-gray-400">{t("tools.uuidGenerator.count")}</label>
+              <label htmlFor="uuid-count" className="text-sm font-medium text-gray-600 dark:text-gray-400">{t("tools.uuidGenerator.count")}</label>
               <input
                 id="uuid-count"
                 type="number"
@@ -172,11 +172,11 @@ export default function UuidGenerator() {
               />
             </div>
             <label className="flex min-h-11 items-center gap-2 text-sm cursor-pointer">
-              <input type="checkbox" checked={uppercase} onChange={(e) => updateFormat(() => setUppercase(e.target.checked))} className="rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500" />
+              <input type="checkbox" checked={uppercase} onChange={(e) => updateFormat(() => setUppercase(e.target.checked))} className="rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900" />
               {t("tools.uuidGenerator.uppercase")}
             </label>
             <label className="flex min-h-11 items-center gap-2 text-sm cursor-pointer">
-              <input type="checkbox" checked={noDashes} onChange={(e) => updateFormat(() => setNoDashes(e.target.checked))} className="rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500" />
+              <input type="checkbox" checked={noDashes} onChange={(e) => updateFormat(() => setNoDashes(e.target.checked))} className="rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900" />
               {t("tools.uuidGenerator.noDashes")}
             </label>
             <button
