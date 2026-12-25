@@ -69,7 +69,7 @@ export default function Base64Converter() {
             type="button"
             aria-pressed={mode === "encode"}
             onClick={() => { setMode("encode"); setOutput(""); setError(null); }}
-            className={`min-h-11 px-5 py-2 rounded-full text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 dark:focus-visible:ring-emerald-300 ${mode === "encode" ? "bg-emerald-700 text-white" : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400"}`}
+            className={`min-h-11 px-5 py-2 rounded-full text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900 dark:focus-visible:ring-emerald-300 ${mode === "encode" ? "bg-emerald-700 text-white" : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400"}`}
           >
             {t("tools.base64Converter.encode")}
           </button>
@@ -77,7 +77,7 @@ export default function Base64Converter() {
             type="button"
             aria-pressed={mode === "decode"}
             onClick={() => { setMode("decode"); setOutput(""); setError(null); }}
-            className={`min-h-11 px-5 py-2 rounded-full text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 dark:focus-visible:ring-emerald-300 ${mode === "decode" ? "bg-emerald-700 text-white" : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400"}`}
+            className={`min-h-11 px-5 py-2 rounded-full text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900 dark:focus-visible:ring-emerald-300 ${mode === "decode" ? "bg-emerald-700 text-white" : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400"}`}
           >
             {t("tools.base64Converter.decode")}
           </button>
@@ -95,7 +95,7 @@ export default function Base64Converter() {
             aria-invalid={!!error}
             aria-describedby={error ? "base64-input-error" : undefined}
             placeholder={mode === "encode" ? t("tools.base64Converter.encodePlaceholder") : t("tools.base64Converter.decodePlaceholder")}
-            className="min-h-11 min-w-0 w-full h-40 p-4 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 dark:focus-visible:ring-emerald-300 transition-all shadow-inner"
+            className="min-h-11 min-w-0 w-full h-40 p-4 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900 dark:focus-visible:ring-emerald-300 transition-all shadow-inner"
           />
         </div>
 
@@ -105,7 +105,7 @@ export default function Base64Converter() {
             type="button"
             onClick={handleConvert}
             disabled={!input}
-            className="min-h-11 px-8 py-3 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold rounded-full transition-colors flex items-center gap-2 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 dark:focus-visible:ring-emerald-300"
+            className="min-h-11 px-8 py-3 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold rounded-full transition-colors flex items-center gap-2 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900 dark:focus-visible:ring-emerald-300"
           >
             <ArrowRightLeft className="w-5 h-5" />
             {t("tools.base64Converter.convert")}
@@ -113,7 +113,7 @@ export default function Base64Converter() {
           <button
             type="button"
             onClick={handleSwap}
-            className="min-h-11 min-w-11 p-3 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 dark:focus-visible:ring-emerald-300"
+            className="min-h-11 min-w-11 p-3 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900 dark:focus-visible:ring-emerald-300"
             title="Swap"
             aria-label="Swap input and output"
           >
@@ -134,7 +134,7 @@ export default function Base64Converter() {
               <label htmlFor="base64-output" className="min-w-0 text-sm font-medium text-gray-600 dark:text-gray-400">
                 {mode === "encode" ? "Base64" : t("tools.base64Converter.plainText")}
               </label>
-              <button type="button" onClick={handleCopy} className="min-h-11 flex items-center gap-1 text-sm text-emerald-700 dark:text-emerald-300 hover:text-emerald-800 dark:hover:text-emerald-200 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 dark:focus-visible:ring-emerald-300 rounded-sm">
+              <button type="button" onClick={handleCopy} className="min-h-11 flex items-center gap-1 text-sm text-emerald-700 dark:text-emerald-300 hover:text-emerald-800 dark:hover:text-emerald-200 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900 dark:focus-visible:ring-emerald-300 rounded-sm">
                 {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 {copied ? t("tools.base64Converter.copied") : t("tools.base64Converter.copy")}
               </button>
@@ -145,7 +145,7 @@ export default function Base64Converter() {
               id="base64-output"
               readOnly
               value={output}
-              className="min-h-11 min-w-0 w-full h-40 p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 dark:focus-visible:ring-emerald-300"
+              className="min-h-11 min-w-0 w-full h-40 p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900 dark:focus-visible:ring-emerald-300"
             />
           </div>
         )}
@@ -163,7 +163,7 @@ export default function Base64Converter() {
             {[1, 2, 3].map((i) => (
               <div key={i} className="flex gap-4">
                 <div className="w-8 h-8 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-800 dark:text-emerald-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">{i}</div>
-                <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t(`tools.base64Converter.howTo.step${i}`) }} />
+                <p className="min-w-0 flex-1 text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t(`tools.base64Converter.howTo.step${i}`) }} />
               </div>
             ))}
           </div>
