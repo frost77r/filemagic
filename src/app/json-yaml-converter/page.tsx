@@ -30,7 +30,7 @@ function rejectRoundedJsonNumbers(source: string) {
       const token = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/.exec(source.slice(i))?.[0];
       if (token) {
         const parsed = Number(token);
-        if (!Number.isFinite(parsed) || Object.is(parsed, -0) || canonicalDecimal(token) !== canonicalDecimal(String(parsed))) {
+        if (!Number.isFinite(parsed) || Object.is(parsed, -0) || (Number.isInteger(parsed) && !Number.isSafeInteger(parsed)) || canonicalDecimal(token) !== canonicalDecimal(String(parsed))) {
           throw new Error("JSON number cannot be represented precisely");
         }
         i += token.length - 1;

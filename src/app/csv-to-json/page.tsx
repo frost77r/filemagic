@@ -30,8 +30,9 @@ function parseCsv(text: string): { cells: string[]; blank: boolean }[] {
 }
 function convert(input: string): string {
   if (input.length > 200_000) throw new Error("Input exceeds the 200,000-character limit.");
-  if (!input.trim()) return "[]";
-  const rows = parseCsv(input.replace(/^﻿/, ""));
+  const csv = input.replace(/^﻿/, "");
+  if (!csv.trim()) return "[]";
+  const rows = parseCsv(csv);
   const headers = rows[0]?.cells;
   if (!headers || headers.some(h => !h.trim()) || new Set(headers).size !== headers.length) throw new Error("Invalid headers.");
   const objects: Record<string, string>[] = [];
