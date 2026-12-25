@@ -29,8 +29,9 @@ function parseCsv(text: string): { cells: string[]; blank: boolean }[] {
   return rows;
 }
 function convert(input: string): string {
-  if (!input.trim()) return "[]";
-  const rows = parseCsv(input.replace(/^﻿/, ""));
+  const csv = input.replace(/^﻿/, "");
+  if (!csv.trim()) return "[]";
+  const rows = parseCsv(csv);
   const headers = rows[0]?.cells;
   if (!headers || headers.some(h => !h.trim()) || new Set(headers).size !== headers.length) throw new Error("Invalid headers.");
   const objects: Record<string, string>[] = [];
