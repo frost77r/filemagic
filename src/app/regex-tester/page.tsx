@@ -91,7 +91,7 @@ export default function RegexTester() {
               {t("regex.matches").replace("{count}", String(matches.length))}
               {matchLimitReached && <span className="ml-2 text-amber-700 dark:text-amber-400">(showing first {MAX_MATCHES.toLocaleString()} matches; more matches were omitted)</span>}
             </p>
-            <ol className="mt-2 max-h-72 list-inside list-decimal overflow-auto rounded bg-gray-50 p-3 dark:bg-gray-800">
+            <ol tabIndex={0} aria-label={t("regex.matches").replace("{count}",String(matches.length))} className="mt-2 max-h-72 list-inside list-decimal overflow-auto rounded bg-gray-50 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:bg-gray-800 dark:focus-visible:ring-offset-gray-900">
               {matches.map((match, index) => (
                 <li key={`${index}-${match.index}`} className="font-mono text-sm">
                   <span className="break-all">{JSON.stringify(match[0])}</span> <span className="text-gray-500 dark:text-gray-400">{t("regex.index")}: {match.index}</span>
