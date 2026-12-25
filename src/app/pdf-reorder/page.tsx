@@ -106,13 +106,16 @@ export default function PdfReorder() {
       if (currentSelection !== selectionId.current) return;
       const { PDFDocument } = await import("pdf-lib");
       if (currentSelection !== selectionId.current) return;
-
+      const srcDoc = await PDFDocument.load(arrayBuffer);
+      const newDoc = await PDFDocument.create();
+      const pageIndices = selectedPages.map(p => p.originalIndex);
+      const copiedPages = await newDoc.copyPages(srcDoc, pageIndices);
+      if (currentSelection !== selectionId.current) return;
       copiedPages.forEach(page => newDoc.addPage(page));
 
       const pdfBytes = await newDoc.save();
       if (currentSelection !== selectionId.current) return;
       const blob = new Blob([pdfBytes as any], { type: "application/pdf" });
-      const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       const downloadUrl = URL.createObjectURL(blob);
       link.href = downloadUrl;
