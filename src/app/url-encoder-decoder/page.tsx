@@ -17,6 +17,7 @@ export default function UrlEncoderDecoder() {
   const handleConvert = () => {
     setError(null);
     setOutput("");
+    setCopied(false);
     if (input.length > MAX_INPUT) {
       setError(t("tools.urlEncoderDecoder.invalidInput"));
       return;
@@ -47,6 +48,7 @@ export default function UrlEncoderDecoder() {
     setOutput("");
     setMode(mode === "encode" ? "decode" : "encode");
     setError(null);
+    setCopied(false);
   };
 
   return (
@@ -64,13 +66,13 @@ export default function UrlEncoderDecoder() {
         {/* Mode Toggle */}
         <div className="flex items-center justify-center gap-2">
           <button
-            onClick={() => { setMode("encode"); setOutput(""); setError(null); }}
+            onClick={() => { setMode("encode"); setOutput(""); setError(null); setCopied(false); }}
             className={`px-5 py-2 rounded-full text-sm font-semibold transition-colors ${mode === "encode" ? "bg-indigo-600 text-white" : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400"}`}
           >
             {t("tools.urlEncoderDecoder.encode")}
           </button>
           <button
-            onClick={() => { setMode("decode"); setOutput(""); setError(null); }}
+            onClick={() => { setMode("decode"); setOutput(""); setError(null); setCopied(false); }}
             className={`px-5 py-2 rounded-full text-sm font-semibold transition-colors ${mode === "decode" ? "bg-indigo-600 text-white" : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400"}`}
           >
             {t("tools.urlEncoderDecoder.decode")}

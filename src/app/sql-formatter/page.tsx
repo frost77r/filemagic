@@ -5,6 +5,7 @@ import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
 
 type Token = { value: string; kind: "word" | "string" | "comment" | "quoted" | "symbol" };
+const MAX_SQL_INPUT_LENGTH = 200_000;
 const keywordSet = new Set("SELECT FROM WHERE JOIN LEFT RIGHT FULL INNER OUTER CROSS ON GROUP BY ORDER HAVING LIMIT OFFSET UNION ALL DISTINCT INSERT INTO VALUES UPDATE SET DELETE CREATE ALTER DROP TABLE AS CASE WHEN THEN ELSE END IS NULL NOT AND OR IN LIKE BETWEEN EXISTS WITH RETURNING ASC DESC".split(" "));
 
 function tokenize(sql: string): Token[] {
@@ -48,7 +49,7 @@ function tokenize(sql: string): Token[] {
 }
 
 function formatSql(sql: string, width: number, casing: string): string {
-  if (sql.length > 200000) throw new Error("Input is limited to 200,000 characters.");
+  if (sql.length > MAX_SQL_INPUT_LENGTH) throw new Error("Input is limited to 200,000 characters.");
   const tokens = tokenize(sql.trim());
   if (!tokens.length) throw new Error("Enter SQL to format.");
   const lines: string[] = [];
@@ -101,7 +102,7 @@ export default function SqlFormatter() {
     <header className="mb-8 text-center"><h1 className="mb-3 text-4xl font-extrabold">SQL Formatter</h1><p className="text-gray-600 dark:text-gray-400">Format common SQL text locally. Nothing is executed or sent anywhere.</p><PrivacyBadge localProcessing /></header>
     <section className="rounded-2xl border bg-white p-5 dark:bg-gray-900">
       <div className="flex flex-wrap gap-4"><label>Indentation<select value={width} onChange={e => { setWidth(Number(e.target.value)); invalidate(); }} className="ml-2 rounded-lg border bg-gray-50 p-2 dark:bg-gray-800"><option value={2}>2 spaces</option><option value={4}>4 spaces</option></select></label><label>Keywords<select value={casing} onChange={e => { setCasing(e.target.value); invalidate(); }} className="ml-2 rounded-lg border bg-gray-50 p-2 dark:bg-gray-800"><option value="upper">Uppercase</option><option value="lower">Lowercase</option><option value="preserve">Preserve</option></select></label></div>
-      <div className="mt-4 grid gap-4 md:grid-cols-2"><label className="font-medium">SQL input<textarea aria-label="SQL input" value={input} onChange={e => { setInput(e.target.value); invalidate(); }} rows={16} spellCheck={false} className="mt-2 block w-full rounded-lg border bg-gray-50 p-3 font-mono text-sm dark:bg-gray-800" /></label><label className="font-medium">Formatted SQL<textarea aria-label="Formatted SQL" readOnly value={output} rows={16} className="mt-2 block w-full rounded-lg border bg-gray-50 p-3 font-mono text-sm dark:bg-gray-800" /></label></div>
+      <div className="mt-4 grid gap-4 md:grid-cols-2"><label className="font-medium">SQL input<textarea aria-label="SQL input" value={input} maxLength={MAX_SQL_INPUT_LENGTH} onChange={e => { setInput(e.target.value); invalidate(); }} rows={16} spellCheck={false} className="mt-2 block w-full rounded-lg border bg-gray-50 p-3 font-mono text-sm dark:bg-gray-800" /><span className="mt-1 block text-xs font-normal text-gray-500">{input.length.toLocaleString()} / {MAX_SQL_INPUT_LENGTH.toLocaleString()} characters</span></label><label className="font-medium">Formatted SQL<textarea aria-label="Formatted SQL" readOnly value={output} rows={16} className="mt-2 block w-full rounded-lg border bg-gray-50 p-3 font-mono text-sm dark:bg-gray-800" /></label></div>
       {error && <p role="alert" className="mt-3 text-red-600">{error}</p>}{notice && <p className="mt-3 text-green-600" role="status">{notice}</p>}
       <div className="mt-4 flex flex-wrap gap-3"><button type="button" onClick={format} className="rounded-lg bg-primary-600 px-5 py-2 font-semibold text-white">Format SQL</button><button type="button" onClick={copy} disabled={!output} className="rounded-lg border px-5 py-2 disabled:opacity-50">Copy output</button><button type="button" onClick={() => { setInput(""); setOutput(""); setError(""); setNotice(""); }} className="rounded-lg border px-5 py-2">Clear</button></div>
       <p className="mt-4 text-sm text-gray-500">This is a conservative text formatter, not a SQL validator, sanitizer, optimizer or database client. It preserves quoted values and comments; vendor-specific syntax may not be fully formatted.</p>
