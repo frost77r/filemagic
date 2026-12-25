@@ -4,30 +4,27 @@
 
 ## 本轮审查与修改
 
-- 回看最近提交与第 19 轮记录，确认近期提交主要涉及 Crontab Generator、PDF to Images 等，避开刚完成的页面后抽查 Image Background Color、Images to PDF、PDF Remove Pages 与 CSV to Excel。
-- Image Background Color 的容差滑块通过键盘可调整，但标签没有明确关联，动态百分比也未作为滑块值播报；为滑块绑定可见标签，并使用 `aria-valuetext` 暴露百分比。
-- 图片预览/设置两列布局补充 `min-w-0`，避免窄视口下网格内容导致布局溢出。
-- 其余抽查页面未发现本轮需要修改的明确视觉或键盘问题。仅修改工具页面和本记录；未改共享注册/i18n文件，未启动常驻服务、未部署、未 push。
+- 回看最近 `git log` 与第 103、104 轮记录，避开已处理的 Emoji Picker、密码切换、结果滚动区，以及上一轮抽查过的 MAC Address Generator、Keyboard Key Code、Math Expression Calculator、Timestamp Converter、Percentage Calculator、Temperature Converter 与 NATO Phonetic Alphabet。
+- 抽查剩余工具页的窄屏布局、长值收缩/换行、对比度、键盘焦点和控件触控尺寸；重点检查文件转换页的关联工具导航。
+- JPG to PDF 页底部“Explore more”关联工具卡片此前仅有 hover 状态，没有键盘可见焦点；同时卡片在窄屏/多语言文本较长时缺少收缩与换行保护。为所有 5 个关联链接补充 `min-h-11`、`min-w-0`、`break-words` 和 `focus-visible` 焦点环，改善键盘可用性并避免卡片内容撑宽视口。
+- 未修改共享注册/i18n文件、公共组件或工具处理逻辑；未启动常驻服务、未部署、未 push。
 
 ## 验证
 
 - `git diff --check`：通过。
-- `npx --no-install tsc --noEmit`：未能运行；环境没有安装 TypeScript compiler，npx 返回 “This is not the tsc command you are looking for”，未下载或新增依赖。
+- `npm exec --no -- tsc --noEmit`：未能运行。工作区没有可用的 TypeScript compiler，npm 提示需先安装 TypeScript；按要求未安装依赖。
 
 ## 变更文件
 
-- `src/app/image-background-color/page.tsx`
+- `src/app/jpg-to-pdf/page.tsx`
 - `docs/opt-b-loop20.md`
 
 ## Git
 
-- 本轮结束前提交；不 push、不部署、不启动常驻服务。
-
-## 后续
-
-- 继续抽查尚未近期复核的页面，重点检查文件工具的键盘状态反馈和窄屏布局。
+- 本轮结束前已提交；未 push、未部署。
+- 未启动常驻服务。
 
 Co-Authored-By: Claude Code <noreply@anthropic.com>
 
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-ದೆ
+---
+*Round 20 record; commit status is recorded in git history.*
