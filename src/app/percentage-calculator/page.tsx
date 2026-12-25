@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
 
@@ -87,16 +87,23 @@ function CalculatorCard({
 export default function PercentageCalculator() {
   const [precision, setPrecision] = useState("2");
   const [status, setStatus] = useState("");
+  const copyRequest = useRef(0);
   const validPrecision = /^\d$/.test(precision) && Number(precision) <= 6;
   const digits = validPrecision ? Number(precision) : 2;
 
+  const invalidateCopy = () => {
+    copyRequest.current += 1;
+    setStatus("");
+  };
+
   async function copy(value: string) {
+    const request = ++copyRequest.current;
     setStatus("");
     try {
       await navigator.clipboard.writeText(value);
-      setStatus("Copied to clipboard.");
+      if (request === copyRequest.current) setStatus("Copied to clipboard.");
     } catch {
-      setStatus("Clipboard is unavailable; select and copy manually.");
+      if (request === copyRequest.current) setStatus("Clipboard is unavailable; select and copy manually.");
     }
   }
 
@@ -119,12 +126,12 @@ export default function PercentageCalculator() {
       </header>
       <section className="space-y-5 rounded-2xl border bg-white p-6 dark:bg-gray-900">
         <label className="block">Decimal places (0–6)
-          <input type="number" min="0" max="6" value={precision} onChange={(event) => { setPrecision(event.target.value); setStatus(""); }} className="mt-2 block min-h-11 min-w-0 w-full rounded border bg-gray-50 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:bg-gray-800 dark:focus-visible:ring-offset-gray-900" />
+          <input type="number" min="0" max="6" value={precision} onChange={(event) => { setPrecision(event.target.value); invalidateCopy(); }} className="mt-2 block min-h-11 min-w-0 w-full rounded border bg-gray-50 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:bg-gray-800 dark:focus-visible:ring-offset-gray-900" />
         </label>
         {!validPrecision && <p role="alert" className="text-red-600 dark:text-red-400">Choose a whole number of decimal places from 0 to 6.</p>}
-        <CalculatorCard title="X percent of Y" labels={["Value Y", "Percent X"]} formula="Y × (X / 100)" compute={safe(([y, x]) => percentOf(y, x))} digits={digits} onCopy={copy} onInputChange={() => setStatus("")} validPrecision={validPrecision} />
-        <CalculatorCard title="A is what percent of B?" labels={["Value A", "Value B"]} formula="(A / B) × 100" compute={([a, b]) => b === 0 ? null : safe(([x, y]) => x / y * 100)([a, b])} digits={digits} onCopy={copy} onInputChange={() => setStatus("")} validPrecision={validPrecision} />
-        <CalculatorCard title="Percentage change" labels={["Starting value X", "Final value Y"]} formula="((Y − X) / X) × 100" compute={change} digits={digits} onCopy={copy} onInputChange={() => setStatus("")} validPrecision={validPrecision} />
+        <CalculatorCard title="X percent of Y" labels={["Value Y", "Percent X"]} formula="Y × (X / 100)" compute={safe(([y, x]) => percentOf(y, x))} digits={digits} onCopy={copy} onInputChange={invalidateCopy} validPrecision={validPrecision} />
+        <CalculatorCard title="A is what percent of B?" labels={["Value A", "Value B"]} formula="(A / B) × 100" compute={([a, b]) => b === 0 ? null : safe(([x, y]) => x / y * 100)([a, b])} digits={digits} onCopy={copy} onInputChange={invalidateCopy} validPrecision={validPrecision} />
+        <CalculatorCard title="Percentage change" labels={["Starting value X", "Final value Y"]} formula="((Y − X) / X) × 100" compute={change} digits={digits} onCopy={copy} onInputChange={invalidateCopy} validPrecision={validPrecision} />
         <p className="text-sm text-gray-500 dark:text-gray-400">Percentage change measures relative change from a starting value. Percentage points are the direct difference between percentages. Inputs may be negative or exceed 100%; no currency or unit is assumed.</p>
         {status && <p role="status" aria-live="polite" className="text-sm text-violet-600 dark:text-violet-300">{status}</p>}
       </section>
