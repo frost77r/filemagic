@@ -70,8 +70,9 @@ export default function UuidGenerator() {
         <div className="p-6 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 space-y-4">
           <div className="flex flex-wrap items-center gap-4">
             <div className="flex items-center gap-2">
-              <label className="text-sm font-medium text-gray-500 dark:text-gray-400">{t("tools.uuidGenerator.count")}</label>
+              <label htmlFor="uuid-count" className="text-sm font-medium text-gray-500 dark:text-gray-400">{t("tools.uuidGenerator.count")}</label>
               <input
+                id="uuid-count"
                 type="number"
                 min={1}
                 max={100}
