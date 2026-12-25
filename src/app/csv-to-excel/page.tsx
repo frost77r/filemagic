@@ -16,7 +16,7 @@ export default function CsvToExcel() {
     
     try {
       const XLSX = await import("xlsx");
-      const workbook = XLSX.read(text, { type: "string" });
+      const workbook = XLSX.read(text, { type: "string", raw: true });
       const excelBuffer = XLSX.write(workbook, { bookType: "xlsx", type: "array" });
       
       const blob = new Blob([excelBuffer], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
