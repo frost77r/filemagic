@@ -92,6 +92,8 @@ export default function Base64Converter() {
             id="base64-input"
             value={input}
             onChange={(e) => setInput(e.target.value)}
+            aria-invalid={!!error}
+            aria-describedby={error ? "base64-input-error" : undefined}
             placeholder={mode === "encode" ? t("tools.base64Converter.encodePlaceholder") : t("tools.base64Converter.decodePlaceholder")}
             className="min-h-11 min-w-0 w-full h-40 p-4 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 dark:focus-visible:ring-emerald-300 transition-all shadow-inner"
           />
@@ -120,7 +122,7 @@ export default function Base64Converter() {
         </div>
 
         {error && (
-          <div role="alert" className="p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 rounded-2xl text-sm">
+          <div id="base64-input-error" role="alert" className="p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 rounded-2xl text-sm">
             {error}
           </div>
         )}

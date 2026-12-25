@@ -89,6 +89,8 @@ export default function UrlEncoderDecoder() {
             id="url-encoder-input"
             value={input}
             onChange={(e) => setInput(e.target.value)}
+            aria-invalid={!!error}
+            aria-describedby={error ? "url-encoder-input-error" : undefined}
             placeholder={mode === "encode" ? t("tools.urlEncoderDecoder.encodePlaceholder") : t("tools.urlEncoderDecoder.decodePlaceholder")}
             className="min-h-11 min-w-0 w-full h-40 p-4 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 transition-all shadow-inner"
           />
@@ -117,7 +119,7 @@ export default function UrlEncoderDecoder() {
         </div>
 
         {error && (
-          <div role="alert" className="p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 rounded-2xl text-sm">
+          <div id="url-encoder-input-error" role="alert" className="p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 rounded-2xl text-sm">
             {error}
           </div>
         )}
