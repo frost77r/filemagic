@@ -154,6 +154,8 @@ export default function TimestampConverter() {
               <input
                 id="timestamp-input"
                 type="text"
+                maxLength={32}
+                inputMode="numeric"
                 value={timestamp}
                 onChange={(e) => { setTimestamp(e.target.value); setConvertedDate(""); setError(""); }}
                 placeholder={t("tools.timestampConverter.timestampPlaceholder")}

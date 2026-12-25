@@ -135,7 +135,7 @@ export default function UuidGenerator() {
                 min={1}
                 max={100}
                 value={count}
-                onChange={(e) => setCount(parseInt(e.target.value) || 1)}
+                onChange={(e) => { const parsed = Number(e.target.value); setCount(e.target.value === "" || !Number.isFinite(parsed) ? 1 : Math.max(1, Math.min(100, Math.trunc(parsed)))); }}
                 className="min-w-0 w-20 min-h-11 px-3 py-2 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-mono text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
               />
             </div>
