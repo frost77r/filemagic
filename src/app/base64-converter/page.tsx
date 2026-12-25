@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/lib/i18n/context";
 import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
@@ -15,11 +15,24 @@ export default function Base64Converter() {
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
+  const copyTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => () => {
+    if (copyTimeoutRef.current) clearTimeout(copyTimeoutRef.current);
+  }, []);
+
+  const clearCopyFeedback = () => {
+    if (copyTimeoutRef.current) {
+      clearTimeout(copyTimeoutRef.current);
+      copyTimeoutRef.current = null;
+    }
+    setCopied(false);
+    setCopyError(false);
+  };
 
   const handleConvert = () => {
     setError(null);
-    setCopied(false);
-    setCopyError(false);
+    clearCopyFeedback();
     try {
       if (mode === "encode") {
         setOutput(btoa(unescape(encodeURIComponent(input))));
@@ -33,14 +46,16 @@ export default function Base64Converter() {
   };
 
   const handleCopy = async () => {
+    clearCopyFeedback();
     try {
       if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(output);
       setCopied(true);
-      setCopyError(false);
-      setTimeout(() => setCopied(false), 2000);
+      copyTimeoutRef.current = setTimeout(() => {
+        setCopied(false);
+        copyTimeoutRef.current = null;
+      }, 2000);
     } catch {
-      setCopied(false);
       setCopyError(true);
     }
   };
@@ -49,16 +64,14 @@ export default function Base64Converter() {
     setInput(value);
     setOutput("");
     setError(null);
-    setCopied(false);
-    setCopyError(false);
+    clearCopyFeedback();
   };
 
   const handleModeChange = (nextMode: "encode" | "decode") => {
     setMode(nextMode);
     setOutput("");
     setError(null);
-    setCopied(false);
-    setCopyError(false);
+    clearCopyFeedback();
   };
 
   const handleSwap = () => {
@@ -66,8 +79,7 @@ export default function Base64Converter() {
     setOutput("");
     setMode(mode === "encode" ? "decode" : "encode");
     setError(null);
-    setCopied(false);
-    setCopyError(false);
+    clearCopyFeedback();
   };
 
   return (
