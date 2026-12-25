@@ -22,7 +22,7 @@ export default function CsvToExcel() {
       const blob = new Blob([excelBuffer], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
       return {
         blob,
-        fileName: `${file.name.split('.').slice(0, -1).join('.')}.xlsx`,
+        fileName: `${file.name.replace(/\.csv$/i, "") || file.name}.xlsx`,
       };
     } catch (error) {
       console.error("Conversion error:", error);
