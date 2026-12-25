@@ -75,8 +75,9 @@ export default function PdfToImages() {
         <PrivacyBadge />
       </div>
 
-      <div className="max-w-4xl mx-auto mb-8 bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm flex flex-wrap items-center justify-center gap-4">
-        <label className="font-bold text-gray-700 dark:text-gray-300">Output Format:</label>
+      <fieldset className="max-w-4xl mx-auto mb-8 bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm flex flex-wrap items-center justify-center gap-4">
+        <legend className="sr-only">Output format</legend>
+        <span className="font-bold text-gray-700 dark:text-gray-300">Output Format:</span>
         <div className="flex gap-2">
           {(["png", "jpeg"] as const).map((f) => (
             <button
@@ -94,7 +95,7 @@ export default function PdfToImages() {
             </button>
           ))}
         </div>
-      </div>
+      </fieldset>
 
       <div className="mb-16">
         <FileUpload
