@@ -35,6 +35,11 @@ export default function TimestampConverter() {
 
   const tsToDate = () => {
     const value = timestamp.trim();
+    if (value.length > 32) {
+      setConvertedDate("");
+      setError("Timestamp is too long. Enter a safe integer in seconds or milliseconds.");
+      return;
+    }
     if (!/^[+-]?\d+$/.test(value)) {
       setConvertedDate("");
       setError("Enter a whole Unix timestamp in seconds or milliseconds.");
@@ -58,6 +63,7 @@ export default function TimestampConverter() {
   };
 
   const dateToTs = () => {
+    setConvertedDate("");
     if (!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}(?::\d{2})?$/.test(dateInput)) {
       setTimestamp("");
       setError("Choose a valid local date and time.");
@@ -141,6 +147,8 @@ export default function TimestampConverter() {
             <div className="flex gap-3">
               <input
                 type="text"
+                maxLength={32}
+                inputMode="numeric"
                 value={timestamp}
                 onChange={(e) => { setTimestamp(e.target.value); setConvertedDate(""); setError(""); }}
                 placeholder={t("tools.timestampConverter.timestampPlaceholder")}
