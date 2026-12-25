@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const T = {
   en: { title: "IPv6 ULA Generator", desc: "Create a random RFC 4193 local IPv6 prefix using Web Crypto.", generate: "Generate", globalId: "Global ID", subnet: "Subnet ID (hex, optional)", interface: "Interface ID (hex, optional)", prefix: "ULA /48 prefix", address: "Example /64 address", copyGlobal: "Copy Global ID", copySubnet: "Copy subnet ID", copyInterface: "Copy interface ID", copyPrefix: "Copy prefix", copyAddress: "Copy address", copied: "Copied.", copyFail: "Clipboard unavailable; select the value manually.", error: "Secure random generation is unavailable or an ID is invalid.", note: "ULA is for local use, not public routing. A random prefix is not guaranteed globally unique.", language: "Language" },
@@ -29,15 +29,41 @@ export default function Page() {
   const [result, setResult] = useState<Ula | null>(null);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
+  const [copiedValue, setCopiedValue] = useState<string | null>(null);
   const copyRequest = useRef(0);
+  const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const resetCopy = () => {
+    copyRequest.current++;
+    if (copyTimer.current !== null) clearTimeout(copyTimer.current);
+    copyTimer.current = null;
+    setCopiedValue(null);
+  };
+  useEffect(() => () => {
+    copyRequest.current++;
+    if (copyTimer.current !== null) clearTimeout(copyTimer.current);
+  }, []);
   const t = T[lang];
-  const generate = () => { copyRequest.current++; try { setResult(makeUla(subnet, interfaceId)); setError(""); setMessage(""); } catch { setResult(null); setError(t.error); setMessage(""); } };
+  const generate = () => { resetCopy(); try { setResult(makeUla(subnet, interfaceId)); setError(""); setMessage(""); } catch { setResult(null); setError(t.error); setMessage(""); } };
   const copy = async (value: string) => {
     const request = ++copyRequest.current;
+    if (copyTimer.current !== null) clearTimeout(copyTimer.current);
+    copyTimer.current = null;
+    setCopiedValue(null);
     setMessage("");
     if (!value || !navigator.clipboard?.writeText) { if (request === copyRequest.current) setMessage(t.copyFail); return; }
-    try { await navigator.clipboard.writeText(value); if (request === copyRequest.current) setMessage(t.copied); }
-    catch { if (request === copyRequest.current) setMessage(t.copyFail); }
+    try {
+      await navigator.clipboard.writeText(value);
+      if (request !== copyRequest.current) return;
+      setCopiedValue(value);
+      setMessage(t.copied);
+      copyTimer.current = setTimeout(() => {
+        if (request === copyRequest.current) {
+          setCopiedValue(null);
+          setMessage("");
+        }
+        copyTimer.current = null;
+      }, 1800);
+    } catch { if (request === copyRequest.current) setMessage(t.copyFail); }
   };
-  return <main className="mx-auto max-w-3xl px-4 py-10"><div className="flex justify-between gap-4"><h1 className="text-3xl font-bold">{t.title}</h1><select aria-label={t.language} value={lang} onChange={e => { copyRequest.current++; setLang(e.target.value as keyof typeof T); setMessage(""); }} className="rounded border bg-transparent"><option value="en">English</option><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="ja">日本語</option><option value="es">Español</option></select></div><p className="mt-2 text-gray-600 dark:text-gray-300">{t.desc}</p><section className="mt-6 space-y-4 rounded-xl border p-5"><label className="block">{t.subnet}<input value={subnet} onChange={e => { copyRequest.current++; setSubnet(e.target.value); setResult(null); setError(""); setMessage(""); }} maxLength={4} className="mt-2 block w-full rounded border bg-transparent p-3 font-mono" /></label><label className="block">{t.interface}<input value={interfaceId} onChange={e => { copyRequest.current++; setInterfaceId(e.target.value); setResult(null); setError(""); setMessage(""); }} maxLength={16} className="mt-2 block w-full rounded border bg-transparent p-3 font-mono" /></label><button className="rounded border px-4 py-2" onClick={generate}>{t.generate}</button>{error && <p role="alert">{error}</p>}{result && <div className="space-y-3"><label className="block">{t.globalId}<input readOnly value={result.globalId} className="mt-2 block w-full rounded border bg-gray-50 p-3 font-mono dark:bg-gray-800" /></label><button className="rounded border px-4 py-2" onClick={() => void copy(result.globalId)}>{t.copyGlobal}</button><label className="block">{t.prefix}<input readOnly value={result.prefix} className="mt-2 block w-full rounded border bg-gray-50 p-3 font-mono dark:bg-gray-800" /></label><button className="rounded border px-4 py-2" onClick={() => void copy(result.prefix)}>{t.copyPrefix}</button><label className="block">{t.subnet}<input readOnly value={result.subnet} className="mt-2 block w-full rounded border bg-gray-50 p-3 font-mono dark:bg-gray-800" /></label><button className="rounded border px-4 py-2" onClick={() => void copy(result.subnet)}>{t.copySubnet}</button><label className="block">{t.interface}<input readOnly value={result.interfaceId} className="mt-2 block w-full rounded border bg-gray-50 p-3 font-mono dark:bg-gray-800" /></label><button className="rounded border px-4 py-2" onClick={() => void copy(result.interfaceId)}>{t.copyInterface}</button><label className="block">{t.address}<input readOnly value={result.address} className="mt-2 block w-full rounded border bg-gray-50 p-3 font-mono dark:bg-gray-800" /></label><button className="rounded border px-4 py-2" onClick={() => void copy(result.address)}>{t.copyAddress}</button></div>}{message && <p role="status">{message}</p>}<p className="text-sm text-gray-500">{t.note}</p></section></main>;
+  return <main className="mx-auto max-w-3xl px-4 py-10"><div className="flex justify-between gap-4"><h1 className="text-3xl font-bold">{t.title}</h1><select aria-label={t.language} value={lang} onChange={e => { resetCopy(); setLang(e.target.value as keyof typeof T); setMessage(""); }} className="rounded border bg-transparent"><option value="en">English</option><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="ja">日本語</option><option value="es">Español</option></select></div><p className="mt-2 text-gray-600 dark:text-gray-300">{t.desc}</p><section className="mt-6 space-y-4 rounded-xl border p-5"><label className="block">{t.subnet}<input value={subnet} onChange={e => { resetCopy(); setSubnet(e.target.value); setResult(null); setError(""); setMessage(""); }} maxLength={4} className="mt-2 block w-full rounded border bg-transparent p-3 font-mono" /></label><label className="block">{t.interface}<input value={interfaceId} onChange={e => { resetCopy(); setInterfaceId(e.target.value); setResult(null); setError(""); setMessage(""); }} maxLength={16} className="mt-2 block w-full rounded border bg-transparent p-3 font-mono" /></label><button className="rounded border px-4 py-2" onClick={generate}>{t.generate}</button>{error && <p role="alert">{error}</p>}{result && <div className="space-y-3"><label className="block">{t.globalId}<input readOnly value={result.globalId} className="mt-2 block w-full rounded border bg-gray-50 p-3 font-mono dark:bg-gray-800" /></label><button className="rounded border px-4 py-2" onClick={() => void copy(result.globalId)}>{copiedValue===result.globalId?`${t.copyGlobal} ✓`:t.copyGlobal}</button><label className="block">{t.prefix}<input readOnly value={result.prefix} className="mt-2 block w-full rounded border bg-gray-50 p-3 font-mono dark:bg-gray-800" /></label><button className="rounded border px-4 py-2" onClick={() => void copy(result.prefix)}>{copiedValue===result.prefix?`${t.copyPrefix} ✓`:t.copyPrefix}</button><label className="block">{t.subnet}<input readOnly value={result.subnet} className="mt-2 block w-full rounded border bg-gray-50 p-3 font-mono dark:bg-gray-800" /></label><button className="rounded border px-4 py-2" onClick={() => void copy(result.subnet)}>{copiedValue===result.subnet?`${t.copySubnet} ✓`:t.copySubnet}</button><label className="block">{t.interface}<input readOnly value={result.interfaceId} className="mt-2 block w-full rounded border bg-gray-50 p-3 font-mono dark:bg-gray-800" /></label><button className="rounded border px-4 py-2" onClick={() => void copy(result.interfaceId)}>{copiedValue===result.interfaceId?`${t.copyInterface} ✓`:t.copyInterface}</button><label className="block">{t.address}<input readOnly value={result.address} className="mt-2 block w-full rounded border bg-gray-50 p-3 font-mono dark:bg-gray-800" /></label><button className="rounded border px-4 py-2" onClick={() => void copy(result.address)}>{copiedValue===result.address?`${t.copyAddress} ✓`:t.copyAddress}</button></div>}{message && <p role="status">{message}</p>}<p className="text-sm text-gray-500">{t.note}</p></section></main>;
 }
