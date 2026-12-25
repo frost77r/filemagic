@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
 
@@ -44,8 +44,10 @@ export default function UlidGenerator() {
   const [results, setResults] = useState<string[]>([]);
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
+  const copyRequest = useRef(0);
 
   function updateCount(value: string) {
+    copyRequest.current += 1;
     setCount(value);
     setResults([]);
     setError("");
@@ -53,6 +55,7 @@ export default function UlidGenerator() {
   }
 
   function generate() {
+    copyRequest.current += 1;
     const quantity = Number(count);
     setStatus("");
     if (!/^[0-9]+$/.test(count) || !Number.isInteger(quantity) || quantity < 1 || quantity > 20) {
@@ -63,8 +66,15 @@ export default function UlidGenerator() {
   }
 
   async function copy(value: string) {
-    try { await navigator.clipboard.writeText(value); setStatus("Copied to clipboard."); }
-    catch { setStatus("Clipboard is unavailable; select and copy manually."); }
+    const request = ++copyRequest.current;
+    setStatus("");
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(value);
+      if (request === copyRequest.current) setStatus("Copied to clipboard.");
+    } catch {
+      if (request === copyRequest.current) setStatus("Clipboard is unavailable; select and copy manually.");
+    }
   }
 
   return <main className="container mx-auto max-w-3xl px-4 py-12">
