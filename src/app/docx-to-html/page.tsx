@@ -69,7 +69,7 @@ export default function DocxToHtml() {
                   <span>{t("tools.docxToHtml.formattingNote")}</span>
                 </div>
               </div>
-              <div className="p-8 max-h-[500px] overflow-y-auto prose dark:prose-invert max-w-none">
+              <div className="min-w-0 p-4 sm:p-8 max-h-[500px] overflow-auto prose dark:prose-invert max-w-none">
                 <div dangerouslySetInnerHTML={{ __html: htmlContent }} />
               </div>
             </div>
