@@ -180,10 +180,17 @@ export default function JsonFormatter() {
 
   const handleDownload = () => {
     copyRequest.current++;
-    if (jsonInput.length > MAX_JSON_INPUT_LENGTH) {
-      setError(INPUT_TOO_LONG);
+    try {
+      parseInput();
+    } catch (err: unknown) {
+      clearSuccessTimeout();
+      setSuccess(null);
+      setError(err instanceof Error && err.message === INPUT_TOO_LONG ? INPUT_TOO_LONG : `Invalid JSON: ${err instanceof Error ? err.message : "Unknown error"}`);
       return;
     }
+    clearSuccessTimeout();
+    setError(null);
+    setSuccess(null);
     const blob = new Blob([jsonInput], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
