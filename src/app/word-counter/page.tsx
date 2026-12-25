@@ -135,9 +135,9 @@ export default function WordCounter() {
               Detailed Breakdown
             </h3>
             <div className="space-y-3">
-              <div className="flex justify-between items-center text-sm p-3 bg-gray-50 dark:bg-gray-900 rounded-xl">
-                <span className="text-gray-500 dark:text-gray-400">Characters (no spaces)</span>
-                <span className="font-bold">{stats.charsWithoutSpaces}</span>
+              <div className="flex min-w-0 items-center justify-between gap-3 text-sm p-3 bg-gray-50 dark:bg-gray-900 rounded-xl">
+                <span className="min-w-0 break-words text-gray-500 dark:text-gray-400">Characters (no spaces)</span>
+                <span className="shrink-0 font-bold">{stats.charsWithoutSpaces}</span>
               </div>
             </div>
           </div>
