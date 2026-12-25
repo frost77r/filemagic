@@ -15,6 +15,10 @@ function rgbToHex(r: number, g: number, b: number): string {
   return "#" + [r, g, b].map((v) => v.toString(16).padStart(2, "0")).join("");
 }
 
+function parseChannelInput(value: string): number {
+  return value.trim() === "" ? Number.NaN : Number(value);
+}
+
 function rgbToHsl(r: number, g: number, b: number): { h: number; s: number; l: number } {
   r /= 255; g /= 255; b /= 255;
   const max = Math.max(r, g, b), min = Math.min(r, g, b);
@@ -77,6 +81,7 @@ export default function ColorConverter() {
   }, [invalidateCopy]);
 
   const syncFromRgb = useCallback((r: number, g: number, b: number) => {
+    if (![r, g, b].every(Number.isFinite)) return;
     invalidateCopy();
     r = Math.round(Math.max(0, Math.min(255, r)));
     g = Math.round(Math.max(0, Math.min(255, g)));
@@ -211,7 +216,7 @@ export default function ColorConverter() {
                     min={0}
                     max={255}
                     value={rgb[ch]}
-                    onChange={(e) => syncFromRgb(ch === "r" ? +e.target.value : rgb.r, ch === "g" ? +e.target.value : rgb.g, ch === "b" ? +e.target.value : rgb.b)}
+                    onChange={(e) => syncFromRgb(ch === "r" ? parseChannelInput(e.target.value) : rgb.r, ch === "g" ? parseChannelInput(e.target.value) : rgb.g, ch === "b" ? parseChannelInput(e.target.value) : rgb.b)}
                     className="min-h-11 w-full flex-1 accent-red-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500"
                   />
                   <input
@@ -220,7 +225,7 @@ export default function ColorConverter() {
                     min={0}
                     max={255}
                     value={rgb[ch]}
-                    onChange={(e) => syncFromRgb(ch === "r" ? +e.target.value : rgb.r, ch === "g" ? +e.target.value : rgb.g, ch === "b" ? +e.target.value : rgb.b)}
+                    onChange={(e) => syncFromRgb(ch === "r" ? parseChannelInput(e.target.value) : rgb.r, ch === "g" ? parseChannelInput(e.target.value) : rgb.g, ch === "b" ? parseChannelInput(e.target.value) : rgb.b)}
                     className="min-h-11 w-16 px-2 py-1 text-center rounded-lg bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500"
                   />
                 </div>
