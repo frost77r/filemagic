@@ -91,7 +91,7 @@ export default function RegexTester() {
             <ol className="mt-2 max-h-72 list-inside list-decimal overflow-auto rounded bg-gray-50 p-3 dark:bg-gray-800">
               {matches.map((match, index) => (
                 <li key={`${index}-${match.index}`} className="font-mono text-sm">
-                  <span className="break-all">{JSON.stringify(match[0])}</span> <span className="text-gray-500">{t("regex.index")}: {match.index}</span>
+                  <span className="break-all">{JSON.stringify(match[0])}</span> <span className="text-gray-500 dark:text-gray-400">{t("regex.index")}: {match.index}</span>
                 </li>
               ))}
             </ol>
