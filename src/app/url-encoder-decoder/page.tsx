@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/lib/i18n/context";
 import { Globe, Copy, Check, ShieldCheck, Zap, HelpCircle, ArrowRightLeft, Link2, Code, Palette, Clock, Fingerprint, Binary } from "lucide-react";
 import Link from "next/link";
@@ -12,12 +12,27 @@ export default function UrlEncoderDecoder() {
   const [mode, setMode] = useState<"encode" | "decode">("encode");
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const copyRequest = useRef(0);
+  const copyTimer = useRef<number | null>(null);
   const MAX_INPUT = 200_000;
 
+  useEffect(() => () => {
+    if (copyTimer.current !== null) window.clearTimeout(copyTimer.current);
+  }, []);
+
+  const resetCopyState = () => {
+    copyRequest.current++;
+    if (copyTimer.current !== null) {
+      window.clearTimeout(copyTimer.current);
+      copyTimer.current = null;
+    }
+    setCopied(false);
+  };
+
   const handleConvert = () => {
+    resetCopyState();
     setError(null);
     setOutput("");
-    setCopied(false);
     if (input.length > MAX_INPUT) {
       setError(t("tools.urlEncoderDecoder.invalidInput"));
       return;
@@ -34,21 +49,31 @@ export default function UrlEncoderDecoder() {
   };
 
   const handleCopy = async () => {
+    const request = ++copyRequest.current;
+    if (copyTimer.current !== null) {
+      window.clearTimeout(copyTimer.current);
+      copyTimer.current = null;
+    }
+    setCopied(false);
     try {
       await navigator.clipboard.writeText(output);
+      if (request !== copyRequest.current) return;
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      copyTimer.current = window.setTimeout(() => {
+        if (request === copyRequest.current) setCopied(false);
+        copyTimer.current = null;
+      }, 2000);
     } catch {
-      setCopied(false);
+      if (request === copyRequest.current) setCopied(false);
     }
   };
 
   const handleSwap = () => {
+    resetCopyState();
     setInput(output);
     setOutput("");
     setMode(mode === "encode" ? "decode" : "encode");
     setError(null);
-    setCopied(false);
   };
 
   return (
@@ -66,13 +91,13 @@ export default function UrlEncoderDecoder() {
         {/* Mode Toggle */}
         <div className="flex items-center justify-center gap-2">
           <button
-            onClick={() => { setMode("encode"); setOutput(""); setError(null); setCopied(false); }}
+            onClick={() => { resetCopyState(); setMode("encode"); setOutput(""); setError(null); }}
             className={`px-5 py-2 rounded-full text-sm font-semibold transition-colors ${mode === "encode" ? "bg-indigo-600 text-white" : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400"}`}
           >
             {t("tools.urlEncoderDecoder.encode")}
           </button>
           <button
-            onClick={() => { setMode("decode"); setOutput(""); setError(null); setCopied(false); }}
+            onClick={() => { resetCopyState(); setMode("decode"); setOutput(""); setError(null); }}
             className={`px-5 py-2 rounded-full text-sm font-semibold transition-colors ${mode === "decode" ? "bg-indigo-600 text-white" : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400"}`}
           >
             {t("tools.urlEncoderDecoder.decode")}
@@ -87,7 +112,7 @@ export default function UrlEncoderDecoder() {
           <textarea
             value={input}
             maxLength={MAX_INPUT}
-            onChange={(e) => { setInput(e.target.value); setOutput(""); setError(null); setCopied(false); }}
+            onChange={(e) => { resetCopyState(); setInput(e.target.value); setOutput(""); setError(null); }}
             placeholder={mode === "encode" ? t("tools.urlEncoderDecoder.encodePlaceholder") : t("tools.urlEncoderDecoder.decodePlaceholder")}
             className="w-full h-40 p-4 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 font-mono text-sm focus:ring-2 focus:ring-indigo-500 outline-none transition-all shadow-inner"
           />
