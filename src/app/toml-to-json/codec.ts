@@ -152,8 +152,8 @@ function parseDateTime(value: string, line: number): string | undefined {
   const month = Number(date?.[2] ?? dateTime?.[2]);
   const day = Number(date?.[3] ?? dateTime?.[3]);
   if (date || dateTime) {
-    const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
-    if (month < 1 || month > 12 || day < 1 || day > daysInMonth) fail("invalid date", line);
+    const monthLengths = [31, (year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0)) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    if (month < 1 || month > 12 || day < 1 || day > (monthLengths[month - 1] ?? 0)) fail("invalid date", line);
   }
   const hour = Number(dateTime?.[4] ?? time?.[1] ?? 0);
   const minute = Number(dateTime?.[5] ?? time?.[2] ?? 0);
