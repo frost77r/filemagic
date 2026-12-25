@@ -259,7 +259,7 @@ export default function WordCounter() {
 
         <RelatedTools currentPath="/word-counter" />
 
-        <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800 text-sm text-gray-500 text-center">
+        <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800 text-sm text-gray-500 dark:text-gray-400 text-center">
           &copy; {new Date().getFullYear()} FileMagic. All rights reserved.
         </div>
       </div>
