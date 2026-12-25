@@ -46,7 +46,7 @@ export default function ImageConverter() {
         usedNames.set(baseName, duplicateCount + 1);
         results.push({
           blob,
-          fileName: `${baseName}${duplicateCount ? `_${duplicateCount + 1}` : ""}.${targetFormat}`
+          fileName: `${baseName}${duplicateCount ? `_${duplicateCount + 1}` : ""}.${targetFormat === "jpeg" ? "jpg" : targetFormat}`
         });
       } catch (err) {
         console.error(`Error processing ${file.name}:`, err);
