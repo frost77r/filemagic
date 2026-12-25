@@ -13,6 +13,7 @@ export default function TimestampConverter() {
   const [dateStr, setDateStr] = useState("");
   const [timestampUnit, setTimestampUnit] = useState<"auto" | "seconds" | "milliseconds">("auto");
   const [timestampError, setTimestampError] = useState(false);
+  const [dateError, setDateError] = useState(false);
   const [now, setNow] = useState(Math.floor(Date.now() / 1000));
   const [copied, setCopied] = useState<string | null>(null);
   const [copyError, setCopyError] = useState(false);
@@ -35,6 +36,7 @@ export default function TimestampConverter() {
   };
 
   const tsToDate = () => {
+    setDateError(false);
     const value = timestamp.trim();
     if (!/^[+-]?\d+$/.test(value)) {
       setDateStr("");
@@ -61,7 +63,7 @@ export default function TimestampConverter() {
 
   const dateToTs = () => {
     const match = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})(?::(\d{2}))?$/.exec(dateStr);
-    if (!match) { setTimestamp(""); return; }
+    if (!match) { setTimestamp(""); setDateError(true); return; }
     const [, year, month, day, hour, minute, secondText = "0"] = match;
     const yearNumber = Number(year);
     const monthNumber = Number(month) - 1;
@@ -72,15 +74,17 @@ export default function TimestampConverter() {
     const d = new Date(0);
     d.setFullYear(yearNumber, monthNumber, dayNumber);
     d.setHours(hourNumber, minuteNumber, secondNumber, 0);
-    if (d.getFullYear() !== yearNumber || d.getMonth() !== monthNumber || d.getDate() !== dayNumber || d.getHours() !== hourNumber || d.getMinutes() !== minuteNumber || d.getSeconds() !== secondNumber) { setTimestamp(""); return; }
+    if (d.getFullYear() !== yearNumber || d.getMonth() !== monthNumber || d.getDate() !== dayNumber || d.getHours() !== hourNumber || d.getMinutes() !== minuteNumber || d.getSeconds() !== secondNumber) { setTimestamp(""); setDateError(true); return; }
     const timestampValue = timestampUnit === "milliseconds" ? d.getTime() : Math.floor(d.getTime() / 1000);
     setTimestamp(timestampValue.toString());
     setTimestampError(false);
+    setDateError(false);
   };
 
   const useNow = () => {
     setTimestamp(now.toString());
     setDateStr("");
+    setDateError(false);
   };
 
   const nowDate = new Date(now * 1000);
@@ -137,7 +141,7 @@ export default function TimestampConverter() {
               <input
                 type="text"
                 value={timestamp}
-                onChange={(e) => { setTimestamp(e.target.value); setDateStr(""); setTimestampError(false); }}
+                onChange={(e) => { setTimestamp(e.target.value); setDateStr(""); setTimestampError(false); setDateError(false); }}
                 placeholder={t("tools.timestampConverter.timestampPlaceholder")}
                 className="flex-1 px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-mono focus:ring-2 focus:ring-amber-500 outline-none"
               />
@@ -156,6 +160,7 @@ export default function TimestampConverter() {
                 <option value="milliseconds">Milliseconds</option>
               </select>
             </label>
+            {dateError && <p role="alert" className="mt-2 text-sm text-red-600">Enter a valid local date and time.</p>}
             {timestampError && <p role="alert" className="mt-2 text-sm text-red-600">Enter a whole timestamp within the supported date range.</p>}
             {copyError && <p role="alert" className="mt-3 text-sm text-red-600">Clipboard unavailable. Select and copy manually.</p>}
             {dateStr && (
@@ -177,7 +182,7 @@ export default function TimestampConverter() {
               <input
                 type="datetime-local"
                 value={dateStr.replace(" ", "T").slice(0, 19)}
-                onChange={(e) => setDateStr(e.target.value.replace("T", " "))}
+                onChange={(e) => { setDateStr(e.target.value.replace("T", " ")); setTimestamp(""); setTimestampError(false); setDateError(false); }}
                 className="flex-1 px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-amber-500 outline-none"
               />
               <button onClick={dateToTs} className="px-6 py-3 bg-amber-600 hover:bg-amber-700 text-white rounded-xl font-semibold transition-colors">
