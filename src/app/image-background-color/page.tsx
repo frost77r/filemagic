@@ -39,17 +39,21 @@ export default function ImageBackgroundColor() {
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
+  const loadedFileRef = useRef<File | null>(null);
   const settingsRef = useRef({ mode, newColor, originalColor, tolerance });
   settingsRef.current = { mode, newColor, originalColor, tolerance };
 
   const handleFileSelect = (files: File[]) => {
     if (files.length === 0) {
+      loadedFileRef.current = null;
       setFile(null);
       setPreviewSrc("");
       imgRef.current = null;
       return;
     }
     const selectedFile = files[0];
+    loadedFileRef.current = null;
+    imgRef.current = null;
     setFile(selectedFile);
     setPreviewSrc(URL.createObjectURL(selectedFile));
 
@@ -63,13 +67,19 @@ export default function ImageBackgroundColor() {
   useEffect(() => {
     if (!previewSrc) return;
 
+    const selectedFile = file;
+    loadedFileRef.current = selectedFile;
     const img = new Image();
     img.onload = () => {
+      if (loadedFileRef.current !== selectedFile) return;
       imgRef.current = img;
       processPreview();
     };
     img.onerror = () => {
-      imgRef.current = null;
+      if (loadedFileRef.current === selectedFile) {
+        loadedFileRef.current = null;
+        imgRef.current = null;
+      }
     };
     img.src = previewSrc;
 
@@ -79,7 +89,7 @@ export default function ImageBackgroundColor() {
       URL.revokeObjectURL(previewSrc);
       if (imgRef.current === img) imgRef.current = null;
     };
-  }, [previewSrc]);
+  }, [previewSrc, file]);
 
   useEffect(() => {
     if (imgRef.current) {
@@ -135,21 +145,50 @@ export default function ImageBackgroundColor() {
 
   const handleProcess = async (files: File[]) => {
     return new Promise<{ blob: Blob; fileName: string }>((resolve, reject) => {
-      if (!canvasRef.current || !file) {
+      const selectedFile = file;
+      const selectedImage = imgRef.current;
+      if (!canvasRef.current || !selectedFile || !selectedImage || loadedFileRef.current !== selectedFile) {
         return reject(new Error("Canvas or file not ready"));
       }
-      
-      canvasRef.current.toBlob((blob) => {
+
+      const canvas = canvasRef.current;
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      if (!ctx) return reject(new Error("Canvas context is unavailable"));
+
+      const { mode, newColor, originalColor, tolerance } = settingsRef.current;
+      canvas.width = selectedImage.width;
+      canvas.height = selectedImage.height;
+      if (mode === "transparent") {
+        ctx.fillStyle = newColor;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(selectedImage, 0, 0);
+      } else {
+        ctx.drawImage(selectedImage, 0, 0);
+        const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const data = imgData.data;
+        const origRgb = hexToRgb(originalColor);
+        const newRgb = hexToRgb(newColor);
+        const threshSq = Math.pow((tolerance / 100) * 441.67, 2);
+        for (let i = 0; i < data.length; i += 4) {
+          if (data[i + 3] === 0) continue;
+          const r = data[i], g = data[i + 1], b = data[i + 2];
+          const distSq = Math.pow(r - origRgb.r, 2) + Math.pow(g - origRgb.g, 2) + Math.pow(b - origRgb.b, 2);
+          if (distSq <= threshSq) {
+            data[i] = newRgb.r;
+            data[i + 1] = newRgb.g;
+            data[i + 2] = newRgb.b;
+            data[i + 3] = 255;
+          }
+        }
+        ctx.putImageData(imgData, 0, 0);
+      }
+
+      canvas.toBlob((blob) => {
         if (!blob) return reject(new Error("Failed to generate image"));
-        
-        const extensionIndex = file.name.lastIndexOf(".");
-        const originalName = extensionIndex > 0 ? file.name.slice(0, extensionIndex) : file.name;
+        const extensionIndex = selectedFile.name.lastIndexOf(".");
+        const originalName = extensionIndex > 0 ? selectedFile.name.slice(0, extensionIndex) : selectedFile.name;
         const ext = outputFormat === "image/jpeg" ? "jpg" : "png";
-        
-        resolve({
-          blob,
-          fileName: `background_changed_${originalName}.${ext}`
-        });
+        resolve({ blob, fileName: `background_changed_${originalName}.${ext}` });
       }, outputFormat, 0.92);
     });
   };
