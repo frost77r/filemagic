@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/lib/i18n/context";
 import { Globe, Copy, Check, ShieldCheck, Zap, HelpCircle, ArrowRightLeft, Link2, Code, Palette, Clock, Fingerprint, Binary } from "lucide-react";
 import Link from "next/link";
@@ -12,11 +12,26 @@ export default function UrlEncoderDecoder() {
   const [mode, setMode] = useState<"encode" | "decode">("encode");
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const copyRequest = useRef(0);
+  const copyTimer = useRef<number | null>(null);
   const MAX_INPUT = 200_000;
 
-  const handleConvert = () => {
-    setError(null);
+  useEffect(() => () => {
+    if (copyTimer.current !== null) window.clearTimeout(copyTimer.current);
+  }, []);
+
+  const resetCopyState = () => {
+    copyRequest.current++;
+    if (copyTimer.current !== null) {
+      window.clearTimeout(copyTimer.current);
+      copyTimer.current = null;
+    }
     setCopied(false);
+  };
+
+  const handleConvert = () => {
+    resetCopyState();
+    setError(null);
     setOutput("");
     if (input.length > MAX_INPUT) {
       setError(t("tools.urlEncoderDecoder.invalidInput"));
@@ -35,24 +50,33 @@ export default function UrlEncoderDecoder() {
   };
 
   const handleCopy = async () => {
+    const request = ++copyRequest.current;
+    if (copyTimer.current !== null) {
+      window.clearTimeout(copyTimer.current);
+      copyTimer.current = null;
+    }
     setCopied(false);
     setError(null);
     try {
       if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(output);
+      if (request !== copyRequest.current) return;
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      copyTimer.current = window.setTimeout(() => {
+        if (request === copyRequest.current) setCopied(false);
+        copyTimer.current = null;
+      }, 2000);
     } catch {
-      setError("Clipboard unavailable. Select and copy the output manually.");
+      if (request === copyRequest.current) { setCopied(false); setError("Clipboard unavailable. Select and copy the output manually."); }
     }
   };
 
   const handleSwap = () => {
+    resetCopyState();
     setInput(output);
     setOutput("");
     setMode(mode === "encode" ? "decode" : "encode");
     setError(null);
-    setCopied(false);
   };
 
   return (
@@ -72,7 +96,7 @@ export default function UrlEncoderDecoder() {
           <button
             type="button"
             aria-pressed={mode === "encode"}
-            onClick={() => { setMode("encode"); setOutput(""); setError(null); setCopied(false); }}
+            onClick={() => { resetCopyState(); setMode("encode"); setOutput(""); setError(null); }}
             className={`min-h-11 px-5 py-2 rounded-full text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 ${mode === "encode" ? "bg-indigo-600 text-white" : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400"}`}
           >
             {t("tools.urlEncoderDecoder.encode")}
@@ -80,7 +104,7 @@ export default function UrlEncoderDecoder() {
           <button
             type="button"
             aria-pressed={mode === "decode"}
-            onClick={() => { setMode("decode"); setOutput(""); setError(null); setCopied(false); }}
+            onClick={() => { resetCopyState(); setMode("decode"); setOutput(""); setError(null); }}
             className={`min-h-11 px-5 py-2 rounded-full text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 ${mode === "decode" ? "bg-indigo-600 text-white" : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400"}`}
           >
             {t("tools.urlEncoderDecoder.decode")}
@@ -96,7 +120,7 @@ export default function UrlEncoderDecoder() {
             id="url-encoder-input"
             value={input}
             maxLength={MAX_INPUT}
-            onChange={(e) => { setInput(e.target.value); setOutput(""); setError(null); setCopied(false); }}
+            onChange={(e) => { resetCopyState(); setInput(e.target.value); setOutput(""); setError(null); }}
             placeholder={mode === "encode" ? t("tools.urlEncoderDecoder.encodePlaceholder") : t("tools.urlEncoderDecoder.decodePlaceholder")}
             className="min-h-11 min-w-0 w-full h-40 p-4 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 transition-all shadow-inner"
           />
