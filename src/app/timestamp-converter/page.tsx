@@ -57,9 +57,15 @@ export default function TimestampConverter() {
     const match = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})(?::(\d{2}))?$/.exec(dateStr);
     if (!match) { setTimestamp(""); return; }
     const [, year, month, day, hour, minute, secondText = "0"] = match;
-    const second = Number(secondText);
-    const d = new Date(Number(year), Number(month) - 1, Number(day), Number(hour), Number(minute), second);
-    if (d.getFullYear() !== Number(year) || d.getMonth() !== Number(month) - 1 || d.getDate() !== Number(day) || d.getHours() !== Number(hour) || d.getMinutes() !== Number(minute) || d.getSeconds() !== second) { setTimestamp(""); return; }
+    const yearNumber = Number(year);
+    const monthNumber = Number(month) - 1;
+    const dayNumber = Number(day);
+    const hourNumber = Number(hour);
+    const minuteNumber = Number(minute);
+    const d = new Date(0);
+    d.setFullYear(yearNumber, monthNumber, dayNumber);
+    d.setHours(hourNumber, minuteNumber, second, 0);
+    if (d.getFullYear() !== yearNumber || d.getMonth() !== monthNumber || d.getDate() !== dayNumber || d.getHours() !== hourNumber || d.getMinutes() !== minuteNumber || d.getSeconds() !== second) { setTimestamp(""); return; }
     setTimestamp(Math.floor(d.getTime() / 1000).toString());
   };
 
