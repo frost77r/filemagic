@@ -35,11 +35,21 @@ export default function WordCounter() {
       };
     }
 
-    const words = text.split(/\s+/).filter(word => word.length > 0).length;
-    const charsWithSpaces = textInput.length;
-    const charsWithoutSpaces = textInput.replace(/\s/g, "").length;
-    const sentences = text.split(/[.!?]+/).filter(s => s.trim().length > 0).length;
-    const paragraphs = textInput.split(/\n+/).filter(p => p.trim().length > 0).length;
+    const wordSegments = typeof Intl.Segmenter === "function"
+      ? Array.from(new Intl.Segmenter(undefined, { granularity: "word" }).segment(text))
+      : null;
+    const characterSegments = typeof Intl.Segmenter === "function"
+      ? Array.from(new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(textInput))
+      : null;
+    const words = wordSegments
+      ? wordSegments.filter(segment => segment.isWordLike).length
+      : text.split(/\s+/u).filter(word => word.length > 0).length;
+    const charsWithSpaces = characterSegments?.length ?? Array.from(textInput).length;
+    const charsWithoutSpaces = characterSegments
+      ? characterSegments.filter(segment => !/^\s+$/u.test(segment.segment)).length
+      : Array.from(textInput).filter(char => !/\s/u.test(char)).length;
+    const sentences = text.split(/[.!?。！？]+/u).filter(s => s.trim().length > 0).length;
+    const paragraphs = textInput.split(/\n+/u).filter(p => p.trim().length > 0).length;
     
     // Average reading speed: 200-250 words per minute
     const readingTime = Math.ceil(words / 225);
