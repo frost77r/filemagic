@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 
 const MAX = 10_000;
-const MAX_BINARY_INPUT = MAX * 27;
+const MAX_BINARY_INPUT = MAX * 36;
 
 function encode(text: string, joined: boolean) {
   for (let i = 0; i < text.length; i++) {

@@ -60,6 +60,7 @@ function formatSql(sql: string, width: number, casing: string): string {
   const append = (value: string) => { if (current && !current.endsWith(" ") && !current.endsWith("(")) current += " "; current += value; };
   const transform = (value: string) => casing === "upper" && keywordSet.has(value.toUpperCase()) ? value.toUpperCase() : casing === "lower" && keywordSet.has(value.toUpperCase()) ? value.toLowerCase() : value;
   const pairClauses = new Set(["GROUP BY", "ORDER BY", "LEFT JOIN", "RIGHT JOIN", "FULL JOIN", "INNER JOIN", "OUTER JOIN", "CROSS JOIN", "UNION ALL", "INSERT INTO", "DELETE FROM"]);
+  const tripleClauses = new Set(["LEFT OUTER JOIN", "RIGHT OUTER JOIN", "FULL OUTER JOIN"]);
   const singleClauses = new Set(["SELECT", "FROM", "WHERE", "JOIN", "ON", "HAVING", "LIMIT", "OFFSET", "UNION", "UPDATE", "VALUES", "SET", "RETURNING"]);
   for (let index = 0; index < tokens.length; index++) {
     const token = tokens[index];
@@ -68,6 +69,18 @@ function formatSql(sql: string, width: number, casing: string): string {
     if (token.kind === "word") {
       const upper = token.value.toUpperCase();
       const previousWord = tokens[index - 1]?.kind === "word" ? tokens[index - 1].value.toUpperCase() : "";
+      const previousTwoWords = tokens[index - 2]?.kind === "word" && tokens[index - 1]?.kind === "word"
+        ? `${tokens[index - 2].value.toUpperCase()} ${tokens[index - 1].value.toUpperCase()}`
+        : "";
+      const triple = `${previousTwoWords} ${upper}`;
+      if (tripleClauses.has(triple)) {
+        const suffix = previousTwoWords;
+        if (current.trim().toUpperCase().endsWith(suffix)) current = current.trimEnd().slice(0, -suffix.length).trimEnd();
+        flush();
+        current = `${transform(tokens[index - 2]!.value)} ${transform(tokens[index - 1]!.value)} ${transform(token.value)}`;
+        flush();
+        continue;
+      }
       const pair = `${previousWord} ${upper}`;
       if (pairClauses.has(pair)) {
         const previous = tokens[index - 1];
