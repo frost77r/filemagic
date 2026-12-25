@@ -24,7 +24,10 @@ export default function MorseCodeConverter(){
     const words=input.trim().split(/\s*\/\s*|\s{3,}/);
     const decoded:string[]=[];
     for(const word of words){
-      const codes=word.trim().split(/\s+/);
+      const trimmed=word.trim();
+      // Empty words between separators are meaningful Morse spaces, not empty codes.
+      if(!trimmed){decoded.push("");continue;}
+      const codes=trimmed.split(/\s+/);
       if(codes.some((code)=>!reverse[code])) return { output:"", invalid:true };
       decoded.push(codes.map((code)=>reverse[code]).join(""));
     }
