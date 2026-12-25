@@ -85,7 +85,7 @@ export default function ImageBackgroundColor() {
         URL.revokeObjectURL(previewSrc);
         setPreviewSrc("");
         setFile(null);
-        setLoadError("Image is empty or exceeds the 40-megapixel processing limit.");
+        setLoadError("Image is empty or exceeds the 20-megapixel processing limit.");
         return;
       }
       imgRef.current = img;
