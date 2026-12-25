@@ -7,6 +7,7 @@ import RelatedTools from "@/components/RelatedTools";
 function encodeEntities(value: string) {
   return Array.from(value, (character) => {
     const code = character.codePointAt(0)!;
+    if (code >= 0xd800 && code <= 0xdfff) return "&#65533;";
     if (character === "&") return "&amp;";
     if (character === "<") return "&lt;";
     if (character === ">") return "&gt;";
