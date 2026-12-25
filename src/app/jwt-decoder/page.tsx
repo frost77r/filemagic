@@ -6,7 +6,39 @@ import RelatedTools from "@/components/RelatedTools";
 function validateBase64Url(part: string) { if (!/^[A-Za-z0-9_-]*$/.test(part) || part.length % 4 === 1) throw new Error("Invalid base64url"); }
 function decodePart(part: string) { validateBase64Url(part); const normalized = part.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(part.length / 4) * 4, "="); const bytes = Uint8Array.from(atob(normalized), c => c.charCodeAt(0)); return new TextDecoder("utf-8", { fatal: true }).decode(bytes); }
 function isJsonObject(value: unknown): value is Record<string, unknown> { return typeof value === "object" && value !== null && !Array.isArray(value); }
-function parsePart(part: string) { const text = decodePart(part); const parsed: unknown = JSON.parse(text); if (!isJsonObject(parsed)) throw new Error("JWT part is not an object"); return { value: JSON.stringify(parsed, null, 2), object: parsed }; }
+function canonicalDecimal(value: string) {
+  const match = /^(-?)(\d+)(?:\.(\d+))?(?:[eE]([+-]?\d+))?$/.exec(value);
+  if (!match) return null;
+  const fraction = match[3] || "";
+  let digits = `${match[2]}${fraction}`.replace(/^0+/, "");
+  if (!digits) return "0";
+  let exponent = Number(match[4] || 0) - fraction.length;
+  while (digits.endsWith("0")) { digits = digits.slice(0, -1); exponent += 1; }
+  return `${match[1]}${digits}e${exponent}`;
+}
+function rejectRoundedJsonNumbers(source: string) {
+  let inString = false;
+  let escaped = false;
+  for (let i = 0; i < source.length; i += 1) {
+    const char = source[i];
+    if (inString) {
+      if (escaped) escaped = false;
+      else if (char === "\\") escaped = true;
+      else if (char === '"') inString = false;
+      continue;
+    }
+    if (char === '"') { inString = true; continue; }
+    if (char === "-" || (char >= "0" && char <= "9")) {
+      const token = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/.exec(source.slice(i))?.[0];
+      if (token) {
+        const parsed = Number(token);
+        if (!Number.isFinite(parsed) || Object.is(parsed, -0) || canonicalDecimal(token) !== canonicalDecimal(String(parsed))) throw new Error("Rounded JSON number");
+        i += token.length - 1;
+      }
+    }
+  }
+}
+function parsePart(part: string) { const text = decodePart(part); rejectRoundedJsonNumbers(text); const parsed: unknown = JSON.parse(text); if (!isJsonObject(parsed)) throw new Error("JWT part is not an object"); return { value: JSON.stringify(parsed, null, 2), object: parsed }; }
 export default function JwtDecoder() { const { t } = useI18n(); const [token,setToken]=useState(""); const [header,setHeader]=useState(""); const [payload,setPayload]=useState(""); const [signature,setSignature]=useState(""); const [error,setError]=useState(""); const [claims,setClaims]=useState<Record<string,unknown> | null>(null);
  function decode(raw=token){setError("");setHeader("");setPayload("");setSignature("");setClaims(null);const value=raw.trim();if(!value)return;if(value.length>1024*1024){setError(t("jwt.tooLarge"));return;}const parts=value.split(".");if(parts.length!==3){setError(t("jwt.parts"));return;}try{validateBase64Url(parts[2]);const h=parsePart(parts[0]);const p=parsePart(parts[1]);setHeader(h.value);setPayload(p.value);setSignature(parts[2]);setClaims(p.object);}catch{setError(t("jwt.invalid"));}}
  const claimTime=(key:string)=>{const value=claims?.[key];if(typeof value!=="number"||!Number.isFinite(value))return null;const date=new Date(value*(value>1e12?0.001:1000));return Number.isNaN(date.getTime())?null:date;};
