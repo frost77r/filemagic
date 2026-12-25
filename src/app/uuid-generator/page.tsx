@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useRef } from "react";
 import { useI18n } from "@/lib/i18n/context";
 import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
@@ -27,6 +27,13 @@ export default function UuidGenerator() {
   const [copiedAll, setCopiedAll] = useState(false);
   const [uppercase, setUppercase] = useState(false);
   const [noDashes, setNoDashes] = useState(false);
+  const copyRequestRef = useRef(0);
+
+  const invalidateCopyFeedback = () => {
+    copyRequestRef.current += 1;
+    setCopiedIdx(null);
+    setCopiedAll(false);
+  };
 
   const format = (uuid: string) => {
     let result = uppercase ? uuid.toUpperCase() : uuid;
@@ -37,29 +44,43 @@ export default function UuidGenerator() {
   const generate = useCallback(() => {
     const newUuids = Array.from({ length: Math.max(1, Math.min(100, count)) }, () => generateUUID());
     setUuids(newUuids);
-    setCopiedIdx(null);
-    setCopiedAll(false);
+    invalidateCopyFeedback();
   }, [count]);
 
+  const updateFormat = (update: () => void) => {
+    update();
+    invalidateCopyFeedback();
+  };
+
   const copyOne = async (uuid: string, idx: number) => {
+    const request = ++copyRequestRef.current;
     try {
       if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(format(uuid));
+      if (copyRequestRef.current !== request) return;
       setCopiedIdx(idx);
-      setTimeout(() => setCopiedIdx((current) => current === idx ? null : current), 2000);
+      setTimeout(() => {
+        if (copyRequestRef.current === request) setCopiedIdx((current) => current === idx ? null : current);
+      }, 2000);
     } catch {
+      if (copyRequestRef.current !== request) return;
       setCopiedIdx(null);
       setCopiedAll(false);
     }
   };
 
   const copyAll = async () => {
+    const request = ++copyRequestRef.current;
     try {
       if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(uuids.map(format).join("\n"));
+      if (copyRequestRef.current !== request) return;
       setCopiedAll(true);
-      setTimeout(() => setCopiedAll(false), 2000);
+      setTimeout(() => {
+        if (copyRequestRef.current === request) setCopiedAll(false);
+      }, 2000);
     } catch {
+      if (copyRequestRef.current !== request) return;
       setCopiedAll(false);
       setCopiedIdx(null);
     }
@@ -96,11 +117,11 @@ export default function UuidGenerator() {
               />
             </div>
             <label className="flex items-center gap-2 text-sm cursor-pointer">
-              <input type="checkbox" checked={uppercase} onChange={(e) => setUppercase(e.target.checked)} className="rounded" />
+              <input type="checkbox" checked={uppercase} onChange={(e) => updateFormat(() => setUppercase(e.target.checked))} className="rounded" />
               {t("tools.uuidGenerator.uppercase")}
             </label>
             <label className="flex items-center gap-2 text-sm cursor-pointer">
-              <input type="checkbox" checked={noDashes} onChange={(e) => setNoDashes(e.target.checked)} className="rounded" />
+              <input type="checkbox" checked={noDashes} onChange={(e) => updateFormat(() => setNoDashes(e.target.checked))} className="rounded" />
               {t("tools.uuidGenerator.noDashes")}
             </label>
             <button
