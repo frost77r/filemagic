@@ -19,6 +19,7 @@ function bytesToBase64(bytes: Uint8Array) {
 
 function base64ToText(value: string) {
   const binary = atob(value);
+  if (btoa(binary) !== value) throw new Error("Non-canonical Base64");
   const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
   return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
 }
