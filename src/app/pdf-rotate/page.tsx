@@ -34,8 +34,15 @@ export default function PdfRotate() {
   };
 
   const parsePageRange = (rangeStr: string, maxPages: number): number[] => {
+    if (rangeStr.length > 10_000) {
+      throw new Error("Page selection is too long. Please use a shorter page range.");
+    }
+    const maxSelectedPages = 500;
     const trimmedRange = rangeStr.trim().toLowerCase();
     if (!trimmedRange || trimmedRange === "all") {
+      if (maxPages > maxSelectedPages) {
+        throw new Error(`Please select no more than ${maxSelectedPages} pages at a time.`);
+      }
       return Array.from({ length: maxPages }, (_, i) => i);
     }
 
@@ -62,7 +69,12 @@ export default function PdfRotate() {
         throw new Error("Page ranges must start with the smaller page number.");
       }
 
-      for (let page = start; page <= end; page++) pages.add(page - 1);
+      for (let page = start; page <= end; page++) {
+        pages.add(page - 1);
+        if (pages.size > maxSelectedPages) {
+          throw new Error(`Please select no more than ${maxSelectedPages} pages at a time.`);
+        }
+      }
     }
 
     return Array.from(pages).sort((a, b) => a - b);
