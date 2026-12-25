@@ -52,7 +52,7 @@ export default function Page() {
       </header>
       <section className="space-y-4 rounded-2xl border bg-white p-6 dark:bg-gray-900">
         <label className="block font-medium">{copy.label}
-          <input type={visible ? "text" : "password"} autoComplete="new-password" value={password} onChange={(event) => { const value = event.target.value; setPassword(value); setTooLong(Array.from(value).length > 1024); }} className="mt-2 block min-h-11 w-full rounded border bg-gray-50 p-3 dark:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2" />
+          <input type={visible ? "text" : "password"} autoComplete="new-password" value={password} onChange={(event) => { const value = event.target.value; setPassword(value); setTooLong(Array.from(value).length > 1024); }} className="mt-2 block min-h-11 min-w-0 w-full rounded border bg-gray-50 p-3 dark:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2" />
         </label>
         <div className="flex flex-wrap gap-3">
           <button type="button" onClick={() => setVisible((current) => !current)} className="min-h-11 rounded-sm px-2 text-violet-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2">{visible ? copy.hide : copy.show}</button>

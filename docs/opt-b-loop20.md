@@ -4,13 +4,10 @@
 
 ## 本轮审查与修改
 
-- 回看最近提交及第 19 轮记录，避开已处理的 JSON to XML 等页面；抽查 NATO Phonetic Alphabet、Roman Numeral Converter、User-Agent Parser、MIME Type Lookup 与 HTTP Status Code Lookup。
-- NATO 结果区和文本输入区增加 `min-w-0` 与清晰的 `focus-visible` 焦点环；复制按钮提升触控高度，避免长结果在小屏网格中撑宽。
-- Roman Numeral Converter 两个输入控件增加最小触控高度、显式焦点环与 `min-w-0`，输出允许长内容换行。
-- User-Agent Parser 的主输入增加窄屏约束与焦点提示，示例选择器增加触控高度、宽度约束及键盘焦点环。
-- MIME Type Lookup 的搜索框增加焦点提示和最小宽度约束；复制、示例、清空等操作统一可见焦点样式和触控尺寸，MIME 长字符串允许在结果卡片换行。
-- HTTP Status Code Lookup 的操作链接按钮增加 44px 触控高度；此前已有可见焦点环，本轮保留并提升触控可用性。
-- 未修改共享注册/i18n文件或工具处理逻辑；仅修改 `src/app` 工具页面与本轮记录。未启动常驻服务、未部署、未 push。
+- 回看最近提交与第 19 轮记录，确认近期提交主要涉及 Crontab Generator、PDF to Images 等，避开刚完成的页面后抽查 Image Background Color、Images to PDF、PDF Remove Pages 与 CSV to Excel。
+- Image Background Color 的容差滑块通过键盘可调整，但标签没有明确关联，动态百分比也未作为滑块值播报；为滑块绑定可见标签，并使用 `aria-valuetext` 暴露百分比。
+- 图片预览/设置两列布局补充 `min-w-0`，避免窄视口下网格内容导致布局溢出。
+- 其余抽查页面未发现本轮需要修改的明确视觉或键盘问题。仅修改工具页面和本记录；未改共享注册/i18n文件，未启动常驻服务、未部署、未 push。
 
 ## 验证
 
@@ -19,11 +16,7 @@
 
 ## 变更文件
 
-- `src/app/nato-phonetic-alphabet/page.tsx`
-- `src/app/roman-numeral-converter/page.tsx`
-- `src/app/user-agent-parser/page.tsx`
-- `src/app/mime-type-lookup/page.tsx`
-- `src/app/http-status-code/page.tsx`
+- `src/app/image-background-color/page.tsx`
 - `docs/opt-b-loop20.md`
 
 ## Git
@@ -32,7 +25,7 @@
 
 ## 后续
 
-- 后续继续抽查未覆盖工具页，优先关注图片/PDF工具的文件选择、拖放和结果状态键盘可达性，以及深色模式文本对比度。
+- 继续抽查尚未近期复核的页面，重点检查文件工具的键盘状态反馈和窄屏布局。
 
 Co-Authored-By: Claude Code <noreply@anthropic.com>
 
