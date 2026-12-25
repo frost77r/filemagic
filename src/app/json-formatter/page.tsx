@@ -239,14 +239,14 @@ export default function JsonFormatter() {
               <button
                 type="button"
                 onClick={handleFormat}
-                className="min-h-11 px-3 py-1 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 rounded-lg text-sm font-medium hover:bg-yellow-200 transition-colors flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500 focus-visible:ring-offset-2"
+                className="min-h-11 px-3 py-1 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 rounded-lg text-sm font-medium hover:bg-yellow-200 transition-colors flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900"
               >
                 <Maximize2 className="w-3 h-3" /> {t("tools.jsonFormatter.format")}
               </button>
               <button
                 type="button"
                 onClick={handleMinify}
-                className="min-h-11 px-3 py-1 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-400 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500 focus-visible:ring-offset-2"
+                className="min-h-11 px-3 py-1 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-400 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900"
               >
                 <Minimize2 className="w-3 h-3" /> {t("tools.jsonFormatter.minify")}
               </button>
@@ -266,13 +266,13 @@ export default function JsonFormatter() {
               setSuccess(null);
             }}
             placeholder={t("tools.jsonFormatter.pastePlaceholder")}
-            className="min-h-11 min-w-0 w-full h-[400px] p-6 rounded-3xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500 focus-visible:ring-offset-2 transition-all shadow-inner"
+            className="min-h-11 min-w-0 w-full h-[400px] p-6 rounded-3xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900 transition-all shadow-inner"
           />
           <div className="flex flex-wrap gap-4">
             <button 
               type="button"
               onClick={handleValidate}
-              className="min-h-11 min-w-0 flex-1 bg-yellow-600 hover:bg-yellow-700 text-white font-semibold py-3 px-6 rounded-full transition-colors flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500 focus-visible:ring-offset-2"
+              className="min-h-11 min-w-0 flex-1 bg-yellow-600 hover:bg-yellow-700 text-white font-semibold py-3 px-6 rounded-full transition-colors flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900"
             >
               <Braces className="w-5 h-5" /> {t("tools.jsonFormatter.validate")}
             </button>
@@ -280,7 +280,7 @@ export default function JsonFormatter() {
               type="button"
               onClick={handleCopy}
               disabled={!jsonInput}
-              className="min-h-11 px-6 py-3 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full font-semibold transition-colors flex items-center justify-center gap-2 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500 focus-visible:ring-offset-2"
+              className="min-h-11 px-6 py-3 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full font-semibold transition-colors flex items-center justify-center gap-2 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900"
             >
               <Copy className="w-5 h-5" /> {t("tools.jsonFormatter.copy")}
             </button>
@@ -288,7 +288,7 @@ export default function JsonFormatter() {
               type="button"
               onClick={handleDownload}
               disabled={!jsonInput}
-              className="min-h-11 px-6 py-3 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full font-semibold transition-colors flex items-center justify-center gap-2 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500 focus-visible:ring-offset-2"
+              className="min-h-11 px-6 py-3 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full font-semibold transition-colors flex items-center justify-center gap-2 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900"
             >
               <Download className="w-5 h-5" /> {t("tools.jsonFormatter.download")}
             </button>

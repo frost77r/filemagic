@@ -169,7 +169,7 @@ export default function PdfReorder() {
                    <button
                      type="button"
                      onClick={() => { selectionId.current += 1; setFile(null); setPages([]); setIsProcessing(false); setNotice(""); }}
-                     className="min-h-11 rounded-sm px-6 py-2 text-gray-600 dark:text-gray-300 font-bold hover:text-red-500 dark:hover:text-red-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950"
+                     className="min-h-11 rounded-sm px-6 py-2 text-gray-600 dark:text-gray-300 font-bold hover:text-red-500 dark:hover:text-red-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-red-300 dark:focus-visible:ring-offset-gray-950"
                    >
                      Reset
                    </button>
@@ -194,13 +194,13 @@ disabled={isProcessing || pages.length === 0}
                       <div className="flex items-center justify-between gap-1">
                          <span className="text-xs font-bold text-gray-500 dark:text-gray-400">#{index + 1}</span>
                          <div className="flex gap-1">
-                            <button type="button" aria-label={`Move page ${index + 1} left`} onClick={() => movePage(index, "left")} disabled={isProcessing || index === 0} className="min-h-11 min-w-11 rounded p-2 hover:bg-gray-200 dark:hover:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 disabled:opacity-30">
+                            <button type="button" aria-label={`Move page ${index + 1} left`} onClick={() => movePage(index, "left")} disabled={isProcessing || index === 0} className="min-h-11 min-w-11 rounded p-2 hover:bg-gray-200 dark:hover:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-1 focus-visible:ring-offset-gray-50 dark:focus-visible:ring-blue-300 dark:focus-visible:ring-offset-gray-900 disabled:opacity-30">
                                <ArrowLeft className="w-3 h-3" aria-hidden="true" />
                             </button>
-                            <button type="button" aria-label={`Move page ${index + 1} right`} onClick={() => movePage(index, "right")} disabled={isProcessing || index === pages.length - 1} className="min-h-11 min-w-11 rounded p-2 hover:bg-gray-200 dark:hover:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 disabled:opacity-30">
+                            <button type="button" aria-label={`Move page ${index + 1} right`} onClick={() => movePage(index, "right")} disabled={isProcessing || index === pages.length - 1} className="min-h-11 min-w-11 rounded p-2 hover:bg-gray-200 dark:hover:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-1 focus-visible:ring-offset-gray-50 dark:focus-visible:ring-blue-300 dark:focus-visible:ring-offset-gray-900 disabled:opacity-30">
                                <ArrowRight className="w-3 h-3" aria-hidden="true" />
                             </button>
-                            <button type="button" aria-label={`Remove page ${index + 1}`} onClick={() => removePage(index)} disabled={isProcessing || pages.length <= 1} className="min-h-11 min-w-11 rounded p-2 hover:text-red-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-40">
+                            <button type="button" aria-label={`Remove page ${index + 1}`} onClick={() => removePage(index)} disabled={isProcessing || pages.length <= 1} className="min-h-11 min-w-11 rounded p-2 hover:text-red-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-1 focus-visible:ring-offset-gray-50 dark:focus-visible:ring-red-300 dark:focus-visible:ring-offset-gray-900 disabled:cursor-not-allowed disabled:opacity-40">
                                <Trash2 className="w-3 h-3" aria-hidden="true" />
                             </button>
                          </div>
