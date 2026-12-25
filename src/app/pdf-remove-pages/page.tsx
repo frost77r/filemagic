@@ -15,6 +15,10 @@ export default function PdfRemovePages() {
   const parsePageRange = (input: string, maxPages: number): Set<number> => {
     const pages = new Set<number>();
     const parts = input.split(",");
+    if (input.length > 200_000 || parts.length > 5_000) {
+      throw new Error("Page selection is too long. Select up to 5,000 pages at a time.");
+    }
+    let expandedPages = 0;
 
     for (const rawPart of parts) {
       const part = rawPart.trim();
@@ -28,6 +32,10 @@ export default function PdfRemovePages() {
       const end = Number(rangeMatch?.[2] ?? pageMatch?.[1]);
       if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start < 1 || end < start || end > maxPages) {
         throw new Error(`Page numbers must be between 1 and ${maxPages}, and ranges must ascend.`);
+      }
+      expandedPages += end - start + 1;
+      if (expandedPages > 5000) {
+        throw new Error("Removing pages is limited to 5,000 selected pages at a time to keep browser memory usage manageable.");
       }
       for (let page = start; page <= end; page++) pages.add(page);
     }
