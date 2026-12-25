@@ -71,9 +71,9 @@ export default function Page() {
       </header>
       <section className="space-y-4 rounded-2xl border bg-white p-6 dark:bg-gray-900">
         <div ref={captureRef} role="group" aria-describedby="key-capture-help" tabIndex={0} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} className="min-h-11 rounded-xl border-2 border-dashed p-8 text-center outline-none focus:border-violet-500 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2" aria-label={copy.title}>{focused ? copy.focus : copy.blur}</div>
-        <p id="key-capture-help" className="text-sm text-gray-500 dark:text-gray-400">{focused ? copy.focus : copy.blur}</p>
+        <p id="key-capture-help" className="text-sm text-gray-600 dark:text-gray-400">{focused ? copy.focus : copy.blur}</p>
         <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">{keyAnnouncement}</p>
-        {!info && <p className="text-sm text-gray-500 dark:text-gray-400">{copy.empty}</p>}
+        {!info && <p className="text-sm text-gray-600 dark:text-gray-400">{copy.empty}</p>}
         {info && <dl className="grid gap-3 sm:grid-cols-2">{infoRows.map(([key, value]) => <div key={key} className="min-w-0 rounded bg-gray-50 p-3 dark:bg-gray-800"><dt className="text-sm text-gray-500 dark:text-gray-400">{key}</dt><dd className="break-all font-mono">{value}</dd></div>)}</dl>}
         <div className="flex flex-wrap gap-3">
           <button type="button" disabled={!info} onClick={() => void copySummary()} className="min-h-11 rounded-full bg-violet-600 px-5 py-2 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 disabled:opacity-50">{copy.copy}</button>

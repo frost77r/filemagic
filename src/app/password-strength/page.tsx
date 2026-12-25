@@ -59,7 +59,7 @@ export default function Page() {
           <button type="button" onClick={() => { setPassword(""); setTooLong(false); setVisible(false); }} className="min-h-11 rounded-sm px-2 text-violet-600 dark:text-violet-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2">{copy.clear}</button>
         </div>
         {tooLong && <p role="alert" className="text-red-600 dark:text-red-400">{copy.limit}</p>}
-        {!password && <p className="text-sm text-gray-500 dark:text-gray-400">{copy.empty}</p>}
+        {!password && <p className="text-sm text-gray-600 dark:text-gray-400">{copy.empty}</p>}
         {result && <div className="space-y-2 rounded bg-gray-50 p-4 dark:bg-gray-800">
           <p className="text-lg font-semibold">{levels[result.level]}</p>
           <p>{result.length} {copy.characterCount} · ~{Math.floor(result.entropy)} bits ({copy.estimate})</p>
