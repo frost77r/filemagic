@@ -121,7 +121,7 @@ export default function ImageConverter() {
           multiple={true}
           maxSizeMB={20}
         />
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm text-gray-500 dark:text-gray-400">
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm text-gray-600 dark:text-gray-400">
           <Info className="w-4 h-4 text-indigo-500" />
           <p className="min-w-0 text-gray-600 dark:text-gray-400">Processing a large number of images may take a few moments.</p>
         </div>
@@ -135,17 +135,17 @@ export default function ImageConverter() {
         <h3 className="text-2xl font-bold mt-10 mb-4">{t("tools.imageConverter.howTo.title")}</h3>
         <div className="bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm not-prose">
           <div className="space-y-4">
-            <div className="flex gap-4">
+            <div className="flex min-w-0 gap-4">
               <div className="w-8 h-8 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
-              <p className="text-gray-700 dark:text-gray-300">{t("tools.imageConverter.howTo.step1")}</p>
+              <p className="min-w-0 break-words text-gray-700 dark:text-gray-300">{t("tools.imageConverter.howTo.step1")}</p>
             </div>
-            <div className="flex gap-4">
+            <div className="flex min-w-0 gap-4">
               <div className="w-8 h-8 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
-              <p className="text-gray-700 dark:text-gray-300">{t("tools.imageConverter.howTo.step2")}</p>
+              <p className="min-w-0 break-words text-gray-700 dark:text-gray-300">{t("tools.imageConverter.howTo.step2")}</p>
             </div>
-            <div className="flex gap-4">
+            <div className="flex min-w-0 gap-4">
               <div className="w-8 h-8 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
-              <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.imageConverter.howTo.step3") }} />
+              <p className="min-w-0 break-words text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.imageConverter.howTo.step3") }} />
             </div>
           </div>
         </div>

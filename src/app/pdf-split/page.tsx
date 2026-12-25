@@ -169,7 +169,7 @@ export default function PdfSplit() {
                 <span className="font-semibold text-gray-900 dark:text-white">Split every page into separate PDFs</span>
               </label>
               {mode === "split_all" && (
-                <p className="ml-8 mt-2 text-sm text-gray-500 dark:text-gray-400">
+                <p className="ml-8 mt-2 text-sm text-gray-600 dark:text-gray-400">
                   This will generate a ZIP file containing each page as an individual PDF.
                 </p>
               )}

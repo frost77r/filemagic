@@ -4,19 +4,19 @@
 
 ## 本轮审查与修改
 
-- 回看近期提交和前序记录，确认 Regex Tester、IPv4 Subnet Calculator 的窄屏控件优化已存在，避免重复修改；本轮转向 CSV to Excel 页面检查窄屏内容布局。
-- CSV to Excel 的三条步骤说明位于横向 flex 行内，说明文本作为 flex 子项缺少 `min-w-0`，在窄屏及长文本/长链接场景可能撑开父容器。为三条说明增加 `min-w-0 flex-1`，让文本能在剩余空间内正常收缩换行。
-- 其余抽查的 Device Information、YAML Viewer 具有长值断行/最小宽度保护和可见焦点状态；没有发现值得叠加的样式问题。
+- 回看近期提交与前序记录，确认 CSV to Excel、Image Converter、ETA Calculator 等刚检查过的页面不重复改动；本轮检查 HTTP Status Code Lookup、IBAN Validator、MIME Type Lookup。
+- HTTP Status Code Lookup 的结果列表随搜索即时变化，但没有针对结果数量的实时播报。新增原子化、视觉隐藏的 `role="status"` 区域，搜索或筛选后会告知匹配状态码数量；保留可见的空结果说明。
+- IBAN Validator 与 MIME Type Lookup 的输入/结果区已有窄屏收缩、断行和可见键盘焦点样式；本次未发现需要改动的问题。
 - 未修改共享注册/i18n文件或工具处理逻辑；未启动常驻服务、未部署、未 push。
 
 ## 验证
 
 - `git diff --check`：通过。
-- `npx --no-install tsc --noEmit`：未能运行；当前环境没有安装 TypeScript compiler，npx 返回 “This is not the tsc command you are looking for”。未安装依赖。
+- `npx --no-install tsc --noEmit`：尝试执行但环境未安装 TypeScript compiler；npx 提示 “This is not the tsc command you are looking for”。未安装依赖。
 
 ## 变更文件
 
-- `src/app/csv-to-excel/page.tsx`
+- `src/app/http-status-code/page.tsx`
 - `docs/opt-b-loop23.md`
 
 ## Git

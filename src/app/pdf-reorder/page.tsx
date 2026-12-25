@@ -160,6 +160,7 @@ export default function PdfReorder() {
                 <div className="min-w-0">
                    <h3 className="break-all text-xl font-bold text-gray-900 dark:text-white">{file.name}</h3>
                    <p className="text-sm text-gray-500 dark:text-gray-400" role="status" aria-live="polite">{pages.length} pages</p>
+                   {isProcessing && <p className="mt-1 text-sm font-medium text-blue-700 dark:text-blue-300" role="status" aria-live="polite">Preparing PDF pages…</p>}
                 </div>
                 <div className="flex flex-wrap gap-3">
                    <button
