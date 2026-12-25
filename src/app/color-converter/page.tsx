@@ -62,18 +62,18 @@ export default function ColorConverter() {
   }, []);
 
   const syncFromRgb = useCallback((r: number, g: number, b: number) => {
-    r = Math.max(0, Math.min(255, r));
-    g = Math.max(0, Math.min(255, g));
-    b = Math.max(0, Math.min(255, b));
+    r = Math.round(Math.max(0, Math.min(255, r)));
+    g = Math.round(Math.max(0, Math.min(255, g)));
+    b = Math.round(Math.max(0, Math.min(255, b)));
     setRgb({ r, g, b });
     setHex(rgbToHex(r, g, b));
     setHsl(rgbToHsl(r, g, b));
   }, []);
 
   const syncFromHsl = useCallback((h: number, s: number, l: number) => {
-    h = Math.max(0, Math.min(360, h));
-    s = Math.max(0, Math.min(100, s));
-    l = Math.max(0, Math.min(100, l));
+    h = Math.round(Math.max(0, Math.min(360, h)));
+    s = Math.round(Math.max(0, Math.min(100, s)));
+    l = Math.round(Math.max(0, Math.min(100, l)));
     setHsl({ h, s, l });
     const result = hslToRgb(h, s, l);
     setRgb(result);
