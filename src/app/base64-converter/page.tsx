@@ -148,7 +148,7 @@ export default function Base64Converter() {
           </label>
           <textarea
             id="base64-input"
-            maxLength={MAX_INPUT_LENGTH}
+            maxLength={MAX_INPUT_LENGTH + 1}
             aria-describedby="base64-input-limit"
             value={input}
             onChange={(e) => handleInputChange(e.target.value)}
