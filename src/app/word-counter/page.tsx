@@ -70,7 +70,7 @@ export default function WordCounter() {
               type="button"
               onClick={() => setTextInput("")}
               aria-label="Clear all text"
-              className="min-h-11 min-w-0 text-red-700 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 rounded flex items-center gap-1 text-sm font-medium transition-colors"
+              className="min-h-11 min-w-11 px-2 text-red-700 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 rounded flex items-center gap-1 text-sm font-medium transition-colors"
             >
               <Trash2 className="w-4 h-4" /> Clear All
             </button>

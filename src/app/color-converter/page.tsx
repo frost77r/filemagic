@@ -165,7 +165,7 @@ export default function ColorConverter() {
             <div className="space-y-3">
               {(["r", "g", "b"] as const).map((ch) => (
                 <div key={ch} className="flex items-center gap-3">
-                  <span className="w-6 text-sm font-bold text-red-700 uppercase">{ch}</span>
+                  <span className="w-6 text-sm font-bold uppercase text-gray-700 dark:text-gray-300">{ch}</span>
                   <input
                     aria-label={`${ch.toUpperCase()} channel`}
                     type="range"
