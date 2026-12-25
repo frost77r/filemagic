@@ -14,7 +14,7 @@ export default function TomlToJson() {
   const [notice, setNotice] = useState("");
   const convert = () => {
     try { setOutput(formatJson(tomlToJson(input))); setError(""); setNotice(""); }
-    catch (e) { setOutput(""); setError(e instanceof Error ? e.message : "Unable to parse TOML."); }
+    catch (e) { setOutput(""); setError(e instanceof Error ? e.message : "Unable to parse TOML."); setNotice(""); }
   };
   const copy = async () => {
     try { await navigator.clipboard.writeText(output); setNotice("Copied to clipboard."); }
