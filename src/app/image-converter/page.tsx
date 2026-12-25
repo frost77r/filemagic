@@ -93,7 +93,7 @@ export default function ImageConverter() {
               className={`min-h-11 min-w-16 rounded-full px-4 py-2 text-sm font-bold uppercase transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2 ${
                 targetFormat === format
                   ? "bg-indigo-600 text-white shadow-md shadow-indigo-500/20"
-                  : "bg-gray-100 dark:bg-gray-900 text-gray-500 hover:bg-gray-200 dark:hover:bg-gray-800"
+                  : "bg-gray-100 dark:bg-gray-900 text-gray-500 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-800"
               }`}
             >
               {format}
@@ -110,7 +110,7 @@ export default function ImageConverter() {
           multiple={true}
           maxSizeMB={20}
         />
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm text-gray-500">
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm text-gray-500 dark:text-gray-400">
           <Info className="w-4 h-4 text-indigo-500" />
           <p className="min-w-0 text-gray-600 dark:text-gray-400">Processing a large number of images may take a few moments.</p>
         </div>
