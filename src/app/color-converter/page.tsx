@@ -92,6 +92,7 @@ export default function ColorConverter() {
   }, [invalidateCopy]);
 
   const syncFromHsl = useCallback((h: number, s: number, l: number) => {
+    if (![h, s, l].every(Number.isFinite)) return;
     invalidateCopy();
     h = Math.round(Math.max(0, Math.min(360, h)));
     s = Math.round(Math.max(0, Math.min(100, s)));
