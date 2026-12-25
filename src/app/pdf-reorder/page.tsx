@@ -42,6 +42,7 @@ export default function PdfReorder() {
       const pdf = await pdfjs.getDocument({ data: arrayBuffer }).promise;
       if (currentSelection !== selectionId.current) return;
       if (pdf.numPages === 0) throw new Error("The PDF has no pages to reorder.");
+      if (pdf.numPages > 500) throw new Error("Reordering is limited to 500 pages at a time to keep browser memory usage manageable.");
 
       const pageThumbnails = [];
       const canvas = document.createElement("canvas");
