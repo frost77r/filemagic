@@ -209,20 +209,20 @@ export default function ImageBackgroundColor() {
           <div className="max-w-4xl mx-auto mb-8 bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm transition-all">
             <div className="grid min-w-0 md:grid-cols-2 gap-8">
               {/* Preview Area */}
-              <div className="flex flex-col items-center">
+              <div className="flex min-w-0 flex-col items-center">
                 <h3 className="text-xl font-bold mb-4">Preview</h3>
-                <div className="w-full bg-gray-50 dark:bg-gray-900 rounded-xl overflow-hidden flex items-center justify-center border border-gray-200 dark:border-gray-700 min-h-[200px] sm:min-h-[300px]">
+                <div className="w-full min-w-0 bg-gray-50 dark:bg-gray-900 rounded-xl overflow-hidden flex items-center justify-center border border-gray-200 dark:border-gray-700 min-h-[200px] sm:min-h-[300px]">
                   <canvas
                     ref={canvasRef}
                     aria-label="Processed image preview"
                     role="img"
-                    className="max-w-full max-h-[400px] object-contain"
+                    className="min-w-0 max-w-full max-h-[400px] object-contain"
                   />
                 </div>
               </div>
 
               {/* Settings Area */}
-              <div>
+              <div className="min-w-0">
                 <h3 className="text-xl font-bold mb-4">Settings</h3>
                 
                 {/* Mode Selection */}

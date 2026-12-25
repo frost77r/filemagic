@@ -69,7 +69,7 @@ export default function WordCounter() {
         <PrivacyBadge localProcessing={true} />
       </div>
 
-      <div className="grid lg:grid-cols-3 gap-8 mb-16">
+      <div className="grid min-w-0 lg:grid-cols-3 gap-8 mb-16">
         <div className="lg:col-span-2 flex flex-col gap-4">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
             <h2 className="text-xl font-bold flex items-center gap-2">
