@@ -82,36 +82,44 @@ export default function PdfReorder() {
   };
 
   const handleDownload = async () => {
-    if (!file) return;
+    if (!file || isProcessing || pages.length === 0) return;
+    const currentSelection = selectionId.current;
+    const selectedFile = file;
+    const selectedPages = pages;
     setIsProcessing(true);
-    
+
     // Yield to the main thread so the "processing" state can render
     await new Promise((resolve) => setTimeout(resolve, 50));
-    
+
     try {
-      const arrayBuffer = await file.arrayBuffer();
+      const arrayBuffer = await selectedFile.arrayBuffer();
+      if (currentSelection !== selectionId.current) return;
       const { PDFDocument } = await import("pdf-lib");
-    const srcDoc = await PDFDocument.load(arrayBuffer);
+      if (currentSelection !== selectionId.current) return;
+      const srcDoc = await PDFDocument.load(arrayBuffer);
       const newDoc = await PDFDocument.create();
 
-      const pageIndices = pages.map(p => p.originalIndex);
+      const pageIndices = selectedPages.map(p => p.originalIndex);
       const copiedPages = await newDoc.copyPages(srcDoc, pageIndices);
-      
+      if (currentSelection !== selectionId.current) return;
+
       copiedPages.forEach(page => newDoc.addPage(page));
 
       const pdfBytes = await newDoc.save();
+      if (currentSelection !== selectionId.current) return;
       const blob = new Blob([pdfBytes as any], { type: "application/pdf" });
       const link = document.createElement("a");
       const downloadUrl = URL.createObjectURL(blob);
       link.href = downloadUrl;
-      link.download = `reordered_${file.name}`;
+      link.download = `reordered_${selectedFile.name}`;
       link.click();
       window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
     } catch (err) {
+      if (currentSelection !== selectionId.current) return;
       console.error("Error saving reordered PDF:", err);
       alert("Failed to save reordered PDF.");
     } finally {
-      setIsProcessing(false);
+      if (currentSelection === selectionId.current) setIsProcessing(false);
     }
   };
 
