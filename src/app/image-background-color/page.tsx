@@ -184,18 +184,19 @@ export default function ImageBackgroundColor() {
                 
                 {/* Mode Selection */}
                 <div className="mb-6">
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  <label htmlFor="image-background-mode" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                     {t("tools.imageBackgroundColor.modeLabel")}
                   </label>
-                  <select 
-                    value={mode} 
+                  <select
+                    id="image-background-mode"
+                    value={mode}
                     onChange={(e) => setMode(e.target.value as ProcessingMode)}
                     className="min-h-11 w-full p-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 transition-all text-gray-900 dark:text-white"
                   >
                     <option value="transparent">{t("tools.imageBackgroundColor.modeTransparent")}</option>
                     <option value="replace">{t("tools.imageBackgroundColor.modeReplace")}</option>
                   </select>
-                  <p className="text-xs text-gray-500 mt-2">
+                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
                     {mode === "transparent" ? t("tools.imageBackgroundColor.modeTransparentDesc") : t("tools.imageBackgroundColor.modeReplaceDesc")}
                   </p>
                 </div>
