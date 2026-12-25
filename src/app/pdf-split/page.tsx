@@ -63,9 +63,15 @@ export default function PdfSplit() {
     if (maxPages === 0) {
       throw new Error("This PDF contains no pages to process.");
     }
+    if (mode === "split_all" && maxPages > 500) {
+      throw new Error("Splitting is limited to 500 pages per PDF to keep browser memory usage manageable. Extract selected pages instead.");
+    }
 
     if (mode === "extract") {
       const pagesToExtract = parsePageRange(pageRange, maxPages);
+      if (pagesToExtract.length > 500) {
+        throw new Error("Extracting is limited to 500 pages at a time to keep browser memory usage manageable.");
+      }
       if (pagesToExtract.length === 0) {
         throw new Error(`Please enter valid page numbers between 1 and ${maxPages}.`);
       }
