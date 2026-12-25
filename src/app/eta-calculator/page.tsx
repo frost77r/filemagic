@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/lib/i18n/context";
 import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
@@ -46,18 +46,27 @@ export default function Page() {
   const [percent, setPercent] = useState("10");
   const [result, setResult] = useState<Result | null>(null);
   const [hasError, setHasError] = useState(false);
+  const [copyStatus, setCopyStatus] = useState("");
+  const copyRequest = useRef(0);
 
   useEffect(() => {
     setStart(localDateTimeValue(new Date(Date.now() - 3_600_000)));
   }, []);
 
+  function invalidateCopy() {
+    copyRequest.current++;
+    setCopyStatus("");
+  }
+
   function update(setter: (value: string) => void, value: string) {
     setter(value);
+    invalidateCopy();
     setResult(null);
     setHasError(false);
   }
 
   function calculate() {
+    invalidateCopy();
     const startMs = Date.parse(start);
     const elapsedHours = Number(elapsed);
     const completedAmount = Number(completed);
@@ -96,6 +105,19 @@ export default function Page() {
       : `${copy.estimated}: ${new Date(result.finish).toLocaleString(({ en: "en-US", zh: "zh-CN", ja: "ja-JP", ko: "ko-KR", es: "es-ES" } as Record<string, string>)[locale] ?? "en-US")} · ${copy.remaining}: ${formatDuration(result.remainingHours, copy)} · ${copy.rate}: ${result.rate.toPrecision(5)} · ${copy.estimateNote}`
     : "";
 
+  async function copyResult() {
+    if (!output) return;
+    const request = ++copyRequest.current;
+    setCopyStatus("");
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(output);
+      if (request === copyRequest.current) setCopyStatus("Copied to clipboard.");
+    } catch {
+      if (request === copyRequest.current) setCopyStatus("Clipboard unavailable; select and copy manually.");
+    }
+  }
+
   return (
     <main className="container mx-auto max-w-3xl px-4 py-12">
       <header className="mb-8 text-center">
@@ -111,7 +133,7 @@ export default function Page() {
           <input type="number" min="0" step="any" value={elapsed} onChange={(event) => update(setElapsed, event.target.value)} className="mt-1 block w-full rounded border bg-gray-50 p-3 dark:bg-gray-800" />
         </label>
         <label className="block font-medium">{copy.mode}
-          <select value={mode} onChange={(event) => { setMode(event.target.value as Mode); setResult(null); setHasError(false); }} className="mt-1 block w-full rounded border bg-gray-50 p-3 dark:bg-gray-800">
+          <select value={mode} onChange={(event) => { setMode(event.target.value as Mode); invalidateCopy(); setResult(null); setHasError(false); }} className="mt-1 block w-full rounded border bg-gray-50 p-3 dark:bg-gray-800">
             <option value="amount">{copy.amountMode}</option>
             <option value="percent">{copy.percentMode}</option>
           </select>
@@ -124,7 +146,8 @@ export default function Page() {
         </label>}
         <button type="button" onClick={calculate} className="rounded-full bg-violet-600 px-5 py-2 text-white">{copy.calculate}</button>
         {hasError && <p role="alert" className="text-red-600">{copy.invalid}</p>}
-        {output && <p role="status" aria-live="polite" className="break-words rounded bg-gray-50 p-4 dark:bg-gray-800">{output}</p>}
+        {output && <div className="flex flex-wrap items-center gap-3 rounded bg-gray-50 p-4 dark:bg-gray-800"><p role="status" aria-live="polite" className="min-w-0 flex-1 break-words">{output}</p><button type="button" onClick={() => void copyResult()} className="shrink-0 rounded border px-3 py-2 text-sm">Copy result</button></div>}
+        {copyStatus && <p role="status" aria-live="polite" className="text-sm text-violet-600">{copyStatus}</p>}
       </section>
       <div className="mt-10"><RelatedTools currentPath="/eta-calculator" /></div>
     </main>
