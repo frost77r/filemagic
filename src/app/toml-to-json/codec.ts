@@ -193,7 +193,7 @@ function parseValue(text: string, line: number): TomlValue {
   }
   if (value.startsWith("'") && value.endsWith("'") && value.length >= 2) {
     const body = value.slice(1, -1);
-    if (body.includes("'") || /[\u0000-\u000a\u000b-\u001f\u007f]/.test(body)) return fail("invalid literal string", line);
+    if (body.includes("'") || /[\u0000-\u0008\u000a-\u001f\u007f]/.test(body)) return fail("invalid literal string", line);
     return body;
   }
   if (value === "true" || value === "false") return value === "true";

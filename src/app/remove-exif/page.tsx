@@ -11,6 +11,7 @@ export default function RemoveExif() {
 
   const handleProcess = async (files: File[]) => {
     const results: { blob: Blob; fileName: string }[] = [];
+    const usedNames = new Set<string>();
 
     for (const file of files) {
       const url = URL.createObjectURL(file);
@@ -35,7 +36,15 @@ export default function RemoveExif() {
 
         const baseName = file.name.substring(0, file.name.lastIndexOf(".")) || file.name;
         const ext = mimeType.split("/")[1].replace("jpeg", "jpg");
-        results.push({ blob, fileName: `${baseName}_cleaned.${ext}` });
+        const stem = `${baseName}_cleaned`;
+        let fileName = `${stem}.${ext}`;
+        let duplicateCount = 2;
+        while (usedNames.has(fileName)) {
+          fileName = `${stem}_${duplicateCount}.${ext}`;
+          duplicateCount += 1;
+        }
+        usedNames.add(fileName);
+        results.push({ blob, fileName });
       } catch (err) {
         console.error(`Error processing ${file.name}:`, err);
         throw new Error(`Failed to clean ${file.name}`);
