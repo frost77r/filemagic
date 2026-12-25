@@ -12,6 +12,7 @@ export default function TimestampConverter() {
   const [timestamp, setTimestamp] = useState("");
   const [dateInput, setDateInput] = useState("");
   const [convertedDate, setConvertedDate] = useState("");
+  const [timestampUnit, setTimestampUnit] = useState<"auto" | "seconds" | "milliseconds">("auto");
   const [now, setNow] = useState(Math.floor(Date.now() / 1000));
   const [copied, setCopied] = useState<string | null>(null);
   const [error, setError] = useState("");
@@ -74,7 +75,7 @@ export default function TimestampConverter() {
       setError("Timestamp must be a safe integer.");
       return;
     }
-    const ms = Math.abs(numeric) >= 1e12 ? numeric : numeric * 1000;
+    const ms = timestampUnit === "milliseconds" ? numeric : timestampUnit === "seconds" ? numeric * 1000 : Math.abs(numeric) >= 1e12 ? numeric : numeric * 1000;
     const d = new Date(ms);
     if (!Number.isFinite(ms) || isNaN(d.getTime())) {
       setConvertedDate("");
@@ -195,6 +196,14 @@ export default function TimestampConverter() {
                 {t("tools.timestampConverter.convert")}
               </button>
             </div>
+            <label className="mt-3 flex flex-wrap items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
+              Timestamp unit
+              <select value={timestampUnit} onChange={(e) => { resetCopyState(); setTimestampUnit(e.target.value as "auto" | "seconds" | "milliseconds"); setConvertedDate(""); setError(""); }} className="min-h-11 rounded-lg border bg-gray-50 px-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 dark:bg-gray-800">
+                <option value="auto">Auto-detect (12+ digits = milliseconds)</option>
+                <option value="seconds">Seconds</option>
+                <option value="milliseconds">Milliseconds</option>
+              </select>
+            </label>
             {convertedDate && (
               <div className="mt-3 flex min-w-0 items-center justify-between gap-2 rounded-xl bg-amber-50 p-3 font-mono text-sm dark:bg-amber-900/20">
                 <span className="min-w-0 break-all">{convertedDate}</span>
