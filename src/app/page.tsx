@@ -209,7 +209,7 @@ export default function Home() {
                         <span className="font-bold text-base group-hover:text-primary-600 transition-colors line-clamp-1">{tool.name}</span>
                       </div>
                       <p className="text-xs text-gray-500 line-clamp-1 mb-3">{tool.desc}</p>
-                      <div className="mt-auto flex items-center text-[10px] font-bold uppercase tracking-wider text-primary-600 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="mt-auto flex items-center text-[10px] font-bold uppercase tracking-wider text-primary-600 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
                         {t("home.openTool")} <ArrowRight className="w-3 h-3 ml-1" />
                       </div>
                     </Link>
