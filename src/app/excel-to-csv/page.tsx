@@ -90,10 +90,11 @@ export default function ExcelToCsv() {
           <div className="max-w-2xl mx-auto mb-8 bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm transition-all">
             <h3 className="text-xl font-bold mb-4">Select Sheet</h3>
             <div className="text-left">
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <label htmlFor="excel-to-csv-sheet" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                 Choose a sheet to convert to CSV:
               </label>
               <select
+                id="excel-to-csv-sheet"
                 value={selectedSheet}
                 onChange={(e) => setSelectedSheet(e.target.value)}
                 className="min-h-11 min-w-0 w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 px-3 py-3 text-gray-900 dark:text-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950 transition-colors"
