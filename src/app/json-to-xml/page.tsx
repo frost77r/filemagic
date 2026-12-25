@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
 import { jsonToXml } from "./codec";
@@ -13,8 +13,10 @@ export default function JsonToXml() {
   const [output, setOutput] = useState("");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const copyRequest = useRef(0);
 
   const invalidate = () => {
+    copyRequest.current++;
     setOutput("");
     setError("");
     setNotice("");
@@ -28,8 +30,15 @@ export default function JsonToXml() {
   };
   const copy = async () => {
     if (!output) return;
-    try { await navigator.clipboard.writeText(output); setNotice("Copied to clipboard."); }
-    catch { setNotice("Copy was not available in this browser."); }
+    const request = ++copyRequest.current;
+    setNotice("");
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(output);
+      if (request === copyRequest.current) setNotice("Copied to clipboard.");
+    } catch {
+      if (request === copyRequest.current) setNotice("Copy was not available in this browser; select and copy the output manually.");
+    }
   };
 
   return <main className="container mx-auto max-w-5xl px-4 py-12">
