@@ -95,7 +95,7 @@ export default function Page() {
       </header>
       <section className="space-y-5 rounded-2xl border bg-white p-6 dark:bg-gray-900">
         <output aria-label={status} className="block max-w-full overflow-x-auto text-center font-mono text-4xl font-bold tabular-nums sm:text-6xl">{formatDuration(elapsed)}</output>
-        <p role="status" aria-live="polite" className="text-center text-sm text-gray-500">{status}</p>
+        <p role="status" aria-live="polite" className="text-center text-sm text-gray-500 dark:text-gray-400">{status}</p>
         <div className="flex flex-wrap justify-center gap-3">
           <button type="button" onClick={toggle} className="min-h-11 rounded-full bg-violet-600 px-5 py-2 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2">{running ? copy.pause : started ? copy.resume : copy.start}</button>
           <button type="button" disabled={!running || laps.length >= 1000} onClick={recordLap} className="min-h-11 rounded-full bg-gray-100 px-5 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 disabled:opacity-50 dark:bg-gray-800">{copy.lap}</button>
