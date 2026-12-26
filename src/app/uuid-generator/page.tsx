@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import { useI18n } from "@/lib/i18n/context";
 import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
@@ -32,6 +32,7 @@ export default function UuidGenerator() {
   const [copyError, setCopyError] = useState(false);
   const [uppercase, setUppercase] = useState(false);
   const [noDashes, setNoDashes] = useState(false);
+  const copyRequest = useRef(0);
 
   useEffect(() => {
     try {
@@ -50,6 +51,7 @@ export default function UuidGenerator() {
   };
 
   const generate = useCallback(() => {
+    copyRequest.current += 1;
     if (!/^\d+$/.test(count) || !Number.isSafeInteger(Number(count)) || Number(count) < 1 || Number(count) > 100) {
       setUuids([]);
       setGenerationError("Enter a whole number from 1 to 100.");
@@ -72,27 +74,33 @@ export default function UuidGenerator() {
   }, [count]);
 
   const copyOne = async (uuid: string, idx: number) => {
+    const request = ++copyRequest.current;
     try {
       await navigator.clipboard.writeText(format(uuid));
+      if (request !== copyRequest.current) return;
       setCopiedIdx(idx);
       setCopyError(false);
     } catch {
+      if (request !== copyRequest.current) return;
       setCopiedIdx(null);
       setCopyError(true);
     }
-    setTimeout(() => setCopiedIdx(null), 2000);
+    setTimeout(() => { if (request === copyRequest.current) setCopiedIdx(null); }, 2000);
   };
 
   const copyAll = async () => {
+    const request = ++copyRequest.current;
     try {
       await navigator.clipboard.writeText(uuids.map(format).join("\n"));
+      if (request !== copyRequest.current) return;
       setCopiedAll(true);
       setCopyError(false);
     } catch {
+      if (request !== copyRequest.current) return;
       setCopiedAll(false);
       setCopyError(true);
     }
-    setTimeout(() => setCopiedAll(false), 2000);
+    setTimeout(() => { if (request === copyRequest.current) setCopiedAll(false); }, 2000);
   };
 
   return (
@@ -118,16 +126,16 @@ export default function UuidGenerator() {
                 min={1}
                 max={100}
                 value={count}
-                onChange={(e) => { setCount(e.target.value); setUuids([]); setGenerationError(""); setCopiedIdx(null); setCopiedAll(false); setCopyError(false); }}
+                onChange={(e) => { copyRequest.current += 1; setCount(e.target.value); setUuids([]); setGenerationError(""); setCopiedIdx(null); setCopiedAll(false); setCopyError(false); }}
                 className="w-20 px-3 py-2 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-mono text-center focus:ring-2 focus:ring-violet-500 outline-none"
               />
             </div>
             <label className="flex items-center gap-2 text-sm cursor-pointer">
-              <input type="checkbox" checked={uppercase} onChange={(e) => setUppercase(e.target.checked)} className="rounded" />
+              <input type="checkbox" checked={uppercase} onChange={(e) => { copyRequest.current += 1; setUppercase(e.target.checked); setCopiedIdx(null); setCopiedAll(false); setCopyError(false); }} className="rounded" />
               {t("tools.uuidGenerator.uppercase")}
             </label>
             <label className="flex items-center gap-2 text-sm cursor-pointer">
-              <input type="checkbox" checked={noDashes} onChange={(e) => setNoDashes(e.target.checked)} className="rounded" />
+              <input type="checkbox" checked={noDashes} onChange={(e) => { copyRequest.current += 1; setNoDashes(e.target.checked); setCopiedIdx(null); setCopiedAll(false); setCopyError(false); }} className="rounded" />
               {t("tools.uuidGenerator.noDashes")}
             </label>
             <button
