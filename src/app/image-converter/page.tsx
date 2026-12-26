@@ -110,7 +110,7 @@ export default function ImageConverter() {
               type="button"
               aria-pressed={targetFormat === format}
               onClick={() => setTargetFormat(format)}
-              className={`min-h-11 min-w-16 rounded-full px-4 py-2 text-sm font-bold uppercase transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2 ${
+              className={`min-h-11 min-w-16 rounded-full px-4 py-2 text-sm font-bold uppercase transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2 dark:focus-visible:ring-indigo-300 dark:focus-visible:ring-offset-gray-950 ${
                 targetFormat === format
                   ? "bg-indigo-600 text-white shadow-md shadow-indigo-500/20"
                   : "bg-gray-100 dark:bg-gray-900 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-800"
