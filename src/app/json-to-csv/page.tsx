@@ -6,8 +6,8 @@ import RelatedTools from "@/components/RelatedTools";
 
 function csvCell(value: unknown): string {
   const text = value == null ? "" : typeof value === "object" ? JSON.stringify(value) : String(value);
-  // Prevent spreadsheet formula execution when users open the exported CSV.
-  const safeText = /^[\t\r ]*[=+@-]/.test(text) ? `'${text}` : text;
+  // Prefix only user-controlled strings: a numeric negative value is data, not a formula.
+  const safeText = typeof value === "string" && /^[\t\r ]*[=+@-]/.test(text) ? `'${text}` : text;
   return /[",\r\n]/.test(safeText) ? `"${safeText.replace(/"/g, '""')}"` : safeText;
 }
 function topLevelKeysInSource(input: string): string[] {
