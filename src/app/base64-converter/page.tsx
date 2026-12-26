@@ -26,6 +26,7 @@ export default function Base64Converter() {
         setOutput(decodeURIComponent(escape(atob(input))));
       }
     } catch {
+      setOutput("");
       setError(t("tools.base64Converter.invalidInput"));
     }
   };
