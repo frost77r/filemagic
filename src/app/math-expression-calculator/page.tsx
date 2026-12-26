@@ -117,7 +117,6 @@ function evaluateExpression(source: string): number {
     if (take() !== ")") throw new Error("Missing parenthesis");
     if (name === "sqrt" && argument < 0) throw new Error("Invalid square root");
     if ((name === "log" || name === "ln") && argument <= 0) throw new Error("Invalid logarithm");
-    if (name === "tan" && Math.abs(Math.cos(argument)) < 1e-12) throw new Error("Tangent undefined");
     const value = name === "sqrt" ? Math.sqrt(argument)
       : name === "abs" ? Math.abs(argument)
         : name === "sin" ? Math.sin(argument)

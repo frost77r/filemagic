@@ -156,7 +156,6 @@ export default function ImageBackgroundColor() {
           data[i] = newRgb.r;
           data[i + 1] = newRgb.g;
           data[i + 2] = newRgb.b;
-          data[i + 3] = 255;
         }
       }
       ctx.putImageData(imgData, 0, 0);
@@ -197,7 +196,6 @@ export default function ImageBackgroundColor() {
             data[i] = newRgb.r;
             data[i + 1] = newRgb.g;
             data[i + 2] = newRgb.b;
-            data[i + 3] = 255;
           }
         }
         ctx.putImageData(imgData, 0, 0);
