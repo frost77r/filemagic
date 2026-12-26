@@ -4,6 +4,18 @@ import { useI18n } from "@/lib/i18n/context";
 import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
 
+const MAX_INPUT = 200_000;
+const MAX_NODES = 10_000;
+const MAX_DEPTH = 100;
+
+function inspectJson(value: unknown, depth = 0, state = { nodes: 0 }): void {
+  state.nodes += 1;
+  if (depth > MAX_DEPTH || state.nodes > MAX_NODES) throw new Error("JSON is too deep or contains too many values.");
+  if (value !== null && typeof value === "object") {
+    for (const child of Object.values(value)) inspectJson(child, depth + 1, state);
+  }
+}
+
 function rejectRoundedNumbers(source: string): void {
   let inString = false;
   let escaped = false;
@@ -70,8 +82,10 @@ function topLevelKeysInSource(input: string): string[] {
   return [...keys];
 }
 function convert(input: string): string {
+  if (input.length > MAX_INPUT) throw new Error("Input is too large.");
   rejectRoundedNumbers(input);
   const data: unknown = JSON.parse(input);
+  inspectJson(data);
   if (!Array.isArray(data) || !data.every(row => row !== null && typeof row === "object" && !Array.isArray(row))) throw new Error("Expected an array of objects.");
   const rows = data as Record<string, unknown>[];
   if (!rows.length) return "";
@@ -88,7 +102,13 @@ export default function JsonToCsv() {
   const { t } = useI18n();
   const [input, setInput] = useState('[{"name":"Ada","score":42},{"name":"Lin","score":37}]');
   const [notice, setNotice] = useState("");
-  const result = useMemo(() => { try { return { csv: input.trim() ? convert(input) : "", error: "" }; } catch { return { csv: "", error: input.trim() ? t("jsonCsv.invalid") : "" }; } }, [input, t]);
+  const result = useMemo(() => {
+    try { return { csv: input.trim() ? convert(input) : "", error: "" }; }
+    catch (error) {
+      const message = error instanceof Error ? error.message : "";
+      return { csv: "", error: input.trim() ? message === "Input is too large." ? "Input is limited to 200,000 characters." : message === "JSON is too deep or contains too many values." ? message : t("jsonCsv.invalid") : "" };
+    }
+  }, [input, t]);
   async function copy() { try { await navigator.clipboard.writeText(result.csv); setNotice("Copied."); } catch { setNotice("Copy failed. Check clipboard permissions."); } }
   return <main className="container mx-auto max-w-4xl px-4 py-12"><header className="mb-8 text-center"><h1 className="mb-3 text-4xl font-extrabold">{t("jsonCsv.title")}</h1><p className="text-gray-600 dark:text-gray-400">{t("jsonCsv.subtitle")}</p><PrivacyBadge localProcessing /></header><section className="rounded-2xl border bg-white p-5 dark:bg-gray-900"><div className="grid gap-4 md:grid-cols-2"><label>{t("jsonCsv.input")}<textarea aria-label={t("jsonCsv.input")} value={input} onChange={e => { setInput(e.target.value); setNotice(""); }} rows={12} className="mt-2 block w-full rounded-lg border bg-gray-50 p-3 font-mono dark:bg-gray-800" /></label><label>{t("jsonCsv.output")}<textarea aria-label={t("jsonCsv.output")} readOnly value={result.csv} rows={12} className="mt-2 block w-full rounded-lg border bg-gray-50 p-3 font-mono dark:bg-gray-800" /></label></div>{result.error && <p role="alert" className="mt-3 text-sm text-red-600">{result.error}</p>}<div className="mt-4 flex flex-wrap gap-3"><button type="button" disabled={!result.csv} onClick={copy} className="rounded-lg bg-blue-600 px-4 py-2 text-white disabled:opacity-50">Copy CSV</button><button type="button" disabled={!result.csv} onClick={() => { try { download(result.csv, "converted.csv"); setNotice("Download started."); } catch { setNotice("Download failed."); } }} className="rounded-lg border px-4 py-2 disabled:opacity-50">Download CSV</button></div>{notice && <p role="status" className="mt-3 text-sm">{notice}</p>}</section><div className="mt-10"><RelatedTools currentPath="/json-to-csv" /></div></main>;
 }
