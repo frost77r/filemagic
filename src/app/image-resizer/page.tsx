@@ -52,15 +52,21 @@ export default function ImageResizer() {
 
           ctx.drawImage(img, 0, 0, width, height);
           canvas.toBlob((blob) => {
-            if (blob) {
-              setResizingInfo(`Resized from ${img.width}x${img.height} to ${width}x${height}`);
-              resolve({
-                blob,
-                fileName: `resized_${file.name}`,
-              });
-            } else {
+            if (!blob) {
               reject(new Error("Failed to create blob"));
+              return;
             }
+            const extension = blob.type === "image/jpeg" ? "jpg" : blob.type === "image/webp" ? "webp" : blob.type === "image/png" ? "png" : null;
+            if (!extension) {
+              reject(new Error("The browser returned an unsupported image format."));
+              return;
+            }
+            setResizingInfo(`Resized from ${img.naturalWidth}x${img.naturalHeight} to ${width}x${height}`);
+            const baseName = file.name.replace(/\.[^.]*$/, "") || file.name;
+            resolve({
+              blob,
+              fileName: `resized_${baseName}.${extension}`,
+            });
           }, file.type);
         };
         img.onerror = () => reject(new Error("Failed to load image"));
