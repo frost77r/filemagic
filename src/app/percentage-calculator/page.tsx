@@ -56,7 +56,7 @@ function CalculatorCard({
               inputMode="decimal"
               value={inputs[index]}
               onChange={(event) => setInputs((old) => old.map((value, i) => i === index ? event.target.value : value))}
-              className="mt-2 block min-h-11 min-w-0 w-full rounded border bg-gray-50 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:bg-gray-800 dark:focus-visible:ring-offset-gray-900"
+              className="mt-2 block min-h-11 min-w-0 w-full rounded border bg-gray-50 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 dark:focus-visible:ring-violet-300 focus-visible:ring-offset-2 dark:bg-gray-800 dark:focus-visible:ring-offset-gray-900"
             />
           </label>
         ))}
@@ -116,7 +116,7 @@ export default function PercentageCalculator() {
       </header>
       <section className="space-y-5 rounded-2xl border bg-white p-6 dark:bg-gray-900">
         <label className="block">Decimal places (0–6)
-          <input type="number" min="0" max="6" value={precision} onChange={(event) => setPrecision(event.target.value)} className="mt-2 block min-h-11 min-w-0 w-full rounded border bg-gray-50 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 dark:bg-gray-800 dark:focus-visible:ring-offset-gray-900" />
+          <input type="number" min="0" max="6" value={precision} onChange={(event) => setPrecision(event.target.value)} className="mt-2 block min-h-11 min-w-0 w-full rounded border bg-gray-50 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 dark:focus-visible:ring-violet-300 focus-visible:ring-offset-2 dark:bg-gray-800 dark:focus-visible:ring-offset-gray-900" />
         </label>
         {!validPrecision && <p role="alert" className="text-red-600 dark:text-red-400">Choose a whole number of decimal places from 0 to 6.</p>}
         <CalculatorCard title="X percent of Y" labels={["Value Y", "Percent X"]} formula="Y × (X / 100)" compute={safe(([y, x]) => percentOf(y, x))} digits={digits} onCopy={copy} validPrecision={validPrecision} />
