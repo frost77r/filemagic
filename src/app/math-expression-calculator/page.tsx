@@ -170,14 +170,14 @@ export default function Page() {
         <p className="text-gray-600 dark:text-gray-400">{text("subtitle")}</p>
         <PrivacyBadge localProcessing />
       </header>
-      <section className="space-y-4 rounded-2xl border bg-white p-6 dark:bg-gray-900">
-        <label className="block font-medium">
+      <section className="space-y-4 rounded-2xl border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-gray-900">
+        <label className="block min-w-0 font-medium">
           {text("expression")}
           <input
             value={input}
             onChange={(event) => { setInput(event.target.value); setOutput(""); setHasError(false); setStatus(""); }}
             onKeyDown={(event) => { if (event.key === "Enter") calculate(); }}
-            className="mt-2 block min-h-11 w-full rounded border bg-gray-50 p-3 font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 dark:focus-visible:ring-violet-300 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-gray-900 dark:bg-gray-800"
+            className="mt-2 block min-h-11 min-w-0 max-w-full w-full rounded border bg-gray-50 p-3 font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 dark:focus-visible:ring-violet-300 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-gray-900 dark:bg-gray-800"
             placeholder="sqrt(9) + 2^3"
           />
         </label>
