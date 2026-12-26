@@ -158,15 +158,15 @@ export default function ImageResizer() {
           <div className="space-y-4">
             <div className="flex gap-4">
               <div className="w-8 h-8 bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
-              <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.resizeImage.howTo.step1") }} />
+              <p className="min-w-0 flex-1 text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.resizeImage.howTo.step1") }} />
             </div>
             <div className="flex gap-4">
               <div className="w-8 h-8 bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
-              <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.resizeImage.howTo.step2") }} />
+              <p className="min-w-0 flex-1 text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.resizeImage.howTo.step2") }} />
             </div>
             <div className="flex gap-4">
               <div className="w-8 h-8 bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
-              <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.resizeImage.howTo.step3") }} />
+              <p className="min-w-0 flex-1 text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.resizeImage.howTo.step3") }} />
             </div>
           </div>
         </div>
