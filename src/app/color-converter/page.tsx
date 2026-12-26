@@ -6,7 +6,11 @@ import { Palette, Copy, Check, ShieldCheck, Zap, HelpCircle, ArrowRightLeft, Pip
 import Link from "next/link";
 
 function hexToRgb(hex: string): { r: number; g: number; b: number } | null {
-  const m = hex.replace("#", "").match(/^([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i);
+  const value = hex.replace(/^#/, "");
+  const expanded = value.length === 3
+    ? value.split("").map((digit) => digit + digit).join("")
+    : value;
+  const m = expanded.match(/^([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i);
   if (!m) return null;
   return { r: parseInt(m[1], 16), g: parseInt(m[2], 16), b: parseInt(m[3], 16) };
 }
@@ -131,6 +135,7 @@ export default function ColorConverter() {
     { label: "RGB", value: `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})` },
     { label: "HSL", value: `hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)` },
   ];
+  const validHex = hexToRgb(hex) !== null;
 
   return (
     <div className="container mx-auto px-4 py-12">
@@ -151,8 +156,9 @@ export default function ColorConverter() {
             {formats.map((f) => (
               <button
                 key={f.label}
+                disabled={f.label === "HEX" && !validHex}
                 onClick={() => copyValue(f.value, f.label)}
-                className="p-3 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl text-left hover:border-pink-400 transition-colors group"
+                className="p-3 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl text-left hover:border-pink-400 transition-colors group disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400">{f.label}</span>
                 <p className="text-sm font-mono font-medium mt-1 truncate">{f.value}</p>
@@ -183,9 +189,12 @@ export default function ColorConverter() {
             <input
               type="text"
               value={hex}
+              aria-invalid={!validHex}
+              aria-describedby={!validHex ? "color-hex-error" : undefined}
               onChange={(e) => syncFromHex(e.target.value)}
               className="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-mono text-lg focus:ring-2 focus:ring-pink-500 outline-none"
             />
+            {!validHex && <p id="color-hex-error" role="alert" className="mt-2 text-sm text-red-600 dark:text-red-400">Enter a 3- or 6-digit hexadecimal color, optionally prefixed with #. Other color values remain unchanged until the HEX value is valid.</p>}
           </div>
 
           {/* RGB Sliders */}
