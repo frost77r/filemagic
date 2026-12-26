@@ -158,6 +158,7 @@ export default function TimestampConverter() {
           {nowFormats.map((f) => (
             <button
               key={f.label}
+              type="button"
               onClick={() => copyValue(f.value, f.label)}
               className="p-3 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl text-left hover:border-amber-400 transition-colors"
             >
@@ -193,7 +194,7 @@ export default function TimestampConverter() {
             {convertedDate && (
               <div className="mt-3 p-3 bg-amber-50 dark:bg-amber-900/20 rounded-xl font-mono text-sm flex items-center justify-between">
                 <span>{convertedDate}</span>
-                <button onClick={() => void copyValue(convertedDate, "date")} className="text-amber-600 hover:text-amber-700">
+                <button type="button" aria-label="Copy converted date" onClick={() => void copyValue(convertedDate, "date")} className="text-amber-600 hover:text-amber-700">
                   {copied === "date" ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 </button>
               </div>
