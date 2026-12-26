@@ -52,3 +52,29 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 Co-Authored-By: Claude Code <noreply@anthropic.com>
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+---
+
+# 第 5 轮续：数学表达式计算器窄屏布局
+
+日期：2026-12-26
+
+## 本轮审查与修改
+
+- 回看最近提交及前序轮次记录，抽查其余工具页；避免重复修改近期已处理的 IPv4、转换器及图片/PDF 页面。
+- Math Expression Calculator 的表达式输入框位于带内边距的卡片中，原先只设 `w-full`，没有显式最小宽度约束；在窄容器/浏览器缩放布局下可能按输入控件的内在最小宽度撑开。为 label 和输入框添加 `min-w-0`，并限制输入框 `max-w-full`。
+- 同时为卡片补齐浅色/深色边框颜色，避免依赖浏览器默认边框色造成主题间观感不一致。
+- 未修改共享注册/i18n文件或工具处理逻辑；未启动常驻服务、未部署、未 push。
+
+## 验证
+
+- `npx --no-install tsc --noEmit`：未能运行；工作区缺少已安装的 TypeScript compiler，npx 提示 “This is not the tsc command you are looking for”。未安装或下载依赖。
+- `git diff --check`：通过。
+
+## 本次变更
+
+- `src/app/math-expression-calculator/page.tsx`
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
