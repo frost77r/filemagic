@@ -25,7 +25,7 @@ export default function ImageConverter() {
     const format = targetFormat;
     const results: { blob: Blob; fileName: string }[] = [];
 
-    const usedNames = new Map<string, number>();
+    const usedNames = new Set<string>();
     for (const file of files) {
       const url = URL.createObjectURL(file);
       try {
@@ -66,12 +66,23 @@ export default function ImageConverter() {
         if (blob.type !== mimeType) throw new Error(`The ${format} image encoder is unavailable in this browser`);
 
         const baseName = file.name.substring(0, file.name.lastIndexOf(".")) || file.name;
+<<<<<<< HEAD
         const duplicateCount = usedNames.get(baseName) ?? 0;
         usedNames.set(baseName, duplicateCount + 1);
         results.push({
           blob,
           fileName: `${baseName}${duplicateCount ? `_${duplicateCount + 1}` : ""}.${format === "jpeg" ? "jpg" : format}`
         });
+=======
+        let suffix = 1;
+        let fileName = `${baseName}.${format}`;
+        while (usedNames.has(fileName.toLocaleLowerCase())) {
+          suffix += 1;
+          fileName = `${baseName}_${suffix}.${format}`;
+        }
+        usedNames.add(fileName.toLocaleLowerCase());
+        results.push({ blob, fileName });
+>>>>>>> lane/fm-opt-a
       } catch (err) {
         console.error(`Error processing ${file.name}:`, err);
         throw new Error(`Failed to convert ${file.name}: ${err instanceof Error ? err.message : "unknown processing error"}`);

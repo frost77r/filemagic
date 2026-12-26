@@ -56,7 +56,9 @@ function xmlName(name: string): string {
   return /^xml/i.test(valid) ? `_${valid}` : valid;
 }
 
-function render(value: JsonValue, name: string, level: number): string {
+function render(value: JsonValue, name: string, level: number, state: { nodes: number }): string {
+  state.nodes += 1;
+  if (level > 100 || state.nodes > 10_000) throw new Error("JSON is too deeply nested or contains too many values.");
   const indent = "  ".repeat(level);
   const tag = xmlName(name);
   if (value === null) return `${indent}<${tag} />`;
@@ -67,7 +69,7 @@ function render(value: JsonValue, name: string, level: number): string {
   }
   if (Array.isArray(value)) {
     if (!value.length) return `${indent}<${tag} />`;
-    return `${indent}<${tag}>\n${value.map(item => render(item, "item", level + 1)).join("\n")}\n${indent}</${tag}>`;
+    return `${indent}<${tag}>\n${value.map(item => render(item, "item", level + 1, state)).join("\n")}\n${indent}</${tag}>`;
   }
   const entries = Object.entries(value);
   const mappedNames = new Set<string>();
@@ -77,13 +79,14 @@ function render(value: JsonValue, name: string, level: number): string {
     mappedNames.add(mapped);
   }
   if (!entries.length) return `${indent}<${tag} />`;
-  return `${indent}<${tag}>\n${entries.map(([key, item]) => render(item, key, level + 1)).join("\n")}\n${indent}</${tag}>`;
+  return `${indent}<${tag}>\n${entries.map(([key, item]) => render(item, key, level + 1, state)).join("\n")}\n${indent}</${tag}>`;
 }
 
 export function jsonToXml(input: string, rootName: string): string {
   if (input.length > 500_000) throw new Error("Input exceeds the 500,000-character limit.");
   let value: JsonValue;
   try { rejectRoundedNumbers(input); value = JSON.parse(input) as JsonValue; } catch (error) { throw new Error(`Invalid JSON: ${error instanceof Error ? error.message : "parse error"}`); }
+<<<<<<< HEAD
   const pending: { value: JsonValue; depth: number }[] = [{ value, depth: 0 }];
   let nodes = 0;
   while (pending.length) {
@@ -98,4 +101,8 @@ export function jsonToXml(input: string, rootName: string): string {
   }
   if (!rootName.trim() || !/^[\p{L}_][\p{L}\p{N}\p{M}._-]*$/u.test(rootName) || /^xml/i.test(rootName)) throw new Error("Root element must be a valid XML name and must not start with 'xml'.");
   return `<?xml version="1.0" encoding="UTF-8"?>\n${render(value, rootName, 0)}\n`;
+=======
+  if (!rootName.trim() || !/^[A-Za-z_][A-Za-z0-9_.-]*$/.test(rootName) || /^xml/i.test(rootName)) throw new Error("Root element must be a valid XML name and must not start with 'xml'.");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n${render(value, rootName, 0, { nodes: 0 })}\n`;
+>>>>>>> lane/fm-opt-a
 }
