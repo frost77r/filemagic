@@ -156,6 +156,17 @@ function objectAt(root: ObjectValue, path: string[], line: number): ObjectValue 
   return target;
 }
 
+function canonicalDecimal(value: string): string | null {
+  const match = /^([+-]?)(\d+)(?:\.(\d+))?(?:[eE]([+-]?\d+))?$/.exec(value);
+  if (!match) return null;
+  const fraction = match[3] || "";
+  let digits = `${match[2]}${fraction}`.replace(/^0+/, "");
+  if (!digits) return "0";
+  let exponent = Number(match[4] || 0) - fraction.length;
+  while (digits.endsWith("0")) { digits = digits.slice(0, -1); exponent += 1; }
+  return `${match[1] === "-" ? "-" : ""}${digits}e${exponent}`;
+}
+
 function parseDateTime(value: string, line: number): string | undefined {
   const date = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
   const dateTime = /^(\d{4})-(\d{2})-(\d{2})[Tt ](\d{2}):(\d{2}):(\d{2})(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})?$/.exec(value);
@@ -230,8 +241,11 @@ function parseValue(text: string, line: number): TomlValue {
   if (dateTime) return dateTime;
   if (/^\d{4}-\d\d-\d\d|^\d\d:\d\d:\d\d/.test(value)) return fail(`unsupported or invalid value: ${value}`, line);
   if (/^[+-]?(?:0|[1-9](?:_?\d)*)(?:\.\d(?:_?\d)*)?(?:[eE][+-]?\d(?:_?\d)*)?$/.test(value)) {
-    const number = Number(value.replaceAll("_", ""));
+    const normalized = value.replaceAll("_", "");
+    const number = Number(normalized);
     if (!Number.isFinite(number)) fail("number is outside the supported finite range", line);
+    if (Object.is(number, -0)) fail("negative zero cannot be represented faithfully in JSON", line);
+    if (canonicalDecimal(normalized) !== canonicalDecimal(String(number))) fail("number cannot be represented precisely", line);
     return number;
   }
   if (/^[+-]?(?:inf|nan)$/i.test(value)) return fail("non-finite numbers cannot be represented in JSON", line);
