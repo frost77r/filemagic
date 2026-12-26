@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useI18n } from "@/lib/i18n/context";
 import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
@@ -16,7 +16,8 @@ export default function PasswordGenerator() {
   const [lower, setLower] = useState(true); const [upper, setUpper] = useState(true); const [digits, setDigits] = useState(true); const [symbols, setSymbols] = useState(false);
   const [bytes, setBytes] = useState(32); const [format, setFormat] = useState<"hex" | "base64url">("hex");
   const [results, setResults] = useState<string[]>([]); const [error, setError] = useState(""); const [copied, setCopied] = useState(false); const [copyError, setCopyError] = useState(false);
-  function invalidateResults() { setResults([]); setCopied(false); setCopyError(false); }
+  const copyRequest = useRef(0);
+  function invalidateResults() { copyRequest.current += 1; setResults([]); setCopied(false); setCopyError(false); }
   function generate() {
     setError("");
     invalidateResults();
@@ -46,12 +47,18 @@ export default function PasswordGenerator() {
   }
   const choices = [{ checked: lower, set: setLower, label: t("password.lower") }, { checked: upper, set: setUpper, label: t("password.upper") }, { checked: digits, set: setDigits, label: t("password.digits") }, { checked: symbols, set: setSymbols, label: t("password.symbols") }];
   async function copyResults() {
+    const request = ++copyRequest.current;
+    const copiedText = results.join("\n");
     try {
-      await navigator.clipboard.writeText(results.join("\n"));
+      await navigator.clipboard.writeText(copiedText);
+      if (copyRequest.current !== request) return;
       setCopied(true);
       setCopyError(false);
-      window.setTimeout(() => setCopied(false), 1500);
+      window.setTimeout(() => {
+        if (copyRequest.current === request) setCopied(false);
+      }, 1500);
     } catch {
+      if (copyRequest.current !== request) return;
       setCopied(false);
       setCopyError(true);
     }
