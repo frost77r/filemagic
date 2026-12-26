@@ -5,7 +5,9 @@ import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
 
 function csvCell(value: unknown): string {
-  const text = value == null ? "" : typeof value === "object" ? JSON.stringify(value) : String(value);
+  let text = value == null ? "" : typeof value === "object" ? JSON.stringify(value) : String(value);
+  // Prevent spreadsheet apps from evaluating user-controlled cells as formulas.
+  if (/^[\s\uFEFF]*[=+\-@]/u.test(text)) text = `'${text}`;
   return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
 function convert(input: string): string {
