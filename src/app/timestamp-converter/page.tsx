@@ -11,6 +11,7 @@ export default function TimestampConverter() {
   const { t } = useI18n();
   const [timestamp, setTimestamp] = useState("");
   const [dateInput, setDateInput] = useState("");
+  const [timestampUnit, setTimestampUnit] = useState<"auto" | "seconds" | "milliseconds">("auto");
   const [convertedDate, setConvertedDate] = useState("");
   const [now, setNow] = useState(Math.floor(Date.now() / 1000));
   const [copied, setCopied] = useState<string | null>(null);
@@ -77,7 +78,7 @@ export default function TimestampConverter() {
       setError("Timestamp must be a safe integer.");
       return;
     }
-    const ms = Math.abs(numeric) >= 1e12 ? numeric : numeric * 1000;
+    const ms = timestampUnit === "seconds" ? numeric * 1000 : timestampUnit === "milliseconds" ? numeric : Math.abs(numeric) >= 1e12 ? numeric : numeric * 1000;
     const d = new Date(ms);
     if (!Number.isFinite(ms) || isNaN(d.getTime())) {
       setConvertedDate("");
@@ -110,6 +111,7 @@ export default function TimestampConverter() {
       setError("Choose a valid local date and time.");
       return;
     }
+    setTimestampUnit("seconds");
     setTimestamp(Math.floor(d.getTime() / 1000).toString());
     setConvertedDate("");
     setError("");
@@ -117,6 +119,7 @@ export default function TimestampConverter() {
 
   const useNow = () => {
     resetCopyState();
+    setTimestampUnit("seconds");
     setTimestamp(now.toString());
     setConvertedDate("");
     setError("");
@@ -175,6 +178,16 @@ export default function TimestampConverter() {
           <div>
             <label className="text-sm font-medium text-gray-500 mb-2 block">{t("tools.timestampConverter.timestampToDate")}</label>
             <div className="flex gap-3">
+              <select
+                aria-label="Timestamp unit"
+                value={timestampUnit}
+                onChange={(e) => { resetCopyState(); setTimestampUnit(e.target.value as "auto" | "seconds" | "milliseconds"); setConvertedDate(""); setError(""); }}
+                className="rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 px-3 text-sm"
+              >
+                <option value="auto">Auto-detect</option>
+                <option value="seconds">Seconds</option>
+                <option value="milliseconds">Milliseconds</option>
+              </select>
               <input
                 type="text"
                 maxLength={32}
