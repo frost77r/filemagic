@@ -191,7 +191,7 @@ export default function ImageBackgroundColor() {
                     id="image-background-mode"
                     value={mode}
                     onChange={(e) => setMode(e.target.value as ProcessingMode)}
-                    className="min-h-11 w-full p-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950 transition-all text-gray-900 dark:text-white"
+                    className="min-h-11 w-full p-3 border border-gray-300 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 dark:focus-visible:ring-blue-300 dark:focus-visible:ring-offset-gray-950 transition-all text-gray-900 dark:text-white"
                   >
                     <option value="transparent">{t("tools.imageBackgroundColor.modeTransparent")}</option>
                     <option value="replace">{t("tools.imageBackgroundColor.modeReplace")}</option>
@@ -212,7 +212,7 @@ export default function ImageBackgroundColor() {
                         type="color" 
                         value={originalColor} 
                         onChange={(e) => setOriginalColor(e.target.value)}
-                      className="min-h-11 min-w-11 rounded cursor-pointer border-0 bg-transparent p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950"
+                      className="min-h-11 min-w-11 rounded cursor-pointer border-0 bg-transparent p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 dark:focus-visible:ring-blue-300 dark:focus-visible:ring-offset-gray-950"
                       aria-label={t("tools.imageBackgroundColor.originalColorLabel")}
                     />
                       <span className="text-sm font-mono uppercase text-gray-700 dark:text-gray-300">{originalColor}</span>
@@ -235,7 +235,7 @@ export default function ImageBackgroundColor() {
                       max="100" 
                       value={tolerance}
                       onChange={(e) => setTolerance(parseInt(e.target.value))}
-                      className="min-h-11 w-full rounded-lg bg-gray-200 appearance-none cursor-pointer dark:bg-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950"
+                      className="min-h-11 w-full rounded-lg bg-gray-200 appearance-none cursor-pointer dark:bg-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 dark:focus-visible:ring-blue-300 dark:focus-visible:ring-offset-gray-950"
                     />
                   </div>
                 )}
@@ -253,7 +253,7 @@ export default function ImageBackgroundColor() {
                         aria-label={`Set background color to ${c.name}`}
                         aria-pressed={newColor === c.hex}
                         onClick={() => setNewColor(c.hex)}
-                        className={`min-h-11 min-w-11 rounded-full border-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950 ${newColor === c.hex ? 'border-blue-500 scale-110' : 'border-gray-300 dark:border-gray-600'} transition-all`}
+                        className={`min-h-11 min-w-11 rounded-full border-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 dark:focus-visible:ring-blue-300 dark:focus-visible:ring-offset-gray-950 ${newColor === c.hex ? 'border-blue-500 scale-110' : 'border-gray-300 dark:border-gray-600'} transition-all`}
                         style={{ backgroundColor: c.hex }}
                         title={c.name}
                       />
@@ -262,7 +262,7 @@ export default function ImageBackgroundColor() {
                       type="color" 
                       value={newColor} 
                       onChange={(e) => setNewColor(e.target.value)}
-                      className="min-h-11 min-w-11 rounded cursor-pointer border-0 bg-transparent p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950"
+                      className="min-h-11 min-w-11 rounded cursor-pointer border-0 bg-transparent p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 dark:focus-visible:ring-blue-300 dark:focus-visible:ring-offset-gray-950"
                       title="Custom Color"
                       aria-label={t("tools.imageBackgroundColor.newColorLabel")}
                     />
@@ -282,7 +282,7 @@ export default function ImageBackgroundColor() {
                         value="image/png"
                         checked={outputFormat === "image/png"}
                         onChange={() => setOutputFormat("image/png")}
-                        className="size-4 shrink-0 accent-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950"
+                        className="size-4 shrink-0 accent-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 dark:focus-visible:ring-blue-300 dark:focus-visible:ring-offset-gray-950"
                       />
                       <span>PNG</span>
                     </label>
@@ -293,7 +293,7 @@ export default function ImageBackgroundColor() {
                         value="image/jpeg"
                         checked={outputFormat === "image/jpeg"}
                         onChange={() => setOutputFormat("image/jpeg")}
-                        className="size-4 shrink-0 accent-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950"
+                        className="size-4 shrink-0 accent-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 dark:focus-visible:ring-blue-300 dark:focus-visible:ring-offset-gray-950"
                       />
                       <span>JPG</span>
                     </label>
