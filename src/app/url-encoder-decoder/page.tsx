@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useI18n } from "@/lib/i18n/context";
 import { Globe, Copy, Check, ShieldCheck, Zap, HelpCircle, ArrowRightLeft, Link2, Code, Palette, Clock, Fingerprint, Binary } from "lucide-react";
 import Link from "next/link";
@@ -12,8 +12,10 @@ export default function UrlEncoderDecoder() {
   const [mode, setMode] = useState<"encode" | "decode">("encode");
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const copyRequest = useRef(0);
 
   const handleConvert = () => {
+    copyRequest.current += 1;
     setError(null);
     setCopied(false);
     try {
@@ -29,17 +31,25 @@ export default function UrlEncoderDecoder() {
   };
 
   const handleCopy = async () => {
+    const request = ++copyRequest.current;
+    const copiedOutput = output;
     try {
-      await navigator.clipboard.writeText(output);
+      await navigator.clipboard.writeText(copiedOutput);
+      if (request !== copyRequest.current || copiedOutput !== output) return;
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      window.setTimeout(() => {
+        if (request === copyRequest.current) setCopied(false);
+      }, 2000);
     } catch {
-      setCopied(false);
-      setError("Clipboard unavailable. Select and copy the output manually.");
+      if (request === copyRequest.current && copiedOutput === output) {
+        setCopied(false);
+        setError("Clipboard unavailable. Select and copy the output manually.");
+      }
     }
   };
 
   const handleSwap = () => {
+    copyRequest.current += 1;
     setInput(output);
     setOutput("");
     setMode(mode === "encode" ? "decode" : "encode");
@@ -61,13 +71,13 @@ export default function UrlEncoderDecoder() {
         {/* Mode Toggle */}
         <div className="flex items-center justify-center gap-2">
           <button
-            onClick={() => { setMode("encode"); setOutput(""); setError(null); setCopied(false); }}
+            onClick={() => { copyRequest.current += 1; setMode("encode"); setOutput(""); setError(null); setCopied(false); }}
             className={`px-5 py-2 rounded-full text-sm font-semibold transition-colors ${mode === "encode" ? "bg-indigo-600 text-white" : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400"}`}
           >
             {t("tools.urlEncoderDecoder.encode")}
           </button>
           <button
-            onClick={() => { setMode("decode"); setOutput(""); setError(null); setCopied(false); }}
+            onClick={() => { copyRequest.current += 1; setMode("decode"); setOutput(""); setError(null); setCopied(false); }}
             className={`px-5 py-2 rounded-full text-sm font-semibold transition-colors ${mode === "decode" ? "bg-indigo-600 text-white" : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400"}`}
           >
             {t("tools.urlEncoderDecoder.decode")}
@@ -81,7 +91,7 @@ export default function UrlEncoderDecoder() {
           </label>
           <textarea
             value={input}
-            onChange={(e) => { setInput(e.target.value); setOutput(""); setError(null); setCopied(false); }}
+            onChange={(e) => { copyRequest.current += 1; setInput(e.target.value); setOutput(""); setError(null); setCopied(false); }}
             placeholder={mode === "encode" ? t("tools.urlEncoderDecoder.encodePlaceholder") : t("tools.urlEncoderDecoder.decodePlaceholder")}
             className="w-full h-40 p-4 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 font-mono text-sm focus:ring-2 focus:ring-indigo-500 outline-none transition-all shadow-inner"
           />
