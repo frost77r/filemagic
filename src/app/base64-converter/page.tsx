@@ -34,12 +34,15 @@ export default function Base64Converter() {
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
   const copyTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const copyRequest = useRef(0);
 
   useEffect(() => () => {
+    copyRequest.current += 1;
     if (copyTimeoutRef.current) clearTimeout(copyTimeoutRef.current);
   }, []);
 
   const clearCopyFeedback = () => {
+    copyRequest.current += 1;
     if (copyTimeoutRef.current) {
       clearTimeout(copyTimeoutRef.current);
       copyTimeoutRef.current = null;
@@ -74,31 +77,40 @@ export default function Base64Converter() {
 
   const handleCopy = async () => {
     clearCopyFeedback();
+    const request = ++copyRequest.current;
     try {
       if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(output);
+      if (request !== copyRequest.current) return;
       setCopied(true);
+      setCopyError(false);
       copyTimeoutRef.current = setTimeout(() => {
-        setCopied(false);
+        if (request === copyRequest.current) setCopied(false);
         copyTimeoutRef.current = null;
       }, 2000);
     } catch {
+      if (request !== copyRequest.current) return;
+      setCopied(false);
       setCopyError(true);
     }
+  };
+
+  const invalidateCopy = () => {
+    clearCopyFeedback();
   };
 
   const handleInputChange = (value: string) => {
     setInput(value);
     setOutput("");
     setError(null);
-    clearCopyFeedback();
+    invalidateCopy();
   };
 
   const handleModeChange = (nextMode: "encode" | "decode") => {
     setMode(nextMode);
     setOutput("");
     setError(null);
-    clearCopyFeedback();
+    invalidateCopy();
   };
 
   const handleSwap = () => {
@@ -107,7 +119,7 @@ export default function Base64Converter() {
     setOutput("");
     setMode(mode === "encode" ? "decode" : "encode");
     setError(null);
-    clearCopyFeedback();
+    invalidateCopy();
   };
 
   return (
