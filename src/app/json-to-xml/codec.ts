@@ -1,5 +1,7 @@
 type JsonValue = null | boolean | number | string | JsonValue[] | { [key: string]: JsonValue };
 
+const validXmlName = /^[\p{L}_][\p{L}\p{N}\p{M}._-]*$/u;
+
 function escapeXml(value: string): string {
   return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\"/g, "&quot;").replace(/'/g, "&apos;");
 }
@@ -15,8 +17,9 @@ function validateXmlText(value: string): void {
 }
 
 function xmlName(name: string): string {
-  const mapped = name.replace(/[^A-Za-z0-9_.-]/g, "_");
-  const valid = /^[A-Za-z_]/.test(mapped) ? mapped : `_${mapped}`;
+  if (validXmlName.test(name) && !/^xml/i.test(name)) return name;
+  const mapped = name.replace(/[^\p{L}\p{N}\p{M}._-]/gu, "_");
+  const valid = /^[\p{L}_]/u.test(mapped) ? mapped : `_${mapped}`;
   return /^xml/i.test(valid) ? `_${valid}` : valid;
 }
 
