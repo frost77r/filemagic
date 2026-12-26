@@ -104,15 +104,15 @@ export default function ImagesToPdf() {
           <div className="space-y-4">
             <div className="flex gap-4">
               <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
-              <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.imagesToPdf.howTo.step1") }} />
+              <p className="min-w-0 flex-1 text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.imagesToPdf.howTo.step1") }} />
             </div>
             <div className="flex gap-4">
               <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
-              <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.imagesToPdf.howTo.step2") }} />
+              <p className="min-w-0 flex-1 text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.imagesToPdf.howTo.step2") }} />
             </div>
             <div className="flex gap-4">
               <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
-              <p className="text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.imagesToPdf.howTo.step3") }} />
+              <p className="min-w-0 flex-1 text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.imagesToPdf.howTo.step3") }} />
             </div>
           </div>
         </div>
