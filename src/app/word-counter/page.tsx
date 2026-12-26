@@ -81,7 +81,7 @@ export default function WordCounter() {
             value={textInput}
             onChange={(e) => setTextInput(e.target.value)}
             placeholder={t("tools.wordCounter.textPlaceholder")}
-            className="min-w-0 w-full h-[300px] sm:h-[500px] p-4 sm:p-8 rounded-3xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 text-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 transition-all shadow-inner leading-relaxed"
+            className="min-w-0 w-full h-[300px] sm:h-[500px] p-4 sm:p-8 rounded-3xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 text-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-blue-300 dark:focus-visible:ring-offset-gray-900 transition-all shadow-inner leading-relaxed"
           />
         </div>
 
