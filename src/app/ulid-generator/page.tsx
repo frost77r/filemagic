@@ -56,18 +56,21 @@ export default function UlidGenerator() {
   const [status, setStatus] = useState("");
   const copyRequest = useRef(0);
 
-  function updateCount(value: string) {
+  function invalidateCopy() {
     copyRequest.current += 1;
-    setCount(value);
-    setResults([]);
-    setError("");
     setStatus("");
   }
 
+  function updateCount(value: string) {
+    invalidateCopy();
+    setCount(value);
+    setResults([]);
+    setError("");
+  }
+
   function generate() {
-    copyRequest.current += 1;
+    invalidateCopy();
     const quantity = Number(count);
-    setStatus("");
     if (!/^[0-9]+$/.test(count) || !Number.isInteger(quantity) || quantity < 1 || quantity > 20) {
       setError("Enter a whole number from 1 to 20."); setResults([]); return;
     }
