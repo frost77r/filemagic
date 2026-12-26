@@ -29,7 +29,7 @@ export default function RegexTester() {
     let worker: Worker;
     let timeout: number;
     try {
-      const source = `onmessage = ({ data }) => {\n  try {\n    const re = new RegExp(data.pattern, data.flags);\n    const matches = [];\n    let match;\n    while ((match = re.exec(data.text)) !== null) {\n      if (matches.length === 1000) { postMessage({ matches, truncated: true }); return; }\n      matches.push({ value: match[0], index: match.index });\n      if (!re.global && !re.sticky) break;\n      if (!match[0]) re.lastIndex++;\n    }\n    postMessage({ matches, truncated: false });\n  } catch (error) { postMessage({ error: error instanceof Error ? error.message : 'invalid' }); }\n};`;
+      const source = `onmessage = ({ data }) => {\n  try {\n    const re = new RegExp(data.pattern, data.flags);\n    const matches = [];\n    let match;\n    while ((match = re.exec(data.text)) !== null) {\n      if (matches.length === 1000) { postMessage({ matches, truncated: true }); return; }\n      matches.push({ value: match[0], index: match.index });\n      if (!re.global) break;\n      if (!match[0]) re.lastIndex++;\n    }\n    postMessage({ matches, truncated: false });\n  } catch (error) { postMessage({ error: error instanceof Error ? error.message : 'invalid' }); }\n};`;
       const url = URL.createObjectURL(new Blob([source], { type: "text/javascript" }));
       worker = new Worker(url);
       URL.revokeObjectURL(url);
