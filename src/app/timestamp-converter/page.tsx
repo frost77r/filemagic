@@ -13,7 +13,7 @@ export default function TimestampConverter() {
   const [dateInput, setDateInput] = useState("");
   const [convertedDate, setConvertedDate] = useState("");
   const [timestampUnit, setTimestampUnit] = useState<"auto" | "seconds" | "milliseconds">("auto");
-  const [now, setNow] = useState(Math.floor(Date.now() / 1000));
+  const [now, setNow] = useState(0);
   const [copied, setCopied] = useState<string | null>(null);
   const [error, setError] = useState("");
   const copyTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -29,7 +29,9 @@ export default function TimestampConverter() {
   };
 
   useEffect(() => {
-    const interval = setInterval(() => setNow(Math.floor(Date.now() / 1000)), 1000);
+    const updateNow = () => setNow(Math.floor(Date.now() / 1000));
+    updateNow();
+    const interval = setInterval(updateNow, 1000);
     return () => {
       clearInterval(interval);
       if (copyTimeout.current) clearTimeout(copyTimeout.current);
