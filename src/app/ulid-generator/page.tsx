@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
 
@@ -44,17 +44,23 @@ export default function UlidGenerator() {
   const [results, setResults] = useState<string[]>([]);
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
+  const copyRequest = useRef(0);
 
-  function updateCount(value: string) {
-    setCount(value);
-    setResults([]);
-    setError("");
+  function invalidateCopy() {
+    copyRequest.current += 1;
     setStatus("");
   }
 
+  function updateCount(value: string) {
+    invalidateCopy();
+    setCount(value);
+    setResults([]);
+    setError("");
+  }
+
   function generate() {
+    invalidateCopy();
     const quantity = Number(count);
-    setStatus("");
     if (!/^[0-9]+$/.test(count) || !Number.isInteger(quantity) || quantity < 1 || quantity > 20) {
       setError("Enter a whole number from 1 to 20."); setResults([]); return;
     }
@@ -63,8 +69,13 @@ export default function UlidGenerator() {
   }
 
   async function copy(value: string) {
-    try { await navigator.clipboard.writeText(value); setStatus("Copied to clipboard."); }
-    catch { setStatus("Clipboard is unavailable; select and copy manually."); }
+    const request = ++copyRequest.current;
+    try {
+      await navigator.clipboard.writeText(value);
+      if (request === copyRequest.current) setStatus("Copied to clipboard.");
+    } catch {
+      if (request === copyRequest.current) setStatus("Clipboard is unavailable; select and copy manually.");
+    }
   }
 
   return <main className="container mx-auto max-w-3xl px-4 py-12">
