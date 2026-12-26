@@ -11,7 +11,6 @@ function parseCsv(text: string): { cells: string[]; blank: boolean }[] {
     rows.push({ cells, blank });
   };
   for (let i = 0; i < text.length; i++) {
-  for (let i = 0; i < text.length; i++) {
     const ch = text[i];
     if (quoted) {
       rowHasSyntax = true;
