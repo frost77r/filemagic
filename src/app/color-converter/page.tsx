@@ -6,7 +6,11 @@ import { Palette, Copy, Check, ShieldCheck, Zap, HelpCircle, ArrowRightLeft, Pip
 import Link from "next/link";
 
 function hexToRgb(hex: string): { r: number; g: number; b: number } | null {
-  const m = hex.replace("#", "").match(/^([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i);
+  const value = hex.replace(/^#/, "");
+  const expanded = value.length === 3
+    ? value.split("").map((digit) => digit + digit).join("")
+    : value;
+  const m = expanded.match(/^([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i);
   if (!m) return null;
   return { r: parseInt(m[1], 16), g: parseInt(m[2], 16), b: parseInt(m[3], 16) };
 }
@@ -132,6 +136,7 @@ export default function ColorConverter() {
     { label: "RGB", value: colorValid ? `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})` : "—" },
     { label: "HSL", value: colorValid ? `hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)` : "—" },
   ];
+  const validHex = hexToRgb(hex) !== null;
 
   return (
     <div className="container mx-auto px-4 py-12">
@@ -153,6 +158,7 @@ export default function ColorConverter() {
               <button
                 type="button"
                 key={f.label}
+                disabled={f.label === "HEX" && !validHex}
                 onClick={() => copyValue(f.value, f.label)}
                 aria-label={`Copy ${f.label} value ${f.value}`}
                 disabled={!colorValid}
@@ -200,7 +206,7 @@ export default function ColorConverter() {
               className="min-w-0 w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-mono text-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900"
             />
             <p id="hex-help" role={!hexToRgb(hex) ? "alert" : undefined} className={`mt-1 text-sm ${hexToRgb(hex) ? "text-gray-500" : "text-red-600"}`}>
-              {hexToRgb(hex) ? "Enter a 6-digit HEX color, with or without #." : "Enter exactly 6 hexadecimal digits, with or without #."}
+              {hexToRgb(hex) ? "Enter a 3- or 6-digit HEX color, with or without #." : "Enter exactly 3 or 6 hexadecimal digits, with or without #."}
             </p>
           </div>
 
