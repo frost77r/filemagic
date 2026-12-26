@@ -52,12 +52,14 @@ export default function ColorConverter() {
   const [copied, setCopied] = useState<string | null>(null);
   const [copyError, setCopyError] = useState(false);
   const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const copyRequest = useRef(0);
 
   useEffect(() => () => {
     if (copyTimer.current) clearTimeout(copyTimer.current);
   }, []);
 
   const syncFromHex = useCallback((val: string) => {
+    copyRequest.current += 1;
     if (copyTimer.current) clearTimeout(copyTimer.current);
     copyTimer.current = null;
     setHex(val);
@@ -71,6 +73,7 @@ export default function ColorConverter() {
   }, []);
 
   const syncFromRgb = useCallback((r: number, g: number, b: number) => {
+    copyRequest.current += 1;
     if (![r, g, b].every(Number.isFinite)) return;
     if (copyTimer.current) clearTimeout(copyTimer.current);
     copyTimer.current = null;
@@ -85,6 +88,7 @@ export default function ColorConverter() {
   }, []);
 
   const syncFromHsl = useCallback((h: number, s: number, l: number) => {
+    copyRequest.current += 1;
     if (![h, s, l].every(Number.isFinite)) return;
     if (copyTimer.current) clearTimeout(copyTimer.current);
     copyTimer.current = null;
@@ -100,17 +104,20 @@ export default function ColorConverter() {
   }, []);
 
   const copyValue = async (text: string, label: string) => {
+    const request = ++copyRequest.current;
     if (copyTimer.current) clearTimeout(copyTimer.current);
     setCopied(null);
     try {
       await navigator.clipboard.writeText(text);
+      if (request !== copyRequest.current) return;
       setCopied(label);
       setCopyError(false);
       copyTimer.current = setTimeout(() => {
-        setCopied((current) => current === label ? null : current);
+        if (request === copyRequest.current) setCopied((current) => current === label ? null : current);
         copyTimer.current = null;
       }, 2000);
     } catch {
+      if (request !== copyRequest.current) return;
       setCopied(null);
       setCopyError(true);
     }
