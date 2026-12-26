@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useI18n } from "@/lib/i18n/context";
 import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
@@ -7,6 +7,16 @@ import RelatedTools from "@/components/RelatedTools";
 const MAX_INPUT_LENGTH = 100_000;
 
 function encodeEntities(value: string) {
+  for (let i = 0; i < value.length; i += 1) {
+    const code = value.charCodeAt(i);
+    if (code >= 0xd800 && code <= 0xdbff) {
+      const next = value.charCodeAt(i + 1);
+      if (!(next >= 0xdc00 && next <= 0xdfff)) throw new Error("Input contains an unpaired high surrogate.");
+      i += 1;
+    } else if (code >= 0xdc00 && code <= 0xdfff) {
+      throw new Error("Input contains an unpaired low surrogate.");
+    }
+  }
   return Array.from(value, (character) => {
     const code = character.codePointAt(0)!;
     if (character === "&") return "&amp;";
@@ -28,6 +38,18 @@ export default function HtmlEntityConverter() {
   const [input, setInput] = useState("");
   const [mode, setMode] = useState<"encode" | "decode">("encode");
   const [status, setStatus] = useState<"" | "copied" | "clipboard">("");
+  const copyRequest = useRef(0);
+  const statusTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => {
+    copyRequest.current += 1;
+    if (statusTimer.current !== null) clearTimeout(statusTimer.current);
+  }, []);
+  function resetStatus() {
+    copyRequest.current += 1;
+    if (statusTimer.current !== null) clearTimeout(statusTimer.current);
+    statusTimer.current = null;
+    setStatus("");
+  }
   const messages = ({
     en: { limit: "Input is limited to 100,000 characters.", copy: "Copy output", copied: "Copied.", clipboard: "Clipboard unavailable; select the output manually.", clear: "Clear" },
     zh: { limit: "输入最多为 100,000 个字符。", copy: "复制输出", copied: "已复制。", clipboard: "剪贴板不可用，请手动选择输出。", clear: "清空" },
@@ -38,16 +60,29 @@ export default function HtmlEntityConverter() {
     limit: "Input is limited to 100,000 characters.", copy: "Copy output", copied: "Copied.", clipboard: "Clipboard unavailable; select the output manually.", clear: "Clear",
   };
   const overLimit = input.length > MAX_INPUT_LENGTH;
-  const output = useMemo(() => overLimit ? "" : mode === "encode" ? encodeEntities(input) : decodeEntities(input), [input, mode, overLimit]);
+  const conversion = useMemo(() => {
+    if (overLimit) return { output: "", error: "" };
+    try { return { output: mode === "encode" ? encodeEntities(input) : decodeEntities(input), error: "" }; }
+    catch (cause) { return { output: "", error: cause instanceof Error ? cause.message : "Invalid Unicode input." }; }
+  }, [input, mode, overLimit]);
+  const output = conversion.output;
   async function copyOutput() {
+    const request = ++copyRequest.current;
+    if (statusTimer.current !== null) clearTimeout(statusTimer.current);
+    statusTimer.current = null;
+    setStatus("");
     try {
       if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(output);
-      setStatus("copied");
+      if (request === copyRequest.current) {
+        setStatus("copied");
+        statusTimer.current = setTimeout(() => { if (request === copyRequest.current) setStatus(""); statusTimer.current = null; }, 1800);
+      }
     } catch {
-      setStatus("clipboard");
+      if (request === copyRequest.current) setStatus("clipboard");
     }
   }
-  return <main className="container mx-auto max-w-4xl px-4 py-12"><header className="mb-8 text-center"><h1 className="mb-3 text-4xl font-extrabold">{t("entities.title")}</h1><p className="text-gray-600 dark:text-gray-400">{t("entities.subtitle")}</p><PrivacyBadge localProcessing /></header><section className="rounded-2xl border bg-white p-5 dark:bg-gray-900"><label className="font-medium">{t("entities.mode")}<select value={mode} onChange={e=>{setMode(e.target.value as "encode"|"decode");setStatus("");}} className="mt-2 block w-full rounded-lg border bg-gray-50 p-3 dark:bg-gray-800"><option value="encode">{t("entities.encode")}</option><option value="decode">{t("entities.decode")}</option></select></label><div className="mt-4 grid gap-4 md:grid-cols-2"><label className="font-medium">{t("entities.input")}<textarea value={input} maxLength={MAX_INPUT_LENGTH + 1} onChange={e=>{setInput(e.target.value);setStatus("");}} rows={10} className="mt-2 block w-full rounded-lg border bg-gray-50 p-3 font-mono text-sm dark:bg-gray-800" /></label><label className="font-medium">{t("entities.output")}<textarea readOnly value={output} rows={10} className="mt-2 block w-full rounded-lg border bg-gray-50 p-3 font-mono text-sm dark:bg-gray-800" /></label></div>{overLimit && <p role="alert" className="mt-3 text-sm text-red-600">{messages.limit}</p>}<div className="mt-3 flex flex-wrap gap-3"><button type="button" onClick={() => void copyOutput()} disabled={!output || overLimit} className="rounded-lg bg-blue-600 px-4 py-2 text-white disabled:cursor-not-allowed disabled:opacity-50">{messages.copy}</button><button type="button" onClick={() => { setInput(""); setStatus(""); }} className="rounded-lg bg-gray-100 px-4 py-2 dark:bg-gray-800">{messages.clear}</button>{status && <p role="status" aria-live="polite" className="self-center text-sm text-blue-600">{status === "copied" ? messages.copied : messages.clipboard}</p>}</div><p className="mt-3 text-sm text-gray-500">{t("entities.note")}</p></section><div className="mt-10"><RelatedTools currentPath="/html-entity-converter" /></div></main>;
+  return <main className="container mx-auto max-w-4xl px-4 py-12"><header className="mb-8 text-center"><h1 className="mb-3 text-4xl font-extrabold">{t("entities.title")}</h1><p className="text-gray-600 dark:text-gray-400">{t("entities.subtitle")}</p><PrivacyBadge localProcessing /></header><section className="rounded-2xl border bg-white p-5 dark:bg-gray-900"><label className="font-medium">{t("entities.mode")}<select value={mode} onChange={e=>{setMode(e.target.value as "encode"|"decode");resetStatus();}} className="mt-2 block w-full rounded-lg border bg-gray-50 p-3 dark:bg-gray-800"><option value="encode">{t("entities.encode")}</option><option value="decode">{t("entities.decode")}</option></select></label><div className="mt-4 grid gap-4 md:grid-cols-2"><label className="font-medium">{t("entities.input")}<textarea value={input} maxLength={MAX_INPUT_LENGTH + 1} onChange={e=>{setInput(e.target.value);resetStatus();}} rows={10} className="mt-2 block w-full rounded-lg border bg-gray-50 p-3 font-mono text-sm dark:bg-gray-800" /></label><label className="font-medium">{t("entities.output")}<textarea readOnly value={output} rows={10} className="mt-2 block w-full rounded-lg border bg-gray-50 p-3 font-mono text-sm dark:bg-gray-800" /></label></div>{overLimit && <p role="alert" className="mt-3 text-sm text-red-600">{messages.limit}</p>}{conversion.error && <p role="alert" className="mt-3 text-sm text-red-600">{conversion.error}</p>}<div className="mt-3 flex flex-wrap gap-3"><button type="button" onClick={() => void copyOutput()} disabled={!output || overLimit || !!conversion.error} className="rounded-lg bg-blue-600 px-4 py-2 text-white disabled:cursor-not-allowed disabled:opacity-50">{messages.copy}</button><button type="button" onClick={() => { setInput(""); resetStatus(); }} className="rounded-lg bg-gray-100 px-4 py-2 dark:bg-gray-800">{messages.clear}</button>{status && <p role="status" aria-live="polite" className="self-center text-sm text-blue-600">{status === "copied" ? messages.copied : messages.clipboard}</p>}</div><p className="mt-3 text-sm text-gray-500">{t("entities.note")}</p></section><div className="mt-10"><RelatedTools currentPath="/html-entity-converter" /></div></main>;
 }
+
 export {};
