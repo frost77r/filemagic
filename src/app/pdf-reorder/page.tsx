@@ -144,7 +144,7 @@ export default function PdfReorder() {
                      type="button"
                      onClick={handleDownload}
                      disabled={isProcessing}
-                     className="min-h-11 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-8 shadow-lg shadow-blue-500/30 transition-all flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+                     className="min-h-11 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-8 shadow-lg shadow-blue-500/30 transition-all flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:focus-visible:ring-blue-300 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
                    >
                      {isProcessing ? "Processing..." : "Save & Download"} <Download className="w-4 h-4" />
                    </button>
