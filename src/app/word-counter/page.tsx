@@ -73,7 +73,7 @@ export default function WordCounter() {
         <div className="lg:col-span-2 flex flex-col gap-4">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
             <h2 className="text-xl font-bold flex items-center gap-2">
-              <Type className="w-5 h-5 text-blue-500" />
+              <Type className="w-5 h-5 text-blue-500 dark:text-blue-300" />
               Writing Editor
             </h2>
             <button
@@ -97,7 +97,7 @@ export default function WordCounter() {
 
         <div className="flex flex-col gap-6">
           <h2 className="text-xl font-bold flex items-center gap-2">
-            <BarChart3 className="w-5 h-5 text-blue-500" />
+            <BarChart3 className="w-5 h-5 text-blue-500 dark:text-blue-300" />
             Statistics
           </h2>
           
@@ -131,7 +131,7 @@ export default function WordCounter() {
 
           <div className="space-y-4">
             <h3 className="font-bold text-lg flex items-center gap-2 mt-4">
-              <Hash className="w-5 h-5 text-blue-500" />
+              <Hash className="w-5 h-5 text-blue-500 dark:text-blue-300" />
               Detailed Breakdown
             </h3>
             <div className="space-y-3">
@@ -144,7 +144,7 @@ export default function WordCounter() {
 
           <div className="mt-4">
             <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
-              <FileText className="w-5 h-5 text-blue-500" />
+              <FileText className="w-5 h-5 text-blue-500 dark:text-blue-300" />
               Upload Document
             </h2>
             <FileUpload 
