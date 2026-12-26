@@ -93,7 +93,8 @@ export default function ImagesToPdf() {
         });
       } catch (err) {
         console.error(`Error processing ${file.name}:`, err);
-        throw new Error(`Failed to process ${file.name}`);
+        const reason = err instanceof Error ? err.message : "Unknown image processing error.";
+        throw new Error(`Failed to process ${file.name}: ${reason}`);
       }
     }
 
