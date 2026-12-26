@@ -84,7 +84,7 @@ export default function TextCaseConverter() {
           <div className="flex items-center justify-between mb-2">
             <label htmlFor="text-case-input" className="text-sm font-medium text-gray-500 dark:text-gray-400">{t("tools.textCaseConverter.inputLabel")}</label>
             {input && (
-              <button type="button" onClick={() => setInput("")} className="min-h-11 rounded px-2 text-sm text-red-700 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2">
+              <button type="button" onClick={() => setInput("")} className="min-h-11 rounded px-2 text-sm text-red-700 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 dark:focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-gray-900">
                 {t("tools.textCaseConverter.clear")}
               </button>
             )}
@@ -94,7 +94,7 @@ export default function TextCaseConverter() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder={t("tools.textCaseConverter.placeholder")}
-            className="min-h-40 w-full rounded-2xl border border-gray-200 bg-white p-4 text-base shadow-inner transition-all focus-visible:border-cyan-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 dark:border-gray-800 dark:bg-gray-900"
+            className="min-h-40 w-full rounded-2xl border border-gray-200 bg-white p-4 text-base shadow-inner transition-all focus-visible:border-cyan-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 dark:focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-gray-900 dark:border-gray-800 dark:bg-gray-900"
           />
         </div>
 
@@ -118,7 +118,7 @@ export default function TextCaseConverter() {
                   type="button"
                   aria-label={`Copy ${c.label}`}
                   onClick={() => copyValue(c.value, c.key)}
-                  className="flex min-h-11 min-w-11 flex-shrink-0 items-center justify-center rounded p-1 text-cyan-600 dark:text-cyan-300 transition-colors hover:text-cyan-700 dark:hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2"
+                  className="flex min-h-11 min-w-11 flex-shrink-0 items-center justify-center rounded p-1 text-cyan-600 dark:text-cyan-300 transition-colors hover:text-cyan-700 dark:hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 dark:focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-gray-900"
                 >
                   {copied === c.key ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 </button>

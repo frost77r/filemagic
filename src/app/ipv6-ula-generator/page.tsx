@@ -32,7 +32,7 @@ export default function Page() {
   const t = T[lang];
   const invalidSubnet = !/^[0-9a-fA-F]{0,4}$/.test(subnet);
   const invalidInterface = !/^[0-9a-fA-F]{0,16}$/.test(interfaceId);
-  const focusClass = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2";
+  const focusClass = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:focus-visible:ring-blue-300 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-gray-900";
   const inputClass = `mt-2 block w-full min-w-0 rounded border bg-transparent p-3 font-mono ${focusClass}`;
   const generate = () => { try { setResult(makeUla(subnet, interfaceId)); setError(""); setMessage(""); } catch { setResult(null); setError(t.error); } };
   const copy = async (value: string) => {
