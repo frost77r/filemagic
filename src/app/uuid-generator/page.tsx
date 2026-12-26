@@ -167,7 +167,7 @@ export default function UuidGenerator() {
                 min={1}
                 max={100}
                 value={count}
-                onChange={(e) => { setCount(e.target.value); setUuids([]); setGenerationError(""); setCopiedIdx(null); setCopiedAll(false); setCopyError(false); }}
+                onChange={(e) => { setCount(e.target.value); setUuids([]); setGenerationError(""); invalidateCopyFeedback(); }}
                 className="min-w-0 w-20 min-h-11 px-3 py-2 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-mono text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-700 dark:focus-visible:ring-violet-300 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900"
               />
             </div>
