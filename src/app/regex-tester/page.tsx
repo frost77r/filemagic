@@ -108,7 +108,7 @@ export default function RegexTester() {
               value={pattern}
               onChange={(event) => setPattern(event.target.value)}
               maxLength={MAX_PATTERN_LENGTH + 1}
-              className="min-h-11 min-w-0 flex-1 rounded border bg-gray-50 p-3 font-mono focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-600 dark:bg-gray-800"
+              className="min-h-11 min-w-0 flex-1 rounded border bg-gray-50 p-3 font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2 dark:bg-gray-800 dark:focus-visible:ring-violet-300 dark:focus-visible:ring-offset-gray-900"
             />
             <span>/</span>
             <input
@@ -118,7 +118,7 @@ export default function RegexTester() {
               value={flags}
               onChange={(event) => setFlags(event.target.value)}
               maxLength={100}
-              className="min-h-11 w-20 min-w-0 rounded border bg-gray-50 p-3 font-mono focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-600 dark:bg-gray-800"
+              className="min-h-11 w-20 min-w-0 rounded border bg-gray-50 p-3 font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2 dark:bg-gray-800 dark:focus-visible:ring-violet-300 dark:focus-visible:ring-offset-gray-900"
             />
           </div>
         </label>
@@ -129,7 +129,7 @@ export default function RegexTester() {
             onChange={(event) => setText(event.target.value)}
             maxLength={MAX_TEXT_LENGTH + 1}
             rows={8}
-            className="mt-2 block min-h-11 min-w-0 w-full max-w-full rounded border bg-gray-50 p-3 font-mono text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-600 dark:bg-gray-800"
+            className="mt-2 block min-h-11 min-w-0 w-full max-w-full rounded border bg-gray-50 p-3 font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2 dark:bg-gray-800 dark:focus-visible:ring-violet-300 dark:focus-visible:ring-offset-gray-900"
           />
         </label>
         {error ? (
