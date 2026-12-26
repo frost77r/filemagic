@@ -32,8 +32,14 @@ export default function PdfSplit() {
   };
 
   const parsePageRange = (rangeStr: string, maxPages: number): number[] => {
-    const pages = new Set<number>();
+    if (rangeStr.length > 10_000) {
+      throw new Error("Page selection is too long. Please use a shorter page range.");
+    }
     const parts = rangeStr.split(",");
+    if (parts.length > 5_000) {
+      throw new Error("Page selection contains too many entries. Select up to 5,000 entries at a time.");
+    }
+    const pages = new Set<number>();
 
     for (const part of parts) {
       const trimmed = part.trim();
