@@ -47,6 +47,6 @@ function render(value: JsonValue, name: string, level: number): string {
 export function jsonToXml(input: string, rootName: string): string {
   let value: JsonValue;
   try { value = JSON.parse(input) as JsonValue; } catch (error) { throw new Error(`Invalid JSON: ${error instanceof Error ? error.message : "parse error"}`); }
-  if (!rootName.trim() || !/^[A-Za-z_][A-Za-z0-9_.-]*$/.test(rootName) || /^xml/i.test(rootName)) throw new Error("Root element must be a valid XML name and must not start with 'xml'.");
+  if (!rootName.trim() || !/^[\p{L}_][\p{L}\p{N}\p{M}._-]*$/u.test(rootName) || /^xml/i.test(rootName)) throw new Error("Root element must be a valid XML name and must not start with 'xml'.");
   return `<?xml version="1.0" encoding="UTF-8"?>\n${render(value, rootName, 0)}\n`;
 }
