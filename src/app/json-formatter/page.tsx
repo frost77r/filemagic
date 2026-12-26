@@ -92,7 +92,7 @@ export default function JsonFormatter() {
   };
 
   return (
-    <div className="container mx-auto px-4 py-12">
+    <div className="container mx-auto min-w-0 px-4 py-12">
       <div className="text-center mb-12">
         <h1 className="text-4xl md:text-5xl font-extrabold mb-4 text-yellow-700 dark:text-yellow-300">
           {t("tools.jsonFormatter.title")}
