@@ -141,33 +141,37 @@ export default function JsonFormatter() {
 
   const handleDownload = () => {
     copyRequest.current++;
-    if (jsonInput.length > MAX_JSON_INPUT_LENGTH) {
-      setError(INPUT_TOO_LONG);
-      setSuccess(null);
-      return;
-    }
-    let url: string | null = null;
-    let a: HTMLAnchorElement | null = null;
+    clearSuccessTimeout();
+    setSuccess(null);
     try {
-      const blob = new Blob([jsonInput], { type: "application/json;charset=utf-8" });
-      url = URL.createObjectURL(blob);
-      a = document.createElement("a");
-      a.href = url;
-      a.download = "formatted.json";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      a = null;
-      const downloadUrl = url;
-      window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
-      url = null;
-      showSuccess("JSON downloaded successfully!");
-    } catch {
-      a?.remove();
-      if (url) URL.revokeObjectURL(url);
+      parseInput();
+      let url: string | null = null;
+      let a: HTMLAnchorElement | null = null;
+      try {
+        const blob = new Blob([jsonInput], { type: "application/json;charset=utf-8" });
+        url = URL.createObjectURL(blob);
+        a = document.createElement("a");
+        a.href = url;
+        a.download = "formatted.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        a = null;
+        const downloadUrl = url;
+        window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+        url = null;
+        showSuccess("JSON downloaded successfully!");
+      } catch {
+        a?.remove();
+        if (url) URL.revokeObjectURL(url);
+        throw new Error("Unable to download JSON in this browser.");
+      }
+    } catch (err: unknown) {
       clearSuccessTimeout();
       setSuccess(null);
-      setError("Unable to download JSON in this browser.");
+      setError(err instanceof Error && err.message.startsWith("Unable to download")
+        ? err.message
+        : `Invalid JSON: ${err instanceof Error ? err.message : "Unknown error"}`);
     }
   };
 
