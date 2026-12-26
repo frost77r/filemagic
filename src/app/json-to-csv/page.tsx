@@ -4,6 +4,18 @@ import { useI18n } from "@/lib/i18n/context";
 import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
 
+const MAX_INPUT = 200_000;
+const MAX_NODES = 10_000;
+const MAX_DEPTH = 100;
+
+function inspectJson(value: unknown, depth = 0, state = { nodes: 0 }): void {
+  state.nodes += 1;
+  if (depth > MAX_DEPTH || state.nodes > MAX_NODES) throw new Error("JSON is too deep or contains too many values.");
+  if (value !== null && typeof value === "object") {
+    for (const child of Object.values(value)) inspectJson(child, depth + 1, state);
+  }
+}
+
 function rejectRoundedNumbers(source: string): void {
   let inString = false;
   let escaped = false;
@@ -70,9 +82,10 @@ function topLevelKeysInSource(input: string): string[] {
   return [...keys];
 }
 function convert(input: string): string {
-  if (input.length > 500_000) throw new Error("Input exceeds the 500,000-character limit.");
+  if (input.length > MAX_INPUT) throw new Error("Input is too large.");
   rejectRoundedNumbers(input);
   const data: unknown = JSON.parse(input);
+  inspectJson(data);
   if (!Array.isArray(data) || !data.every(row => row !== null && typeof row === "object" && !Array.isArray(row))) throw new Error("Expected an array of objects.");
   if (data.length > 10_000) throw new Error("Input exceeds the 10,000-row limit.");
   const rows = data as Record<string, unknown>[];
@@ -101,7 +114,13 @@ export default function JsonToCsv() {
     copyRequest.current++;
     if (noticeTimer.current !== null) clearTimeout(noticeTimer.current);
   }, []);
-  const result = useMemo(() => { try { return { csv: input.trim() ? convert(input) : "", error: "" }; } catch { return { csv: "", error: input.trim() ? t("jsonCsv.invalid") : "" }; } }, [input, t]);
+  const result = useMemo(() => {
+    try { return { csv: input.trim() ? convert(input) : "", error: "" }; }
+    catch (error) {
+      const message = error instanceof Error ? error.message : "";
+      return { csv: "", error: input.trim() ? message === "Input is too large." ? "Input is limited to 200,000 characters." : message === "JSON is too deep or contains too many values." ? message : t("jsonCsv.invalid") : "" };
+    }
+  }, [input, t]);
   function showNotice(message: string) {
     if (noticeTimer.current !== null) clearTimeout(noticeTimer.current);
     setNotice(message);
