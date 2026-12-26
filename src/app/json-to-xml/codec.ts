@@ -41,7 +41,7 @@ function escapeXml(value: string): string {
 function validateXmlText(value: string): void {
   for (let index = 0; index < value.length; index++) {
     const code = value.codePointAt(index)!;
-    if (!(code === 0x9 || code === 0xa || code === 0xd || (code >= 0x20 && code <= 0xd7ff) || (code >= 0xe000 && code <= 0xfffd) || (code >= 0x10000 && code <= 0x10ffff))) {
+    if (!(code === 0x9 || code === 0xa || code === 0xd || (code >= 0x20 && code <= 0xd7ff) || (code >= 0xe000 && code <= 0xfffd) || (code >= 0x10000 && code <= 0x10ffff && (code & 0xffff) < 0xfffe))) {
       throw new Error("Input contains a character that XML 1.0 cannot represent.");
     }
     if (code > 0xffff) index++;
