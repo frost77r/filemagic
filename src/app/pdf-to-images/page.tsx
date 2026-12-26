@@ -37,10 +37,21 @@ export default function PdfToImages() {
       const context = canvas.getContext("2d");
       if (!context) throw new Error("Canvas rendering is unavailable in this browser.");
 
+      const MAX_RENDERED_PIXELS_PER_PAGE = 20_000_000;
+      const MAX_TOTAL_RENDERED_PIXELS = 100_000_000;
+      let totalRenderedPixels = 0;
       for (let i = 1; i <= pdf.numPages; i++) {
         const page = await pdf.getPage(i);
         const viewport = page.getViewport({ scale: 2.0 }); // Higher scale for better quality
-        
+        const pagePixels = viewport.width * viewport.height;
+        if (!Number.isFinite(pagePixels) || viewport.width <= 0 || viewport.height <= 0 || pagePixels > MAX_RENDERED_PIXELS_PER_PAGE) {
+          throw new Error(`Page ${i} is too large to render safely (maximum 20 megapixels per page).`);
+        }
+        totalRenderedPixels += pagePixels;
+        if (totalRenderedPixels > MAX_TOTAL_RENDERED_PIXELS) {
+          throw new Error("This PDF exceeds the 100 megapixel total rendering limit. Convert fewer or smaller pages at a time.");
+        }
+
         canvas.height = viewport.height;
         canvas.width = viewport.width;
 
@@ -66,7 +77,12 @@ export default function PdfToImages() {
 
     } catch (err) {
       console.error("PDF to Image conversion error:", err);
-      if (err instanceof Error && (err.message === "This PDF contains no pages to convert." || err.message === "This PDF has too many pages to convert at once (maximum 500).")) {
+      if (err instanceof Error && (
+        err.message === "This PDF contains no pages to convert." ||
+        err.message === "This PDF has too many pages to convert at once (maximum 500)." ||
+        err.message.startsWith("Page ") && err.message.includes("too large to render safely") ||
+        err.message.startsWith("This PDF exceeds the 100 megapixel total rendering limit.")
+      )) {
         throw err;
       }
       throw new Error("Failed to convert PDF to images. Please ensure the file is not corrupted or password protected.");
