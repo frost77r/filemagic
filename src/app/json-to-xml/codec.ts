@@ -94,6 +94,6 @@ export function jsonToXml(input: string, rootName: string): string {
       }
     }
   }
-  if (!rootName.trim() || !/^[A-Za-z_][A-Za-z0-9_.-]*$/.test(rootName) || /^xml/i.test(rootName)) throw new Error("Root element must be a valid XML name and must not start with 'xml'.");
+  if (!rootName.trim() || !/^[\p{L}_][\p{L}\p{N}\p{M}._-]*$/u.test(rootName) || /^xml/i.test(rootName)) throw new Error("Root element must be a valid XML name and must not start with 'xml'.");
   return `<?xml version="1.0" encoding="UTF-8"?>\n${render(value, rootName, 0)}\n`;
 }
