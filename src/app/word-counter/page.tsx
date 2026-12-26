@@ -27,8 +27,8 @@ export default function WordCounter() {
     if (!text) {
       return {
         words: 0,
-        charsWithSpaces: textInput.length,
-        charsWithoutSpaces: textInput.replace(/\s/g, "").length,
+        charsWithSpaces: Array.from(textInput).length,
+        charsWithoutSpaces: Array.from(textInput.replace(/\s/gu, "")).length,
         sentences: 0,
         paragraphs: 0,
         readingTime: 0
