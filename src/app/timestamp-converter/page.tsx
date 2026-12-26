@@ -14,12 +14,14 @@ export default function TimestampConverter() {
   const [timestampUnit, setTimestampUnit] = useState<"auto" | "seconds" | "milliseconds">("auto");
   const [timestampError, setTimestampError] = useState(false);
   const [dateError, setDateError] = useState(false);
-  const [now, setNow] = useState(Math.floor(Date.now() / 1000));
+  const [now, setNow] = useState(0);
   const [copied, setCopied] = useState<string | null>(null);
   const [copyError, setCopyError] = useState(false);
 
   useEffect(() => {
-    const interval = setInterval(() => setNow(Math.floor(Date.now() / 1000)), 1000);
+    const updateNow = () => setNow(Math.floor(Date.now() / 1000));
+    updateNow();
+    const interval = setInterval(updateNow, 1000);
     return () => clearInterval(interval);
   }, []);
 
