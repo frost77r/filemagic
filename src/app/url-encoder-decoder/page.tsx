@@ -98,7 +98,7 @@ export default function UrlEncoderDecoder() {
             type="button"
             aria-pressed={mode === "encode"}
             onClick={() => { resetCopyState(); setMode("encode"); setOutput(""); setError(null); }}
-            className={`min-h-11 px-5 py-2 rounded-full text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 ${mode === "encode" ? "bg-indigo-600 text-white" : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400"}`}
+            className={`min-h-11 px-5 py-2 rounded-full text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-700 dark:focus-visible:ring-indigo-300 dark:focus-visible:ring-offset-gray-900 focus-visible:ring-offset-2 ${mode === "encode" ? "bg-indigo-600 text-white" : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400"}`}
           >
             {t("tools.urlEncoderDecoder.encode")}
           </button>
@@ -106,7 +106,7 @@ export default function UrlEncoderDecoder() {
             type="button"
             aria-pressed={mode === "decode"}
             onClick={() => { resetCopyState(); setMode("decode"); setOutput(""); setError(null); }}
-            className={`min-h-11 px-5 py-2 rounded-full text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 ${mode === "decode" ? "bg-indigo-600 text-white" : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400"}`}
+            className={`min-h-11 px-5 py-2 rounded-full text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-700 dark:focus-visible:ring-indigo-300 dark:focus-visible:ring-offset-gray-900 focus-visible:ring-offset-2 ${mode === "decode" ? "bg-indigo-600 text-white" : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400"}`}
           >
             {t("tools.urlEncoderDecoder.decode")}
           </button>
@@ -125,7 +125,7 @@ export default function UrlEncoderDecoder() {
             aria-invalid={!!error}
             aria-describedby={error ? "url-encoder-input-error" : undefined}
             placeholder={mode === "encode" ? t("tools.urlEncoderDecoder.encodePlaceholder") : t("tools.urlEncoderDecoder.decodePlaceholder")}
-            className="min-h-11 min-w-0 w-full h-40 p-4 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 transition-all shadow-inner"
+            className="min-h-11 min-w-0 w-full h-40 p-4 rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-700 dark:focus-visible:ring-indigo-300 dark:focus-visible:ring-offset-gray-900 focus-visible:ring-offset-2 transition-all shadow-inner"
           />
           <p className="mt-1 text-xs text-gray-500">Maximum {MAX_INPUT.toLocaleString()} characters</p>
         </div>
@@ -136,7 +136,7 @@ export default function UrlEncoderDecoder() {
             type="button"
             onClick={handleConvert}
             disabled={!input}
-            className="px-8 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-full transition-colors flex items-center gap-2 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+            className="px-8 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-full transition-colors flex items-center gap-2 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-700 dark:focus-visible:ring-indigo-300 dark:focus-visible:ring-offset-gray-900 focus-visible:ring-offset-2"
           >
             <ArrowRightLeft className="w-5 h-5" />
             {t("tools.urlEncoderDecoder.convert")}
@@ -145,7 +145,7 @@ export default function UrlEncoderDecoder() {
             type="button"
             onClick={handleSwap}
              disabled={!output}
-            className="min-h-11 min-w-11 p-3 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full transition-colors disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+            className="min-h-11 min-w-11 p-3 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full transition-colors disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-700 dark:focus-visible:ring-indigo-300 dark:focus-visible:ring-offset-gray-900 focus-visible:ring-offset-2"
             title="Swap"
             aria-label="Swap input and output"
           >
@@ -166,7 +166,7 @@ export default function UrlEncoderDecoder() {
               <label htmlFor="url-encoder-output" className="min-w-0 text-sm font-medium text-gray-500 dark:text-gray-400">
                 {mode === "encode" ? t("tools.urlEncoderDecoder.encodedText") : t("tools.urlEncoderDecoder.originalText")}
               </label>
-              <button type="button" onClick={handleCopy} className="min-h-11 flex items-center gap-1 text-sm text-indigo-600 dark:text-indigo-300 hover:text-indigo-700 dark:hover:text-indigo-200 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 rounded-sm">
+              <button type="button" onClick={handleCopy} className="min-h-11 flex items-center gap-1 text-sm text-indigo-600 dark:text-indigo-300 hover:text-indigo-700 dark:hover:text-indigo-200 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-700 dark:focus-visible:ring-indigo-300 dark:focus-visible:ring-offset-gray-900 focus-visible:ring-offset-2 rounded-sm">
                 {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 {copied ? t("tools.urlEncoderDecoder.copied") : t("tools.urlEncoderDecoder.copy")}
               </button>
@@ -176,7 +176,7 @@ export default function UrlEncoderDecoder() {
               id="url-encoder-output"
               readOnly
               value={output}
-              className="min-h-11 min-w-0 w-full h-40 p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-200 dark:border-indigo-800 font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+              className="min-h-11 min-w-0 w-full h-40 p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-200 dark:border-indigo-800 font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-700 dark:focus-visible:ring-indigo-300 dark:focus-visible:ring-offset-gray-900 focus-visible:ring-offset-2"
             />
           </div>
         )}
@@ -233,23 +233,23 @@ export default function UrlEncoderDecoder() {
 
         <h3>{t("tools.urlEncoderDecoder.exploreMore")}</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 not-prose">
-          <Link href="/base64-converter" className="min-h-11 p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-indigo-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950">
+          <Link href="/base64-converter" className="min-h-11 p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-indigo-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-700 dark:focus-visible:ring-indigo-300 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950">
             <Code className="w-6 h-6 text-emerald-500" />
             <span className="min-w-0 break-words font-medium">{t("footer.base64Converter")}</span>
           </Link>
-          <Link href="/json-formatter" className="min-h-11 p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-indigo-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950">
+          <Link href="/json-formatter" className="min-h-11 p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-indigo-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-700 dark:focus-visible:ring-indigo-300 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950">
             <Link2 className="w-6 h-6 text-yellow-500" />
             <span className="min-w-0 break-words font-medium">{t("footer.jsonFormatter")}</span>
           </Link>
-          <Link href="/color-converter" className="min-h-11 p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-indigo-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950">
+          <Link href="/color-converter" className="min-h-11 p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-indigo-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-700 dark:focus-visible:ring-indigo-300 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950">
             <Palette className="w-6 h-6 text-pink-500" />
             <span className="min-w-0 break-words font-medium">{t("footer.colorConverter")}</span>
           </Link>
-          <Link href="/timestamp-converter" className="min-h-11 p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-indigo-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950">
+          <Link href="/timestamp-converter" className="min-h-11 p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-indigo-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-700 dark:focus-visible:ring-indigo-300 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950">
             <Clock className="w-6 h-6 text-amber-500" />
             <span className="min-w-0 break-words font-medium">{t("footer.timestampConverter")}</span>
           </Link>
-          <Link href="/uuid-generator" className="min-h-11 p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-indigo-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950">
+          <Link href="/uuid-generator" className="min-h-11 p-4 bg-white dark:bg-gray-950 rounded-xl border border-gray-100 dark:border-gray-800 flex items-center gap-3 hover:border-indigo-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-700 dark:focus-visible:ring-indigo-300 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950">
             <Fingerprint className="w-6 h-6 text-violet-500" />
             <span className="min-w-0 break-words font-medium">{t("footer.uuidGenerator")}</span>
           </Link>
