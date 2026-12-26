@@ -158,7 +158,6 @@ export default function ColorConverter() {
               <button
                 type="button"
                 key={f.label}
-                disabled={f.label === "HEX" && !validHex}
                 onClick={() => copyValue(f.value, f.label)}
                 aria-label={`Copy ${f.label} value ${f.value}`}
                 disabled={!colorValid}
