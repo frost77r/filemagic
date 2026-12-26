@@ -122,7 +122,7 @@ export default function ColorConverter() {
                 <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">{f.label}</span>
                 <p className="min-w-0 break-all text-sm font-mono font-medium mt-1">{f.value}</p>
                 <span className="absolute top-2 right-2 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100">
-                  {copied === f.label ? <Check className="w-3 h-3 text-green-500" /> : <Copy className="w-3 h-3 text-gray-400" />}
+                  {copied === f.label ? <Check className="w-3 h-3 text-green-500" /> : <Copy className="w-3 h-3 text-gray-500 dark:text-gray-400" />}
                 </span>
               </button>
             ))}
