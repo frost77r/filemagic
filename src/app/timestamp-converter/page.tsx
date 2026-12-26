@@ -155,7 +155,7 @@ export default function TimestampConverter() {
             </div>
             <label className="mt-3 flex flex-wrap items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
               Timestamp unit
-              <select value={timestampUnit} onChange={(e) => setTimestampUnit(e.target.value as "auto" | "seconds" | "milliseconds")} className="rounded-lg border bg-gray-50 px-3 py-2 dark:bg-gray-800">
+              <select value={timestampUnit} onChange={(e) => { setTimestampUnit(e.target.value as "auto" | "seconds" | "milliseconds"); setTimestamp(""); setDateStr(""); setTimestampError(false); setDateError(false); setCopied(null); setCopyError(false); }} className="rounded-lg border bg-gray-50 px-3 py-2 dark:bg-gray-800">
                 <option value="auto">Auto-detect (12+ digits = milliseconds)</option>
                 <option value="seconds">Seconds</option>
                 <option value="milliseconds">Milliseconds</option>
