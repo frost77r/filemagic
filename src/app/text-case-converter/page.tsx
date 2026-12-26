@@ -6,11 +6,13 @@ import { CaseSensitive, Copy, Check, ShieldCheck, Zap, HelpCircle, Type, FileTex
 import Link from "next/link";
 
 function toTitleCase(str: string): string {
-  return str.replace(/\w\S*/g, (txt) => txt.charAt(0).toUpperCase() + txt.slice(1).toLowerCase());
+  return str
+    .toLowerCase()
+    .replace(/(^|[^\p{L}\p{N}])([\p{L}\p{N}])/gu, (_, prefix: string, first: string) => `${prefix}${first.toUpperCase()}`);
 }
 
 function toSentenceCase(str: string): string {
-  return str.replace(/(^\s*\w|[.!?]\s+\w)/g, (c) => c.toUpperCase());
+  return str.replace(/(^\s*|[.!?]\s+)([\p{L}\p{N}])/gu, (_, prefix: string, first: string) => `${prefix}${first.toUpperCase()}`);
 }
 
 function toToggleCase(str: string): string {
