@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useI18n } from "@/lib/i18n/context";
 import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
@@ -15,6 +15,7 @@ export default function Base64Converter() {
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
+  const copyRequest = useRef(0);
 
   const handleConvert = () => {
     setError(null);
@@ -33,31 +34,40 @@ export default function Base64Converter() {
   };
 
   const handleCopy = async () => {
+    const request = ++copyRequest.current;
     try {
       await navigator.clipboard.writeText(output);
+      if (request !== copyRequest.current) return;
       setCopied(true);
       setCopyError(false);
-      setTimeout(() => setCopied(false), 2000);
+      setTimeout(() => {
+        if (request === copyRequest.current) setCopied(false);
+      }, 2000);
     } catch {
+      if (request !== copyRequest.current) return;
       setCopied(false);
       setCopyError(true);
     }
+  };
+
+  const invalidateCopy = () => {
+    copyRequest.current += 1;
+    setCopied(false);
+    setCopyError(false);
   };
 
   const handleInputChange = (value: string) => {
     setInput(value);
     setOutput("");
     setError(null);
-    setCopied(false);
-    setCopyError(false);
+    invalidateCopy();
   };
 
   const handleModeChange = (nextMode: "encode" | "decode") => {
     setMode(nextMode);
     setOutput("");
     setError(null);
-    setCopied(false);
-    setCopyError(false);
+    invalidateCopy();
   };
 
   const handleSwap = () => {
@@ -65,8 +75,7 @@ export default function Base64Converter() {
     setOutput("");
     setMode(mode === "encode" ? "decode" : "encode");
     setError(null);
-    setCopied(false);
-    setCopyError(false);
+    invalidateCopy();
   };
 
   return (
