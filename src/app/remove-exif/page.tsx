@@ -124,7 +124,7 @@ export default function RemoveExif() {
         <div className="grid md:grid-cols-2 gap-6 not-prose">
           {[1, 2, 3, 4].map((i) => (
             <div key={i} className="p-5 bg-gray-50 dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800">
-              <div className="flex items-center gap-2 mb-2 font-bold text-rose-600">
+              <div className="flex items-center gap-2 mb-2 font-bold text-rose-600 dark:text-rose-300">
                 <CheckCircle2 className="w-5 h-5" /> <span>{t(`tools.removeExif.features.item${i}Title`)}</span>
               </div>
               <p className="text-sm text-gray-600 dark:text-gray-400">{t(`tools.removeExif.features.item${i}Desc`)}</p>
