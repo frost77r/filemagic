@@ -17,13 +17,17 @@ export default function FileHashChecker() {
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
   const calculationId = useRef(0);
+  const copyId = useRef(0);
   const copyTimer = useRef<number | null>(null);
 
   useEffect(() => () => {
+    calculationId.current++;
+    copyId.current++;
     if (copyTimer.current !== null) window.clearTimeout(copyTimer.current);
   }, []);
 
   function resetCopyState() {
+    copyId.current++;
     if (copyTimer.current !== null) {
       window.clearTimeout(copyTimer.current);
       copyTimer.current = null;
@@ -52,16 +56,19 @@ export default function FileHashChecker() {
   }
   async function copyDigest() {
     resetCopyState();
+    const id = copyId.current;
+    const digestToCopy = digest;
     try {
       if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
-      await navigator.clipboard.writeText(digest);
+      await navigator.clipboard.writeText(digestToCopy);
+      if (id !== copyId.current) return;
       setCopied(true);
       copyTimer.current = window.setTimeout(() => {
-        setCopied(false);
+        if (id === copyId.current) setCopied(false);
         copyTimer.current = null;
       }, 2000);
     } catch {
-      setCopyError(true);
+      if (id === copyId.current) setCopyError(true);
     }
   }
   const expectedLength = algorithm === "SHA-256" ? 64 : algorithm === "SHA-384" ? 96 : 128;
