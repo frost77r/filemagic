@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/lib/i18n/context";
 import PrivacyBadge from "@/components/PrivacyBadge";
 import RelatedTools from "@/components/RelatedTools";
@@ -32,12 +32,28 @@ export default function Base64Converter() {
   const [error, setError] = useState<string | null>(null);
   const [copyError, setCopyError] = useState("");
   const [copied, setCopied] = useState(false);
+  const copyRequest = useRef(0);
+  const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => () => {
+    copyRequest.current++;
+    if (copyTimer.current !== null) clearTimeout(copyTimer.current);
+  }, []);
+
+  const clearCopyState = () => {
+    copyRequest.current++;
+    if (copyTimer.current !== null) {
+      clearTimeout(copyTimer.current);
+      copyTimer.current = null;
+    }
+    setCopied(false);
+    setCopyError("");
+  };
 
   const clearResult = () => {
     setOutput("");
     setError(null);
-    setCopyError("");
-    setCopied(false);
+    clearCopyState();
   };
 
   const handleConvert = () => {
@@ -63,14 +79,24 @@ export default function Base64Converter() {
   };
 
   const handleCopy = async () => {
+    const request = ++copyRequest.current;
+    if (copyTimer.current !== null) {
+      clearTimeout(copyTimer.current);
+      copyTimer.current = null;
+    }
+    setCopied(false);
+    setCopyError("");
     try {
       if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(output);
+      if (request !== copyRequest.current) return;
       setCopied(true);
-      setCopyError("");
+      copyTimer.current = setTimeout(() => {
+        if (request === copyRequest.current) setCopied(false);
+        copyTimer.current = null;
+      }, 2000);
     } catch {
-      setCopied(false);
-      setCopyError("Clipboard unavailable. Select and copy the output manually.");
+      if (request === copyRequest.current) setCopyError("Clipboard unavailable. Select and copy the output manually.");
     }
   };
 
