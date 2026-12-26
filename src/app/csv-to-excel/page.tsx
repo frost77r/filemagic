@@ -72,17 +72,17 @@ export default function CsvToExcel() {
         <h3 className="text-2xl font-bold mt-10 mb-4 text-green-700 dark:text-green-300">{t("tools.csvToExcel.howTo.title")}</h3>
         <div className="bg-white dark:bg-gray-950 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm not-prose">
           <div className="space-y-4">
-            <div className="flex gap-4">
+            <div className="min-w-0 flex gap-4">
               <div className="w-8 h-8 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
-              <p className="min-w-0 flex-1 text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.csvToExcel.howTo.step1") }} />
+              <p className="min-w-0 flex-1 break-words text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.csvToExcel.howTo.step1") }} />
             </div>
-            <div className="flex gap-4">
+            <div className="min-w-0 flex gap-4">
               <div className="w-8 h-8 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
-              <p className="min-w-0 flex-1 text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.csvToExcel.howTo.step2") }} />
+              <p className="min-w-0 flex-1 break-words text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.csvToExcel.howTo.step2") }} />
             </div>
-            <div className="flex gap-4">
+            <div className="min-w-0 flex gap-4">
               <div className="w-8 h-8 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
-              <p className="min-w-0 flex-1 text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.csvToExcel.howTo.step3") }} />
+              <p className="min-w-0 flex-1 break-words text-gray-700 dark:text-gray-300" dangerouslySetInnerHTML={{ __html: t("tools.csvToExcel.howTo.step3") }} />
             </div>
           </div>
         </div>

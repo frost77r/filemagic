@@ -37,3 +37,12 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 ---
 *Round 15 record; commit status is recorded in git history.*
+
+## 第 15 轮补充记录（2026-12-26）
+
+- 在当前独立工作树中继续审查 Excel to CSV 页面，为「如何使用」步骤行添加收缩及长文本断行约束，避免窄屏横向溢出。
+- `git diff --check` 通过；`npx --no-install tsc --noEmit` 因工作区未提供 TypeScript compiler 而无法执行，未安装依赖。
+- 当前补充改动已提交为 `71cd546`；未 push、未部署、未启动常驻服务。
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
