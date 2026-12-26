@@ -21,9 +21,10 @@ export default function PasswordGenerator() {
     setError("");
     invalidateResults();
     const quantity = Number(count), passwordLength = Number(length), tokenBytes = Number(bytes);
-    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 20) { setError("Enter a quantity from 1 to 20."); return; }
-    if (mode === "password" && (!Number.isInteger(passwordLength) || passwordLength < 8 || passwordLength > 128)) { setError("Enter a password length from 8 to 128."); return; }
-    if (mode === "token" && (!Number.isInteger(tokenBytes) || tokenBytes < 1 || tokenBytes > 128)) { setError("Enter a token size from 1 to 128 bytes."); return; }
+    const isUnsignedInteger = (value: string) => /^[0-9]+$/.test(value);
+    if (!isUnsignedInteger(count) || !Number.isInteger(quantity) || quantity < 1 || quantity > 20) { setError("Enter a quantity from 1 to 20."); return; }
+    if (mode === "password" && (!isUnsignedInteger(length) || !Number.isInteger(passwordLength) || passwordLength < 8 || passwordLength > 128)) { setError("Enter a password length from 8 to 128."); return; }
+    if (mode === "token" && (!isUnsignedInteger(bytes) || !Number.isInteger(tokenBytes) || tokenBytes < 1 || tokenBytes > 128)) { setError("Enter a token size from 1 to 128 bytes."); return; }
     try {
       if (!globalThis.crypto?.getRandomValues) { setError(t("password.unsupported")); return; }
       if (mode === "password") {
