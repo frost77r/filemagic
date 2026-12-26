@@ -142,7 +142,7 @@ function convertDockerRun(input: string): string {
   if (capAdd.length) lines.push("    cap_add:", ...capAdd.map(item => `      - ${yaml(item)}`));
   if (capDrop.length) lines.push("    cap_drop:", ...capDrop.map(item => `      - ${yaml(item)}`));
   if (command.length) lines.push(`    command: [${command.map(yaml).join(", ")}]`);
-  if (network && !["host", "none", "bridge"].includes(network) && !network.startsWith("container:")) lines.push("networks:", `  ${yaml(network)}: {}`);
+  if (network && !["host", "none", "bridge"].includes(network) && !network.startsWith("container:")) lines.push("networks:", `  ${yaml(network)}:`, "    external: true", `    name: ${yaml(network)}`);
   return lines.join("\n");
 }
 
