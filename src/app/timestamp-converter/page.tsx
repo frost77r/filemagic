@@ -164,7 +164,7 @@ export default function TimestampConverter() {
               type="button"
               key={f.label}
               onClick={() => copyValue(f.value, f.label)}
-              className="min-h-11 min-w-0 p-3 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl text-left hover:border-amber-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
+              className="min-h-11 min-w-0 p-3 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl text-left hover:border-amber-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 dark:focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-gray-900"
             >
               <span className="block break-words text-[10px] font-bold uppercase leading-tight tracking-wider text-gray-600 dark:text-gray-400">{f.label}</span>
               <p className="min-w-0 text-xs font-mono mt-1 break-words">{f.value}</p>
@@ -188,22 +188,22 @@ export default function TimestampConverter() {
                 value={timestamp}
                 onChange={(e) => { resetCopyState(); setTimestamp(e.target.value); setConvertedDate(""); setError(""); }}
                 placeholder={t("tools.timestampConverter.timestampPlaceholder")}
-                className="min-w-0 flex-1 px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
+                className="min-w-0 flex-1 px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 dark:focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-gray-900"
               />
               <button
                 type="button"
                 onClick={useNow}
-                className="w-full shrink-0 px-4 py-3 bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400 rounded-xl font-medium text-sm hover:bg-amber-200 transition-colors flex items-center justify-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 sm:w-auto"
+                className="w-full shrink-0 px-4 py-3 bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400 rounded-xl font-medium text-sm hover:bg-amber-200 transition-colors flex items-center justify-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 dark:focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-gray-900 sm:w-auto"
               >
                 <RefreshCw className="w-4 h-4" /> {t("tools.timestampConverter.useNow")}
               </button>
-              <button type="button" onClick={tsToDate} className="min-h-11 w-full shrink-0 px-6 py-3 bg-amber-600 hover:bg-amber-700 text-white rounded-xl font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 sm:w-auto">
+              <button type="button" onClick={tsToDate} className="min-h-11 w-full shrink-0 px-6 py-3 bg-amber-600 hover:bg-amber-700 text-white rounded-xl font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 dark:focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-gray-900 sm:w-auto">
                 {t("tools.timestampConverter.convert")}
               </button>
             </div>
             <label className="mt-3 flex flex-wrap items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
               Timestamp unit
-              <select value={timestampUnit} onChange={(e) => { resetCopyState(); setTimestampUnit(e.target.value as "auto" | "seconds" | "milliseconds"); setTimestamp(""); setConvertedDate(""); setError(""); }} className="min-h-11 rounded-lg border bg-gray-50 px-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 dark:bg-gray-800">
+              <select value={timestampUnit} onChange={(e) => { resetCopyState(); setTimestampUnit(e.target.value as "auto" | "seconds" | "milliseconds"); setTimestamp(""); setConvertedDate(""); setError(""); }} className="min-h-11 rounded-lg border bg-gray-50 px-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 dark:focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-gray-900 dark:bg-gray-800">
                 <option value="auto">Auto-detect (12+ digits = milliseconds)</option>
                 <option value="seconds">Seconds</option>
                 <option value="milliseconds">Milliseconds</option>
@@ -216,7 +216,7 @@ export default function TimestampConverter() {
                   type="button"
                   aria-label="Copy date result"
                   onClick={() => void copyValue(convertedDate, "date")}
-                  className="min-h-11 min-w-11 rounded-md text-amber-700 dark:text-amber-300 hover:text-amber-800 dark:hover:text-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
+                  className="min-h-11 min-w-11 rounded-md text-amber-700 dark:text-amber-300 hover:text-amber-800 dark:hover:text-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 dark:focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-gray-900"
                 >
                   {copied === "date" ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 </button>
@@ -237,9 +237,9 @@ export default function TimestampConverter() {
                 type="datetime-local"
                 value={dateInput.replace(" ", "T").slice(0, 19)}
                 onChange={(e) => { resetCopyState(); setDateInput(e.target.value.replace("T", " ")); setTimestamp(""); setConvertedDate(""); setError(""); }}
-                className="min-w-0 flex-1 px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
+                className="min-w-0 flex-1 px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 dark:focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-gray-900"
               />
-              <button type="button" onClick={dateToTs} className="min-h-11 w-full shrink-0 px-6 py-3 bg-amber-600 hover:bg-amber-700 text-white rounded-xl font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 sm:w-auto">
+              <button type="button" onClick={dateToTs} className="min-h-11 w-full shrink-0 px-6 py-3 bg-amber-600 hover:bg-amber-700 text-white rounded-xl font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 dark:focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-gray-900 sm:w-auto">
                 {t("tools.timestampConverter.convert")}
               </button>
             </div>
