@@ -24,7 +24,7 @@ function toToggleCase(str: string): string {
 function toSlugCase(str: string): string {
   return str
     .toLowerCase()
-    .replace(/[^\w\s-]/g, "")
+    .replace(/[^\p{L}\p{M}\p{N}\s-]/gu, "")
     .replace(/[\s_]+/g, "-")
     .replace(/-+/g, "-")
     .replace(/^-|-$/g, "");
@@ -33,7 +33,7 @@ function toSlugCase(str: string): string {
 function toDotCase(str: string): string {
   return str
     .toLowerCase()
-    .replace(/[^\w\s]/g, "")
+    .replace(/[^\p{L}\p{M}\p{N}\s]/gu, "")
     .replace(/[\s_]+/g, ".");
 }
 
