@@ -212,9 +212,7 @@ export default function JsonFormatter() {
       if (url) URL.revokeObjectURL(url);
       clearSuccessTimeout();
       setSuccess(null);
-      setError(err instanceof Error && err.message.startsWith("Unable to download")
-        ? err.message
-        : `Invalid JSON: ${err instanceof Error ? err.message : "Unknown error"}`);
+      setError("Unable to download JSON in this browser.");
     }
   };
 
