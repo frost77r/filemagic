@@ -51,7 +51,7 @@ function csvCell(value: unknown): string {
   const text = value == null ? "" : typeof value === "object" ? JSON.stringify(value) : String(value);
   // Prevent spreadsheet applications from treating untrusted cells as formulas.
   // Keep ordinary negative numeric values numeric; a leading minus on other text is risky.
-  const formulaLike = /^[\u0000-\u0020]*(?:[=+@]|-(?!\d+(?:\.\d+)?(?:[eE][+-]?\d+)?$))/.test(text);
+  const formulaLike = /^[\u0000-\u0020\uFEFF]*(?:[=+@]|-(?!\d+(?:\.\d+)?(?:[eE][+-]?\d+)?$))/.test(text);
   const safeText = formulaLike ? `'${text}` : text;
   return /[",\r\n]/.test(safeText) ? `"${safeText.replace(/"/g, '""')}"` : safeText;
 }
