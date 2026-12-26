@@ -29,5 +29,15 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
+## 第 16 轮补充记录（2026-12-26）
+
+- 回看最近提交和第 15 轮记录后，继续检查 JSON Formatter 的说明区。步骤行原先没有 `min-w-0`，说明段也未约束宽度/长词换行，较窄卡片遇到长译文或连续字符串时可能撑宽；现为步骤容器添加收缩约束，并让说明文本可换行。
+- `git diff --check`：通过。
+- `npx --no-install tsc --noEmit`：未能运行；环境未提供 TypeScript compiler，npx 提示此命令并非 tsc，未安装依赖。
+- 本次实际改动：`src/app/json-formatter/page.tsx` 与本记录；未启动常驻服务、未部署、未 push。
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
 ---
-*Round 16 record; commit status is recorded in git history.*
+*Round 16 supplemental record; commit status is recorded in git history.*
