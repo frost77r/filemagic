@@ -14,6 +14,7 @@ function encodeEntities(value: string) {
     if (character === ">") return "&gt;";
     if (character === '"') return "&quot;";
     if (character === "'") return "&#39;";
+    if (code >= 128 && code <= 159) return character;
     return code > 127 ? `&#${code};` : character;
   }).join("");
 }
