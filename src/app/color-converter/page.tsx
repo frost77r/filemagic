@@ -89,9 +89,9 @@ export default function ColorConverter() {
   const syncFromRgb = useCallback((r: number, g: number, b: number) => {
     if (![r, g, b].every(Number.isFinite)) return;
     invalidateCopy();
-    r = Math.max(0, Math.min(255, r));
-    g = Math.max(0, Math.min(255, g));
-    b = Math.max(0, Math.min(255, b));
+    r = Math.round(Math.max(0, Math.min(255, r)));
+    g = Math.round(Math.max(0, Math.min(255, g)));
+    b = Math.round(Math.max(0, Math.min(255, b)));
     setRgb({ r, g, b });
     setHex(rgbToHex(r, g, b));
     setHsl(rgbToHsl(r, g, b));
