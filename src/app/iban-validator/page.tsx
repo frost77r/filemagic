@@ -13,7 +13,11 @@ const LEN: Record<string, number> = { AL: 28, AD: 24, AT: 20, AZ: 28, BH: 22, BE
 
 type IbanResult = { ok: boolean; empty?: boolean; unknown?: boolean; iban: string; country?: string; check?: string; bban?: string };
 function validateIban(input: string): IbanResult {
-  const iban = input.replace(/\s/g, "").toUpperCase();
+  const compact = input.replace(/\s/g, "");
+  // Uppercasing Unicode can turn non-ASCII characters (for example, long s) into
+  // ASCII IBAN letters and incorrectly accept input the IBAN format forbids.
+  if (!/^[A-Za-z0-9]*$/.test(compact)) return { ok: false, iban: compact };
+  const iban = compact.toUpperCase();
   if (!iban) return { ok: false, empty: true, iban };
   const country = iban.slice(0, 2);
   const expectedLength = LEN[country];
