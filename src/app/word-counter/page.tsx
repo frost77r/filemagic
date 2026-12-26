@@ -27,8 +27,8 @@ export default function WordCounter() {
     if (!text) {
       return {
         words: 0,
-        charsWithSpaces: textInput.length,
-        charsWithoutSpaces: 0,
+        charsWithSpaces: Array.from(textInput).length,
+        charsWithoutSpaces: Array.from(textInput.replace(/\s/gu, "")).length,
         sentences: 0,
         paragraphs: 0,
         readingTime: 0
@@ -36,8 +36,8 @@ export default function WordCounter() {
     }
 
     const words = text.split(/\s+/).filter(word => word.length > 0).length;
-    const charsWithSpaces = textInput.length;
-    const charsWithoutSpaces = textInput.replace(/\s/g, "").length;
+    const charsWithSpaces = Array.from(textInput).length;
+    const charsWithoutSpaces = Array.from(textInput.replace(/\s/gu, "")).length;
     const sentences = text.split(/[.!?]+/).filter(s => s.trim().length > 0).length;
     const paragraphs = textInput.split(/\n+/).filter(p => p.trim().length > 0).length;
     
