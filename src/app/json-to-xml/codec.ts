@@ -86,23 +86,6 @@ export function jsonToXml(input: string, rootName: string): string {
   if (input.length > 500_000) throw new Error("Input exceeds the 500,000-character limit.");
   let value: JsonValue;
   try { rejectRoundedNumbers(input); value = JSON.parse(input) as JsonValue; } catch (error) { throw new Error(`Invalid JSON: ${error instanceof Error ? error.message : "parse error"}`); }
-<<<<<<< HEAD
-  const pending: { value: JsonValue; depth: number }[] = [{ value, depth: 0 }];
-  let nodes = 0;
-  while (pending.length) {
-    const current = pending.pop()!;
-    if (++nodes > 100_000) throw new Error("Input exceeds the 100,000-value limit.");
-    if (current.depth > 100) throw new Error("Input nesting exceeds the 100-level limit.");
-    if (current.value !== null && typeof current.value === "object") {
-      for (const child of Array.isArray(current.value) ? current.value : Object.values(current.value)) {
-        pending.push({ value: child, depth: current.depth + 1 });
-      }
-    }
-  }
   if (!rootName.trim() || !/^[\p{L}_][\p{L}\p{N}\p{M}._-]*$/u.test(rootName) || /^xml/i.test(rootName)) throw new Error("Root element must be a valid XML name and must not start with 'xml'.");
-  return `<?xml version="1.0" encoding="UTF-8"?>\n${render(value, rootName, 0)}\n`;
-=======
-  if (!rootName.trim() || !/^[A-Za-z_][A-Za-z0-9_.-]*$/.test(rootName) || /^xml/i.test(rootName)) throw new Error("Root element must be a valid XML name and must not start with 'xml'.");
   return `<?xml version="1.0" encoding="UTF-8"?>\n${render(value, rootName, 0, { nodes: 0 })}\n`;
->>>>>>> lane/fm-opt-a
 }
